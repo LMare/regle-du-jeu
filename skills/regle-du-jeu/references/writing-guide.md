@@ -1,0 +1,38 @@
+# Guide de rédaction
+
+Le texte est **affiché et lu à voix haute**. Il s'adresse à quelqu'un qui découvre le jeu, souvent autour de la table, téléphone à la main.
+
+## Ton
+
+- **FR** : tutoiement, chaleureux, simple. « Tu poses ta carte… », « Chaque joueur reçoit… ».
+- **EN** : *you*, même ton. Pas une traduction mot à mot : réécris naturellement.
+- Phrases courtes (≤ 20 mots). Une idée par étape. Présent de l'indicatif.
+- Le joueur fictif agit (« Alice joue le 41 »), puis la règle est généralisée (« la carte va toujours après la plus proche en dessous »).
+
+## Écrit pour l'oral
+
+- Pas de symboles qui se lisent mal : écrire « plus grand que » et non `>`, « six » ou « 6 » mais pas « 6e » ambigu, « tête de bœuf » plutôt que 🐮 (les emojis sont pour les badges, pas la narration).
+- Pas de parenthèses ni de listes dans la narration. Pas d'abréviations (« par exemple », pas « ex. »).
+- Nombres : chiffres pour les valeurs de cartes (« le 41 »), lettres pour les petites quantités (« deux cartes »).
+- 1 à 3 phrases, < 320 caractères. Si c'est plus long, découpe en deux étapes.
+
+## Structure type
+
+1. `goal` : 1–2 étapes. Le but du jeu en une phrase concrète, et comment on gagne.
+2. `components` : 1–3 étapes. Seulement le matériel utile à comprendre (pas l'inventaire complet).
+3. `setup` : la mise en place dans l'ordre réel des gestes.
+4. `turn` : un tour complet commenté, puis les variations courantes.
+5. `special` : chaque cas particulier montré avec un exemple qui le déclenche.
+6. `end` : déclencheur de fin, décompte, vainqueur — avec un exemple chiffré.
+
+## Vocabulaire
+
+Utilise les termes officiels du jeu (dans chaque langue) et garde-les constants d'une étape à l'autre. Introduis chaque terme la première fois qu'il apparaît, mis en valeur sur le plateau.
+
+## Exemples
+
+✗ « Les cartes jouées sont placées dans l'ordre croissant (cf. règle p.3) sur la rangée dont la dernière carte est la plus proche inférieure. »
+✓ « Alice joue le 41. Il va après la carte la plus proche en dessous de lui : ici, le 27. »
+
+✗ *"Cards are put in increasing order on the row whose last card is the closest lower one."*
+✓ *"Alice plays 41. It goes right after the closest lower card: here, 27."*

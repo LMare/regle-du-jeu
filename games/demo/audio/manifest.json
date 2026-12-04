@@ -1,0 +1,54 @@
+{
+  "fr": {
+    "goal-1": {
+      "file": "fr/goal-1.mp3",
+      "hash": "ef5187074c13"
+    },
+    "setup-deal": {
+      "file": "fr/setup-deal.mp3",
+      "hash": "75a27a90f42a"
+    },
+    "setup-rows": {
+      "file": "fr/setup-rows.mp3",
+      "hash": "39bf189bb243"
+    },
+    "turn-play": {
+      "file": "fr/turn-play.mp3",
+      "hash": "a53f00157a1b"
+    },
+    "turn-take": {
+      "file": "fr/turn-take.mp3",
+      "hash": "6e0823157a3b"
+    },
+    "turn-score": {
+      "file": "fr/turn-score.mp3",
+      "hash": "6988868835b0"
+    }
+  },
+  "en": {
+    "goal-1": {
+      "file": "en/goal-1.mp3",
+      "hash": "757a9a4982fb"
+    },
+    "setup-deal": {
+      "file": "en/setup-deal.mp3",
+      "hash": "3f32b2f58a98"
+    },
+    "setup-rows": {
+      "file": "en/setup-rows.mp3",
+      "hash": "ea58168a2a08"
+    },
+    "turn-play": {
+      "file": "en/turn-play.mp3",
+      "hash": "5839292226b7"
+    },
+    "turn-take": {
+      "file": "en/turn-take.mp3",
+      "hash": "11077dd6b9fc"
+    },
+    "turn-score": {
+      "file": "en/turn-score.mp3",
+      "hash": "926e6317a9ed"
+    }
+  }
+}

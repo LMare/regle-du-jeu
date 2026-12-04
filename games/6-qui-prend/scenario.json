@@ -1,0 +1,2078 @@
+{
+ "$schema": "../../schema/scenario.schema.json",
+ "schemaVersion": "0.1",
+ "game": {
+  "slug": "6-qui-prend",
+  "title": {
+   "fr": "6 qui prend!",
+   "en": "Take 5 (6 nimmt!)"
+  },
+  "tagline": {
+   "fr": "Pose tes cartes dans les rangées… sans ramasser les têtes de bœuf !",
+   "en": "Add your cards to the rows… without picking up the bullheads!"
+  },
+  "languages": [
+   "fr",
+   "en"
+  ],
+  "players": [
+   2,
+   10
+  ],
+  "durationMin": 45,
+  "age": 10,
+  "year": 1994,
+  "publisher": "AMIGO / Gigamic",
+  "designers": [
+   "Wolfgang Kramer"
+  ],
+  "sources": [
+   {
+    "id": "s1",
+    "label": "Règle officielle Gigamic",
+    "url": "https://cdn.shopify.com/s/files/1/0354/4137/7413/files/6-qui-prend-regle-de-jeu.pdf",
+    "accessed": "2026-12-04"
+   },
+   {
+    "id": "s2",
+    "label": "Wikipedia — 6 nimmt!",
+    "url": "https://en.wikipedia.org/wiki/6_nimmt!",
+    "accessed": "2026-12-04"
+   },
+   {
+    "id": "s3",
+    "label": "Official Game Rules — 6 Nimmt!",
+    "url": "https://officialgamerules.org/game-rules/6-nimmt-rules/",
+    "accessed": "2026-12-04"
+   }
+  ]
+ },
+ "board": {
+  "width": 1000,
+  "height": 700,
+  "cardSize": [
+   56,
+   80
+  ]
+ },
+ "players": [
+  {
+   "id": "p1",
+   "name": {
+    "fr": "Alice",
+    "en": "Alice"
+   },
+   "color": "#e07a5f"
+  },
+  {
+   "id": "p2",
+   "name": {
+    "fr": "Bruno",
+    "en": "Bruno"
+   },
+   "color": "#3d85c6"
+  },
+  {
+   "id": "p3",
+   "name": {
+    "fr": "Chloé",
+    "en": "Chloé"
+   },
+   "color": "#6aa84f"
+  }
+ ],
+ "zones": [
+  {
+   "id": "row1",
+   "kind": "row",
+   "label": {
+    "fr": "Rangée 1",
+    "en": "Row 1"
+   },
+   "rect": [
+    20,
+    20,
+    450,
+    116
+   ]
+  },
+  {
+   "id": "row2",
+   "kind": "row",
+   "label": {
+    "fr": "Rangée 2",
+    "en": "Row 2"
+   },
+   "rect": [
+    20,
+    146,
+    450,
+    116
+   ]
+  },
+  {
+   "id": "row3",
+   "kind": "row",
+   "label": {
+    "fr": "Rangée 3",
+    "en": "Row 3"
+   },
+   "rect": [
+    20,
+    272,
+    450,
+    116
+   ]
+  },
+  {
+   "id": "row4",
+   "kind": "row",
+   "label": {
+    "fr": "Rangée 4",
+    "en": "Row 4"
+   },
+   "rect": [
+    20,
+    398,
+    450,
+    116
+   ]
+  },
+  {
+   "id": "played",
+   "kind": "area",
+   "layout": "row",
+   "gap": 6,
+   "label": {
+    "fr": "Cartes jouées",
+    "en": "Played cards"
+   },
+   "rect": [
+    490,
+    20,
+    325,
+    116
+   ]
+  },
+  {
+   "id": "deck",
+   "kind": "deck",
+   "label": {
+    "fr": "Pioche",
+    "en": "Deck"
+   },
+   "rect": [
+    830,
+    20,
+    150,
+    116
+   ]
+  },
+  {
+   "id": "pile-p1",
+   "kind": "pile",
+   "owner": "p1",
+   "label": {
+    "fr": "Pile d'Alice",
+    "en": "Alice's pile"
+   },
+   "rect": [
+    490,
+    146,
+    120,
+    116
+   ]
+  },
+  {
+   "id": "pile-p2",
+   "kind": "pile",
+   "owner": "p2",
+   "label": {
+    "fr": "Pile de Bruno",
+    "en": "Bruno's pile"
+   },
+   "rect": [
+    490,
+    272,
+    120,
+    116
+   ]
+  },
+  {
+   "id": "pile-p3",
+   "kind": "pile",
+   "owner": "p3",
+   "label": {
+    "fr": "Pile de Chloé",
+    "en": "Chloé's pile"
+   },
+   "rect": [
+    490,
+    398,
+    120,
+    116
+   ]
+  },
+  {
+   "id": "score",
+   "kind": "info",
+   "label": {
+    "fr": "Têtes de bœuf",
+    "en": "Bullheads"
+   },
+   "rect": [
+    630,
+    146,
+    350,
+    130
+   ],
+   "text": {
+    "fr": "Alice : 0\nBruno : 0\nChloé : 0",
+    "en": "Alice: 0\nBruno: 0\nChloé: 0"
+   }
+  },
+  {
+   "id": "memo",
+   "kind": "info",
+   "label": {
+    "fr": "À retenir",
+    "en": "Remember"
+   },
+   "rect": [
+    630,
+    286,
+    350,
+    228
+   ],
+   "text": {
+    "fr": "Le moins de têtes\nde bœuf gagne !",
+    "en": "Fewest bullheads\nwins!"
+   }
+  },
+  {
+   "id": "hand-p1",
+   "kind": "hand",
+   "owner": "p1",
+   "layout": "fan",
+   "label": {
+    "fr": "Main d'Alice",
+    "en": "Alice's hand"
+   },
+   "rect": [
+    20,
+    534,
+    560,
+    150
+   ]
+  },
+  {
+   "id": "hand-p2",
+   "kind": "hand",
+   "owner": "p2",
+   "layout": "fan",
+   "label": {
+    "fr": "Main de Bruno",
+    "en": "Bruno's hand"
+   },
+   "rect": [
+    600,
+    534,
+    180,
+    150
+   ]
+  },
+  {
+   "id": "hand-p3",
+   "kind": "hand",
+   "owner": "p3",
+   "layout": "fan",
+   "label": {
+    "fr": "Main de Chloé",
+    "en": "Chloé's hand"
+   },
+   "rect": [
+    800,
+    534,
+    180,
+    150
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "c3",
+   "kind": "card",
+   "value": 3,
+   "badge": "🐮×1"
+  },
+  {
+   "id": "c14",
+   "kind": "card",
+   "value": 14,
+   "badge": "🐮×1"
+  },
+  {
+   "id": "c18",
+   "kind": "card",
+   "value": 18,
+   "badge": "🐮×1"
+  },
+  {
+   "id": "c22",
+   "kind": "card",
+   "value": 22,
+   "badge": "🐮×5",
+   "tone": "accent"
+  },
+  {
+   "id": "c24",
+   "kind": "card",
+   "value": 24,
+   "badge": "🐮×1"
+  },
+  {
+   "id": "c27",
+   "kind": "card",
+   "value": 27,
+   "badge": "🐮×1"
+  },
+  {
+   "id": "c29",
+   "kind": "card",
+   "value": 29,
+   "badge": "🐮×1"
+  },
+  {
+   "id": "c30",
+   "kind": "card",
+   "value": 30,
+   "badge": "🐮×3",
+   "tone": "warning"
+  },
+  {
+   "id": "c33",
+   "kind": "card",
+   "value": 33,
+   "badge": "🐮×5",
+   "tone": "accent"
+  },
+  {
+   "id": "c35",
+   "kind": "card",
+   "value": 35,
+   "badge": "🐮×2",
+   "tone": "info"
+  },
+  {
+   "id": "c38",
+   "kind": "card",
+   "value": 38,
+   "badge": "🐮×1"
+  },
+  {
+   "id": "c45",
+   "kind": "card",
+   "value": 45,
+   "badge": "🐮×2",
+   "tone": "info"
+  },
+  {
+   "id": "c47",
+   "kind": "card",
+   "value": 47,
+   "badge": "🐮×1"
+  },
+  {
+   "id": "c52",
+   "kind": "card",
+   "value": 52,
+   "badge": "🐮×1"
+  },
+  {
+   "id": "c55",
+   "kind": "card",
+   "value": 55,
+   "badge": "🐮×7",
+   "tone": "danger"
+  },
+  {
+   "id": "c58",
+   "kind": "card",
+   "value": 58,
+   "badge": "🐮×1"
+  },
+  {
+   "id": "c60",
+   "kind": "card",
+   "value": 60,
+   "badge": "🐮×3",
+   "tone": "warning"
+  },
+  {
+   "id": "c62",
+   "kind": "card",
+   "value": 62,
+   "badge": "🐮×1"
+  },
+  {
+   "id": "c71",
+   "kind": "card",
+   "value": 71,
+   "badge": "🐮×1"
+  },
+  {
+   "id": "c81",
+   "kind": "card",
+   "value": 81,
+   "badge": "🐮×1"
+  },
+  {
+   "id": "c87",
+   "kind": "card",
+   "value": 87,
+   "badge": "🐮×1"
+  },
+  {
+   "id": "c90",
+   "kind": "card",
+   "value": 90,
+   "badge": "🐮×3",
+   "tone": "warning"
+  },
+  {
+   "id": "c96",
+   "kind": "card",
+   "value": 96,
+   "badge": "🐮×1"
+  },
+  {
+   "id": "c101",
+   "kind": "card",
+   "value": 101,
+   "badge": "🐮×1"
+  },
+  {
+   "id": "hb1",
+   "kind": "card",
+   "back": "6"
+  },
+  {
+   "id": "hb2",
+   "kind": "card",
+   "back": "6"
+  },
+  {
+   "id": "hb3",
+   "kind": "card",
+   "back": "6"
+  },
+  {
+   "id": "hb4",
+   "kind": "card",
+   "back": "6"
+  },
+  {
+   "id": "hb5",
+   "kind": "card",
+   "back": "6"
+  },
+  {
+   "id": "hc1",
+   "kind": "card",
+   "back": "6"
+  },
+  {
+   "id": "hc2",
+   "kind": "card",
+   "back": "6"
+  },
+  {
+   "id": "hc3",
+   "kind": "card",
+   "back": "6"
+  },
+  {
+   "id": "hc4",
+   "kind": "card",
+   "back": "6"
+  },
+  {
+   "id": "hc5",
+   "kind": "card",
+   "back": "6"
+  },
+  {
+   "id": "d1",
+   "kind": "card",
+   "back": "6"
+  },
+  {
+   "id": "d2",
+   "kind": "card",
+   "back": "6"
+  },
+  {
+   "id": "d3",
+   "kind": "card",
+   "back": "6"
+  },
+  {
+   "id": "d4",
+   "kind": "card",
+   "back": "6"
+  },
+  {
+   "id": "d5",
+   "kind": "card",
+   "back": "6"
+  },
+  {
+   "id": "d6",
+   "kind": "card",
+   "back": "6"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "goal",
+   "title": {
+    "fr": "But du jeu",
+    "en": "Goal"
+   }
+  },
+  {
+   "id": "components",
+   "title": {
+    "fr": "Matériel",
+    "en": "Components"
+   }
+  },
+  {
+   "id": "setup",
+   "title": {
+    "fr": "Mise en place",
+    "en": "Setup"
+   }
+  },
+  {
+   "id": "turn",
+   "title": {
+    "fr": "Tour de jeu",
+    "en": "Playing a turn"
+   }
+  },
+  {
+   "id": "special",
+   "title": {
+    "fr": "Cas particuliers",
+    "en": "Special cases"
+   }
+  },
+  {
+   "id": "end",
+   "title": {
+    "fr": "Fin de partie",
+    "en": "End of the game"
+   }
+  }
+ ],
+ "steps": [
+  {
+   "id": "goal-intro",
+   "chapter": "goal",
+   "title": {
+    "fr": "Le but du jeu",
+    "en": "The goal"
+   },
+   "state": {
+    "d1": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "d2": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "d3": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "d4": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "d5": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "d6": {
+     "zone": "deck",
+     "faceUp": false
+    }
+   },
+   "highlight": [
+    {
+     "target": "memo",
+     "style": "glow"
+    }
+   ],
+   "narration": {
+    "fr": "Dans 6 qui prend, chaque carte que tu ramasses te coûte des points. Le but : en ramasser le moins possible !",
+    "en": "In Take 5, every card you pick up costs you points. The goal: pick up as few as possible!"
+   }
+  },
+  {
+   "id": "goal-heads",
+   "chapter": "goal",
+   "delta": {
+    "c55": {
+     "zone": "played"
+    }
+   },
+   "highlight": [
+    {
+     "target": "c55",
+     "style": "glow"
+    }
+   ],
+   "callouts": [
+    {
+     "target": "c55",
+     "text": {
+      "fr": "7 têtes de bœuf = 7 points de pénalité",
+      "en": "7 bullheads = 7 penalty points"
+     },
+     "position": "bottom"
+    }
+   ],
+   "sourceRefs": [
+    "s1#principe"
+   ],
+   "narration": {
+    "fr": "Ces points, ce sont les têtes de bœuf dessinées sur les cartes. Le 55 en porte sept : c'est la pire carte du jeu.",
+    "en": "Those points are the bullheads printed on the cards. The 55 carries seven of them: it's the worst card in the game."
+   }
+  },
+  {
+   "id": "components-cards",
+   "chapter": "components",
+   "title": {
+    "fr": "104 cartes",
+    "en": "104 cards"
+   },
+   "state": {
+    "d1": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "d2": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "d3": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "d4": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "d5": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "d6": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c18": {
+     "zone": "played",
+     "index": 0
+    },
+    "c45": {
+     "zone": "played",
+     "index": 1
+    },
+    "c30": {
+     "zone": "played",
+     "index": 2
+    },
+    "c22": {
+     "zone": "played",
+     "index": 3
+    },
+    "c55": {
+     "zone": "played",
+     "index": 4
+    }
+   },
+   "highlight": [
+    {
+     "target": "played"
+    },
+    {
+     "target": "deck"
+    }
+   ],
+   "sourceRefs": [
+    "s1#contenu"
+   ],
+   "narration": {
+    "fr": "Le jeu contient 104 cartes, numérotées de 1 à 104. Chaque numéro n'existe qu'une fois.",
+    "en": "The game has 104 cards, numbered 1 to 104. Each number appears only once."
+   }
+  },
+  {
+   "id": "components-heads",
+   "chapter": "components",
+   "zoneText": {
+    "memo": {
+     "fr": "1 : la plupart des cartes\n2 : finit par 5 (45…)\n3 : finit par 0 (30…)\n5 : doublé (22, 33…)\n7 : le 55",
+     "en": "1: most cards\n2: ends in 5 (45…)\n3: ends in 0 (30…)\n5: doubles (22, 33…)\n7: the 55"
+    }
+   },
+   "highlight": [
+    {
+     "target": "played"
+    },
+    {
+     "target": "memo",
+     "style": "glow"
+    }
+   ],
+   "sourceRefs": [
+    "s1#tetes-de-boeuf",
+    "s2"
+   ],
+   "narration": {
+    "fr": "Le nombre de têtes dépend du numéro : une seule pour la plupart des cartes, plus pour celles qui finissent par 5 ou par 0, et encore plus pour les doubles comme 22.",
+    "en": "The number of bullheads depends on the number: just one on most cards, more on cards ending in 5 or 0, and even more on doubles like 22."
+   }
+  },
+  {
+   "id": "setup-shuffle",
+   "chapter": "setup",
+   "title": {
+    "fr": "Mélanger",
+    "en": "Shuffle"
+   },
+   "state": {
+    "d1": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "d2": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "d3": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "d4": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "d5": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "d6": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c18": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c22": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c29": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c45": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c47": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c62": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c71": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c90": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c96": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c101": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c3": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c24": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c33": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c35": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c58": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c27": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c38": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c55": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c60": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c87": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "hb1": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "hb2": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "hb3": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "hb4": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "hb5": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "hc1": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "hc2": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "hc3": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "hc4": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "hc5": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c14": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c30": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c52": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c81": {
+     "zone": "deck",
+     "faceUp": false
+    }
+   },
+   "zoneText": {
+    "score": {
+     "fr": "Alice : 0\nBruno : 0\nChloé : 0",
+     "en": "Alice: 0\nBruno: 0\nChloé: 0"
+    },
+    "memo": {
+     "fr": "Le moins de têtes\nde bœuf gagne !",
+     "en": "Fewest bullheads\nwins!"
+    }
+   },
+   "highlight": [
+    {
+     "target": "deck"
+    },
+    {
+     "target": "score"
+    }
+   ],
+   "sourceRefs": [
+    "s1#preparation"
+   ],
+   "narration": {
+    "fr": "Prends un papier et un crayon pour noter les scores. Puis mélange bien les 104 cartes.",
+    "en": "Grab some paper and a pencil to keep score. Then shuffle all 104 cards."
+   }
+  },
+  {
+   "id": "setup-deal",
+   "chapter": "setup",
+   "title": {
+    "fr": "Distribuer 10 cartes",
+    "en": "Deal 10 cards"
+   },
+   "delta": {
+    "c18": {
+     "zone": "hand-p1"
+    },
+    "c22": {
+     "zone": "hand-p1"
+    },
+    "c29": {
+     "zone": "hand-p1"
+    },
+    "c45": {
+     "zone": "hand-p1"
+    },
+    "c47": {
+     "zone": "hand-p1"
+    },
+    "c62": {
+     "zone": "hand-p1"
+    },
+    "c71": {
+     "zone": "hand-p1"
+    },
+    "c90": {
+     "zone": "hand-p1"
+    },
+    "c96": {
+     "zone": "hand-p1"
+    },
+    "c101": {
+     "zone": "hand-p1"
+    },
+    "c3": {
+     "zone": "hand-p2",
+     "faceUp": false
+    },
+    "c24": {
+     "zone": "hand-p2",
+     "faceUp": false
+    },
+    "c33": {
+     "zone": "hand-p2",
+     "faceUp": false
+    },
+    "c35": {
+     "zone": "hand-p2",
+     "faceUp": false
+    },
+    "c58": {
+     "zone": "hand-p2",
+     "faceUp": false
+    },
+    "hb1": {
+     "zone": "hand-p2",
+     "faceUp": false
+    },
+    "hb2": {
+     "zone": "hand-p2",
+     "faceUp": false
+    },
+    "hb3": {
+     "zone": "hand-p2",
+     "faceUp": false
+    },
+    "hb4": {
+     "zone": "hand-p2",
+     "faceUp": false
+    },
+    "hb5": {
+     "zone": "hand-p2",
+     "faceUp": false
+    },
+    "c27": {
+     "zone": "hand-p3",
+     "faceUp": false
+    },
+    "c38": {
+     "zone": "hand-p3",
+     "faceUp": false
+    },
+    "c55": {
+     "zone": "hand-p3",
+     "faceUp": false
+    },
+    "c60": {
+     "zone": "hand-p3",
+     "faceUp": false
+    },
+    "c87": {
+     "zone": "hand-p3",
+     "faceUp": false
+    },
+    "hc1": {
+     "zone": "hand-p3",
+     "faceUp": false
+    },
+    "hc2": {
+     "zone": "hand-p3",
+     "faceUp": false
+    },
+    "hc3": {
+     "zone": "hand-p3",
+     "faceUp": false
+    },
+    "hc4": {
+     "zone": "hand-p3",
+     "faceUp": false
+    },
+    "hc5": {
+     "zone": "hand-p3",
+     "faceUp": false
+    }
+   },
+   "arrows": [
+    {
+     "from": "deck",
+     "to": "hand-p1"
+    }
+   ],
+   "highlight": [
+    {
+     "target": "hand-p1"
+    },
+    {
+     "target": "hand-p2"
+    },
+    {
+     "target": "hand-p3"
+    }
+   ],
+   "sourceRefs": [
+    "s1#preparation"
+   ],
+   "narration": {
+    "fr": "Distribue 10 cartes à chaque joueur. Chacun regarde les siennes en secret et les range de la plus petite à la plus grande.",
+    "en": "Deal 10 cards to each player. Everyone looks at their own cards secretly and sorts them from lowest to highest."
+   }
+  },
+  {
+   "id": "setup-rows",
+   "chapter": "setup",
+   "title": {
+    "fr": "Former 4 rangées",
+    "en": "Make 4 rows"
+   },
+   "delta": {
+    "c14": {
+     "zone": "row1"
+    },
+    "c30": {
+     "zone": "row2"
+    },
+    "c52": {
+     "zone": "row3"
+    },
+    "c81": {
+     "zone": "row4"
+    }
+   },
+   "highlight": [
+    {
+     "target": "row1"
+    },
+    {
+     "target": "row2"
+    },
+    {
+     "target": "row3"
+    },
+    {
+     "target": "row4"
+    }
+   ],
+   "sourceRefs": [
+    "s1#former-quatre-rangees"
+   ],
+   "narration": {
+    "fr": "Retourne ensuite 4 cartes de la pioche, l'une sous l'autre. Chacune commence une rangée.",
+    "en": "Next, flip 4 cards from the deck, one below the other. Each one starts a row."
+   }
+  },
+  {
+   "id": "setup-max",
+   "chapter": "setup",
+   "zoneText": {
+    "memo": {
+     "fr": "Une rangée :\n5 cartes au maximum",
+     "en": "A row:\n5 cards at most"
+    }
+   },
+   "highlight": [
+    {
+     "target": "row1"
+    },
+    {
+     "target": "memo",
+     "style": "glow"
+    },
+    {
+     "target": "deck",
+     "style": "outline"
+    }
+   ],
+   "sourceRefs": [
+    "s1#former-quatre-rangees"
+   ],
+   "narration": {
+    "fr": "Une rangée ne peut jamais avoir plus de 5 cartes. Le reste de la pioche ne sert plus pendant la manche.",
+    "en": "A row can never hold more than 5 cards. The rest of the deck is not used for the rest of the round."
+   }
+  },
+  {
+   "id": "turn-choose",
+   "chapter": "turn",
+   "title": {
+    "fr": "Choisir une carte",
+    "en": "Pick a card"
+   },
+   "delta": {
+    "c18": {
+     "zone": "played",
+     "faceUp": false,
+     "index": 0
+    },
+    "c33": {
+     "zone": "played",
+     "faceUp": false,
+     "index": 1
+    },
+    "c55": {
+     "zone": "played",
+     "faceUp": false,
+     "index": 2
+    }
+   },
+   "zoneText": {
+    "memo": {
+     "fr": "Tout le monde joue\nen même temps",
+     "en": "Everyone plays\nat the same time"
+    }
+   },
+   "arrows": [
+    {
+     "from": "hand-p1",
+     "to": "played"
+    }
+   ],
+   "highlight": [
+    {
+     "target": "played"
+    }
+   ],
+   "sourceRefs": [
+    "s1#deroulement"
+   ],
+   "narration": {
+    "fr": "À chaque tour, tout le monde choisit une carte de sa main et la pose face cachée. Ici, Alice choisit son 18.",
+    "en": "Each turn, everyone picks a card from their hand and places it face down. Here, Alice picks her 18."
+   }
+  },
+  {
+   "id": "turn-reveal",
+   "chapter": "turn",
+   "delta": {
+    "c18": {
+     "zone": "played",
+     "index": 0
+    },
+    "c33": {
+     "zone": "played",
+     "index": 1
+    },
+    "c55": {
+     "zone": "played",
+     "index": 2
+    }
+   },
+   "highlight": [
+    {
+     "target": "played",
+     "style": "glow"
+    }
+   ],
+   "sourceRefs": [
+    "s1#deroulement"
+   ],
+   "narration": {
+    "fr": "Quand tout le monde a choisi, on retourne les cartes ensemble : Alice a joué le 18, Bruno le 33 et Chloé le 55.",
+    "en": "Once everyone has chosen, flip the cards together: Alice played 18, Bruno 33 and Chloé 55."
+   }
+  },
+  {
+   "id": "turn-order",
+   "chapter": "turn",
+   "title": {
+    "fr": "La plus petite d'abord",
+    "en": "Lowest first"
+   },
+   "highlight": [
+    {
+     "target": "c18",
+     "style": "glow"
+    }
+   ],
+   "callouts": [
+    {
+     "target": "c18",
+     "text": {
+      "fr": "La plus petite carte joue en premier",
+      "en": "The lowest card goes first"
+     },
+     "position": "bottom"
+    }
+   ],
+   "sourceRefs": [
+    "s1#deroulement"
+   ],
+   "narration": {
+    "fr": "On place les cartes une par une, en commençant par la plus petite. Le 18 passe donc en premier.",
+    "en": "The cards are placed one at a time, starting with the lowest. So the 18 goes first."
+   }
+  },
+  {
+   "id": "turn-rule1",
+   "chapter": "turn",
+   "title": {
+    "fr": "Règle 1 : toujours en montant",
+    "en": "Rule 1: always going up"
+   },
+   "delta": {
+    "c18": {
+     "zone": "row1"
+    }
+   },
+   "zoneText": {
+    "memo": {
+     "fr": "Règle 1 :\nles numéros montent\ndans chaque rangée",
+     "en": "Rule 1:\nnumbers go up\nin every row"
+    }
+   },
+   "arrows": [
+    {
+     "from": "played",
+     "to": "c18"
+    }
+   ],
+   "highlight": [
+    {
+     "target": "row1"
+    }
+   ],
+   "sourceRefs": [
+    "s1#regle-1"
+   ],
+   "narration": {
+    "fr": "Dans une rangée, les numéros montent toujours. Le 18 se pose juste après le 14, la seule fin de rangée plus petite que lui.",
+    "en": "In a row, the numbers always go up. The 18 goes right after the 14, the only row end lower than it."
+   }
+  },
+  {
+   "id": "turn-33",
+   "chapter": "turn",
+   "delta": {
+    "c33": {
+     "zone": "row2"
+    }
+   },
+   "arrows": [
+    {
+     "from": "played",
+     "to": "c33"
+    }
+   ],
+   "highlight": [
+    {
+     "target": "row2"
+    }
+   ],
+   "sourceRefs": [
+    "s1#regle-2"
+   ],
+   "narration": {
+    "fr": "Vient ensuite le 33 de Bruno. Il se pose après le 30.",
+    "en": "Next comes Bruno's 33. It goes after the 30."
+   }
+  },
+  {
+   "id": "turn-rule2",
+   "chapter": "turn",
+   "title": {
+    "fr": "Règle 2 : la plus petite différence",
+    "en": "Rule 2: smallest difference"
+   },
+   "zoneText": {
+    "memo": {
+     "fr": "Règle 2 :\naprès la fin de rangée\nplus petite\net la plus proche",
+     "en": "Rule 2:\nafter the lower\nrow end that is\nclosest"
+    }
+   },
+   "highlight": [
+    {
+     "target": "c55",
+     "style": "glow"
+    },
+    {
+     "target": "c52",
+     "style": "pulse"
+    },
+    {
+     "target": "c81",
+     "style": "outline"
+    }
+   ],
+   "callouts": [
+    {
+     "target": "c52",
+     "text": {
+      "fr": "55 − 52 = 3 : le plus proche",
+      "en": "55 − 52 = 3: the closest"
+     },
+     "position": "right"
+    }
+   ],
+   "sourceRefs": [
+    "s1#regle-2"
+   ],
+   "narration": {
+    "fr": "Reste le 55 de Chloé. Le 18, le 33 et le 52 sont tous plus petits que lui, mais c'est le 52 le plus proche. Le 81, lui, est trop grand.",
+    "en": "Chloé's 55 is left. The 18, 33 and 52 are all lower, but 52 is the closest. The 81 is too high."
+   }
+  },
+  {
+   "id": "turn-rule2-place",
+   "chapter": "turn",
+   "delta": {
+    "c55": {
+     "zone": "row3"
+    }
+   },
+   "arrows": [
+    {
+     "from": "played",
+     "to": "c55"
+    }
+   ],
+   "highlight": [
+    {
+     "target": "row3"
+    }
+   ],
+   "sourceRefs": [
+    "s1#regle-2",
+    "s3"
+   ],
+   "narration": {
+    "fr": "Le 55 va donc après le 52. Ce n'est jamais un choix : la place de chaque carte est imposée.",
+    "en": "So the 55 goes after the 52. It's never a choice: each card's spot is fixed by the rule."
+   }
+  },
+  {
+   "id": "turn-next",
+   "chapter": "turn",
+   "title": {
+    "fr": "Tour après tour",
+    "en": "Turn after turn"
+   },
+   "delta": {
+    "c22": {
+     "zone": "row1"
+    },
+    "c24": {
+     "zone": "row1"
+    },
+    "c27": {
+     "zone": "row1"
+    },
+    "c35": {
+     "zone": "row2"
+    },
+    "c87": {
+     "zone": "row4"
+    },
+    "c90": {
+     "zone": "row4"
+    }
+   },
+   "zoneText": {
+    "memo": {
+     "fr": "10 tours par manche :\nune carte par tour",
+     "en": "10 turns per round:\none card per turn"
+    }
+   },
+   "highlight": [
+    {
+     "target": "row1",
+     "style": "glow"
+    }
+   ],
+   "callouts": [
+    {
+     "target": "row1",
+     "text": {
+      "fr": "5 cartes : rangée pleine",
+      "en": "5 cards: row is full"
+     },
+     "position": "right"
+    }
+   ],
+   "sourceRefs": [
+    "s1#deroulement"
+   ],
+   "narration": {
+    "fr": "Puis on recommence avec une nouvelle carte. Deux tours plus tard, la première rangée a déjà 5 cartes : elle est pleine !",
+    "en": "Then you start again with a new card. Two turns later, the first row already has 5 cards: it's full!"
+   }
+  },
+  {
+   "id": "special-r3-reveal",
+   "chapter": "special",
+   "title": {
+    "fr": "Règle 3 : la sixième carte",
+    "en": "Rule 3: the sixth card"
+   },
+   "delta": {
+    "c29": {
+     "zone": "played",
+     "index": 0
+    },
+    "c38": {
+     "zone": "played",
+     "index": 1
+    },
+    "c58": {
+     "zone": "played",
+     "index": 2
+    }
+   },
+   "zoneText": {
+    "memo": {
+     "fr": "Règle 3 :\nla 6e carte ramasse\nles 5 de la rangée",
+     "en": "Rule 3:\nthe 6th card takes\nthe 5 in the row"
+    }
+   },
+   "highlight": [
+    {
+     "target": "c29",
+     "style": "glow"
+    },
+    {
+     "target": "row1"
+    }
+   ],
+   "arrows": [
+    {
+     "from": "c29",
+     "to": "c27"
+    }
+   ],
+   "sourceRefs": [
+    "s1#regle-3"
+   ],
+   "narration": {
+    "fr": "Nouveau tour : on retourne le 29 d'Alice, le 38 de Chloé et le 58 de Bruno. Le 29 doit aller après le 27… mais la rangée est pleine.",
+    "en": "New turn: Alice's 29, Chloé's 38 and Bruno's 58 are flipped. The 29 must go after the 27… but that row is full."
+   }
+  },
+  {
+   "id": "special-r3-take",
+   "chapter": "special",
+   "delta": {
+    "c14": {
+     "zone": "pile-p1"
+    },
+    "c18": {
+     "zone": "pile-p1"
+    },
+    "c22": {
+     "zone": "pile-p1"
+    },
+    "c24": {
+     "zone": "pile-p1"
+    },
+    "c27": {
+     "zone": "pile-p1"
+    },
+    "c29": {
+     "zone": "row1"
+    }
+   },
+   "arrows": [
+    {
+     "from": "row1",
+     "to": "pile-p1"
+    }
+   ],
+   "zoneText": {
+    "score": {
+     "fr": "Alice : 9\nBruno : 0\nChloé : 0",
+     "en": "Alice: 9\nBruno: 0\nChloé: 0"
+    },
+    "memo": {
+     "fr": "Alice ramasse :\n14 18 22 24 27\n1 + 1 + 5 + 1 + 1\n= 9 têtes de bœuf",
+     "en": "Alice takes:\n14 18 22 24 27\n1 + 1 + 5 + 1 + 1\n= 9 bullheads"
+    }
+   },
+   "highlight": [
+    {
+     "target": "pile-p1"
+    },
+    {
+     "target": "c29",
+     "style": "glow"
+    },
+    {
+     "target": "memo"
+    }
+   ],
+   "sourceRefs": [
+    "s1#regle-3"
+   ],
+   "narration": {
+    "fr": "Le 29 serait la sixième carte : Alice ramasse les 5 cartes de la rangée et les pose dans sa pile. Son 29 commence une nouvelle rangée.",
+    "en": "The 29 would be the sixth card: Alice takes the 5 cards of the row into her pile. Her 29 starts a new row."
+   }
+  },
+  {
+   "id": "special-r3-score",
+   "chapter": "special",
+   "delta": {
+    "c38": {
+     "zone": "row2"
+    },
+    "c58": {
+     "zone": "row3"
+    }
+   },
+   "zoneText": {
+    "memo": {
+     "fr": "Règle 3 :\nla 6e carte ramasse\nles 5 de la rangée",
+     "en": "Rule 3:\nthe 6th card takes\nthe 5 in the row"
+    }
+   },
+   "highlight": [
+    {
+     "target": "score",
+     "style": "glow"
+    },
+    {
+     "target": "c38"
+    },
+    {
+     "target": "c58"
+    }
+   ],
+   "sourceRefs": [
+    "s1#regle-3",
+    "s1#tetes-de-boeuf"
+   ],
+   "narration": {
+    "fr": "Ces cartes coûtent 9 têtes de bœuf à Alice, à cause du 22. Ensuite, le tour continue : le 38 va après le 35 et le 58 après le 55.",
+    "en": "These cards cost Alice 9 bullheads, because of the 22. Then the turn goes on: the 38 goes after the 35 and the 58 after the 55."
+   }
+  },
+  {
+   "id": "special-r4-reveal",
+   "chapter": "special",
+   "title": {
+    "fr": "Règle 4 : la carte trop petite",
+    "en": "Rule 4: the card that's too low"
+   },
+   "delta": {
+    "c3": {
+     "zone": "played",
+     "index": 0
+    },
+    "c45": {
+     "zone": "played",
+     "index": 1
+    },
+    "c60": {
+     "zone": "played",
+     "index": 2
+    }
+   },
+   "zoneText": {
+    "memo": {
+     "fr": "Règle 4 :\ntrop petite ?\nOn ramasse la rangée\nde son choix",
+     "en": "Rule 4:\ntoo low?\nTake the row\nof your choice"
+    }
+   },
+   "highlight": [
+    {
+     "target": "c3",
+     "style": "glow"
+    }
+   ],
+   "callouts": [
+    {
+     "target": "c3",
+     "text": {
+      "fr": "Plus petit que 29, 38, 58 et 90",
+      "en": "Lower than 29, 38, 58 and 90"
+     },
+     "position": "bottom"
+    }
+   ],
+   "sourceRefs": [
+    "s1#regle-4"
+   ],
+   "narration": {
+    "fr": "Tour suivant : Bruno joue le 3. Il est plus petit que la fin de toutes les rangées : il ne peut aller nulle part !",
+    "en": "Next turn: Bruno plays a 3. It is lower than the end of every row: it can't go anywhere!"
+   }
+  },
+  {
+   "id": "special-r4-choose",
+   "chapter": "special",
+   "zoneText": {
+    "memo": {
+     "fr": "Rangée 1 : 1 tête\nRangée 2 : 11 têtes\nRangée 3 : 9 têtes\nRangée 4 : 5 têtes",
+     "en": "Row 1: 1 bullhead\nRow 2: 11 bullheads\nRow 3: 9 bullheads\nRow 4: 5 bullheads"
+    }
+   },
+   "highlight": [
+    {
+     "target": "row1",
+     "style": "glow"
+    },
+    {
+     "target": "memo"
+    }
+   ],
+   "sourceRefs": [
+    "s1#regle-4",
+    "s1#attention"
+   ],
+   "narration": {
+    "fr": "Dans ce cas, Bruno choisit la rangée qu'il ramasse. Il compte les têtes de bœuf et prend la moins chère : la rangée 1, avec une seule tête.",
+    "en": "In that case, Bruno chooses which row to take. He counts the bullheads and takes the cheapest: row 1, with just one bullhead."
+   }
+  },
+  {
+   "id": "special-r4-take",
+   "chapter": "special",
+   "delta": {
+    "c29": {
+     "zone": "pile-p2"
+    },
+    "c3": {
+     "zone": "row1"
+    }
+   },
+   "zoneText": {
+    "score": {
+     "fr": "Alice : 9\nBruno : 1\nChloé : 0",
+     "en": "Alice: 9\nBruno: 1\nChloé: 0"
+    }
+   },
+   "arrows": [
+    {
+     "from": "row1",
+     "to": "pile-p2"
+    }
+   ],
+   "highlight": [
+    {
+     "target": "pile-p2"
+    },
+    {
+     "target": "c3",
+     "style": "glow"
+    },
+    {
+     "target": "score"
+    }
+   ],
+   "sourceRefs": [
+    "s1#regle-4"
+   ],
+   "narration": {
+    "fr": "Bruno met le 29 dans sa pile, et son 3 devient le début de la rangée 1. Il ne prend qu'une tête de bœuf.",
+    "en": "Bruno puts the 29 in his pile, and his 3 becomes the start of row 1. He only takes one bullhead."
+   }
+  },
+  {
+   "id": "special-r4-rest",
+   "chapter": "special",
+   "delta": {
+    "c45": {
+     "zone": "row2"
+    },
+    "c60": {
+     "zone": "row3"
+    }
+   },
+   "zoneText": {
+    "memo": {
+     "fr": "Après la carte\nplus petite\nla plus proche",
+     "en": "After the closest\nlower card"
+    }
+   },
+   "highlight": [
+    {
+     "target": "c45",
+     "style": "glow"
+    },
+    {
+     "target": "c60",
+     "style": "glow"
+    }
+   ],
+   "callouts": [
+    {
+     "target": "c45",
+     "text": {
+      "fr": "45 − 38 = 7, plus proche que 45 − 3",
+      "en": "45 − 38 = 7, closer than 45 − 3"
+     },
+     "position": "top"
+    }
+   ],
+   "sourceRefs": [
+    "s1#regle-2"
+   ],
+   "narration": {
+    "fr": "On continue avec le 45 : il va après le 38, plus proche que le 3. Puis le 60 se pose après le 58.",
+    "en": "We go on with the 45: it goes after the 38, which is closer than the 3. Then the 60 goes after the 58."
+   }
+  },
+  {
+   "id": "special-pile",
+   "chapter": "special",
+   "title": {
+    "fr": "Ta pile de têtes de bœuf",
+    "en": "Your bull pile"
+   },
+   "zoneText": {
+    "memo": {
+     "fr": "Cartes ramassées :\njamais dans la main",
+     "en": "Cards picked up:\nnever in your hand"
+    }
+   },
+   "highlight": [
+    {
+     "target": "pile-p1"
+    },
+    {
+     "target": "pile-p2"
+    }
+   ],
+   "sourceRefs": [
+    "s1#tetes-de-boeuf"
+   ],
+   "narration": {
+    "fr": "Attention : les cartes ramassées restent dans ta pile, devant toi. Elles ne reviennent jamais dans ta main.",
+    "en": "Careful: the cards you pick up stay in your pile, in front of you. They never go back into your hand."
+   }
+  },
+  {
+   "id": "end-round",
+   "chapter": "end",
+   "title": {
+    "fr": "Fin de la manche",
+    "en": "End of the round"
+   },
+   "zoneText": {
+    "memo": {
+     "fr": "Fin de manche :\non compte sa pile",
+     "en": "End of round:\ncount your pile"
+    }
+   },
+   "highlight": [
+    {
+     "target": "pile-p1"
+    },
+    {
+     "target": "pile-p2"
+    },
+    {
+     "target": "pile-p3"
+    },
+    {
+     "target": "score",
+     "style": "glow"
+    }
+   ],
+   "sourceRefs": [
+    "s1#fin-de-manche"
+   ],
+   "narration": {
+    "fr": "On joue ainsi jusqu'à ce que les 10 cartes soient posées. La manche est finie : chacun compte les têtes de bœuf de sa pile et note son total.",
+    "en": "Keep playing until all 10 cards are down. The round is over: everyone counts the bullheads in their pile and writes down the total."
+   }
+  },
+  {
+   "id": "end-new-round",
+   "chapter": "end",
+   "state": {
+    "d1": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "d2": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "d3": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "d4": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "d5": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "d6": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c18": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c22": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c29": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c45": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c47": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c62": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c71": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c90": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c96": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c101": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c3": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c24": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c33": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c35": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c58": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c27": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c38": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c55": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c60": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c87": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "hb1": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "hb2": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "hb3": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "hb4": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "hb5": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "hc1": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "hc2": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "hc3": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "hc4": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "hc5": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c14": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c30": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c52": {
+     "zone": "deck",
+     "faceUp": false
+    },
+    "c81": {
+     "zone": "deck",
+     "faceUp": false
+    }
+   },
+   "arrows": [
+    {
+     "from": "row2",
+     "to": "deck"
+    }
+   ],
+   "highlight": [
+    {
+     "target": "deck"
+    },
+    {
+     "target": "score"
+    }
+   ],
+   "sourceRefs": [
+    "s1#fin-de-manche"
+   ],
+   "narration": {
+    "fr": "Puis on rassemble et on mélange toutes les cartes, et on commence une nouvelle manche. Les scores s'additionnent d'une manche à l'autre.",
+    "en": "Then gather and shuffle all the cards and start a new round. Scores add up from one round to the next."
+   }
+  },
+  {
+   "id": "end-game",
+   "chapter": "end",
+   "title": {
+    "fr": "Qui gagne ?",
+    "en": "Who wins?"
+   },
+   "zoneText": {
+    "score": {
+     "fr": "Alice : 38 🏆\nBruno : 52\nChloé : 67",
+     "en": "Alice: 38 🏆\nBruno: 52\nChloé: 67"
+    },
+    "memo": {
+     "fr": "66 têtes ou plus :\nfin de la partie",
+     "en": "66 bullheads or more:\ngame over"
+    }
+   },
+   "highlight": [
+    {
+     "target": "score",
+     "style": "glow"
+    }
+   ],
+   "callouts": [
+    {
+     "target": "score",
+     "text": {
+      "fr": "Exemple après plusieurs manches",
+      "en": "Example after a few rounds"
+     },
+     "position": "top"
+    }
+   ],
+   "sourceRefs": [
+    "s1#fin-de-manche",
+    "s2",
+    "s3"
+   ],
+   "narration": {
+    "fr": "La partie s'arrête à la fin de la manche où un joueur atteint 66 têtes de bœuf ou plus. Celui qui en a le moins gagne : ici, c'est Alice !",
+    "en": "The game ends after the round in which someone reaches 66 bullheads or more. Whoever has the fewest wins: here, it's Alice!"
+   }
+  }
+ ]
+}

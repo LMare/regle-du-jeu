@@ -1,0 +1,222 @@
+{
+  "fr": {
+    "goal-intro": {
+      "file": "fr/goal-intro.mp3",
+      "hash": "75641ce163b9"
+    },
+    "goal-heads": {
+      "file": "fr/goal-heads.mp3",
+      "hash": "1bcdca983bf7"
+    },
+    "components-cards": {
+      "file": "fr/components-cards.mp3",
+      "hash": "4ccb4a7354a9"
+    },
+    "components-heads": {
+      "file": "fr/components-heads.mp3",
+      "hash": "1b8182cb670c"
+    },
+    "setup-shuffle": {
+      "file": "fr/setup-shuffle.mp3",
+      "hash": "cbbaa75072c1"
+    },
+    "setup-deal": {
+      "file": "fr/setup-deal.mp3",
+      "hash": "4817a40f1f03"
+    },
+    "setup-rows": {
+      "file": "fr/setup-rows.mp3",
+      "hash": "16b3176b67fa"
+    },
+    "setup-max": {
+      "file": "fr/setup-max.mp3",
+      "hash": "3af845dffa1a"
+    },
+    "turn-choose": {
+      "file": "fr/turn-choose.mp3",
+      "hash": "4b48ffb08592"
+    },
+    "turn-reveal": {
+      "file": "fr/turn-reveal.mp3",
+      "hash": "cc12931c9da4"
+    },
+    "turn-order": {
+      "file": "fr/turn-order.mp3",
+      "hash": "dece4d492c1d"
+    },
+    "turn-rule1": {
+      "file": "fr/turn-rule1.mp3",
+      "hash": "5b94e38bdb00"
+    },
+    "turn-33": {
+      "file": "fr/turn-33.mp3",
+      "hash": "4752359783b9"
+    },
+    "turn-rule2": {
+      "file": "fr/turn-rule2.mp3",
+      "hash": "6784cdfd700a"
+    },
+    "turn-rule2-place": {
+      "file": "fr/turn-rule2-place.mp3",
+      "hash": "0eaf985a99a9"
+    },
+    "turn-next": {
+      "file": "fr/turn-next.mp3",
+      "hash": "f4069bc58c5b"
+    },
+    "special-r3-reveal": {
+      "file": "fr/special-r3-reveal.mp3",
+      "hash": "db9066ee3cf2"
+    },
+    "special-r3-take": {
+      "file": "fr/special-r3-take.mp3",
+      "hash": "bcf4c6525b3b"
+    },
+    "special-r3-score": {
+      "file": "fr/special-r3-score.mp3",
+      "hash": "1e16318c9ebd"
+    },
+    "special-r4-reveal": {
+      "file": "fr/special-r4-reveal.mp3",
+      "hash": "ab2e4a82f93a"
+    },
+    "special-r4-choose": {
+      "file": "fr/special-r4-choose.mp3",
+      "hash": "6fc4f2c09df7"
+    },
+    "special-r4-take": {
+      "file": "fr/special-r4-take.mp3",
+      "hash": "cc3c37bdb791"
+    },
+    "special-r4-rest": {
+      "file": "fr/special-r4-rest.mp3",
+      "hash": "abe911686d64"
+    },
+    "special-pile": {
+      "file": "fr/special-pile.mp3",
+      "hash": "2c4d46250221"
+    },
+    "end-round": {
+      "file": "fr/end-round.mp3",
+      "hash": "735fbe06115c"
+    },
+    "end-new-round": {
+      "file": "fr/end-new-round.mp3",
+      "hash": "f586691a6800"
+    },
+    "end-game": {
+      "file": "fr/end-game.mp3",
+      "hash": "28f4932645e1"
+    }
+  },
+  "en": {
+    "goal-intro": {
+      "file": "en/goal-intro.mp3",
+      "hash": "5510f0c6dbc4"
+    },
+    "goal-heads": {
+      "file": "en/goal-heads.mp3",
+      "hash": "a22ccd3bf9b2"
+    },
+    "components-cards": {
+      "file": "en/components-cards.mp3",
+      "hash": "dc84921a2709"
+    },
+    "components-heads": {
+      "file": "en/components-heads.mp3",
+      "hash": "6c30fa1140c4"
+    },
+    "setup-shuffle": {
+      "file": "en/setup-shuffle.mp3",
+      "hash": "b65b3b0a10ca"
+    },
+    "setup-deal": {
+      "file": "en/setup-deal.mp3",
+      "hash": "ad5d2477d8e0"
+    },
+    "setup-rows": {
+      "file": "en/setup-rows.mp3",
+      "hash": "cfe980ee5e69"
+    },
+    "setup-max": {
+      "file": "en/setup-max.mp3",
+      "hash": "b8bcf5b5556a"
+    },
+    "turn-choose": {
+      "file": "en/turn-choose.mp3",
+      "hash": "03779f0bda0f"
+    },
+    "turn-reveal": {
+      "file": "en/turn-reveal.mp3",
+      "hash": "abe67465c6db"
+    },
+    "turn-order": {
+      "file": "en/turn-order.mp3",
+      "hash": "303eefc3aad3"
+    },
+    "turn-rule1": {
+      "file": "en/turn-rule1.mp3",
+      "hash": "d9414632e3e5"
+    },
+    "turn-33": {
+      "file": "en/turn-33.mp3",
+      "hash": "4ffd64db1fd4"
+    },
+    "turn-rule2": {
+      "file": "en/turn-rule2.mp3",
+      "hash": "b5f9767bca1c"
+    },
+    "turn-rule2-place": {
+      "file": "en/turn-rule2-place.mp3",
+      "hash": "585b443a8cf2"
+    },
+    "turn-next": {
+      "file": "en/turn-next.mp3",
+      "hash": "0f445d9104c5"
+    },
+    "special-r3-reveal": {
+      "file": "en/special-r3-reveal.mp3",
+      "hash": "33d69680d7ad"
+    },
+    "special-r3-take": {
+      "file": "en/special-r3-take.mp3",
+      "hash": "76431c2a2538"
+    },
+    "special-r3-score": {
+      "file": "en/special-r3-score.mp3",
+      "hash": "d432b02e3c84"
+    },
+    "special-r4-reveal": {
+      "file": "en/special-r4-reveal.mp3",
+      "hash": "5f2ebc34e413"
+    },
+    "special-r4-choose": {
+      "file": "en/special-r4-choose.mp3",
+      "hash": "3e69409ce94d"
+    },
+    "special-r4-take": {
+      "file": "en/special-r4-take.mp3",
+      "hash": "38f6563ab90e"
+    },
+    "special-r4-rest": {
+      "file": "en/special-r4-rest.mp3",
+      "hash": "bf9e5449f8ee"
+    },
+    "special-pile": {
+      "file": "en/special-pile.mp3",
+      "hash": "3e42f2bddcde"
+    },
+    "end-round": {
+      "file": "en/end-round.mp3",
+      "hash": "ef2f7a4603aa"
+    },
+    "end-new-round": {
+      "file": "en/end-new-round.mp3",
+      "hash": "97c3bc8f9083"
+    },
+    "end-game": {
+      "file": "en/end-game.mp3",
+      "hash": "da113271e72d"
+    }
+  }
+}

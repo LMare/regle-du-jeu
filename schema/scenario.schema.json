@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://regle-du-jeu.local/schema/scenario.schema.json",
+  "title": "Scénario de règle du jeu",
+  "description": "Données d'un tutoriel pas-à-pas, lues par le lecteur commun (player/). Format déclaratif par images clés.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "game", "board", "players", "zones", "components", "chapters", "steps"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": "0.1" },
+
+    "game": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slug", "title", "languages", "players", "sources"],
+      "properties": {
+        "slug": { "$ref": "#/$defs/id" },
+        "title": { "$ref": "#/$defs/text" },
+        "tagline": { "$ref": "#/$defs/text", "description": "But du jeu en une phrase." },
+        "languages": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": { "$ref": "#/$defs/lang" },
+          "description": "Langues obligatoires dans chaque texte. La première est la langue par défaut."
+        },
+        "players": {
+          "type": "array", "prefixItems": [{ "type": "integer", "minimum": 1 }, { "type": "integer", "minimum": 1 }],
+          "minItems": 2, "maxItems": 2, "description": "[min, max] joueurs."
+        },
+        "durationMin": { "type": "integer", "minimum": 1 },
+        "age": { "type": "integer", "minimum": 1 },
+        "year": { "type": "integer" },
+        "publisher": { "type": "string" },
+        "designers": { "type": "array", "items": { "type": "string" } },
+        "sources": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "label": { "type": "string" },
+              "url": { "type": "string", "format": "uri" },
+              "file": { "type": "string" },
+              "accessed": { "type": "string", "format": "date" }
+            }
+          }
+        }
+      }
+    },
+
+    "board": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "description": "Repère du plateau (unités du viewBox SVG). Origine en haut à gauche.",
+      "properties": {
+        "width": { "type": "number", "exclusiveMinimum": 0 },
+        "height": { "type": "number", "exclusiveMinimum": 0 },
+        "cardSize": { "$ref": "#/$defs/size", "description": "Taille par défaut des cartes. Défaut [64, 92]." },
+        "tokenSize": { "type": "number", "exclusiveMinimum": 0, "description": "Diamètre par défaut des jetons. Défaut 36." }
+      }
+    },
+
+    "players": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "color"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "name": { "$ref": "#/$defs/text" },
+          "color": { "$ref": "#/$defs/color" }
+        }
+      }
+    },
+
+    "zones": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "rect"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "kind": {
+            "enum": ["row", "hand", "pile", "deck", "discard", "area", "slot", "track", "info"],
+            "description": "Nature de la zone. 'info' = encart de texte (score, rappel)."
+          },
+          "label": { "$ref": "#/$defs/text" },
+          "owner": { "$ref": "#/$defs/id", "description": "Id de joueur propriétaire (couleur de la zone)." },
+          "rect": {
+            "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4,
+            "description": "[x, y, largeur, hauteur] dans le repère du plateau."
+          },
+          "layout": {
+            "enum": ["row", "column", "stack", "fan", "grid", "free"],
+            "description": "Disposition des composants. Défaut selon kind : row/hand/slot/track→row, pile/deck/discard→stack, area→grid, info→free."
+          },
+          "gap": { "type": "number", "description": "Espacement entre composants (row/column/grid)." },
+          "hidden": { "type": "boolean", "description": "Zone invisible (sert juste d'emplacement)." },
+          "text": { "$ref": "#/$defs/text", "description": "Contenu d'une zone 'info'." }
+        }
+      }
+    },
+
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "kind": { "enum": ["card", "token", "pawn", "die", "tile", "marker"] },
+          "value": { "type": ["string", "number"], "description": "Valeur principale affichée (numéro, symbole)." },
+          "badge": { "type": "string", "description": "Info secondaire courte (ex. '🐮×5')." },
+          "label": { "$ref": "#/$defs/text", "description": "Nom traduit (ex. 'Joker'), affiché si pas de value." },
+          "tone": { "enum": ["neutral", "info", "success", "warning", "danger", "accent"] },
+          "color": { "$ref": "#/$defs/color", "description": "Couleur explicite (prioritaire sur tone)." },
+          "owner": { "$ref": "#/$defs/id" },
+          "shape": { "enum": ["rect", "circle", "hex", "diamond"] },
+          "size": { "$ref": "#/$defs/size" },
+          "image": { "type": ["string", "null"], "description": "Réservé : visuel officiel (accord éditeur). Ignoré tant que null." },
+          "back": { "type": "string", "description": "Texte affiché au dos (face cachée)." }
+        }
+      }
+    },
+
+    "chapters": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "title": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+
+    "steps": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "chapter", "narration"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "chapter": { "$ref": "#/$defs/id" },
+          "title": { "$ref": "#/$defs/text" },
+          "state": {
+            "description": "État COMPLET : tout composant absent est retiré du plateau. Obligatoire à la 1re étape.",
+            "$ref": "#/$defs/stateMap"
+          },
+          "delta": {
+            "description": "Modifications par rapport à l'étape précédente. null = retirer le composant.",
+            "type": "object",
+            "additionalProperties": { "oneOf": [{ "$ref": "#/$defs/placement" }, { "type": "null" }] }
+          },
+          "zoneText": {
+            "description": "Remplace le texte de zones 'info' pour cette étape (persiste ensuite).",
+            "type": "object",
+            "additionalProperties": { "$ref": "#/$defs/text" }
+          },
+          "highlight": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["target"],
+              "properties": {
+                "target": { "$ref": "#/$defs/id", "description": "Id de zone ou de composant." },
+                "style": { "enum": ["pulse", "glow", "outline"] }
+              }
+            }
+          },
+          "arrows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["from", "to"],
+              "properties": {
+                "from": { "$ref": "#/$defs/id" },
+                "to": { "$ref": "#/$defs/id" },
+                "label": { "$ref": "#/$defs/text" }
+              }
+            }
+          },
+          "callouts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["target", "text"],
+              "properties": {
+                "target": { "$ref": "#/$defs/id" },
+                "text": { "$ref": "#/$defs/text" },
+                "position": { "enum": ["top", "bottom", "left", "right"] }
+              }
+            }
+          },
+          "narration": { "$ref": "#/$defs/text", "description": "Texte affiché et lu à voix haute. 1 à 3 phrases." },
+          "sourceRefs": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*(#.+)?$" },
+            "description": "Références aux sources : '<sourceId>' ou '<sourceId>#<page/section>'."
+          }
+        },
+        "not": { "required": ["state", "delta"] }
+      }
+    }
+  },
+
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "lang": { "type": "string", "pattern": "^[a-z]{2}$" },
+    "color": { "type": "string", "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" },
+    "size": { "type": "array", "items": { "type": "number", "exclusiveMinimum": 0 }, "minItems": 2, "maxItems": 2 },
+    "text": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/lang" },
+      "additionalProperties": { "type": "string", "minLength": 1 },
+      "description": "Texte traduit : { \"fr\": \"…\", \"en\": \"…\" }."
+    },
+    "placement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zone"],
+      "properties": {
+        "zone": { "$ref": "#/$defs/id" },
+        "index": { "type": "integer", "minimum": 0, "description": "Rang dans la zone. Défaut : ordre de déclaration." },
+        "faceUp": { "type": "boolean", "description": "Défaut true." },
+        "x": { "type": "number", "description": "Position relative à la zone (layout 'free')." },
+        "y": { "type": "number" },
+        "rotate": { "type": "number" }
+      }
+    },
+    "stateMap": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/placement" }
+    }
+  }
+}

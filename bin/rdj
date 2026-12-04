@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Lance une commande Node/npm pour ce projet.
+# Utilise Node local s'il existe, sinon un conteneur Docker (node:22-bookworm-slim).
+#
+#   bin/rdj npm install
+#   bin/rdj npm run validate -- games/6-qui-prend
+#   RDJ_PORT=5173 bin/rdj npm run dev
+#   RDJ_IMAGE=playwright bin/rdj npm run snapshot -- 6-qui-prend
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+
+if [[ -z "${RDJ_FORCE_DOCKER:-}" && -z "${RDJ_IMAGE:-}" ]] && command -v node >/dev/null 2>&1; then
+  exec "$@"
+fi
+
+IMAGE="node:22-bookworm-slim"
+if [[ "${RDJ_IMAGE:-}" == "tts" ]]; then
+  # Node + Piper + ffmpeg (docker/tts.Dockerfile), construite au premier usage.
+  IMAGE="rdj-tts"
+  docker image inspect "$IMAGE" >/dev/null 2>&1 || docker build -q -t "$IMAGE" -f "$ROOT/docker/tts.Dockerfile" "$ROOT/docker" >&2
+elif [[ "${RDJ_IMAGE:-}" == "playwright" ]]; then
+  # Doit correspondre à la version du paquet npm "playwright" (package.json).
+  PW_VERSION="$(sed -n 's/.*"playwright": *"[^0-9]*\([0-9.]*\)".*/\1/p' package.json | head -1)"
+  IMAGE="mcr.microsoft.com/playwright:v${PW_VERSION}-noble"
+fi
+
+ARGS=(--rm -v "$ROOT:/work" -w /work
+      --user "$(id -u):$(id -g)"
+      -e HOME=/work/.cache/home
+      -e npm_config_cache=/work/.cache/npm)
+[[ -t 0 && -t 1 ]] && ARGS+=(-it)
+[[ -n "${RDJ_PORT:-}" ]] && ARGS+=(-p "${RDJ_PORT}:${RDJ_PORT}" -e "PORT=${RDJ_PORT}")
+for v in OPENAI_API_KEY TTS_PROVIDER TTS_MODEL TTS_VOICE_FR TTS_VOICE_EN TTS_SPEED; do
+  [[ -n "${!v:-}" ]] && ARGS+=(-e "$v")
+done
+# SELinux (Fedora) : relabel du volume.
+if command -v getenforce >/dev/null 2>&1 && [[ "$(getenforce)" != "Disabled" ]]; then
+  ARGS[2]="$ROOT:/work:z"
+fi
+
+mkdir -p "$ROOT/.cache/home" "$ROOT/.cache/npm"
+exec docker run "${ARGS[@]}" "$IMAGE" "$@"

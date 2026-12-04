@@ -1,0 +1,25 @@
+{
+  "name": "regle-du-jeu",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Règles de jeux de société rendues accessibles : scénarios pas-à-pas, plateau animé, narration audio.",
+  "scripts": {
+    "dev": "vite --config vite.config.ts",
+    "build": "vite build --config vite.config.ts",
+    "preview": "vite preview --config vite.config.ts",
+    "validate": "tsx scripts/validate.ts",
+    "snapshot": "tsx scripts/snapshot.ts",
+    "tts": "tsx scripts/tts.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "playwright": "1.65.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "regle-du-jeu",
+  "version": "0.1.0",
+  "description": "Transforme les règles d'un jeu de société en tutoriel interactif : plateau animé pas-à-pas, texte FR/EN et narration audio.",
+  "keywords": ["jeux de société", "board games", "règles", "tutoriel"]
+}

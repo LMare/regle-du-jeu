@@ -1,0 +1,36 @@
+# Règle du jeu
+
+Rendre les règles de jeux de société accessibles : un **scénario JSON** par jeu (`games/<slug>/scenario.json`) est joué par un **lecteur web commun** (`player/`) — plateau SVG abstrait animé pas-à-pas, menu de chapitres, texte FR/EN, narration audio.
+
+## Organisation
+
+- `skills/regle-du-jeu/` — le skill de production (aussi exposé via `.claude/skills/` et le plugin `.claude-plugin/`). Il produit **uniquement des données** dans `games/<slug>/`.
+- `schema/scenario.schema.json` — source de vérité du format. Types miroirs : `player/src/scenario.ts` (garder synchronisés).
+- `player/` — Vite + TypeScript sans framework. `render/board.ts` (zones, composants, animations WAAPI, caméra mobile), `render/highlight.ts` (anneaux, flèches, bulles), `audio.ts` (mp3 du manifest sinon Web Speech).
+- `scripts/` — `validate.ts` (schéma + sémantique), `snapshot.ts` (Playwright), `tts.ts` (audio incrémental, fournisseur via `TTS_PROVIDER`, défaut `piper`).
+- `games/demo/` — mini-scénario de référence pour développer le lecteur.
+
+## Commandes
+
+Pas de Node sur l'hôte : `bin/rdj` utilise Node local s'il existe, sinon Docker.
+
+```
+bin/rdj npm install
+bin/rdj npm run validate [-- games/<slug>]
+bin/rdj npm run typecheck
+RDJ_PORT=5173 bin/rdj npm run dev          # http://localhost:5173/?game=demo
+RDJ_IMAGE=playwright bin/rdj npm run snapshot -- <slug> [--mobile] [--lang en]
+bin/rdj npm run build                      # dist/ statique (games/ copié)
+RDJ_IMAGE=tts bin/rdj npm run tts -- <slug>  # audio Piper (image docker/tts.Dockerfile, voix dans .cache/piper-voices)
+RDJ_IMAGE=tts bin/rdj npm run tts -- --sample fr "Texte"   # comparer des voix (TTS_VOICE_FR=…)
+```
+
+Audio : Piper par défaut (siwis FR, lessac EN, choisies par l'utilisateur), OpenAI disponible via `TTS_PROVIDER=openai` pour une future version publique. Le lecteur ne retombe sur Web Speech que si le navigateur a une voix de la bonne langue.
+
+`playwright` est épinglé dans `package.json` : sa version doit correspondre à l'image Docker `mcr.microsoft.com/playwright:v<version>-noble`.
+
+## Conventions
+
+- Tout texte visible est `{ "fr": …, "en": … }`. UI du lecteur : `player/src/ui/i18n.ts`.
+- Visuels abstraits uniquement (`image: null`) tant qu'il n'y a pas d'accord éditeur.
+- Le site public (Next/Vite, affiliation, QR codes) est hors de ce dépôt pour l'instant ; le lecteur supporte déjà les liens profonds `?game=<slug>&lang=<l>#step=<id>`.
