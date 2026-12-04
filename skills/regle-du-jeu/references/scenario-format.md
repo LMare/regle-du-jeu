@@ -46,7 +46,7 @@ Une zone `hidden: true` n'est pas dessinée (emplacement invisible, ex. « carte
 - `value` : gros texte central (numéro, symbole court). Sinon `label` traduit (petit texte).
 - `badge` : info secondaire courte dans le bandeau de la carte (`🐮×5`, `+2`, `★`).
 - `tone` : `neutral`, `info`, `success`, `warning`, `danger`, `accent` — colore le bandeau. `color` (hex) est prioritaire. Sinon couleur du `owner`.
-- `shape` : `rect`, `circle`, `hex`, `diamond` (jetons).
+- `shape` : `rect`, `circle`, `hex`, `diamond`, `house` (maison à toit pointu), `city` (bâtiment à clocher) pour les jetons et pions.
 - `back` : texte au dos (face cachée).
 - `design` : dessin de la carte découpée en parties (voir ci-dessous). Remplace bandeau, `value` et `badge`.
 - Visuels abstraits uniquement : `image` reste `null`.
@@ -82,7 +82,7 @@ Une zone `hidden: true` n'est pas dessinée (emplacement invisible, ex. « carte
 - Séparations : entre deux terrains à `fence: true` (défaut), le lecteur dessine une **clôture** ; avec un terrain à `fence: false` (forêt…), une simple lisière ; entre deux quarts d'un même terrain sans clôture, rien.
 - `pattern` : `grass`, `trees`, `houses`, `water`, `stones`, `none`.
 - Cartes carrées conseillées (`board.cardSize: [100, 100]` pour un plateau de tuiles lisible).
-- Si le jeu a besoin d'un découpage absent (bandes, hexagones, grille 3×3…), **ne bricole pas** : signale-le, il faut étendre `player/src/render/design.ts`.
+- Si le jeu a besoin d'un découpage absent (bandes, grille 3×3…), **ne bricole pas** : signale-le, il faut étendre `player/src/render/design.ts`. Pour un plateau d'hexagones, utilise `layout: "hex"` (ci-dessous).
 
 ### Quadrillage (`layout: "cells"`)
 
@@ -93,19 +93,41 @@ Pour les jeux où l'on pose des tuiles côte à côte : zone `{ "kind": "area", 
 - Une vitrine de matériel peut réutiliser le quadrillage : laisse une case vide entre deux cartes pour éviter les raccords.
 - Taille : `w ≥ 20 + cols × cw`, `h ≥ 22 + 20 + lignes × ch`.
 
+### Plateau d'hexagones (`layout: "hex"`)
+
+Pour les jeux à plateau d'hexagones où l'on pose des pièces **aux intersections** et **sur les côtés** (Catan…). Exemple complet : `games/catan/scenario.json`.
+
+```json
+{ "id": "island", "kind": "area", "layout": "hex", "rect": [15, 15, 475, 610],
+  "hex": { "rows": [3, 4, 5, 4, 3], "radius": 52, "rules": ["distance", "connected"] } }
+```
+
+- `rows` : nombre de cases par rangée, de haut en bas. Hexagones **pointe en haut**, rangées centrées (`stagger: "center"`, défaut) ou décalées d'un demi-hexagone (`"odd"` / `"even"`, carte rectangulaire). `radius` : centre → coin (défaut : le plus grand qui tient).
+- Placements (exactement un des trois) :
+  - `"cell": [col, ligne]` : centré sur la case (`col` compte depuis le début de la rangée). `x`/`y` décalent depuis le centre (jeton numéroté, voleur : `"y": 22`).
+  - `"vertex": [col, ligne, coin]` : intersection, coin `n`, `ne`, `se`, `s`, `sw`, `nw` de la case. Les cases voisines désignent la même intersection (`[1,0,"s"]` = `[1,1,"ne"]`).
+  - `"edge": [col, ligne, côté]` : côté `ne`, `e`, `se`, `sw`, `w`, `nw`. Le composant est centré sur le côté et **tourné automatiquement** dans son sens (une route : `pawn` `rect` de `[34, 9]` ; une colonie : `pawn` `house` ; une ville : `pawn` `city`).
+- Tuile hexagonale : `{ "kind": "tile", "shape": "hex", "size": [2×radius, 2×radius], "color": …, "value": "🌲" }`. Le symbole est dans le tiers haut, ce qui laisse le centre libre pour un jeton. Pour un chiffre sombre sur un jeton clair, utilise `textColor`.
+- Cibles en plus des ids : `"<zone>@h<col>,<ligne>"` (case), `"<zone>@v<col>,<ligne>,<coin>"` (intersection, même vide : idéal pour montrer une règle de distance), `"<zone>@e<col>,<ligne>,<côté>"` (côté). Les anneaux suivent la forme : hexagone, route tournée, petit cercle d'intersection.
+- Ce qui est posé sur une case (jeton, voleur) partage la mise en valeur de la tuile.
+- `rules` (validateur, à chaque étape) : une seule pièce par intersection et par côté, toujours vérifié. `distance` : deux pièces d'intersection jamais voisines. `connected` : chaque pièce de côté d'un joueur (`owner`) est reliée à une de ses pièces d'intersection par ses pièces de côté, sans traverser la pièce d'un autre joueur ; chaque pièce d'intersection touche une de ses pièces de côté. La production, les cartes et les scores restent à vérifier par ton script jetable.
+- Ordre d'affichage : cases, puis côtés, puis intersections.
+
 ### Placement
 
 `{ "zone": "row1", "index": 2, "faceUp": false, "rotate": 90, "x": 10, "y": 30 }` — seul `zone` est obligatoire. Sans `index`, l'ordre suit l'ordre de déclaration dans `components`. `faceUp: false` montre le dos.
 
 ### Mise en valeur (par étape)
 
-- `highlight: [{ "target": "<zone|composant>", "style": "pulse|glow|outline|danger" }]` — anneau doré ; **le reste du plateau est atténué** (les composants d'une zone mise en valeur restent nets). `danger` : rouge, pour ce qui est annulé ou menacé.
+- `highlight: [{ "target": "<zone|composant>", "style": "pulse|glow|outline|danger" }]` — anneau doré ; **le reste du plateau est atténué** ; un composant mis en valeur passe au-dessus des anneaux des autres (les composants d'une zone mise en valeur restent nets). `danger` : rouge, pour ce qui est annulé ou menacé.
 - **Parties de carte** : toute cible (`highlight`, `arrows`, `callouts`) peut viser un quart `"<carte>:<n|e|s|w>"` d'une carte à `design` (quart de la carte elle-même, rotation comprise). En `highlight`, la surface du triangle est teintée : un enclos, une route, une forêt qui s'étend sur plusieurs cartes se montre en listant ses quarts.
 - `arrows: [{ "from": "...", "to": "...", "label": {fr,en} }]` — flèche animée (déplacement, comparaison). L'étiquette doit être très courte (`41 > 27`).
 - `callouts: [{ "target": "...", "text": {fr,en}, "position": "top|bottom|left|right" }]` — bulle de 240 de large, 1 phrase courte.
 - `zoneText: { "<zoneInfo>": {fr,en} }` — met à jour un encart `info` (persiste aux étapes suivantes).
 
 Règle d'or : **ce que dit la narration doit être visible** (mis en valeur, fléché ou annoté) sur la même étape.
+
+**Espacer ce qui est mis en valeur** : chaque anneau déborde de 6 autour de son composant. Deux composants mis en valeur côte à côte doivent donc être écartés d'**au moins 30** (soit environ 18 entre les anneaux), sinon les contours dorés se collent et c'est peu lisible. Une rangée (`gap` 8 par défaut) convient aux cartes non mises en valeur, pas à une vitrine de pièces. Pour présenter quelques pièces sur une seule étape, pose-les dans une zone `hidden` en `layout: "free"` placée au même endroit, et répartis-les sur toute la largeur disponible. Vérifie l'espacement sur la capture.
 
 ### Narration & sources
 

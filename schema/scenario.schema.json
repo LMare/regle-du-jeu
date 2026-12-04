@@ -113,10 +113,25 @@
             "description": "[x, y, largeur, hauteur] dans le repère du plateau."
           },
           "layout": {
-            "enum": ["row", "column", "stack", "fan", "grid", "free", "cells"],
-            "description": "Disposition des composants. Défaut selon kind : row/hand/slot/track→row, pile/deck/discard→stack, area→grid, info→free. 'cells' : quadrillage où chaque placement donne sa case 'cell' (jeux de tuiles posées côte à côte)."
+            "enum": ["row", "column", "stack", "fan", "grid", "free", "cells", "hex"],
+            "description": "Disposition des composants. Défaut selon kind : row/hand/slot/track→row, pile/deck/discard→stack, area→grid, info→free. 'cells' : quadrillage où chaque placement donne sa case 'cell' (jeux de tuiles posées côte à côte). 'hex' : plateau d'hexagones (voir 'hex') ; chaque placement donne sa case 'cell', son intersection 'vertex' ou son côté 'edge'."
           },
           "match": { "enum": ["edges", "parts"], "description": "Zone 'cells' : règles de pose vérifiées à chaque étape. Toute nouvelle carte doit toucher une carte déjà posée. edges : les côtés qui se touchent ont le même terrain. parts : même terrain ET même couleur de symbole (une icône sans couleur ne compte pas)." },
+          "hex": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["rows"],
+            "description": "Zone 'hex' : plateau d'hexagones pointe en haut, centré dans la zone.",
+            "properties": {
+              "rows": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 1, "description": "Nombre de cases de chaque rangée, de haut en bas (ex. [3,4,5,4,3])." },
+              "radius": { "type": "number", "exclusiveMinimum": 0, "description": "Rayon d'un hexagone (centre → coin). Défaut : le plus grand qui tient dans la zone. Une tuile hexagonale mesure [2×rayon, 2×rayon]." },
+              "stagger": { "enum": ["center", "odd", "even"], "description": "center (défaut) : rangées centrées (île en losange). odd / even : rangées impaires / paires décalées d'un demi-hexagone (carte rectangulaire)." },
+              "rules": {
+                "type": "array", "uniqueItems": true, "items": { "enum": ["distance", "connected"] },
+                "description": "Règles de pose vérifiées à chaque étape. distance : deux pièces d'intersection ne sont jamais sur des intersections voisines. connected : chaque pièce de côté d'un joueur est reliée, par ses pièces de côté, à une de ses pièces d'intersection sans traverser celle d'un autre joueur ; chaque pièce d'intersection touche une de ses pièces de côté."
+              }
+            }
+          },
           "gap": { "type": "number", "description": "Espacement entre composants (row/column/grid)." },
           "hidden": { "type": "boolean", "description": "Zone invisible (sert juste d'emplacement)." },
           "text": { "$ref": "#/$defs/text", "description": "Contenu d'une zone 'info'." }
@@ -139,11 +154,12 @@
           "tone": { "enum": ["neutral", "info", "success", "warning", "danger", "accent"] },
           "color": { "$ref": "#/$defs/color", "description": "Couleur explicite (prioritaire sur tone)." },
           "owner": { "$ref": "#/$defs/id" },
-          "shape": { "enum": ["rect", "circle", "hex", "diamond"] },
+          "shape": { "enum": ["rect", "circle", "hex", "diamond", "house", "city"], "description": "Forme des jetons et pions. house : maison à toit pointu ; city : bâtiment à clocher (plus grand). Une tuile 'hex' est dessinée en hexagone." },
           "size": { "$ref": "#/$defs/size" },
           "image": { "type": ["string", "null"], "description": "Réservé : visuel officiel (accord éditeur). Ignoré tant que null." },
           "back": { "type": "string", "description": "Texte affiché au dos (face cachée)." },
-          "design": { "$ref": "#/$defs/design" }
+          "design": { "$ref": "#/$defs/design" },
+          "textColor": { "$ref": "#/$defs/color", "description": "Couleur du texte de value/label (ex. chiffre sombre sur jeton clair)." }
         }
       }
     },
@@ -237,7 +253,11 @@
 
   "$defs": {
     "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
-    "target": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*(:(n|e|s|w))?$" },
+    "target": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*(:(n|e|s|w)|@(h[0-9]+,[0-9]+|v[0-9]+,[0-9]+,(n|ne|se|s|sw|nw)|e[0-9]+,[0-9]+,(ne|e|se|sw|w|nw)))?$",
+      "description": "Id de zone ou de composant ; partie de carte '<carte>:<n|e|s|w>' ; ou, sur une zone 'hex', case '<zone>@h<col>,<ligne>', intersection '<zone>@v<col>,<ligne>,<coin>', côté '<zone>@e<col>,<ligne>,<côté>'."
+    },
     "part": {
       "type": "object",
       "additionalProperties": false,
@@ -297,10 +317,20 @@
         "y": { "type": "number" },
         "cell": {
           "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 2, "maxItems": 2,
-          "description": "[colonne, ligne] dans une zone de layout 'cells'."
+          "description": "[colonne, ligne] dans une zone de layout 'cells' ou 'hex' (en 'hex', x et y décalent le composant depuis le centre de la case)."
         },
         "cover": { "type": "boolean", "description": "Zone 'cells' : carte posée par-dessus celle qui occupe déjà la case (ex. une carte qui en annule une autre). Dessinée légèrement décalée ; c'est elle qui compte pour les raccords." },
-        "rotate": { "type": "number" }
+        "rotate": { "type": "number" },
+        "vertex": {
+          "type": "array", "minItems": 3, "maxItems": 3,
+          "prefixItems": [{ "type": "integer", "minimum": 0 }, { "type": "integer", "minimum": 0 }, { "enum": ["n", "ne", "se", "s", "sw", "nw"] }],
+          "description": "Zone 'hex' : intersection [colonne, ligne, coin] (coin de la case : n, ne, se, s, sw, nw). Les cases voisines désignent la même intersection."
+        },
+        "edge": {
+          "type": "array", "minItems": 3, "maxItems": 3,
+          "prefixItems": [{ "type": "integer", "minimum": 0 }, { "type": "integer", "minimum": 0 }, { "enum": ["ne", "e", "se", "sw", "w", "nw"] }],
+          "description": "Zone 'hex' : côté [colonne, ligne, côté] (ne, e, se, sw, w, nw). Le composant est centré sur le côté et tourné dans son sens ('rotate' s'ajoute)."
+        }
       }
     },
     "stateMap": {

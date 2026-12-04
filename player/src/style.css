@@ -172,6 +172,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .comp[data-face="down"] .face-up-only { opacity: 0; }
 .face-up-only, .face-down-only { transition: opacity .25s; }
 .token-shape { stroke: rgb(0 0 0 / .25); stroke-width: 1.5; }
+.hex-tile { stroke: rgb(255 255 255 / .55); stroke-width: 2.5; stroke-linejoin: round; }
 .token-value { font-weight: 800; fill: #fff; font-size: 14px; }
 
 .board.has-focus .zone:not(.is-focus) .zone-bg,
@@ -204,7 +205,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: #fff; border: 2px solid var(--accent); border-radius: 12px;
   padding: 6px 10px; box-shadow: 0 4px 14px rgb(0 0 0 / .25); width: max-content; max-width: 100%;
 }
-.overlay > * { animation: fade-in .3s ease both; animation-delay: var(--overlay-delay, .35s); }
+.overlay > *, .rings > *, .ring-slot > * { animation: fade-in .3s ease both; animation-delay: var(--overlay-delay, .35s); }
 @keyframes fade-in { from { opacity: 0; } }
 
 body.snap *, body.snap *::before, body.snap *::after { animation: none !important; transition: none !important; }

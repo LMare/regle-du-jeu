@@ -9,7 +9,7 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import {
   type Scenario, type Text, type Side, type Part, type Placement, resolveSteps, layoutPositions, componentSize,
-  DIVIDERS, SIDES, parseTarget, partAt, partsMatch, unrotateSide,
+  DIVIDERS, SIDES, parseTarget, partAt, partsMatch, unrotateSide, parseHexTarget, hexGeometry,
 } from '../player/src/scenario.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -86,6 +86,11 @@ function check(file: string): Report {
   const zones = new Map(sc.zones.map((z) => [z.id, z]));
   const targetIds = {
     has(target: string) {
+      if (target.includes('@')) {
+        const ht = parseHexTarget(target);
+        const z = ht && zones.get(ht.zone);
+        return !!z && z.layout === 'hex' && hexGeometry(z).has(ht!.col, ht!.row);
+      }
       const [id, side] = parseTarget(target);
       if (!side) return zoneIds.has(id) || compIds.has(id);
       return !!comps.get(id)?.design; // une partie n'existe que sur une carte dessinée
@@ -172,7 +177,14 @@ function check(file: string): Report {
       if (!compIds.has(cid)) err(`${where} : composant « ${cid} » inconnu`);
       if (p && !zoneIds.has(p.zone)) err(`${where} : zone « ${p.zone} » inconnue (pour ${cid})`);
       if (p && zones.get(p.zone)?.layout === 'cells' && !p.cell) err(`${where} : ${cid} posé dans la zone « ${p.zone} » (cells) sans "cell"`);
-      if (p?.cell && zones.get(p.zone) && zones.get(p.zone)!.layout !== 'cells') warn(`${where} : "cell" ignoré pour ${cid} (zone « ${p.zone} » n'est pas en layout cells)`);
+      const zl = p && zones.get(p.zone)?.layout;
+      if (p && zl === 'hex') {
+        const n = [p.cell, p.vertex, p.edge].filter(Boolean).length;
+        if (n !== 1) err(`${where} : ${cid} posé dans la zone hexagonale « ${p.zone} » avec ${n === 0 ? 'ni' : 'plusieurs de'} "cell", "vertex", "edge"`);
+        const at = p.cell ?? p.vertex ?? p.edge;
+        if (at && !hexGeometry(zones.get(p.zone)!).has(at[0] as number, at[1] as number)) err(`${where} : ${cid} sur une case [${at[0]},${at[1]}] absente du plateau « ${p.zone} »`);
+      } else if (p && (p.vertex || p.edge)) warn(`${where} : "vertex"/"edge" ignoré pour ${cid} (zone « ${p.zone} » n'est pas en layout hex)`);
+      if (p?.cell && zones.get(p.zone) && zl !== 'cells' && zl !== 'hex') warn(`${where} : "cell" ignoré pour ${cid} (zone « ${p.zone} » n'est pas en layout cells)`);
       if (p?.rotate !== undefined && p.rotate % 90 !== 0 && zones.get(p.zone)?.layout === 'cells') warn(`${where} : ${cid} tourné de ${p.rotate}° dans un quadrillage`);
     }
     for (const zid of Object.keys(s.zoneText ?? {})) {
@@ -276,6 +288,63 @@ function check(file: string): Report {
       const isNew = prevCells && prevCells.get(key) !== cid && !p.cover;
       if (isNew && touching === 0 && [...prevCells!.keys()].some((k) => k.startsWith(`${zid}@`))) {
         err(`étape ${sid} : ${cid} est posé sans toucher aucune carte de « ${zid} »`);
+      }
+    }
+
+    // Plateaux d'hexagones : une pièce par intersection / côté, règle de distance, réseaux reliés.
+    for (const z of sc.zones) {
+      if (z.layout !== 'hex') continue;
+      const g = hexGeometry(z);
+      const atV = new Map<string, string>(), atE = new Map<string, string>();
+      for (const [cid, p] of Object.entries(rs.placements)) {
+        if (p.zone !== z.id) continue;
+        const put = (m: Map<string, string>, key: string, what: string) => {
+          if (m.has(key)) err(`étape ${sid} : ${cid} et ${m.get(key)} sur la même ${what} de « ${z.id} »`);
+          else m.set(key, cid);
+        };
+        if (p.vertex && g.has(p.vertex[0], p.vertex[1])) put(atV, g.vertexKey(...p.vertex), 'intersection');
+        if (p.edge && g.has(p.edge[0], p.edge[1])) put(atE, g.edgeKey(...p.edge), 'côté');
+      }
+      const rules = z.hex?.rules ?? [];
+      const { vertices, edges } = g.graph();
+      const owner = (cid: string) => comps.get(cid)?.owner;
+      if (rules.includes('distance')) {
+        for (const [v, cid] of atV) for (const nb of vertices.get(v) ?? []) {
+          const other = atV.get(nb);
+          if (other && cid < other) err(`étape ${sid} : règle de distance — ${cid} et ${other} sont sur des intersections voisines`);
+        }
+      }
+      if (rules.includes('connected')) {
+        const edgeIds = [...atE.entries()];
+        for (const [v, cid] of atV) {
+          const o = owner(cid);
+          if (!o) continue;
+          if (!edgeIds.some(([e, eid]) => owner(eid) === o && edges.get(e)!.includes(v))) {
+            err(`étape ${sid} : ${cid} (${o}) ne touche aucune pièce de côté de son joueur`);
+          }
+        }
+        // Parcours depuis les pièces d'intersection du joueur, sans traverser l'intersection d'un autre joueur.
+        const players = new Set(edgeIds.map(([, eid]) => owner(eid)).filter((o): o is string => !!o));
+        for (const o of players) {
+          const mine = edgeIds.filter(([, eid]) => owner(eid) === o);
+          const seen = new Set<string>();
+          const frontier = [...atV].filter(([, cid]) => owner(cid) === o).map(([v]) => v);
+          const reached = new Set(frontier);
+          while (frontier.length) {
+            const v = frontier.pop()!;
+            for (const [e, eid] of mine) {
+              if (seen.has(eid)) continue;
+              const [a, b] = edges.get(e)!;
+              if (a !== v && b !== v) continue;
+              seen.add(eid);
+              const nxt = a === v ? b : a;
+              const blocker = atV.get(nxt);
+              if (blocker && owner(blocker) !== o) continue;
+              if (!reached.has(nxt)) { reached.add(nxt); frontier.push(nxt); }
+            }
+          }
+          for (const [, eid] of mine) if (!seen.has(eid)) err(`étape ${sid} : ${eid} (${o}) n'est pas relié au réseau de son joueur`);
+        }
       }
     }
 

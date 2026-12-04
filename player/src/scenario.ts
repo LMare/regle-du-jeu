@@ -24,7 +24,18 @@ export interface Board { width: number; height: number; cardSize?: [number, numb
 export interface Player { id: string; name: Text; color: string }
 
 export type ZoneKind = 'row' | 'hand' | 'pile' | 'deck' | 'discard' | 'area' | 'slot' | 'track' | 'info';
-export type ZoneLayout = 'row' | 'column' | 'stack' | 'fan' | 'grid' | 'free' | 'cells';
+export type ZoneLayout = 'row' | 'column' | 'stack' | 'fan' | 'grid' | 'free' | 'cells' | 'hex';
+
+/** Plateau d'hexagones (pointe en haut) : longueur de chaque rangée, rayon, décalage des rangées. */
+export interface HexGrid {
+  rows: number[];
+  radius?: number;
+  stagger?: 'center' | 'odd' | 'even';
+  /** Règles de pose vérifiées par le validateur. */
+  rules?: ('distance' | 'connected')[];
+}
+export type HexCorner = 'n' | 'ne' | 'se' | 's' | 'sw' | 'nw';
+export type HexSide = 'ne' | 'e' | 'se' | 'sw' | 'w' | 'nw';
 
 export interface Zone {
   id: string;
@@ -37,6 +48,7 @@ export interface Zone {
   hidden?: boolean;
   text?: Text;
   match?: 'edges' | 'parts';
+  hex?: HexGrid;
 }
 
 export interface Terrain {
@@ -82,17 +94,21 @@ export interface Component {
   tone?: Tone;
   color?: string;
   owner?: string;
-  shape?: 'rect' | 'circle' | 'hex' | 'diamond';
+  shape?: 'rect' | 'circle' | 'hex' | 'diamond' | 'house' | 'city';
   size?: [number, number];
   image?: string | null;
   back?: string;
   design?: Design;
+  textColor?: string;
 }
 
 export interface Placement {
   zone: string; index?: number; faceUp?: boolean; x?: number; y?: number; rotate?: number;
   cell?: [number, number];
   cover?: boolean;
+  /** Zone 'hex' : intersection [col, ligne, coin] ou côté [col, ligne, côté] d'une case. */
+  vertex?: [number, number, HexCorner];
+  edge?: [number, number, HexSide];
 }
 export type StateMap = Record<string, Placement>;
 
@@ -216,6 +232,9 @@ export function layoutPositions(sc: Scenario, placements: StateMap): Map<string,
     const pad = 10;
     const gap = zone.gap ?? 8;
     const n = items.length;
+    const hg = layout === 'hex' ? hexGeometry(zone) : null;
+    // Plateau d'hexagones : tuiles, puis côtés (routes), puis intersections (pièces) au-dessus.
+    const rank = (p: Placement) => (p.vertex ? 2 : p.edge ? 1 : 0);
 
     items.forEach((it, i) => {
       const [w, h] = sizes[i];
@@ -226,16 +245,17 @@ export function layoutPositions(sc: Scenario, placements: StateMap): Map<string,
           // Centré verticalement, aligné à gauche ; se resserre si ça déborde.
           const total = sizes.reduce((s, [sw]) => s + sw, 0) + gap * (n - 1);
           const avail = zw - 2 * pad;
-          const step = total > avail && n > 1 ? (avail - w) / (n - 1) : w + gap;
-          x = zx + pad + i * step;
+          // Tailles différentes : on cumule les largeurs qui précèdent.
+          const before = sizes.slice(0, i).reduce((s, [sw]) => s + sw + gap, 0);
+          x = zx + pad + (total > avail && n > 1 ? i * ((avail - w) / (n - 1)) : before);
           break;
         }
         case 'column': {
           const total = sizes.reduce((s, [, sh]) => s + sh, 0) + gap * (n - 1);
           const avail = zh - 2 * pad;
-          const step = total > avail && n > 1 ? (avail - h) / (n - 1) : h + gap;
+          const before = sizes.slice(0, i).reduce((s, [, sh]) => s + sh + gap, 0);
           x = zx + (zw - w) / 2;
-          y = zy + pad + i * step;
+          y = zy + pad + (total > avail && n > 1 ? i * ((avail - h) / (n - 1)) : before);
           break;
         }
         case 'stack': {
@@ -274,6 +294,21 @@ export function layoutPositions(sc: Scenario, placements: StateMap): Map<string,
           x = zx + (it.p.x ?? pad);
           y = zy0 + (it.p.y ?? pad);
           break;
+        }
+        case 'hex': {
+          // Centré sur la case, l'intersection ou le milieu du côté ; un côté donne aussi l'orientation.
+          const p = it.p;
+          let c: [number, number] = hg!.center(...(p.cell ?? [0, 0]) as [number, number]);
+          if (p.vertex) c = hg!.corner(p.vertex[0], p.vertex[1], p.vertex[2]);
+          else if (p.edge) {
+            const [a, b] = hg!.edge(p.edge[0], p.edge[1], p.edge[2]);
+            c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+            rot += (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI;
+          }
+          x = c[0] - w / 2 + (p.x ?? 0);
+          y = c[1] - h / 2 + (p.y ?? 0);
+          res.set(it.id, { x, y, rotate: rot, z: rank(p) * 1000 + i });
+          return;
         }
       }
       res.set(it.id, { x, y, rotate: rot, z: i });
@@ -331,4 +366,142 @@ export function toBoard(pt: [number, number], pos: Pos, w: number, h: number): [
   const a = (pos.rotate * Math.PI) / 180;
   const dx = pt[0] - w / 2, dy = pt[1] - h / 2;
   return [pos.x + w / 2 + dx * Math.cos(a) - dy * Math.sin(a), pos.y + h / 2 + dx * Math.sin(a) + dy * Math.cos(a)];
+}
+
+// ------------------------------------------------------------------ Plateau d'hexagones (layout 'hex')
+
+export const HEX_CORNERS: HexCorner[] = ['n', 'ne', 'se', 's', 'sw', 'nw'];
+export const HEX_SIDES: HexSide[] = ['ne', 'e', 'se', 'sw', 'w', 'nw'];
+/** Côté → ses deux coins (sens horaire). */
+const SIDE_CORNERS: Record<HexSide, [HexCorner, HexCorner]> = {
+  ne: ['n', 'ne'], e: ['ne', 'se'], se: ['se', 's'], sw: ['s', 'sw'], w: ['sw', 'nw'], nw: ['nw', 'n'],
+};
+const CORNER_ANGLE: Record<HexCorner, number> = { n: -90, ne: -30, se: 30, s: 90, sw: 150, nw: 210 };
+
+export interface HexGeometry {
+  radius: number;
+  /** Case existe-t-elle ? */
+  has(col: number, row: number): boolean;
+  center(col: number, row: number): [number, number];
+  corner(col: number, row: number, k: HexCorner): [number, number];
+  edge(col: number, row: number, s: HexSide): [[number, number], [number, number]];
+  /** Clé commune aux cases qui partagent une intersection / un côté. */
+  vertexKey(col: number, row: number, k: HexCorner): string;
+  edgeKey(col: number, row: number, s: HexSide): string;
+  /** Toutes les intersections : clé → coins voisins (clés), et côtés (clés) qui y aboutissent. */
+  graph(): { vertices: Map<string, Set<string>>; edges: Map<string, [string, string]> };
+  /** Hexagone d'une case (sommets n, ne, se, s, sw, nw). */
+  polygon(col: number, row: number): [number, number][];
+}
+
+/** Géométrie d'une zone 'hex' (pointe en haut), centrée dans l'espace utile de la zone. */
+export function hexGeometry(zone: Zone): HexGeometry {
+  const g = zone.hex ?? { rows: [1] };
+  const rows = g.rows.length ? g.rows : [1];
+  const stagger = g.stagger ?? 'center';
+  const maxLen = Math.max(...rows);
+  const [zx, zy0, zw, zh0] = zone.rect;
+  const top = zone.label && !zone.hidden ? LABEL_BAND : 0;
+  const pad = 10;
+  const availW = zw - 2 * pad, availH = zh0 - top - 2 * pad;
+  const unitsW = Math.sqrt(3) * (maxLen + (stagger === 'center' ? 0 : 0.5));
+  const unitsH = 2 + 1.5 * (rows.length - 1);
+  const R = g.radius ?? Math.min(availW / unitsW, availH / unitsH);
+  const W = Math.sqrt(3) * R;
+  const cx = zx + zw / 2;
+  const cy = zy0 + top + pad + availH / 2;
+  const y0 = cy - (1.5 * R * (rows.length - 1)) / 2;
+  const has = (col: number, row: number) => row >= 0 && row < rows.length && col >= 0 && col < rows[row];
+  const center = (col: number, row: number): [number, number] => {
+    const len = stagger === 'center' ? rows[row] ?? maxLen : maxLen;
+    let shift = 0;
+    if (stagger === 'odd') shift = (row % 2 === 1 ? 0.5 : 0) - 0.25;
+    if (stagger === 'even') shift = (row % 2 === 0 ? 0.5 : 0) - 0.25;
+    return [cx + (col - (len - 1) / 2 + shift) * W, y0 + row * 1.5 * R];
+  };
+  const corner = (col: number, row: number, k: HexCorner): [number, number] => {
+    const [x, y] = center(col, row);
+    const a = (CORNER_ANGLE[k] * Math.PI) / 180;
+    return [x + R * Math.cos(a), y + R * Math.sin(a)];
+  };
+  const key = (pt: [number, number]) => `${Math.round(pt[0] * 2) / 2},${Math.round(pt[1] * 2) / 2}`;
+  const edge = (col: number, row: number, s: HexSide): [[number, number], [number, number]] => {
+    const [a, b] = SIDE_CORNERS[s];
+    return [corner(col, row, a), corner(col, row, b)];
+  };
+  const vertexKey = (col: number, row: number, k: HexCorner) => key(corner(col, row, k));
+  const edgeKey = (col: number, row: number, s: HexSide) => {
+    const [a, b] = edge(col, row, s).map(key).sort();
+    return `${a}|${b}`;
+  };
+  let cache: ReturnType<HexGeometry['graph']> | null = null;
+  const graph = () => {
+    if (cache) return cache;
+    const vertices = new Map<string, Set<string>>();
+    const edges = new Map<string, [string, string]>();
+    rows.forEach((len, row) => {
+      for (let col = 0; col < len; col++) for (const s of HEX_SIDES) {
+        const [a, b] = edge(col, row, s).map(key);
+        edges.set(edgeKey(col, row, s), [a, b]);
+        if (!vertices.has(a)) vertices.set(a, new Set());
+        if (!vertices.has(b)) vertices.set(b, new Set());
+        vertices.get(a)!.add(b);
+        vertices.get(b)!.add(a);
+      }
+    });
+    cache = { vertices, edges };
+    return cache;
+  };
+  const polygon = (col: number, row: number) => HEX_CORNERS.map((k) => corner(col, row, k));
+  return { radius: R, has, center, corner, edge, vertexKey, edgeKey, graph, polygon };
+}
+
+/** Cible de plateau hexagonal : '<zone>@h<col>,<ligne>', '@v<col>,<ligne>,<coin>' ou '@e<col>,<ligne>,<côté>'. */
+export type HexTarget =
+  | { zone: string; kind: 'h'; col: number; row: number }
+  | { zone: string; kind: 'v'; col: number; row: number; corner: HexCorner }
+  | { zone: string; kind: 'e'; col: number; row: number; side: HexSide };
+
+export function parseHexTarget(target: string): HexTarget | null {
+  const m = /^([a-z0-9][a-z0-9-]*)@([hve])(\d+),(\d+)(?:,([a-z]+))?$/.exec(target);
+  if (!m) return null;
+  const [, zone, kind, c, r, k] = m;
+  const col = Number(c), row = Number(r);
+  if (kind === 'h') return k ? null : { zone, kind: 'h', col, row };
+  if (kind === 'v') return HEX_CORNERS.includes(k as HexCorner) ? { zone, kind: 'v', col, row, corner: k as HexCorner } : null;
+  return HEX_SIDES.includes(k as HexSide) ? { zone, kind: 'e', col, row, side: k as HexSide } : null;
+}
+
+/** Polygone (coordonnées plateau) d'une cible hexagonale : case, petit cercle d'intersection, bande le long d'un côté. */
+export function hexTargetPolygon(sc: Scenario, target: string): [number, number][] | null {
+  const ht = parseHexTarget(target);
+  const zone = ht && sc.zones.find((z) => z.id === ht.zone);
+  if (!ht || !zone || zone.layout !== 'hex') return null;
+  const g = hexGeometry(zone);
+  if (!g.has(ht.col, ht.row)) return null;
+  if (ht.kind === 'h') return g.polygon(ht.col, ht.row);
+  if (ht.kind === 'v') {
+    const [x, y] = g.corner(ht.col, ht.row, ht.corner);
+    const r = Math.max(9, g.radius * 0.2);
+    return Array.from({ length: 20 }, (_, i) => [x + r * Math.cos((i * Math.PI) / 10), y + r * Math.sin((i * Math.PI) / 10)] as [number, number]);
+  }
+  const [a, b] = g.edge(ht.col, ht.row, ht.side);
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const ux = (b[0] - a[0]) / len, uy = (b[1] - a[1]) / len;
+  const hw = Math.max(5, g.radius * 0.1), inset = g.radius * 0.18;
+  const p = (t: number, s: number): [number, number] => [a[0] + ux * t - uy * s, a[1] + uy * t + ux * s];
+  return [p(inset, -hw), p(len - inset, -hw), p(len - inset, hw), p(inset, hw)];
+}
+
+/** Contour (coordonnées plateau) d'un composant placé : hexagone, ou rectangle tourné. Null = rectangle droit. */
+export function componentOutline(c: Component, pos: Pos, board: Board): [number, number][] | null {
+  const [w, h] = componentSize(c, board);
+  if (c.shape === 'hex') {
+    return Array.from({ length: 6 }, (_, i) => {
+      const a = Math.PI / 6 + (i * Math.PI) / 3;
+      return toBoard([w / 2 + (w / 2) * Math.cos(a), h / 2 + (h / 2) * Math.sin(a)], pos, w, h);
+    });
+  }
+  if (((pos.rotate % 360) + 360) % 360 === 0) return null;
+  return ([[0, 0], [w, 0], [w, h], [0, h]] as [number, number][]).map((pt) => toBoard(pt, pos, w, h));
 }

@@ -27,6 +27,9 @@ function exitPoint(b: BBox, dx: number, dy: number, margin: number) {
 export function renderOverlay(
   layer: SVGGElement, step: Step, lang: Lang, sc: Scenario, bbox: (id: string) => BBox | null,
   shape: (id: string) => Shape | null = () => null,
+  ring: (id: string) => Shape | null = () => null,
+  /** Calque où dessiner l'anneau d'une cible (sous le composant mis en valeur). Défaut : le calque d'overlay. */
+  ringLayer: (id: string) => SVGGElement = () => layer,
 ) {
   layer.replaceChildren();
   const fb = sc.game.languages[0];
@@ -41,12 +44,24 @@ export function renderOverlay(
 
   for (const h of step.highlight ?? []) {
     if (h.target.includes(':')) continue;
+    const r = ring(h.target);
+    if (r) {
+      // Anneau qui suit la forme : agrandi autour de son centre.
+      const cx = r.points.reduce((s, p) => s + p[0], 0) / r.points.length;
+      const cy = r.points.reduce((s, p) => s + p[1], 0) / r.points.length;
+      const pts = r.points.map(([x, y]) => {
+        const d = Math.hypot(x - cx, y - cy) || 1;
+        return [x + ((x - cx) / d) * RING_PAD, y + ((y - cy) / d) * RING_PAD].join(',');
+      });
+      svgEl('polygon', { class: 'hl-ring', 'data-style': h.style ?? 'pulse', points: pts.join(' '), 'stroke-linejoin': 'round' }, ringLayer(h.target));
+      continue;
+    }
     const b = bbox(h.target);
     if (!b) continue;
     svgEl('rect', {
       class: 'hl-ring', 'data-style': h.style ?? 'pulse',
       x: b.x - RING_PAD, y: b.y - RING_PAD, width: b.w + 2 * RING_PAD, height: b.h + 2 * RING_PAD, rx: 14,
-    }, layer);
+    }, ringLayer(h.target));
   }
 
   for (const a of step.arrows ?? []) {

@@ -3,6 +3,7 @@ import {
   type Scenario, type Component, type Zone, type ResolvedStep, type Step, type Lang, type Tone,
   type Terrain, type Pos,
   layoutPositions, componentSize, t, LABEL_BAND, parseTarget, quarterPolygon, toBoard,
+  parseHexTarget, hexTargetPolygon, componentOutline,
 } from '../scenario.ts';
 import { drawDesign, terrainPatterns } from './design.ts';
 import { renderOverlay, type BBox, type Shape } from './highlight.ts';
@@ -21,6 +22,10 @@ export class BoardView {
   private zonesLayer: SVGGElement;
   private compsLayer: SVGGElement;
   private overlayLayer: SVGGElement;
+  /** Anneaux des zones et des cibles de plateau : au-dessus des composants atténués. */
+  private ringLayer: SVGGElement;
+  /** Composants mis en valeur, chacun précédé de son anneau : ils passent au-dessus des anneaux des autres. */
+  private focusLayer: SVGGElement;
   private zoneEls = new Map<string, SVGGElement>();
   private compEls = new Map<string, SVGGElement>();
   private shown = new Map<string, string>(); // id → transform courant
@@ -43,6 +48,8 @@ export class BoardView {
     this.defs();
     this.zonesLayer = svgEl('g', { class: 'zones' }, svg);
     this.compsLayer = svgEl('g', { class: 'comps' }, svg);
+    this.ringLayer = svgEl('g', { class: 'rings' }, svg);
+    this.focusLayer = svgEl('g', { class: 'comps focus' }, svg);
     this.overlayLayer = svgEl('g', { class: 'overlay' }, svg);
     for (const z of sc.zones) this.buildZone(z);
     for (const c of sc.components) this.buildComponent(c);
@@ -87,7 +94,24 @@ export class BoardView {
     g.style.opacity = '0';
     const color = c.color ?? (c.tone ? TONES[c.tone] : undefined) ?? (c.owner ? this.ownerColor.get(c.owner) : undefined);
 
-    if (c.kind === 'card' || c.kind === 'tile') {
+    if (c.kind === 'tile' && c.shape === 'hex') {
+      // Tuile hexagonale (pointe en haut) : couleur du terrain, symbole dans le tiers haut (le centre reste libre pour un jeton).
+      const pts = Array.from({ length: 6 }, (_, i) => {
+        const a = Math.PI / 6 + (i * Math.PI) / 3;
+        return `${w / 2 + (w / 2) * Math.cos(a)},${h / 2 + (h / 2) * Math.sin(a)}`;
+      }).join(' ');
+      const front = svgEl('g', { class: 'face-up-only' }, g);
+      const s = svgEl('polygon', { class: 'hex-tile', points: pts }, front);
+      s.setAttribute('fill', color ?? '#e6d3a3');
+      const v = svgEl('text', {
+        class: 'hex-value card-value', x: w / 2, y: h * 0.3, 'text-anchor': 'middle', 'dominant-baseline': 'central',
+        'data-label': c.value === undefined ? '1' : '0',
+      }, front);
+      v.style.fontSize = `${Math.min(w, h) * (c.value !== undefined ? 0.26 : 0.13)}px`;
+      if (c.textColor) v.style.fill = c.textColor;
+      const back = svgEl('g', { class: 'face-down-only card-back' }, g);
+      svgEl('polygon', { class: 'card-bg', points: pts }, back);
+    } else if (c.kind === 'card' || c.kind === 'tile') {
       const r = c.kind === 'card' ? 7 : 4;
       const front = svgEl('g', { class: 'face-up-only card-front' }, g);
       if (c.design) drawDesign(front, c, w, h, this.terrains);
@@ -110,6 +134,7 @@ export class BoardView {
       }, front);
       main.style.fontSize = `${c.value !== undefined ? Math.min(w, h) * 0.42 : 12}px`;
       if (color && c.tone === 'danger') main.style.fill = TONES.danger;
+      if (c.textColor) main.style.fill = c.textColor;
       }
 
       const back = svgEl('g', { class: 'face-down-only card-back' }, g);
@@ -126,6 +151,12 @@ export class BoardView {
       if (shape === 'circle') s = svgEl('ellipse', { cx: w / 2, cy: h / 2, rx: w / 2, ry: h / 2 }, g);
       else if (shape === 'rect') s = svgEl('rect', { width: w, height: h, rx: Math.min(w, h) * 0.2 }, g);
       else if (shape === 'diamond') s = svgEl('polygon', { points: `${w / 2},0 ${w},${h / 2} ${w / 2},${h} 0,${h / 2}` }, g);
+      else if (shape === 'house') s = svgEl('polygon', { points: `0,${h} 0,${h * 0.45} ${w / 2},0 ${w},${h * 0.45} ${w},${h}` }, g);
+      else if (shape === 'city') {
+        // Clocher à gauche, nef à droite.
+        const pts: [number, number][] = [[0, 1], [0, 0.32], [0.22, 0], [0.44, 0.32], [0.44, 0.52], [0.72, 0.28], [1, 0.52], [1, 1]];
+        s = svgEl('polygon', { points: pts.map(([x, y]) => `${x * w},${y * h}`).join(' ') }, g);
+      }
       else {
         const pts = Array.from({ length: 6 }, (_, i) => {
           const a = Math.PI / 6 + (i * Math.PI) / 3;
@@ -141,7 +172,7 @@ export class BoardView {
         'data-label': c.value === undefined ? '1' : '0',
       }, g);
       v.style.fontSize = `${Math.min(w, h) * (c.value !== undefined ? 0.45 : 0.28)}px`;
-      v.style.fill = c.kind === 'die' ? fill : '#fff';
+      v.style.fill = c.textColor ?? (c.kind === 'die' ? fill : '#fff');
     }
     this.compEls.set(c.id, g);
   }
@@ -180,11 +211,22 @@ export class BoardView {
     return { points: quarterPolygon(side, w, h).map((pt) => toBoard(pt, p, w, h)) };
   }
 
+  /** Contour de l'anneau de mise en valeur : forme du composant (hexagone, rectangle tourné) ou cible de plateau hexagonal. */
+  ringOf(target: string, pos: Map<string, Pos>): Shape | null {
+    const hex = hexTargetPolygon(this.sc, target);
+    if (hex) return { points: hex };
+    const c = this.comps.get(target);
+    const p = pos.get(target);
+    if (!c || !p) return null;
+    const pts = componentOutline(c, p, this.sc.board);
+    return pts ? { points: pts } : null;
+  }
+
   bboxOf(id: string, pos: ReturnType<typeof layoutPositions>): BBox | null {
-    if (id.includes(':')) {
-      const sh = this.shapeOf(id, pos);
-      if (!sh) return null;
-      const xs = sh.points.map((q) => q[0]), ys = sh.points.map((q) => q[1]);
+    const poly = id.includes(':') ? this.shapeOf(id, pos) : this.ringOf(id, pos);
+    if (poly || id.includes(':') || id.includes('@')) {
+      if (!poly) return null;
+      const xs = poly.points.map((q) => q[0]), ys = poly.points.map((q) => q[1]);
       return { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
     }
     const z = this.zones.get(id);
@@ -211,6 +253,26 @@ export class BoardView {
       return za - zb || pos.get(a)!.z - pos.get(b)!.z;
     });
 
+    // Focus : tout ce qui est mis en valeur, pointé par une flèche ou une bulle.
+    const focus = new Set<string>();
+    // Une intersection / un côté / une case de plateau hexagonal ne met pas toute la zone au premier plan.
+    const base = (target: string) => (parseHexTarget(target) ? '' : parseTarget(target)[0]);
+    for (const h of step.highlight ?? []) focus.add(base(h.target));
+    for (const a of step.arrows ?? []) { focus.add(base(a.from)); focus.add(base(a.to)); }
+    for (const c of step.callouts ?? []) focus.add(base(c.target));
+    for (const [cid, pl] of Object.entries(state.placements)) if (focus.has(pl.zone)) focus.add(cid);
+    // Plateau hexagonal : ce qui est posé sur une case (jeton, voleur) suit la mise en valeur de la case, et inversement.
+    const byCell = new Map<string, string[]>();
+    for (const [cid, pl] of Object.entries(state.placements)) {
+      if (!pl.cell || this.zones.get(pl.zone)?.layout !== 'hex') continue;
+      const k = `${pl.zone}@${pl.cell.join(',')}`;
+      byCell.set(k, [...(byCell.get(k) ?? []), cid]);
+    }
+    for (const ids of byCell.values()) if (ids.some((id) => focus.has(id))) ids.forEach((id) => focus.add(id));
+    // Chaque composant mis en valeur reçoit un emplacement d'anneau juste sous lui.
+    this.focusLayer.replaceChildren();
+    const ringSlots = new Map<string, SVGGElement>();
+
     for (const id of ids) {
       const el = this.compEls.get(id)!;
       const c = this.comps.get(id)!;
@@ -218,7 +280,11 @@ export class BoardView {
       const [w, h] = componentSize(c, this.sc.board);
       const tf = `translate(${p.x + w / 2}px, ${p.y + h / 2}px) rotate(${p.rotate}deg) translate(${-w / 2}px, ${-h / 2}px)`;
       const before = this.shown.get(id);
-      this.compsLayer.appendChild(el); // réordonne (les animations passent par WAAPI, insensibles au déplacement DOM)
+      // Réordonne (les animations passent par WAAPI, insensibles au déplacement DOM).
+      if (focus.has(id)) {
+        ringSlots.set(id, svgEl('g', { class: 'ring-slot' }, this.focusLayer));
+        this.focusLayer.appendChild(el);
+      } else this.compsLayer.appendChild(el);
       el.style.display = '';
       el.dataset.face = state.placements[id].faceUp === false ? 'down' : 'up';
       el.style.transform = tf;
@@ -241,19 +307,14 @@ export class BoardView {
       else hide();
     }
 
-    // Focus : tout ce qui est mis en valeur, pointé par une flèche ou une bulle.
-    const focus = new Set<string>();
-    const base = (target: string) => parseTarget(target)[0];
-    for (const h of step.highlight ?? []) focus.add(base(h.target));
-    for (const a of step.arrows ?? []) { focus.add(base(a.from)); focus.add(base(a.to)); }
-    for (const c of step.callouts ?? []) focus.add(base(c.target));
-    for (const [cid, pl] of Object.entries(state.placements)) if (focus.has(pl.zone)) focus.add(cid);
     this.svg.classList.toggle('has-focus', (step.highlight?.length ?? 0) > 0);
     for (const [id, el] of this.zoneEls) el.classList.toggle('is-focus', focus.has(id));
     for (const [id, el] of this.compEls) el.classList.toggle('is-focus', focus.has(id));
 
-    this.overlayLayer.style.setProperty('--overlay-delay', animate ? `${MOVE_MS * 0.7}ms` : '0ms');
-    renderOverlay(this.overlayLayer, step, lang, this.sc, (id) => this.bboxOf(id, pos), (id) => this.shapeOf(id, pos));
+    this.svg.style.setProperty('--overlay-delay', animate ? `${MOVE_MS * 0.7}ms` : '0ms');
+    this.ringLayer.replaceChildren();
+    renderOverlay(this.overlayLayer, step, lang, this.sc, (id) => this.bboxOf(id, pos), (id) => this.shapeOf(id, pos),
+      (id) => this.ringOf(id, pos), (id) => ringSlots.get(id) ?? this.ringLayer);
 
     // Caméra : sur écran étroit, on cadre la zone d'action pour rester lisible.
     const targets = [...(step.highlight ?? []).map((h) => h.target), ...(step.arrows ?? []).flatMap((a) => [a.from, a.to]),
