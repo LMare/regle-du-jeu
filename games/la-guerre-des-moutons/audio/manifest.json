@@ -1,0 +1,254 @@
+{
+  "fr": {
+    "goal-intro": {
+      "file": "fr/goal-intro.mp3",
+      "hash": "48bd9353b569"
+    },
+    "goal-secret": {
+      "file": "fr/goal-secret.mp3",
+      "hash": "4c3911d4a811"
+    },
+    "components-tiles": {
+      "file": "fr/components-tiles.mp3",
+      "hash": "6fa3f84424ae"
+    },
+    "components-sheep": {
+      "file": "fr/components-sheep.mp3",
+      "hash": "75dd36fc1988"
+    },
+    "components-merge": {
+      "file": "fr/components-merge.mp3",
+      "hash": "ddb6067eb241"
+    },
+    "components-special": {
+      "file": "fr/components-special.mp3",
+      "hash": "ca4b8bef869b"
+    },
+    "components-markers": {
+      "file": "fr/components-markers.mp3",
+      "hash": "c7d5c917597a"
+    },
+    "setup-village": {
+      "file": "fr/setup-village.mp3",
+      "hash": "f5a25d5c3565"
+    },
+    "setup-color": {
+      "file": "fr/setup-color.mp3",
+      "hash": "3495a8737677"
+    },
+    "setup-hand": {
+      "file": "fr/setup-hand.mp3",
+      "hash": "40d4695e326c"
+    },
+    "turn-first": {
+      "file": "fr/turn-first.mp3",
+      "hash": "6e6e02de7b9e"
+    },
+    "turn-draw": {
+      "file": "fr/turn-draw.mp3",
+      "hash": "58a9575ad2b5"
+    },
+    "turn-match": {
+      "file": "fr/turn-match.mp3",
+      "hash": "e97ac91d8565"
+    },
+    "turn-multi": {
+      "file": "fr/turn-multi.mp3",
+      "hash": "d7f49e7fb725"
+    },
+    "turn-later": {
+      "file": "fr/turn-later.mp3",
+      "hash": "19d2470f1d8a"
+    },
+    "turn-field": {
+      "file": "fr/turn-field.mp3",
+      "hash": "73fa25d3fd23"
+    },
+    "turn-field-count": {
+      "file": "fr/turn-field-count.mp3",
+      "hash": "38c4dee502c7"
+    },
+    "turn-open": {
+      "file": "fr/turn-open.mp3",
+      "hash": "bbd3ed5f4517"
+    },
+    "turn-forest-field": {
+      "file": "fr/turn-forest-field.mp3",
+      "hash": "f6a2424259c3"
+    },
+    "special-reveal": {
+      "file": "fr/special-reveal.mp3",
+      "hash": "185f0857ab58"
+    },
+    "special-reveal-bonus": {
+      "file": "fr/special-reveal-bonus.mp3",
+      "hash": "7d3770451c49"
+    },
+    "special-wolf": {
+      "file": "fr/special-wolf.mp3",
+      "hash": "2c6bd99a83c7"
+    },
+    "special-wolf-forest": {
+      "file": "fr/special-wolf-forest.mp3",
+      "hash": "240705c1067d"
+    },
+    "special-wolf-effect": {
+      "file": "fr/special-wolf-effect.mp3",
+      "hash": "ed8938b4987c"
+    },
+    "special-hunter": {
+      "file": "fr/special-hunter.mp3",
+      "hash": "d1506c6d5f95"
+    },
+    "special-hunter-guard": {
+      "file": "fr/special-hunter-guard.mp3",
+      "hash": "8a5b193c3faa"
+    },
+    "special-anytime": {
+      "file": "fr/special-anytime.mp3",
+      "hash": "62967975e0f8"
+    },
+    "end-empty": {
+      "file": "fr/end-empty.mp3",
+      "hash": "ae89508af8b5"
+    },
+    "end-quit": {
+      "file": "fr/end-quit.mp3",
+      "hash": "6133b97996fa"
+    },
+    "end-score": {
+      "file": "fr/end-score.mp3",
+      "hash": "e33666f0bd5b"
+    },
+    "end-tie": {
+      "file": "fr/end-tie.mp3",
+      "hash": "fac10403dba1"
+    }
+  },
+  "en": {
+    "goal-intro": {
+      "file": "en/goal-intro.mp3",
+      "hash": "66c58e90fa7f"
+    },
+    "goal-secret": {
+      "file": "en/goal-secret.mp3",
+      "hash": "abec16ece7e0"
+    },
+    "components-tiles": {
+      "file": "en/components-tiles.mp3",
+      "hash": "2dd4972cf326"
+    },
+    "components-sheep": {
+      "file": "en/components-sheep.mp3",
+      "hash": "d6e0cb1083a1"
+    },
+    "components-merge": {
+      "file": "en/components-merge.mp3",
+      "hash": "f1b948cec3ea"
+    },
+    "components-special": {
+      "file": "en/components-special.mp3",
+      "hash": "ef2052294fe0"
+    },
+    "components-markers": {
+      "file": "en/components-markers.mp3",
+      "hash": "20001f940b84"
+    },
+    "setup-village": {
+      "file": "en/setup-village.mp3",
+      "hash": "4c2be2c3c9bf"
+    },
+    "setup-color": {
+      "file": "en/setup-color.mp3",
+      "hash": "f1215946cb0d"
+    },
+    "setup-hand": {
+      "file": "en/setup-hand.mp3",
+      "hash": "a3c79719a27a"
+    },
+    "turn-first": {
+      "file": "en/turn-first.mp3",
+      "hash": "8d7d596e368d"
+    },
+    "turn-draw": {
+      "file": "en/turn-draw.mp3",
+      "hash": "53ee3ce54819"
+    },
+    "turn-match": {
+      "file": "en/turn-match.mp3",
+      "hash": "b8cb0820d4d9"
+    },
+    "turn-multi": {
+      "file": "en/turn-multi.mp3",
+      "hash": "ccb4609b6afb"
+    },
+    "turn-later": {
+      "file": "en/turn-later.mp3",
+      "hash": "a34718bc526e"
+    },
+    "turn-field": {
+      "file": "en/turn-field.mp3",
+      "hash": "8e30a4a884eb"
+    },
+    "turn-field-count": {
+      "file": "en/turn-field-count.mp3",
+      "hash": "8e29ee640e65"
+    },
+    "turn-open": {
+      "file": "en/turn-open.mp3",
+      "hash": "35640a078682"
+    },
+    "turn-forest-field": {
+      "file": "en/turn-forest-field.mp3",
+      "hash": "495497729d0b"
+    },
+    "special-reveal": {
+      "file": "en/special-reveal.mp3",
+      "hash": "0abd857d5cb7"
+    },
+    "special-reveal-bonus": {
+      "file": "en/special-reveal-bonus.mp3",
+      "hash": "b98339aa59aa"
+    },
+    "special-wolf": {
+      "file": "en/special-wolf.mp3",
+      "hash": "29ce59813b1c"
+    },
+    "special-wolf-forest": {
+      "file": "en/special-wolf-forest.mp3",
+      "hash": "9b4c5371f60f"
+    },
+    "special-wolf-effect": {
+      "file": "en/special-wolf-effect.mp3",
+      "hash": "8e5ed9948370"
+    },
+    "special-hunter": {
+      "file": "en/special-hunter.mp3",
+      "hash": "d8ca119e9931"
+    },
+    "special-hunter-guard": {
+      "file": "en/special-hunter-guard.mp3",
+      "hash": "4b1db49a1831"
+    },
+    "special-anytime": {
+      "file": "en/special-anytime.mp3",
+      "hash": "75acfbb811dd"
+    },
+    "end-empty": {
+      "file": "en/end-empty.mp3",
+      "hash": "fc5032df2fbc"
+    },
+    "end-quit": {
+      "file": "en/end-quit.mp3",
+      "hash": "b24c1dd48878"
+    },
+    "end-score": {
+      "file": "en/end-score.mp3",
+      "hash": "cc9998d78b47"
+    },
+    "end-tie": {
+      "file": "en/end-tie.mp3",
+      "hash": "4a1276267899"
+    }
+  }
+}
