@@ -40,6 +40,10 @@ Règles reformulées ; aucun texte ni visuel officiel reproduit.
 ## Matériel
 - … [s1 p.1]
 
+## Anatomie des composants
+<Pour chaque type de carte / tuile / plateau dont le dessin compte pour la règle : forme, découpage, ce que porte chaque partie, ce qui la borde, comment deux composants se raccordent. Un lecteur qui n'a jamais vu le jeu doit pouvoir en dessiner un.>
+- … [s1 p.2 illustration]
+
 ## Mise en place
 1. … [s1 p.2]
 

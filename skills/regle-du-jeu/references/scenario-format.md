@@ -17,6 +17,7 @@ Un composant n'existe sur le plateau que s'il est placé. Déclare dans `compone
 | Bloc | Rôle |
 |---|---|
 | `game` | Fiche : `slug` (= nom du dossier), `title`, `tagline` (but du jeu en une phrase), `languages: ["fr","en"]`, `players [min,max]`, `durationMin`, `age`, `publisher`, `designers`, `year`, `sources[]` |
+| `terrains` | Facultatif : terrains des cartes dessinées (`id`, `label`, `color`, `pattern`, `fence`). Voir [Cartes dessinées](#cartes-dessinées-design) |
 | `board` | Repère : `width`, `height` (défaut conseillé 1000×640), `cardSize` (défaut `[64,92]`), `tokenSize` (défaut 36) |
 | `players` | Joueurs fictifs de l'exemple : `id` (`p1`…), `name`, `color` (hex). Leurs zones prennent leur couleur |
 | `zones` | Emplacements : `id`, `kind`, `rect [x,y,w,h]`, `label`, `owner`, `layout`, `gap`, `hidden`, `text` (zones `info`) |
@@ -35,7 +36,7 @@ Un composant n'existe sur le plateau que s'il est placé. Déclare dans `compone
 | `area` | `grid` | réserve, plateau personnel |
 | `info` | `free` | encart de texte (`text`, multi-ligne avec `\n`) : score, rappel de règle |
 
-`layout` peut forcer : `row`, `column`, `stack`, `fan` (éventail centré, idéal pour une main), `grid`, `free` (positions `x`,`y` relatives à la zone dans le placement).
+`layout` peut forcer : `row`, `column`, `stack`, `fan` (éventail centré, idéal pour une main), `grid`, `free` (positions `x`,`y` relatives à la zone dans le placement), `cells` (quadrillage : chaque placement donne sa case `cell: [col, ligne]`, cartes jointives ; voir plus bas).
 
 Une zone `hidden: true` n'est pas dessinée (emplacement invisible, ex. « carte en l'air »).
 
@@ -47,7 +48,50 @@ Une zone `hidden: true` n'est pas dessinée (emplacement invisible, ex. « carte
 - `tone` : `neutral`, `info`, `success`, `warning`, `danger`, `accent` — colore le bandeau. `color` (hex) est prioritaire. Sinon couleur du `owner`.
 - `shape` : `rect`, `circle`, `hex`, `diamond` (jetons).
 - `back` : texte au dos (face cachée).
+- `design` : dessin de la carte découpée en parties (voir ci-dessous). Remplace bandeau, `value` et `badge`.
 - Visuels abstraits uniquement : `image` reste `null`.
+
+### Cartes dessinées (`design`)
+
+À utiliser **dès que la règle dépend de ce qui est dessiné sur la carte** : côtés à raccorder, zones, symboles par partie (jeux de tuiles, de pose, de connexion). Une carte « valeur + badge » ne suffit pas pour ces jeux.
+
+```json
+"terrains": [
+  { "id": "pre", "label": {"fr": "Pré", "en": "Meadow"}, "color": "#a3d16b", "pattern": "grass", "fence": true },
+  { "id": "foret", "label": {"fr": "Forêt", "en": "Forest"}, "color": "#2f6b45", "pattern": "trees", "fence": false }
+],
+"components": [
+  { "id": "a1", "kind": "tile", "image": null, "design": {
+      "split": "diagonals",
+      "quarters": {
+        "n": { "terrain": "pre", "icon": "sheep", "color": "#d64545" },
+        "e": { "terrain": "pre", "icon": "sheep", "color": "#d64545" },
+        "s": { "terrain": "foret" },
+        "w": { "terrain": "foret" }
+      },
+      "open": ["ne"]
+  } },
+  { "id": "wolf", "kind": "tile", "image": null, "design": { "split": "none", "fill": { "terrain": "foret", "icon": "🐺" } } }
+]
+```
+
+- `split: "diagonals"` : 4 triangles `n`, `e`, `s`, `w` (un par côté). Les demi-diagonales `ne`, `se`, `sw`, `nw` les séparent. `open` liste celles qui **manquent** : les deux quarts forment une seule région (même terrain obligatoire).
+- `split: "none"` : une seule partie (`fill`), `count` 1 à 4 symboles répartis.
+- Partie : `terrain` (id de `terrains`), `icon` (`"sheep"` = mouton dessiné coloré par `color`, sinon emoji ou texte court), `color`, `mark`, `count`.
+- `mark` (`spots`, `stripes`, `checks`, `zigzag`) : motif sur la toison. **Obligatoire en pratique dès que des couleurs distinguent des joueurs** : un motif par couleur, pour les personnes daltoniennes. Annonce la correspondance dans la narration du matériel.
+- Séparations : entre deux terrains à `fence: true` (défaut), le lecteur dessine une **clôture** ; avec un terrain à `fence: false` (forêt…), une simple lisière ; entre deux quarts d'un même terrain sans clôture, rien.
+- `pattern` : `grass`, `trees`, `houses`, `water`, `stones`, `none`.
+- Cartes carrées conseillées (`board.cardSize: [100, 100]` pour un plateau de tuiles lisible).
+- Si le jeu a besoin d'un découpage absent (bandes, hexagones, grille 3×3…), **ne bricole pas** : signale-le, il faut étendre `player/src/render/design.ts`.
+
+### Quadrillage (`layout: "cells"`)
+
+Pour les jeux où l'on pose des tuiles côte à côte : zone `{ "kind": "area", "layout": "cells", "match": "parts" }`, placements `{ "zone": "table", "cell": [col, ligne] }` (origine en haut à gauche de la zone, cases de la taille des cartes, sans espace). `rotate` par quarts de tour est pris en compte.
+- `match` : le validateur vérifie **à chaque étape** les règles de pose : toute nouvelle carte touche une carte déjà posée, et les côtés qui se touchent se raccordent. `edges` : même terrain. `parts` : même terrain **et même couleur** (pré rouge contre pré rouge). Choisis selon la règle exacte (« le dessin correspond » ⇒ `parts`).
+- Une demi-diagonale ouverte entre deux couleurs différentes produit un avertissement.
+- `cover: true` : carte posée **par-dessus** celle de la case (ex. chasseur sur loup). Dessinée penchée ; c'est elle qui compte pour les raccords.
+- Une vitrine de matériel peut réutiliser le quadrillage : laisse une case vide entre deux cartes pour éviter les raccords.
+- Taille : `w ≥ 20 + cols × cw`, `h ≥ 22 + 20 + lignes × ch`.
 
 ### Placement
 
@@ -55,7 +99,8 @@ Une zone `hidden: true` n'est pas dessinée (emplacement invisible, ex. « carte
 
 ### Mise en valeur (par étape)
 
-- `highlight: [{ "target": "<zone|composant>", "style": "pulse|glow|outline" }]` — anneau doré ; **le reste du plateau est atténué** (les composants d'une zone mise en valeur restent nets).
+- `highlight: [{ "target": "<zone|composant>", "style": "pulse|glow|outline|danger" }]` — anneau doré ; **le reste du plateau est atténué** (les composants d'une zone mise en valeur restent nets). `danger` : rouge, pour ce qui est annulé ou menacé.
+- **Parties de carte** : toute cible (`highlight`, `arrows`, `callouts`) peut viser un quart `"<carte>:<n|e|s|w>"` d'une carte à `design` (quart de la carte elle-même, rotation comprise). En `highlight`, la surface du triangle est teintée : un enclos, une route, une forêt qui s'étend sur plusieurs cartes se montre en listant ses quarts.
 - `arrows: [{ "from": "...", "to": "...", "label": {fr,en} }]` — flèche animée (déplacement, comparaison). L'étiquette doit être très courte (`41 > 27`).
 - `callouts: [{ "target": "...", "text": {fr,en}, "position": "top|bottom|left|right" }]` — bulle de 240 de large, 1 phrase courte.
 - `zoneText: { "<zoneInfo>": {fr,en} }` — met à jour un encart `info` (persiste aux étapes suivantes).

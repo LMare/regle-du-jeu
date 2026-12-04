@@ -77,6 +77,23 @@
       }
     },
 
+    "terrains": {
+      "type": "array",
+      "description": "Terrains utilisés par les dessins de cartes (design). Facultatif.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "color"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "label": { "$ref": "#/$defs/text" },
+          "color": { "$ref": "#/$defs/color" },
+          "pattern": { "enum": ["none", "grass", "trees", "houses", "water", "stones"], "description": "Motif abstrait dessiné par-dessus la couleur." },
+          "fence": { "type": "boolean", "description": "true : la séparation entre deux régions de ce terrain (ou avec un autre terrain à clôture) est une clôture. false : simple bord, sans clôture. Défaut true." }
+        }
+      }
+    },
+
     "zones": {
       "type": "array", "minItems": 1,
       "items": {
@@ -96,9 +113,10 @@
             "description": "[x, y, largeur, hauteur] dans le repère du plateau."
           },
           "layout": {
-            "enum": ["row", "column", "stack", "fan", "grid", "free"],
-            "description": "Disposition des composants. Défaut selon kind : row/hand/slot/track→row, pile/deck/discard→stack, area→grid, info→free."
+            "enum": ["row", "column", "stack", "fan", "grid", "free", "cells"],
+            "description": "Disposition des composants. Défaut selon kind : row/hand/slot/track→row, pile/deck/discard→stack, area→grid, info→free. 'cells' : quadrillage où chaque placement donne sa case 'cell' (jeux de tuiles posées côte à côte)."
           },
+          "match": { "enum": ["edges", "parts"], "description": "Zone 'cells' : règles de pose vérifiées à chaque étape. Toute nouvelle carte doit toucher une carte déjà posée. edges : les côtés qui se touchent ont le même terrain. parts : même terrain ET même couleur de symbole (une icône sans couleur ne compte pas)." },
           "gap": { "type": "number", "description": "Espacement entre composants (row/column/grid)." },
           "hidden": { "type": "boolean", "description": "Zone invisible (sert juste d'emplacement)." },
           "text": { "$ref": "#/$defs/text", "description": "Contenu d'une zone 'info'." }
@@ -124,7 +142,8 @@
           "shape": { "enum": ["rect", "circle", "hex", "diamond"] },
           "size": { "$ref": "#/$defs/size" },
           "image": { "type": ["string", "null"], "description": "Réservé : visuel officiel (accord éditeur). Ignoré tant que null." },
-          "back": { "type": "string", "description": "Texte affiché au dos (face cachée)." }
+          "back": { "type": "string", "description": "Texte affiché au dos (face cachée)." },
+          "design": { "$ref": "#/$defs/design" }
         }
       }
     },
@@ -173,8 +192,8 @@
               "additionalProperties": false,
               "required": ["target"],
               "properties": {
-                "target": { "$ref": "#/$defs/id", "description": "Id de zone ou de composant." },
-                "style": { "enum": ["pulse", "glow", "outline"] }
+                "target": { "$ref": "#/$defs/target", "description": "Id de zone ou de composant, ou partie de carte '<carte>:<n|e|s|w>'." },
+                "style": { "enum": ["pulse", "glow", "outline", "danger"], "description": "danger : rouge, pour ce qui est annulé ou menacé." }
               }
             }
           },
@@ -185,8 +204,8 @@
               "additionalProperties": false,
               "required": ["from", "to"],
               "properties": {
-                "from": { "$ref": "#/$defs/id" },
-                "to": { "$ref": "#/$defs/id" },
+                "from": { "$ref": "#/$defs/target" },
+                "to": { "$ref": "#/$defs/target" },
                 "label": { "$ref": "#/$defs/text" }
               }
             }
@@ -198,7 +217,7 @@
               "additionalProperties": false,
               "required": ["target", "text"],
               "properties": {
-                "target": { "$ref": "#/$defs/id" },
+                "target": { "$ref": "#/$defs/target" },
                 "text": { "$ref": "#/$defs/text" },
                 "position": { "enum": ["top", "bottom", "left", "right"] }
               }
@@ -218,6 +237,44 @@
 
   "$defs": {
     "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "target": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*(:(n|e|s|w))?$" },
+    "part": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["terrain"],
+      "description": "Contenu d'une partie de carte : un terrain et éventuellement des symboles.",
+      "properties": {
+        "terrain": { "$ref": "#/$defs/id" },
+        "icon": { "type": "string", "description": "Icône dessinée par le lecteur ('sheep' : mouton coloré par color) ou, à défaut, emoji / texte court." },
+        "color": { "$ref": "#/$defs/color" },
+        "mark": { "enum": ["none", "spots", "stripes", "checks", "zigzag"], "description": "Motif sur l'icône : distingue les couleurs sans dépendre de leur perception (daltonisme)." },
+        "count": { "type": "integer", "minimum": 1, "maximum": 4, "description": "Nombre de symboles (défaut 1)." }
+      }
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["split"],
+      "description": "Dessin abstrait d'une carte/tuile découpée en parties. Remplace bandeau/valeur.",
+      "properties": {
+        "split": { "enum": ["none", "diagonals"], "description": "none : une seule partie (fill). diagonals : 4 triangles n/e/s/w (un par côté), séparés par les demi-diagonales ne/se/sw/nw." },
+        "fill": { "$ref": "#/$defs/part" },
+        "quarters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["n", "e", "s", "w"],
+          "properties": {
+            "n": { "$ref": "#/$defs/part" }, "e": { "$ref": "#/$defs/part" },
+            "s": { "$ref": "#/$defs/part" }, "w": { "$ref": "#/$defs/part" }
+          }
+        },
+        "open": {
+          "type": "array", "uniqueItems": true,
+          "items": { "enum": ["ne", "se", "sw", "nw"] },
+          "description": "Demi-diagonales absentes : les deux quarts voisins (même terrain) forment une seule région."
+        }
+      }
+    },
     "lang": { "type": "string", "pattern": "^[a-z]{2}$" },
     "color": { "type": "string", "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" },
     "size": { "type": "array", "items": { "type": "number", "exclusiveMinimum": 0 }, "minItems": 2, "maxItems": 2 },
@@ -238,6 +295,11 @@
         "faceUp": { "type": "boolean", "description": "Défaut true." },
         "x": { "type": "number", "description": "Position relative à la zone (layout 'free')." },
         "y": { "type": "number" },
+        "cell": {
+          "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 2, "maxItems": 2,
+          "description": "[colonne, ligne] dans une zone de layout 'cells'."
+        },
+        "cover": { "type": "boolean", "description": "Zone 'cells' : carte posée par-dessus celle qui occupe déjà la case (ex. une carte qui en annule une autre). Dessinée légèrement décalée ; c'est elle qui compte pour les raccords." },
         "rotate": { "type": "number" }
       }
     },

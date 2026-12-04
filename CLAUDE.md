@@ -6,7 +6,7 @@ Rendre les règles de jeux de société accessibles : un **scénario JSON** par 
 
 - `skills/regle-du-jeu/` — le skill de production (aussi exposé via `.claude/skills/` et le plugin `.claude-plugin/`). Il produit **uniquement des données** dans `games/<slug>/`.
 - `schema/scenario.schema.json` — source de vérité du format. Types miroirs : `player/src/scenario.ts` (garder synchronisés).
-- `player/` — Vite + TypeScript sans framework. `render/board.ts` (zones, composants, animations WAAPI, caméra mobile), `render/highlight.ts` (anneaux, flèches, bulles), `audio.ts` (mp3 du manifest sinon Web Speech).
+- `player/` — Vite + TypeScript sans framework. `render/board.ts` (zones, composants, animations WAAPI, caméra mobile), `render/design.ts` (cartes dessinées : terrains, quarts/diagonales, clôtures, moutons), `render/highlight.ts` (anneaux, parties de carte, flèches, bulles), `audio.ts` (mp3 du manifest sinon Web Speech).
 - `scripts/` — `validate.ts` (schéma + sémantique), `snapshot.ts` (Playwright), `tts.ts` (audio incrémental, fournisseur via `TTS_PROVIDER`, défaut `piper`).
 - `games/demo/` — mini-scénario de référence pour développer le lecteur.
 

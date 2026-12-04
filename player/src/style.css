@@ -184,6 +184,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hl-ring[data-style="pulse"] { animation: hl-pulse 1.4s ease-in-out infinite; }
 .hl-ring[data-style="outline"] { stroke-width: 3; stroke-dasharray: 8 6; filter: none; }
 @keyframes hl-pulse { 50% { stroke-opacity: .35; stroke-width: 7; } }
+.hl-area { fill: rgb(255 214 120 / .22); stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+.hl-area[data-style="pulse"] { animation: hl-area-pulse 1.4s ease-in-out infinite; }
+.hl-area[data-style="outline"] { fill: none; stroke-dasharray: 6 4; }
+.hl-area[data-style="danger"] { fill: rgb(214 69 69 / .22); stroke: #ff5252; stroke-width: 3; }
+.hl-ring[data-style="danger"] { stroke: #ff6b6b; filter: drop-shadow(0 0 8px rgb(214 69 69 / .9)); }
+@keyframes hl-area-pulse { 50% { fill-opacity: .05; stroke-opacity: .6; } }
+.tile-outline { fill: none; stroke: rgb(0 0 0 / .35); stroke-width: 1; }
+.design-icon { font-weight: 700; }
 
 .arrow-path { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 10 8; animation: arrow-flow 0.9s linear infinite; }
 .arrow-head { fill: var(--accent); }

@@ -24,7 +24,7 @@ export interface Board { width: number; height: number; cardSize?: [number, numb
 export interface Player { id: string; name: Text; color: string }
 
 export type ZoneKind = 'row' | 'hand' | 'pile' | 'deck' | 'discard' | 'area' | 'slot' | 'track' | 'info';
-export type ZoneLayout = 'row' | 'column' | 'stack' | 'fan' | 'grid' | 'free';
+export type ZoneLayout = 'row' | 'column' | 'stack' | 'fan' | 'grid' | 'free' | 'cells';
 
 export interface Zone {
   id: string;
@@ -36,6 +36,39 @@ export interface Zone {
   gap?: number;
   hidden?: boolean;
   text?: Text;
+  match?: 'edges' | 'parts';
+}
+
+export interface Terrain {
+  id: string;
+  label?: Text;
+  color: string;
+  pattern?: 'none' | 'grass' | 'trees' | 'houses' | 'water' | 'stones';
+  fence?: boolean;
+}
+
+export type Side = 'n' | 'e' | 's' | 'w';
+export type HalfDiagonal = 'ne' | 'se' | 'sw' | 'nw';
+export const SIDES: Side[] = ['n', 'e', 's', 'w'];
+
+export type Mark = 'none' | 'spots' | 'stripes' | 'checks' | 'zigzag';
+export interface Part { terrain: string; icon?: string; color?: string; mark?: Mark; count?: number }
+
+/**
+ * Deux parties se raccordent-elles ? 'edges' : même terrain ; 'parts' : même terrain et même couleur
+ * (une partie bleue ne touche qu'une partie bleue du même terrain). Une icône sans couleur ne compte pas.
+ */
+export function partsMatch(a: Part | undefined, b: Part | undefined, mode: 'edges' | 'parts'): boolean {
+  if (!a || !b || a.terrain !== b.terrain) return false;
+  if (mode === 'edges') return true;
+  return (a.color ?? '').toLowerCase() === (b.color ?? '').toLowerCase();
+}
+
+export interface Design {
+  split: 'none' | 'diagonals';
+  fill?: Part;
+  quarters?: Record<Side, Part>;
+  open?: HalfDiagonal[];
 }
 
 export type Tone = 'neutral' | 'info' | 'success' | 'warning' | 'danger' | 'accent';
@@ -53,12 +86,17 @@ export interface Component {
   size?: [number, number];
   image?: string | null;
   back?: string;
+  design?: Design;
 }
 
-export interface Placement { zone: string; index?: number; faceUp?: boolean; x?: number; y?: number; rotate?: number }
+export interface Placement {
+  zone: string; index?: number; faceUp?: boolean; x?: number; y?: number; rotate?: number;
+  cell?: [number, number];
+  cover?: boolean;
+}
 export type StateMap = Record<string, Placement>;
 
-export interface Highlight { target: string; style?: 'pulse' | 'glow' | 'outline' }
+export interface Highlight { target: string; style?: 'pulse' | 'glow' | 'outline' | 'danger' }
 export interface Arrow { from: string; to: string; label?: Text }
 export interface Callout { target: string; text: Text; position?: 'top' | 'bottom' | 'left' | 'right' }
 
@@ -83,6 +121,7 @@ export interface Scenario {
   game: Game;
   board: Board;
   players: Player[];
+  terrains?: Terrain[];
   zones: Zone[];
   components: Component[];
   chapters: Chapter[];
@@ -172,7 +211,7 @@ export function layoutPositions(sc: Scenario, placements: StateMap): Map<string,
     const top = zone.label && !zone.hidden ? LABEL_BAND : 0;
     const zy = zy0 + top, zh = zh0 - top;
     const layout = zone.layout ?? defaultLayout(zone.kind);
-    items.sort((a, b) => (a.p.index ?? 1e6 + a.order) - (b.p.index ?? 1e6 + b.order));
+    items.sort((a, b) => (a.p.cover ? 1 : 0) - (b.p.cover ? 1 : 0) || (a.p.index ?? 1e6 + a.order) - (b.p.index ?? 1e6 + b.order));
     const sizes = items.map((it) => componentSize(comps.get(it.id)!.c, sc.board));
     const pad = 10;
     const gap = zone.gap ?? 8;
@@ -181,7 +220,7 @@ export function layoutPositions(sc: Scenario, placements: StateMap): Map<string,
     items.forEach((it, i) => {
       const [w, h] = sizes[i];
       let x = zx + pad, y = zy + (zh - h) / 2;
-      const rot = it.p.rotate ?? 0;
+      let rot = it.p.rotate ?? 0;
       switch (layout) {
         case 'row': {
           // Centré verticalement, aligné à gauche ; se resserre si ça déborde.
@@ -221,6 +260,16 @@ export function layoutPositions(sc: Scenario, placements: StateMap): Map<string,
           y = zy + pad + Math.floor(i / cols) * (h + gap);
           break;
         }
+        case 'cells': {
+          // Quadrillage : la case [col, ligne] fixe la position, sans espace entre cartes par défaut.
+          const [col, row] = it.p.cell ?? [i, 0];
+          const g = zone.gap ?? 0;
+          x = zx + pad + col * (w + g);
+          y = zy + pad + row * (h + g);
+          // Carte posée par-dessus : légèrement décalée et penchée pour qu'on voie qu'elle recouvre.
+          if (it.p.cover) { x += w * 0.08; y -= h * 0.08; rot -= 7; }
+          break;
+        }
         case 'free': {
           x = zx + (it.p.x ?? pad);
           y = zy0 + (it.p.y ?? pad);
@@ -231,4 +280,55 @@ export function layoutPositions(sc: Scenario, placements: StateMap): Map<string,
     });
   }
   return res;
+}
+
+// ------------------------------------------------------------------ Dessins de cartes (design)
+
+/** Demi-diagonale qui sépare deux quarts voisins (dans l'ordre horaire). */
+export const DIVIDERS: [HalfDiagonal, Side, Side][] = [['ne', 'n', 'e'], ['se', 'e', 's'], ['sw', 's', 'w'], ['nw', 'w', 'n']];
+
+/** Cible '<id>' ou '<id>:<côté>' → [id, côté?]. */
+export function parseTarget(target: string): [string, Side | undefined] {
+  const [id, part] = target.split(':');
+  return [id, part as Side | undefined];
+}
+
+/** Part dessinée sur un côté de la carte, dans le repère de la carte (sans rotation). */
+export function partAt(d: Design, side: Side): Part | undefined {
+  return d.split === 'none' ? d.fill : d.quarters?.[side];
+}
+
+/** Côté de la carte (non tournée) qui se retrouve sur le côté `shown` après une rotation horaire de `rotate` degrés. */
+export function unrotateSide(shown: Side, rotate = 0): Side {
+  const k = ((Math.round(rotate / 90) % 4) + 4) % 4;
+  return SIDES[(SIDES.indexOf(shown) - k + 4) % 4];
+}
+
+/** Triangle d'un quart (repère de la carte, w×h), sommets dans l'ordre. */
+export function quarterPolygon(side: Side, w: number, h: number): [number, number][] {
+  const c: [number, number] = [w / 2, h / 2];
+  switch (side) {
+    case 'n': return [[0, 0], [w, 0], c];
+    case 'e': return [[w, 0], [w, h], c];
+    case 's': return [[w, h], [0, h], c];
+    case 'w': return [[0, h], [0, 0], c];
+  }
+}
+
+/** Point d'un quart où poser son symbole (un peu vers le bord, là où le triangle est large). */
+export function quarterAnchor(side: Side, w: number, h: number): [number, number] {
+  const k = 0.23;
+  switch (side) {
+    case 'n': return [w / 2, h * k];
+    case 'e': return [w * (1 - k), h / 2];
+    case 's': return [w / 2, h * (1 - k)];
+    case 'w': return [w * k, h / 2];
+  }
+}
+
+/** Passe un point du repère de la carte au repère du plateau (rotation autour du centre). */
+export function toBoard(pt: [number, number], pos: Pos, w: number, h: number): [number, number] {
+  const a = (pos.rotate * Math.PI) / 180;
+  const dx = pt[0] - w / 2, dy = pt[1] - h / 2;
+  return [pos.x + w / 2 + dx * Math.cos(a) - dy * Math.sin(a), pos.y + h / 2 + dx * Math.sin(a) + dy * Math.cos(a)];
 }

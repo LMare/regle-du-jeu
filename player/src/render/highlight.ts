@@ -3,6 +3,8 @@ import { type Scenario, type Step, type Lang, t } from '../scenario.ts';
 import { svgEl } from './svg.ts';
 
 export interface BBox { x: number; y: number; w: number; h: number }
+/** Forme exacte d'une partie de carte (polygone, coordonnées plateau). */
+export interface Shape { points: [number, number][] }
 
 const RING_PAD = 6;
 const CALLOUT_W = 240;
@@ -24,12 +26,21 @@ function exitPoint(b: BBox, dx: number, dy: number, margin: number) {
 
 export function renderOverlay(
   layer: SVGGElement, step: Step, lang: Lang, sc: Scenario, bbox: (id: string) => BBox | null,
+  shape: (id: string) => Shape | null = () => null,
 ) {
   layer.replaceChildren();
   const fb = sc.game.languages[0];
   const W = sc.board.width, H = sc.board.height;
 
+  // Parties de carte : surface dorée qui épouse le triangle (une zone qui s'étend sur plusieurs cartes = plusieurs parties).
   for (const h of step.highlight ?? []) {
+    const sh = shape(h.target);
+    if (!sh) continue;
+    svgEl('polygon', { class: 'hl-area', 'data-style': h.style ?? 'pulse', points: sh.points.map((p) => p.join(',')).join(' ') }, layer);
+  }
+
+  for (const h of step.highlight ?? []) {
+    if (h.target.includes(':')) continue;
     const b = bbox(h.target);
     if (!b) continue;
     svgEl('rect', {

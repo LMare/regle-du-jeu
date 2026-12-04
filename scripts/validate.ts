@@ -8,7 +8,8 @@ import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import {
-  type Scenario, type Text, resolveSteps, layoutPositions, componentSize,
+  type Scenario, type Text, type Side, type Part, type Placement, resolveSteps, layoutPositions, componentSize,
+  DIVIDERS, SIDES, parseTarget, partAt, partsMatch, unrotateSide,
 } from '../player/src/scenario.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -81,7 +82,44 @@ function check(file: string): Report {
   const zoneIds = new Set(sc.zones.map((z) => z.id));
   const compIds = new Set(sc.components.map((c) => c.id));
   const playerIds = new Set(sc.players.map((p) => p.id));
-  const targetIds = new Set([...zoneIds, ...compIds]);
+  const comps = new Map(sc.components.map((c) => [c.id, c]));
+  const zones = new Map(sc.zones.map((z) => [z.id, z]));
+  const targetIds = {
+    has(target: string) {
+      const [id, side] = parseTarget(target);
+      if (!side) return zoneIds.has(id) || compIds.has(id);
+      return !!comps.get(id)?.design; // une partie n'existe que sur une carte dessinée
+    },
+  };
+
+  // Terrains et dessins de cartes.
+  const terrainIds = new Set<string>();
+  for (const tr of sc.terrains ?? []) {
+    if (terrainIds.has(tr.id)) err(`terrain dupliqué « ${tr.id} »`);
+    terrainIds.add(tr.id);
+  }
+  for (const c of sc.components) {
+    const d = c.design;
+    if (!d) continue;
+    const where = `composant ${c.id}.design`;
+    if (c.kind !== 'card' && c.kind !== 'tile') err(`${where} : réservé aux cartes et tuiles (kind ${c.kind})`);
+    if (d.split === 'none' && !d.fill) err(`${where} : split "none" demande "fill"`);
+    if (d.split === 'diagonals' && !d.quarters) err(`${where} : split "diagonals" demande "quarters" (n, e, s, w)`);
+    if (d.split === 'diagonals' && d.fill) warn(`${where} : "fill" ignoré avec split "diagonals"`);
+    const parts = d.split === 'none' ? (d.fill ? [d.fill] : []) : SIDES.map((s) => d.quarters?.[s]).filter((p) => !!p);
+    for (const p of parts) if (!terrainIds.has(p!.terrain)) err(`${where} : terrain « ${p!.terrain} » non déclaré dans "terrains"`);
+    if (d.split === 'diagonals' && d.quarters) {
+      for (const [hd, a, b] of DIVIDERS) {
+        if (d.open?.includes(hd) && d.quarters[a].terrain !== d.quarters[b].terrain) {
+          err(`${where} : demi-diagonale ${hd} ouverte entre deux terrains différents (${a}=${d.quarters[a].terrain}, ${b}=${d.quarters[b].terrain})`);
+        } else if (d.open?.includes(hd) && !partsMatch(d.quarters[a], d.quarters[b], 'parts')) {
+          warn(`${where} : région fusionnée (${hd}) avec des couleurs différentes (${a} et ${b})`);
+        }
+      }
+    }
+    const [w, h] = componentSize(c, sc.board);
+    if (Math.abs(w - h) > 0.5 && d.split === 'diagonals') warn(`${where} : carte non carrée (${w}×${h}), les diagonales seront obliques`);
+  }
   const sourceIds = new Set(sc.game.sources.map((s) => s.id));
 
   // Tous les textes doivent exister dans toutes les langues déclarées.
@@ -133,6 +171,9 @@ function check(file: string): Report {
     for (const [cid, p] of Object.entries(placements)) {
       if (!compIds.has(cid)) err(`${where} : composant « ${cid} » inconnu`);
       if (p && !zoneIds.has(p.zone)) err(`${where} : zone « ${p.zone} » inconnue (pour ${cid})`);
+      if (p && zones.get(p.zone)?.layout === 'cells' && !p.cell) err(`${where} : ${cid} posé dans la zone « ${p.zone} » (cells) sans "cell"`);
+      if (p?.cell && zones.get(p.zone) && zones.get(p.zone)!.layout !== 'cells') warn(`${where} : "cell" ignoré pour ${cid} (zone « ${p.zone} » n'est pas en layout cells)`);
+      if (p?.rotate !== undefined && p.rotate % 90 !== 0 && zones.get(p.zone)?.layout === 'cells') warn(`${where} : ${cid} tourné de ${p.rotate}° dans un quadrillage`);
     }
     for (const zid of Object.keys(s.zoneText ?? {})) {
       if (!zoneIds.has(zid)) err(`${where} : zoneText vers zone inconnue « ${zid} »`);
@@ -171,16 +212,80 @@ function check(file: string): Report {
 
   // Débordements : composant hors de sa zone après mise en page.
   const resolved = resolveSteps(sc);
-  const comps = new Map(sc.components.map((c) => [c.id, c]));
-  const zones = new Map(sc.zones.map((z) => [z.id, z]));
+  const OPP: Record<Side, Side> = { n: 's', s: 'n', e: 'w', w: 'e' };
+  const DIR: Record<Side, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
+  const reportedEdges = new Set<string>();
+  const describe = (pt?: Part) => (pt ? [pt.terrain, pt.color && `${pt.icon ?? ''} ${pt.color}`].filter(Boolean).join(' ') : 'rien');
+  /** Case → carte du dessus, pour les zones en quadrillage. */
+  const cellsOf = (pl: Record<string, Placement>) => {
+    const m = new Map<string, string>();
+    for (const [cid, p] of Object.entries(pl)) {
+      if (zones.get(p.zone)?.layout !== 'cells' || !p.cell) continue;
+      const key = `${p.zone}@${p.cell.join(',')}`;
+      if (!m.has(key) || p.cover) m.set(key, cid);
+    }
+    return m;
+  };
   resolved.forEach((rs, i) => {
+    const sid = sc.steps[i].id;
+    // Quadrillages : une seule carte par case ; côtés raccordés si la zone le demande.
+    const byCell = new Map<string, string>();
+    for (const [cid, p] of Object.entries(rs.placements)) {
+      const z = zones.get(p.zone);
+      if (z?.layout !== 'cells' || !p.cell) continue;
+      const key = `${p.zone}@${p.cell.join(',')}`;
+      const there = byCell.get(key);
+      if (!there) { byCell.set(key, cid); continue; }
+      const thereCovers = !!rs.placements[there].cover;
+      if (!!p.cover === thereCovers) err(`étape ${sid} : ${cid} et ${there} sur la même case [${p.cell}] de « ${p.zone} » (mettre "cover": true sur celle du dessus)`);
+      else if (p.cover) byCell.set(key, cid); // la carte du dessus compte pour les raccords
+    }
+    for (const [cid, p] of Object.entries(rs.placements)) {
+      if (p.cover && p.cell && byCell.get(`${p.zone}@${p.cell.join(',')}`) === cid
+        && !Object.entries(rs.placements).some(([o, q]) => o !== cid && q.zone === p.zone && q.cell?.join() === p.cell!.join())) {
+        warn(`étape ${sid} : ${cid} a "cover" mais ne recouvre aucune carte`);
+      }
+    }
+    // Règles de pose des zones 'match' : raccords des côtés, et toute nouvelle carte touche une carte posée.
+    const prevCells = i > 0 && !sc.steps[i].state ? cellsOf(resolved[i - 1].placements) : null;
+    for (const [key, cid] of byCell) {
+      const zid = key.split('@')[0];
+      const mode = zones.get(zid)!.match;
+      if (!mode) continue;
+      const p = rs.placements[cid];
+      const d = comps.get(cid)!.design;
+      if (!d || p.faceUp === false) continue;
+      let touching = 0;
+      for (const side of SIDES) {
+        const [dx, dy] = DIR[side];
+        const other = byCell.get(`${zid}@${p.cell![0] + dx},${p.cell![1] + dy}`);
+        if (!other) continue;
+        touching++;
+        if (side !== 'e' && side !== 's') continue; // chaque paire une seule fois
+        const po = rs.placements[other], d2 = comps.get(other)!.design;
+        if (!d2 || po.faceUp === false) continue;
+        // Une carte posée par-dessus est volontairement penchée : on ignore cette inclinaison.
+        const a = partAt(d, unrotateSide(side, p.rotate));
+        const b = partAt(d2, unrotateSide(OPP[side], po.rotate));
+        const tag = `${cid}|${other}|${describe(a)}|${describe(b)}`;
+        if (!partsMatch(a, b, mode) && !reportedEdges.has(tag)) {
+          reportedEdges.add(tag);
+          err(`étape ${sid} : ${cid} (côté ${side} : ${describe(a)}) ne se raccorde pas à ${other} (${describe(b)})`);
+        }
+      }
+      const isNew = prevCells && prevCells.get(key) !== cid && !p.cover;
+      if (isNew && touching === 0 && [...prevCells!.keys()].some((k) => k.startsWith(`${zid}@`))) {
+        err(`étape ${sid} : ${cid} est posé sans toucher aucune carte de « ${zid} »`);
+      }
+    }
+
     const pos = layoutPositions(sc, rs.placements);
     for (const [cid, p] of pos) {
       const c = comps.get(cid)!;
       const [w, h] = componentSize(c, sc.board);
       const [zx, zy, zw, zh] = zones.get(rs.placements[cid].zone)!.rect;
       if (p.x < zx - 1 || p.y < zy - 1 || p.x + w > zx + zw + 1 || p.y + h > zy + zh + 1) {
-        warn(`étape ${sc.steps[i].id} : ${cid} déborde de la zone ${rs.placements[cid].zone}`);
+        warn(`étape ${sid} : ${cid} déborde de la zone ${rs.placements[cid].zone}`);
       }
     }
   });

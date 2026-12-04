@@ -1,9 +1,11 @@
 // Rendu SVG du plateau : zones, composants, et animation entre deux états.
 import {
   type Scenario, type Component, type Zone, type ResolvedStep, type Step, type Lang, type Tone,
-  layoutPositions, componentSize, t, LABEL_BAND,
+  type Terrain, type Pos,
+  layoutPositions, componentSize, t, LABEL_BAND, parseTarget, quarterPolygon, toBoard,
 } from '../scenario.ts';
-import { renderOverlay, type BBox } from './highlight.ts';
+import { drawDesign, terrainPatterns } from './design.ts';
+import { renderOverlay, type BBox, type Shape } from './highlight.ts';
 import { svgEl } from './svg.ts';
 
 const TONES: Record<Tone, string> = {
@@ -26,6 +28,7 @@ export class BoardView {
   private comps: Map<string, Component>;
   private zones: Map<string, Zone>;
   private ownerColor: Map<string, string>;
+  private terrains: Map<string, Terrain>;
 
   constructor(private svg: SVGSVGElement, private sc: Scenario) {
     const { width, height } = sc.board;
@@ -35,6 +38,7 @@ export class BoardView {
     this.comps = new Map(sc.components.map((c) => [c.id, c]));
     this.zoneOrder = new Map(sc.zones.map((z, i) => [z.id, i]));
     this.ownerColor = new Map(sc.players.map((p) => [p.id, p.color]));
+    this.terrains = new Map((sc.terrains ?? []).map((tr) => [tr.id, tr]));
 
     this.defs();
     this.zonesLayer = svgEl('g', { class: 'zones' }, svg);
@@ -54,6 +58,7 @@ export class BoardView {
       id: 'card-back-pat', width: 8, height: 8, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)',
     }, defs);
     svgEl('line', { x1: 0, y1: 0, x2: 0, y2: 8, stroke: 'rgba(255,255,255,.16)', 'stroke-width': 3 }, p);
+    terrainPatterns(defs, this.sc.terrains ?? []);
   }
 
   private buildZone(z: Zone) {
@@ -85,6 +90,8 @@ export class BoardView {
     if (c.kind === 'card' || c.kind === 'tile') {
       const r = c.kind === 'card' ? 7 : 4;
       const front = svgEl('g', { class: 'face-up-only card-front' }, g);
+      if (c.design) drawDesign(front, c, w, h, this.terrains);
+      else {
       svgEl('rect', { class: 'card-bg', width: w, height: h, rx: r }, front);
       const band = Math.max(16, h * 0.2);
       const bandFill = color ?? '#ece4d4';
@@ -103,6 +110,7 @@ export class BoardView {
       }, front);
       main.style.fontSize = `${c.value !== undefined ? Math.min(w, h) * 0.42 : 12}px`;
       if (color && c.tone === 'danger') main.style.fill = TONES.danger;
+      }
 
       const back = svgEl('g', { class: 'face-down-only card-back' }, g);
       svgEl('rect', { class: 'card-bg', width: w, height: h, rx: r }, back);
@@ -157,11 +165,28 @@ export class BoardView {
     }
     for (const c of this.sc.components) {
       const v = this.compEls.get(c.id)!.querySelector('.card-value');
+      if (c.design) continue;
       if (v) v.textContent = c.value !== undefined ? String(c.value) : t(c.label, lang, fb);
     }
   }
 
+  /** Partie de carte '<id>:<côté>' (côté de la carte elle-même, rotation comprise) en coordonnées plateau. */
+  shapeOf(target: string, pos: Map<string, Pos>): Shape | null {
+    const [id, side] = parseTarget(target);
+    const c = this.comps.get(id);
+    const p = pos.get(id);
+    if (!side || !c?.design || !p) return null;
+    const [w, h] = componentSize(c, this.sc.board);
+    return { points: quarterPolygon(side, w, h).map((pt) => toBoard(pt, p, w, h)) };
+  }
+
   bboxOf(id: string, pos: ReturnType<typeof layoutPositions>): BBox | null {
+    if (id.includes(':')) {
+      const sh = this.shapeOf(id, pos);
+      if (!sh) return null;
+      const xs = sh.points.map((q) => q[0]), ys = sh.points.map((q) => q[1]);
+      return { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
+    }
     const z = this.zones.get(id);
     if (z) return { x: z.rect[0], y: z.rect[1], w: z.rect[2], h: z.rect[3] };
     const c = this.comps.get(id);
@@ -218,16 +243,17 @@ export class BoardView {
 
     // Focus : tout ce qui est mis en valeur, pointé par une flèche ou une bulle.
     const focus = new Set<string>();
-    for (const h of step.highlight ?? []) focus.add(h.target);
-    for (const a of step.arrows ?? []) { focus.add(a.from); focus.add(a.to); }
-    for (const c of step.callouts ?? []) focus.add(c.target);
+    const base = (target: string) => parseTarget(target)[0];
+    for (const h of step.highlight ?? []) focus.add(base(h.target));
+    for (const a of step.arrows ?? []) { focus.add(base(a.from)); focus.add(base(a.to)); }
+    for (const c of step.callouts ?? []) focus.add(base(c.target));
     for (const [cid, pl] of Object.entries(state.placements)) if (focus.has(pl.zone)) focus.add(cid);
     this.svg.classList.toggle('has-focus', (step.highlight?.length ?? 0) > 0);
     for (const [id, el] of this.zoneEls) el.classList.toggle('is-focus', focus.has(id));
     for (const [id, el] of this.compEls) el.classList.toggle('is-focus', focus.has(id));
 
     this.overlayLayer.style.setProperty('--overlay-delay', animate ? `${MOVE_MS * 0.7}ms` : '0ms');
-    renderOverlay(this.overlayLayer, step, lang, this.sc, (id) => this.bboxOf(id, pos));
+    renderOverlay(this.overlayLayer, step, lang, this.sc, (id) => this.bboxOf(id, pos), (id) => this.shapeOf(id, pos));
 
     // Caméra : sur écran étroit, on cadre la zone d'action pour rester lisible.
     const targets = [...(step.highlight ?? []).map((h) => h.target), ...(step.arrows ?? []).flatMap((a) => [a.from, a.to]),
