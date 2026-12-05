@@ -217,7 +217,9 @@ Quand la narration décrit **plusieurs gestes l'un après l'autre**, montre chaq
 ```
 
 - L'état de l'étape (`state` / `delta`) est le **temps 0**, montré dès le début de la lecture. Chaque temps ajoute son `delta`, et peut avoir sa `sequence`, sa `camera` et ses mises en valeur (qui remplacent alors celles du temps précédent ; un temps sans `delta` ne fait que déplacer la mise en valeur).
-- `at` est le **début exact d'une phrase** de la narration, dans chaque langue (jamais la première phrase). Le validateur le vérifie. Une phrase par geste : c'est ce qui permet de couper sans blanc.
+- `at` est le **début exact d'une phrase** de la narration, dans chaque langue. Le validateur le vérifie. Une phrase par geste : c'est ce qui permet de couper sans blanc.
+- **`"end": true` pour un geste** : le temps se joue à la **fin** de la phrase `at` (la phrase annonce le geste, le geste conclut la phrase). C'est le réglage normal pour tout ce qui bouge, y compris sur la première phrase de l'étape. Sans `end`, le temps se joue au début de la phrase : réservé au déplacement d'une mise en valeur (« La maison de commerce contient déjà un maïs » → on entoure la maison). Deux temps ne peuvent pas tomber au même instant (fin d'une phrase = début de la suivante) : fusionne-les.
+- L'état de l'étape (temps 0) ne contient que ce qui doit être vu **avant** la voix : le rôle pris, l'état de départ. Le reste bouge dans des temps, pour qu'on voie le plateau avant le geste (navires encore vides, maison encore pleine).
 - Lecture : avec la voix, chaque temps part quand l'audio arrive à sa phrase (le script `tts` note ces instants dans le manifest) ; sans voix, les temps s'enchaînent seuls, à peu près une seconde d'écart ; capture et saut direct montrent l'état final. `snapshot --beats` capture aussi chaque temps.
 - **Étape, temps ou `sequence` ?** Une étape = une idée, avec un titre au menu. Un temps = un geste montré quand la phrase le dit. `sequence` = l'ordre des pièces à l'intérieur d'un même geste (le rôle, puis la marchandise, puis l'argent).
 

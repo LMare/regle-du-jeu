@@ -300,7 +300,8 @@
             "items": {
               "type": "object", "additionalProperties": false, "required": ["at"],
               "properties": {
-                "at": { "$ref": "#/$defs/text", "description": "Début exact d'une phrase de la narration, dans chaque langue (pas la première phrase)." },
+                "at": { "$ref": "#/$defs/text", "description": "Début exact d'une phrase de la narration, dans chaque langue. Le temps se joue au début de cette phrase (pas la première), ou à sa fin avec \"end\"." },
+                "end": { "type": "boolean", "description": "Le temps se joue quand la phrase \"at\" se termine : c'est le bon réglage pour une action (la phrase annonce le geste, le geste arrive à la fin). Sans \"end\" : au début de la phrase (bien pour déplacer une mise en valeur)." },
                 "delta": { "$ref": "#/properties/steps/items/properties/delta" },
                 "sequence": { "$ref": "#/properties/steps/items/properties/sequence" },
                 "camera": { "$ref": "#/properties/steps/items/properties/camera" },

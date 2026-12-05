@@ -180,6 +180,8 @@ export interface Step {
 /** Un temps : ce qui change quand la voix arrive à la phrase qui commence par `at`. */
 export interface Beat {
   at: Text;
+  /** true : le temps se joue à la FIN de la phrase `at` (l'action tombe quand la phrase qui la dit se termine). */
+  end?: boolean;
   delta?: Record<string, Placement | null>;
   sequence?: string[][];
   camera?: string[];
@@ -232,7 +234,16 @@ export function beatView(step: Step, k: number): Step {
   return v;
 }
 
-/** Position (en caractères) du début de chaque temps dans la narration, ou null si un repère manque. */
+/** Fin de la phrase qui commence en `i` : début de la phrase suivante, ou fin du texte. */
+export function sentenceEnd(text: string, i: number): number {
+  const m = /[.!?…]["»”]?\s+/g;
+  m.lastIndex = i;
+  const r = m.exec(text);
+  return r ? r.index + r[0].length : text.length;
+}
+
+/** Position (en caractères) où se joue chaque temps : début de la phrase `at`, ou sa fin si `end`.
+ *  null si un repère manque. */
 export function beatOffsets(step: Step, lang: Lang, fallback?: Lang): number[] | null {
   if (!step.beats?.length) return [];
   const text = t(step.narration, lang, fallback);
@@ -240,8 +251,8 @@ export function beatOffsets(step: Step, lang: Lang, fallback?: Lang): number[] |
   for (const b of step.beats) {
     const at = t(b.at, lang, fallback);
     const i = at ? text.indexOf(at) : -1;
-    if (i <= 0) return null;
-    out.push(i);
+    if (i < 0 || (i === 0 && !b.end)) return null;
+    out.push(b.end ? sentenceEnd(text, i) : i);
   }
   return out;
 }

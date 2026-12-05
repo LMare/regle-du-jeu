@@ -153,6 +153,9 @@ async function sentencePause(provider: TtsProvider, lang: string): Promise<numbe
 async function synthesizeBeats(provider: TtsProvider, chunks: string[], lang: string, pause: number): Promise<{ bytes: Uint8Array; marks: number[] }> {
   const tmp = mkdtempSync(join(tmpdir(), 'rdj-beats-'));
   const trim = `silenceremove=start_periods=1:start_threshold=${SILENCE}`;
+  // Un temps calé sur la fin de la dernière phrase laisse un dernier morceau vide : sa marque = fin de la voix.
+  const tailMark = chunks[chunks.length - 1] === '';
+  if (tailMark) chunks = chunks.slice(0, -1);
   const parts: string[] = [];
   for (const [i, c] of chunks.entries()) {
     const raw = join(tmp, `c${i}.mp3`), wav = join(tmp, `c${i}.wav`);
@@ -184,6 +187,7 @@ async function synthesizeBeats(provider: TtsProvider, chunks: string[], lang: st
   const out = join(tmp, 'out.mp3');
   run('ffmpeg', ['-y', '-loglevel', 'error', ...inputs, '-filter_complex', `${labels.join('')}concat=n=${labels.length}:v=0:a=1`,
     '-ac', '1', '-codec:a', 'libmp3lame', '-b:a', '64k', out]);
+  if (tailMark) marks.push(Math.round(probe(out).duration * 1000) / 1000);
   const bytes = new Uint8Array(readFileSync(out));
   rmSync(tmp, { recursive: true, force: true });
   return { bytes, marks };

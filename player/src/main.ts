@@ -174,7 +174,21 @@ async function player(slug: string) {
     beatTimer = window.setTimeout(() => { playBeat(beat + 1); autoBeats(); }, AUTO_BEAT_MS + (seq - 1) * 700);
   }
 
+  // ---- Pause : tout se fige (voix, pièces en route, gestes à venir, pulsations), pour relire tranquillement.
+  let frozen: Animation[] = [];
+  function freeze() {
+    frozen = document.getAnimations().filter((a) => a.playState === 'running');
+    frozen.forEach((a) => a.pause());
+    document.body.classList.add('paused');
+  }
+  function thaw() {
+    frozen.forEach((a) => { if (a.playState === 'paused') a.play(); });
+    frozen = [];
+    document.body.classList.remove('paused');
+  }
+
   function show(i: number, animate = !snap, at?: number) {
+    thaw();
     clearTimeout(beatTimer);
     index = Math.max(0, Math.min(last, i));
     const prev = shownIndex === null ? null : stateAt(shownIndex, beat);
@@ -230,7 +244,12 @@ async function player(slug: string) {
         // En pause (voix du navigateur qui n'a pas su s'interrompre) : la reprise passera à la suite.
         if (!playing) return;
         if (once || index >= last) { setPlaying(false); return; }
-        await new Promise((res) => setTimeout(res, 700));
+        // Un temps joué à la toute fin de la voix : on laisse son animation se finir avant l'étape suivante.
+        const s = sc.steps[index];
+        const lastBeat = s.beats?.[s.beats.length - 1];
+        const tail = lastBeat?.end && beatOffsets(s, lang, sc.game.languages[0])?.at(-1) === t(s.narration, lang, sc.game.languages[0]).length
+          ? 600 + 700 * ((lastBeat.sequence?.length ?? 1) - 1) : 0;
+        await new Promise((res) => setTimeout(res, 700 + tail));
         if (my !== loopId || !playing) return;
         show(index + 1);
         stepDone = false;
@@ -261,9 +280,10 @@ async function player(slug: string) {
   }
 
   function togglePlay() {
-    if (playing) { narrator.pause(); setPlaying(false); return; }
+    if (playing) { narrator.pause(); setPlaying(false); freeze(); return; }
     once = false;
     setPlaying(true);
+    thaw();
     if (narrator.paused) { narrator.resume(); return; } // reprend là où on s'était arrêté
     if (stepDone) { stopNarration(); show(index >= last ? 0 : index + 1); }
     startLoop();
@@ -271,6 +291,7 @@ async function player(slug: string) {
 
   /** Recommence la narration de l'étape depuis le début (son forcé). En pause : cette étape seulement. */
   function restartStep() {
+    thaw();
     if (!playing) once = true;
     setPlaying(true);
     const was = narrator.muted;

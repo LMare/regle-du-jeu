@@ -177,13 +177,16 @@ export class Narrator {
     return new Promise((resolve) => {
       const cuts = [0, ...offsets, text.length];
       const v = this.pickVoice(lang);
-      const us = cuts.slice(0, -1).map((c, j) => {
-        const u = new SpeechSynthesisUtterance(text.slice(c, cuts[j + 1]).trim());
+      // Un morceau vide (temps calé sur la fin du texte) n'est pas lu : ce temps se joue à la fin.
+      const us = cuts.slice(0, -1).flatMap((c, j) => {
+        const part = text.slice(c, cuts[j + 1]).trim();
+        if (!part) return [];
+        const u = new SpeechSynthesisUtterance(part);
         u.lang = BCP47[lang] ?? lang;
         if (v) u.voice = v;
         u.rate = this.rate;
         if (j > 0 && fire) u.onstart = () => fire(j);
-        return u;
+        return [u];
       });
       const last = us[us.length - 1];
       const done = () => {

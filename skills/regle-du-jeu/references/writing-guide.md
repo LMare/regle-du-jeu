@@ -17,7 +17,12 @@ Le texte est **affiché et lu à voix haute**. Il s'adresse à quelqu'un qui dé
 - Écris des phrases **françaises naturelles**, pas un calque de l'anglais ni un style télégraphique : relis chaque narration à voix haute. ✗ « Deux plantations mais un seul cercle : un seul indigo. » ✓ « Alice a deux champs cultivés, mais sa teinturerie n'a qu'une place. Elle ne produit qu'un baril d'indigo. »
 - Nombres : chiffres pour les valeurs de cartes (« le 41 »), lettres pour les petites quantités (« deux cartes »).
 - 1 à 3 phrases, < 320 caractères. Si c'est plus long, découpe en deux étapes.
-- **Une phrase par geste visible** (« Bruno prend le Marchand. Il vend un indigo… ») : chaque temps (`beats`) commence au début d'une phrase, c'est ce qui permet à l'image de suivre la voix sans blanc dans l'audio.
+- **Une phrase par geste visible** (« Bruno prend le Marchand. Il vend un indigo… ») : chaque temps (`beats`) est calé sur une phrase, c'est ce qui permet à l'image de suivre la voix sans blanc dans l'audio.
+- **Le geste à la fin de sa phrase** : l'action se joue quand la phrase qui la dit se termine. Construis donc la phrase avec le contexte ou la contrainte d'abord, et le geste en dernier : l'auditeur comprend pourquoi, puis voit le geste.
+  ✗ « Chloé charge ses deux cafés. Tous les navires sont vides, elle doit donc prendre le plus grand. » (le chargement arrive avant qu'on sache où)
+  ✓ « Chloé prend le Capitaine. Tous les navires sont vides, elle doit donc prendre le plus grand pour charger ses deux cafés. »
+  ✓ « La maison de commerce est pleine avec quatre barils, on la vide dans la réserve. » (elle se vide sur « réserve »)
+  Le résultat du geste (points, argent gagné) va dans la phrase suivante, qui a son propre temps.
 
 ## Donner du sens par le réel
 

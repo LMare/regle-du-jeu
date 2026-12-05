@@ -9,7 +9,7 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import {
   type Scenario, type Text, type Side, type Part, type Placement, resolveSteps, layoutPositions, componentSize, placedSize, zoneRect, defaultViews,
-  DIVIDERS, SIDES, parseTarget, partAt, partsMatch, unrotateSide, parseHexTarget, hexGeometry,
+  DIVIDERS, SIDES, beatOffsets, parseTarget, partAt, partsMatch, unrotateSide, parseHexTarget, hexGeometry,
 } from '../player/src/scenario.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -259,7 +259,7 @@ function check(file: string): Report {
       if (!ch?.sections?.some((x) => x.id === s.section)) err(`${where} : section « ${s.section} » absente du chapitre « ${s.chapter} »`);
       if (!s.title) warn(`${where} : étape sans titre dans une section (le menu affichera le début du texte)`);
     }
-    // Temps : chaque repère commence une phrase de la narration, dans l'ordre du texte.
+    // Temps : chaque repère est le début d'une phrase de la narration ; les temps se suivent dans l'ordre du texte.
     (s.beats ?? []).forEach((b, k) => {
       const bw = `${where}.beats[${k}]`;
       texts(`${bw}.at`, b.at);
@@ -268,9 +268,13 @@ function check(file: string): Report {
         const i = at ? text.indexOf(at) : -1;
         if (i < 0) { err(`${bw} : « ${at} » introuvable dans la narration ${l}`); continue; }
         if (text.indexOf(at, i + 1) >= 0) err(`${bw} : « ${at} » apparaît plusieurs fois dans la narration ${l}`);
-        if (i === 0 || !/[.!?…]["»”]?\s+$/.test(text.slice(0, i))) err(`${bw} : « ${at} » ne commence pas une phrase (${l}) — un temps commence toujours après « . », « ! » ou « ? », jamais au début du texte`);
-        const prevAt = k > 0 ? s.beats![k - 1].at[l] : undefined;
-        if (prevAt && text.indexOf(prevAt) >= i) err(`${bw} : temps dans le désordre (${l})`);
+        if (i > 0 && !/[.!?…]["»”]?\s+$/.test(text.slice(0, i))) err(`${bw} : « ${at} » ne commence pas une phrase (${l}) — un temps se cale sur une phrase entière`);
+        if (i === 0 && !b.end) err(`${bw} : un temps au début de la première phrase se confond avec l'étape — mets "end": true, ou l'action dans l'état de l'étape`);
+      }
+      if (k > 0) for (const l of langs) {
+        // Instant où se joue chaque temps (début ou fin de sa phrase) : strictement croissant.
+        const o = beatOffsets(s, l, l);
+        if (o && o[k] <= o[k - 1]) err(`${bw} : temps dans le désordre, ou au même instant que le précédent (${l})`);
       }
       for (const [cid, p] of Object.entries(b.delta ?? {})) {
         if (!compIds.has(cid)) err(`${bw} : composant « ${cid} » inconnu`);
