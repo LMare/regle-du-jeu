@@ -46,6 +46,12 @@ bin/rdj npm run preview    # la sert sur http://localhost:4173/
 
 Le dossier `dist/` peut être déposé tel quel sur n'importe quel hébergement statique (GitHub Pages, Netlify…).
 
+### Publier sur GitHub Pages
+
+Le workflow `.github/workflows/pages.yml` valide les scénarios, construit `dist/` et le déploie à chaque push sur `master`. Une seule étape manuelle, une fois : sur GitHub, **Settings → Pages → Build and deployment → Source : GitHub Actions**.
+
+Le site est ensuite disponible sur `https://<utilisateur>.github.io/<dépôt>/`, et les liens profonds fonctionnent tels quels (`?game=<slug>&lang=fr#step=<id>`). Les mp3 de `games/<slug>/audio/` doivent être commités : la CI ne les génère pas.
+
 ## Pour aller plus loin
 
 ### Ajouter un jeu
