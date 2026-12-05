@@ -15,6 +15,13 @@ Le texte est **affiché et lu à voix haute**. Il s'adresse à quelqu'un qui dé
 - Pas de parenthèses ni de listes dans la narration. Pas d'abréviations (« par exemple », pas « ex. »).
 - **Pas de deux-points** (« : ») dans la narration, ni en FR ni en EN : c'est une ponctuation de l'écrit, la synthèse vocale la lit mal (pas de pause, intonation plate). Remplace par une virgule, un point, « donc », « c'est », « soit » : ✗ « Son privilège : un colon de plus » → ✓ « Son privilège, c'est un colon de plus ». Les bulles et titres (non lus) peuvent en garder.
 - Écris des phrases **françaises naturelles**, pas un calque de l'anglais ni un style télégraphique : relis chaque narration à voix haute. ✗ « Deux plantations mais un seul cercle : un seul indigo. » ✓ « Alice a deux champs cultivés, mais sa teinturerie n'a qu'une place. Elle ne produit qu'un baril d'indigo. »
+- **Ce que la voix lit, ce qu'elle ne lit pas** : la voix annonce le **titre du chapitre** au début de sa première étape (« Cas particuliers. Les carrières… »), pour situer l'auditeur. Elle ne lit **jamais** les titres de section ni d'étape : chaque narration doit se comprendre sans eux, comme si l'auditeur n'avait pas regardé le menu. Nomme donc le sujet dans la première phrase.
+  ✗ titre « Chercheur d'or », narration « Ce rôle n'existe pas dans notre partie à trois. » (quel rôle ?)
+  ✓ « Le Chercheur d'or est un rôle de plus, qui ne sert qu'à quatre ou cinq joueurs. »
+  ✗ titre « Le plafond des carrières », narration « La colonne limite l'effet des carrières… » (quelle colonne ? quel effet ?)
+  ✓ « Les carrières font baisser le prix d'un bâtiment, dans une limite fixée par sa colonne sur le plateau. »
+  ✓ « Un bâtiment violet n'agit que si un colon y travaille. » (le sujet est dans la phrase)
+  Une étape qui suit une autre de la même section peut s'y appuyer (« Puis vient Alice », « Chloé vend un tabac »), car l'auditeur vient de l'entendre. Ne répète pas non plus le titre du chapitre en ouverture, la voix vient de le dire. Pour une étape qui ouvre une section ou un cas particulier, une phrase d'introduction pose le sujet (« Une partie dure une quinzaine de tours. Pendant un tour, chaque joueur choisit un rôle… »).
 - Nombres : chiffres pour les valeurs de cartes (« le 41 »), lettres pour les petites quantités (« deux cartes »).
 - 1 à 3 phrases, < 320 caractères. Si c'est plus long, découpe en deux étapes.
 - **Une phrase par geste visible** (« Bruno prend le Marchand. Il vend un indigo… ») : chaque temps (`beats`) est calé sur une phrase, c'est ce qui permet à l'image de suivre la voix sans blanc dans l'audio.

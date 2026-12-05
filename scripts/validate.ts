@@ -9,7 +9,7 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import {
   type Scenario, type Text, type Side, type Part, type Placement, resolveSteps, layoutPositions, componentSize, placedSize, zoneRect, defaultViews,
-  DIVIDERS, SIDES, beatOffsets, parseTarget, partAt, partsMatch, unrotateSide, parseHexTarget, hexGeometry,
+  DIVIDERS, SIDES, beatOffsets, beatView, parseTarget, partAt, partsMatch, unrotateSide, parseHexTarget, hexGeometry,
 } from '../player/src/scenario.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -328,6 +328,9 @@ function check(file: string): Report {
     }
   }
 
+  for (const z of sc.zones) {
+    if (z.places && !z.slots) err(`zone ${z.id} : "places" demande "slots": true (les emplacements sont des places fixes)`);
+  }
   // Débordements : composant hors de sa zone après mise en page.
   const resolved = resolveSteps(sc);
   // Places fixes (slots) : deux pièces sur la même place d'une zone se superposent.
@@ -341,11 +344,25 @@ function check(file: string): Report {
     for (const [cid, p] of Object.entries(r.placements)) {
       const z = zones.get(p.zone);
       if (!z?.slots) continue;
+      if (z.places && p.index !== undefined && p.index >= z.places.count) err(`étape ${fsid} : ${cid} sur la place ${p.index} de « ${p.zone} », qui n'a que ${z.places.count} place(s)`);
       if (p.index === undefined) { warn(`étape ${fsid} : ${cid} dans la zone à places fixes « ${p.zone} » sans "index"`); continue; }
       const key = `${p.zone}#${p.index}`;
       if (taken.has(key)) warn(`étape ${fsid} : ${cid} et ${taken.get(key)} sur la même place ${p.index} de « ${p.zone} »`);
       taken.set(key, cid);
     }
+  });
+  // Caméra : une cible absente au début de l'étape (pièce qui n'arrive qu'à un temps suivant) fait recadrer
+  // en cours d'étape, souvent quand la voix a fini. Viser plutôt la zone qui la recevra.
+  resolved.forEach((r, i) => {
+    const st = sc.steps[i];
+    if (!r.beats) return;
+    r.beats.forEach((rs, k) => {
+      for (const id of beatView(st, k).camera ?? []) {
+        const base = parseTarget(id)[0];
+        if (zones.has(base) || rs.placements[base]) continue;
+        warn(`étape ${st.id} (temps ${k}) : la caméra vise ${id}, absent à ce moment ; elle recadrera quand il arrivera. Vise la zone qui le recevra`);
+      }
+    });
   });
   const OPP: Record<Side, Side> = { n: 's', s: 'n', e: 'w', w: 'e' };
   const DIR: Record<Side, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };

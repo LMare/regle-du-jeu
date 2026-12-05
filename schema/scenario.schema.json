@@ -136,6 +136,17 @@
           },
           "gap": { "type": "number", "description": "Espacement entre composants (row/column/grid)." },
           "slots": { "type": "boolean", "description": "Layouts row/column/grid : l'index de chaque composant est une place fixe (0, 1, 2…). Une pièce qui part laisse sa place vide, une pièce qui arrive prend la sienne : les autres ne bougent pas. Défaut false (les pièces se tassent)." },
+          "places": {
+            "type": "object",
+            "description": "Avec slots : dessine les emplacements vides de la zone (contour pointillé), aux positions exactes des places 0 à count−1, pour une pièce de taille size. Le validateur refuse une pièce dont l'index dépasse count (capacité d'un navire, d'un marché).",
+            "required": ["count", "size"],
+            "additionalProperties": false,
+            "properties": {
+              "count": { "type": "integer", "minimum": 1 },
+              "size": { "type": "array", "items": { "type": "number", "exclusiveMinimum": 0 }, "minItems": 2, "maxItems": 2, "description": "Taille d'une pièce [largeur, hauteur]." },
+              "shape": { "enum": ["rect", "circle"], "description": "Forme du contour (défaut rect)." }
+            }
+          },
           "hidden": { "type": "boolean", "description": "Zone invisible (sert juste d'emplacement)." },
           "text": { "$ref": "#/$defs/text", "description": "Contenu d'une zone 'info'." }
         }

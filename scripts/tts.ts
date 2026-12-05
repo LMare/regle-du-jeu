@@ -19,7 +19,7 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { type Scenario, beatOffsets } from '../player/src/scenario.ts';
+import { type Scenario, beatOffsets, spokenText } from '../player/src/scenario.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -232,11 +232,12 @@ async function main() {
     mkdirSync(join(dir, 'audio', lang), { recursive: true });
     const current = manifest[lang] ?? {};
     const next: Manifest[string] = {};
-    for (const step of sc.steps) {
-      const text = step.narration[lang];
-      if (!text) continue;
+    for (const [i, step] of sc.steps.entries()) {
+      if (!step.narration[lang]) continue;
+      // Ce que dit la voix : titre du chapitre en tête de sa première étape, puis la narration.
+      const { text, shift } = spokenText(sc, i, lang);
       // Temps : la narration est coupée au début de chaque temps (début de phrase).
-      const offsets = beatOffsets(step, lang) ?? [];
+      const offsets = (beatOffsets(step, lang) ?? []).map((o) => o + shift);
       const cuts = [0, ...offsets, text.length];
       const chunks = offsets.length ? cuts.slice(0, -1).map((c, j) => text.slice(c, cuts[j + 1]).trim()) : [];
       const key = chunks.length ? `${chunks.join('\u241e')}|beats` : text;

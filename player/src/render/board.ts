@@ -4,7 +4,7 @@ import {
   type Terrain, type Pos,
   layoutPositions, componentSize, t, LABEL_BAND, parseTarget, quarterPolygon, toBoard,
   parseHexTarget, hexTargetPolygon, componentOutline, fieldPolygon, type CardField,
-  type View, zoneMap, zoneRect, defaultViews,
+  type View, zoneMap, zoneRect, defaultViews, placeRects,
 } from '../scenario.ts';
 import { drawDesign, terrainPatterns } from './design.ts';
 import { renderOverlay, type BBox, type Shape } from './highlight.ts';
@@ -14,9 +14,15 @@ const TONES: Record<Tone, string> = {
   neutral: '#8a9499', info: '#3d85c6', success: '#3f9e6b', warning: '#e8961e', danger: '#d64545', accent: '#8e5bd6',
 };
 
-const MOVE_MS = 520;
+/** Durée d'un déplacement de pièce. */
+export const MOVE_MS = 750;
 // Pause entre deux groupes d'une séquence (step.sequence) : le mouvement précédent est fini avant le suivant.
-const BEAT_MS = MOVE_MS + 180;
+export const BEAT_MS = MOVE_MS + 220;
+/** Bascule de plateaux (vues de groupes), puis un temps d'arrêt avant que les pièces bougent. */
+const VIEW_MS = 1100;
+const VIEW_HOLD_MS = 350;
+/** Mouvement de caméra ; les pièces attendent qu'il soit fini pour bouger. */
+const CAM_MS = 900;
 /** Décalage entre deux cartes qui partent de (ou rentrent dans) la même pile. */
 const FLOW_STAGGER_MS = 90;
 /** Largeur (px écran) du plateau sous laquelle la caméra suit l'action. */
@@ -33,6 +39,8 @@ export class BoardView {
   private focusLayer: SVGGElement;
   /** Cartes qui retournent à leur source : au premier plan, hors des couches reconstruites à chaque rendu. */
   private leaveLayer: SVGGElement;
+  /** Repères de bascule de plateaux (flèches d'échange), effacés à chaque rendu. */
+  private cueLayer: SVGGElement;
   private zoneEls = new Map<string, SVGGElement>();
   private compEls = new Map<string, SVGGElement>();
   private shown = new Map<string, string>(); // id → transform courant
@@ -59,6 +67,7 @@ export class BoardView {
     this.focusLayer = svgEl('g', { class: 'comps focus' }, svg);
     this.leaveLayer = svgEl('g', { class: 'comps leaving' }, svg);
     this.overlayLayer = svgEl('g', { class: 'overlay' }, svg);
+    this.cueLayer = svgEl('g', { class: 'view-cues' }, svg);
     for (const z of sc.zones) this.buildZone(z);
     for (const c of sc.components) this.buildComponent(c);
     this.views = defaultViews(sc);
@@ -94,6 +103,11 @@ export class BoardView {
       if (owner) lbl.style.fill = owner === '#fff' ? '' : lighten(owner);
     }
     if (z.kind === 'info') svgEl('text', { class: 'zone-text', x: x + 14, y: y + (z.label ? LABEL_BAND : 0) + 28 }, g);
+    // Emplacements vides : là où une pièce peut venir (les pièces posées les recouvrent).
+    for (const [px, py, pw, ph] of placeRects(this.sc, z)) {
+      if (z.places?.shape === 'circle') svgEl('circle', { class: 'zone-place', cx: px + pw / 2, cy: py + ph / 2, r: Math.min(pw, ph) / 2 - 1 }, g);
+      else svgEl('rect', { class: 'zone-place', x: px + 1, y: py + 1, width: pw - 2, height: ph - 2, rx: 5 }, g);
+    }
   }
 
   private buildComponent(c: Component) {
@@ -314,8 +328,9 @@ export class BoardView {
   render(state: ResolvedStep, prev: ResolvedStep | null, step: Step, lang: Lang, animate: boolean, flows = false) {
     this.applyLang(lang, state.zoneText);
     const pos = layoutPositions(this.sc, state.placements, state.views);
+    const oldViews = this.views;
     this.views = state.views;
-    this.applyViews(animate);
+    this.applyViews(animate, oldViews);
 
     // Allers-retours avec la source (pile de la banque) : position de la source, visible avant et après.
     const sourceTf = (id: string) => {
@@ -392,7 +407,10 @@ export class BoardView {
     // Bascule de plateaux : d'abord les plateaux changent de place (composants compris), puis les pièces bougent.
     const twoPhase = animate && !!prev && JSON.stringify(prev.views) !== JSON.stringify(state.views);
     const midPos = twoPhase ? layoutPositions(this.sc, prev!.placements, state.views) : null;
-    const PH = twoPhase ? MOVE_MS : 0;
+    // Ordre : bascule des plateaux, puis caméra, puis pièces.
+    const viewLead = twoPhase ? VIEW_MS + VIEW_HOLD_MS : 0;
+    const camMs = this.frameStep(step, pos, animate, viewLead);
+    const PH = viewLead + (camMs ? camMs + 120 : 0);
     // Séquence : chaque groupe de composants bouge après le précédent.
     const beatOf = new Map<string, number>();
     if (animate) (step.sequence ?? []).forEach((g, i) => g.forEach((id) => beatOf.set(id, i)));
@@ -422,10 +440,12 @@ export class BoardView {
       const from = !before ? sourceTf(id) : undefined;
       const mid = before ? midTf(id) : undefined;
       if (animate && before && mid) {
-        el.animate([{ transform: before, easing: EASE }, { transform: mid, offset: 0.5, easing: EASE }, { transform: tf }],
-          { duration: 2 * MOVE_MS, delay: beat(id), fill: 'backwards' });
+        // Suit son plateau pendant la bascule, attend, puis fait son propre déplacement.
+        const T = PH + MOVE_MS;
+        el.animate([{ transform: before, easing: EASE }, { transform: mid, offset: VIEW_MS / T }, { transform: mid, offset: PH / T, easing: EASE }, { transform: tf }],
+          { duration: T, delay: beat(id), fill: 'backwards' });
       } else if (animate && before && before !== tf) {
-        el.animate([{ transform: before }, { transform: tf }], { duration: MOVE_MS, easing: EASE, delay: beat(id), fill: 'backwards' });
+        el.animate([{ transform: before }, { transform: tf }], { duration: MOVE_MS, easing: EASE, delay: PH + beat(id), fill: 'backwards' });
       } else if (from) {
         el.animate([{ transform: from }, { transform: tf }],
           { duration: MOVE_MS, easing: EASE, delay: PH + beat(id) + flowDelay(id), fill: 'backwards' });
@@ -451,15 +471,18 @@ export class BoardView {
       if (to) {
         // Retour à la source : la carte rejoint sa pile, passe devant, puis s'efface dessus.
         this.leaveLayer.appendChild(el);
+        const T = PH + MOVE_MS + 120;
         const frames: Keyframe[] = mid
-          ? [{ transform: before, opacity: 1, easing: EASE }, { transform: mid, opacity: 1, offset: 0.45, easing: EASE },
-            { transform: to, opacity: 1, offset: 0.9 }, { transform: to, opacity: 0 }]
+          ? [{ transform: before, opacity: 1, easing: EASE }, { transform: mid, opacity: 1, offset: VIEW_MS / T },
+            { transform: mid, opacity: 1, offset: PH / T, easing: EASE }, { transform: to, opacity: 1, offset: (PH + MOVE_MS) / T }, { transform: to, opacity: 0 }]
           : [{ transform: before, opacity: 1 }, { transform: to, opacity: 1, offset: 0.85 }, { transform: to, opacity: 0 }];
-        el.animate(frames, { duration: (mid ? 2 * MOVE_MS : MOVE_MS) + 120, easing: mid ? 'linear' : EASE, delay: beat(id) + flowDelay(id), fill: 'backwards' }).onfinish = hide;
+        el.animate(frames, mid
+          ? { duration: T, easing: 'linear', delay: beat(id) + flowDelay(id), fill: 'backwards' }
+          : { duration: MOVE_MS + 120, easing: EASE, delay: PH + beat(id) + flowDelay(id), fill: 'backwards' }).onfinish = hide;
       } else if (animate && mid) {
-        el.animate([{ transform: before, opacity: 1, easing: EASE }, { transform: mid, opacity: 1, offset: 0.65 }, { transform: mid, opacity: 0 }],
-          { duration: MOVE_MS + 250, delay: beat(id), fill: 'backwards' }).onfinish = hide;
-      } else if (animate) el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, delay: beat(id), fill: 'backwards' }).onfinish = hide;
+        el.animate([{ transform: before, opacity: 1, easing: EASE }, { transform: mid, opacity: 1, offset: VIEW_MS / (VIEW_MS + 250) }, { transform: mid, opacity: 0 }],
+          { duration: VIEW_MS + 250, delay: beat(id), fill: 'backwards' }).onfinish = hide;
+      } else if (animate) el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, delay: PH + beat(id), fill: 'backwards' }).onfinish = hide;
       else hide();
     }
 
@@ -467,26 +490,33 @@ export class BoardView {
     for (const [id, el] of this.zoneEls) el.classList.toggle('is-focus', focus.has(id));
     for (const [id, el] of this.compEls) el.classList.toggle('is-focus', focus.has(id) || el.parentNode === this.leaveLayer);
 
-    this.svg.style.setProperty('--overlay-delay', animate ? `${MOVE_MS * (twoPhase ? 1.7 : 0.7) + beats * BEAT_MS}ms` : '0ms');
+    this.svg.style.setProperty('--overlay-delay', animate ? `${PH + MOVE_MS * 0.7 + beats * BEAT_MS}ms` : '0ms');
     this.ringLayer.replaceChildren();
     renderOverlay(this.overlayLayer, step, lang, this.sc, (id) => this.bboxOf(id, pos), (id) => this.shapeOf(id, pos),
       (id) => this.ringOf(id, pos), (id) => ringSlots.get(id) ?? this.ringLayer);
 
+  }
+
+  /** Caméra de l'étape : zoom demandé (tous écrans), sinon cadrage auto sur écran étroit. Renvoie sa durée (0 si immobile). */
+  private frameStep(step: Step, pos: Map<string, Pos>, animate: boolean, delay: number): number {
     // Caméra : sur écran étroit, on cadre la zone d'action pour rester lisible.
     const targets = [...(step.highlight ?? []).map((h) => h.target), ...(step.arrows ?? []).flatMap((a) => [a.from, a.to]),
       ...(step.callouts ?? []).map((c) => c.target)];
     const boxes = targets.map((id) => this.bboxOf(id, pos)).filter((b): b is BBox => !!b);
     // Zoom demandé par l'étape (tous écrans), sinon cadrage automatique sur écran étroit.
     const cam = (step.camera ?? []).map((id) => this.bboxOf(id, pos)).filter((b): b is BBox => !!b);
-    if (cam.length) this.frame(cam, animate, 3, 30);
-    else this.frame(this.svg.clientWidth < CAMERA_BELOW_PX && boxes.length ? boxes : null, animate);
+    if (cam.length) return this.frame(cam, animate, 3, 30, delay);
+    return this.frame(this.svg.clientWidth < CAMERA_BELOW_PX && boxes.length ? boxes : null, animate, 2, 70, delay);
   }
 
   private views: Record<string, View> = {};
   private zoneTf = new Map<string, string>();
 
   /** Zones d'un groupe : déplacées et réduites selon la vue du groupe (animé). Le titre du groupe garde une taille lisible. */
-  private applyViews(animate: boolean) {
+  private applyViews(animate: boolean, oldViews: Record<string, View> = this.views) {
+    this.cueLayer.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+    this.cueLayer.replaceChildren();
+    const swaps: { from: number[]; to: number[]; g: SVGGElement; grows: boolean }[] = [];
     for (const z of this.sc.zones) {
       const g = this.zoneEls.get(z.id)!;
       const m = zoneMap(this.sc, z.id, this.views);
@@ -494,7 +524,13 @@ export class BoardView {
       const before = this.zoneTf.get(z.id) ?? 'translate(0px, 0px) scale(1)';
       g.getAnimations().forEach((a) => a.cancel());
       g.style.transform = tf;
-      if (animate && before !== tf) g.animate([{ transform: before }, { transform: tf }], { duration: MOVE_MS, easing: EASE });
+      if (animate && before !== tf) {
+        g.animate([{ transform: before }, { transform: tf }], { duration: VIEW_MS, easing: EASE });
+        if (z.kind === 'group') {
+          const s0 = oldViews[z.id]?.scale ?? 1, s1 = this.views[z.id]?.scale ?? 1;
+          swaps.push({ from: zoneRect(this.sc, z, oldViews), to: zoneRect(this.sc, z, this.views), g, grows: s1 > s0 });
+        }
+      }
       this.zoneTf.set(z.id, tf);
       if (z.kind === 'group') {
         const lbl = g.querySelector<SVGTextElement>('.zone-label');
@@ -509,41 +545,79 @@ export class BoardView {
         if (bg) bg.style.strokeWidth = `${3 / s}px`;
       }
     }
+    if (swaps.length) this.viewCues(swaps);
+  }
+
+  /** Bascule de plateaux : une flèche courbe de l'ancienne à la nouvelle place de chaque plateau (deux plateaux
+   *  qui échangent leur place dessinent un ⇄), et le cadre du plateau qui s'agrandit s'allume à l'arrivée. */
+  private viewCues(swaps: { from: number[]; to: number[]; g: SVGGElement; grows: boolean }[]) {
+    const accent = getComputedStyle(this.svg).getPropertyValue('--accent').trim() || '#f4a62a';
+    const life = VIEW_MS + VIEW_HOLD_MS + 500;
+    for (const sw of swaps) {
+      const [ax, ay] = [sw.from[0] + sw.from[2] / 2, sw.from[1] + sw.from[3] / 2];
+      const [bx, by] = [sw.to[0] + sw.to[2] / 2, sw.to[1] + sw.to[3] / 2];
+      const d = Math.hypot(bx - ax, by - ay);
+      if (d < 20) continue;
+      // Courbe à gauche du trajet : l'aller et le retour de deux plateaux échangés ne se superposent pas.
+      const k = 0.22 * d;
+      const cx = (ax + bx) / 2 + ((by - ay) / d) * k, cy = (ay + by) / 2 - ((bx - ax) / d) * k;
+      const path = svgEl('path', {
+        class: 'view-cue', d: `M${ax},${ay} Q${cx},${cy} ${bx},${by}`, pathLength: 1, 'marker-end': 'url(#arrowhead)',
+      }, this.cueLayer);
+      path.animate([{ strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: 1, opacity: 1, offset: 0.08 },
+        { strokeDashoffset: 0, opacity: 1, offset: VIEW_MS / life }, { strokeDashoffset: 0, opacity: 1, offset: 0.85 }, { strokeDashoffset: 0, opacity: 0 }],
+      { duration: life, easing: 'ease-in-out', fill: 'both' });
+      const bg = sw.g.querySelector<SVGRectElement>('.zone-bg');
+      if (sw.grows && bg) {
+        bg.animate([{ stroke: accent, opacity: 1 }, { stroke: accent, opacity: 1, offset: 0.7 }, {}],
+          { duration: VIEW_HOLD_MS + 1200, delay: VIEW_MS * 0.7, fill: 'backwards' });
+      }
+    }
   }
 
   private camera: [number, number, number, number] | null = null;
   private cameraAnim = 0;
 
   /** Ajuste le viewBox sur l'union des boîtes (au ratio du plateau), ou sur tout le plateau. */
-  private frame(boxes: BBox[] | null, animate: boolean, maxZoom = 2, pad = 70) {
+  private frame(boxes: BBox[] | null, animate: boolean, maxZoom = 2, pad = 70, delay = 0): number {
     const { width: W, height: H } = this.sc.board;
-    let target: [number, number, number, number] = [0, 0, W, H];
-    if (boxes) {
-      let x0 = Math.min(...boxes.map((b) => b.x)) - pad, y0 = Math.min(...boxes.map((b) => b.y)) - pad;
-      let x1 = Math.max(...boxes.map((b) => b.x + b.w)) + pad, y1 = Math.max(...boxes.map((b) => b.y + b.h)) + pad;
-      // Ratio du plateau, zoom max ×maxZoom.
-      let w = Math.max(x1 - x0, W / maxZoom), h = Math.max(y1 - y0, H / maxZoom);
+    /** Boîte au ratio du plateau, zoom max ×maxZoom, tenue dans le plateau. */
+    const fit = (x0: number, y0: number, x1: number, y1: number, mz: number): number[] => {
+      let w = Math.max(x1 - x0, W / mz), h = Math.max(y1 - y0, H / mz);
       if (w / h > W / H) h = w * H / W; else w = h * W / H;
-      if (w < W) {
-        const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-        x0 = Math.max(0, Math.min(W - w, cx - w / 2));
-        y0 = Math.max(0, Math.min(H - h, cy - h / 2));
-        target = [x0, y0, Math.min(w, W), Math.min(h, H)];
-      }
-    }
+      if (w >= W) return [0, 0, W, H];
+      const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      return [Math.max(0, Math.min(W - w, cx - w / 2)), Math.max(0, Math.min(H - h, cy - h / 2)), Math.min(w, W), Math.min(h, H)];
+    };
+    const target = boxes
+      ? fit(Math.min(...boxes.map((b) => b.x)) - pad, Math.min(...boxes.map((b) => b.y)) - pad,
+        Math.max(...boxes.map((b) => b.x + b.w)) + pad, Math.max(...boxes.map((b) => b.y + b.h)) + pad, maxZoom)
+      : [0, 0, W, H];
     const from = this.camera ?? [0, 0, W, H];
-    this.camera = target;
+    this.camera = target as [number, number, number, number];
     cancelAnimationFrame(this.cameraAnim);
     const set = (v: number[]) => this.svg.setAttribute('viewBox', v.map((n) => n.toFixed(1)).join(' '));
-    if (!animate) { set(target); return; }
-    const t0 = performance.now();
+    if (!animate || from.every((f, i) => Math.abs(f - target[i]) < 1)) { set(target); return 0; }
+    // D'un gros plan à un autre, loin : on recule d'abord pour montrer où l'on va, puis on avance.
+    const area = (v: number[]) => v[2] * v[3];
+    const u = fit(Math.min(from[0], target[0]), Math.min(from[1], target[1]),
+      Math.max(from[0] + from[2], target[0] + target[2]), Math.max(from[1] + from[3], target[1] + target[3]), 1);
+    const via = area(u) > 1.6 * Math.max(area(from), area(target)) ? u : null;
+    const dur = via ? CAM_MS * 1.6 : CAM_MS;
+    const ease = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+    const lerp = (a: number[], b: number[], k: number) => a.map((f, i) => f + (b[i] - f) * k);
+    let t0 = performance.now() + delay, last = performance.now();
     const tick = (now: number) => {
-      const k = Math.min(1, (now - t0) / 600);
-      const e = 1 - Math.pow(1 - k, 3);
-      set(from.map((f, i) => f + (target[i] - f) * e));
+      // En pause, la caméra s'arrête aussi.
+      if (document.body.classList.contains('paused')) t0 += now - last;
+      last = now;
+      const k = Math.max(0, Math.min(1, (now - t0) / dur));
+      if (!via) set(lerp(from, target, ease(k)));
+      else set(k < 0.5 ? lerp(from, via, ease(2 * k)) : lerp(via, target, ease(2 * k - 1)));
       if (k < 1) this.cameraAnim = requestAnimationFrame(tick);
     };
     this.cameraAnim = requestAnimationFrame(tick);
+    return dur;
   }
 }
 

@@ -2,8 +2,12 @@
 import { type Scenario, t } from '../scenario.ts';
 import { ui } from './i18n.ts';
 
+/** Teintes des chapitres dans la barre de progression (l'orange reste réservé à l'étape en cours). */
+const CHAPTER_HUES = ['#4f9d8f', '#5b84c4', '#8a6cc4', '#6aa84f', '#c46b8a', '#7d8f99', '#b5893a', '#4aa3b5'];
+
 export class Stepper {
   private progress = document.getElementById('progress')!;
+  private tip: HTMLDivElement = document.createElement('div');
   private chapters = document.getElementById('chapters')!;
   private toggleBtn = document.getElementById('btn-chapters') as HTMLButtonElement;
 
@@ -38,15 +42,23 @@ export class Stepper {
       seg.className = 'progress-chapter';
       seg.style.flexGrow = String(idx.length);
       seg.dataset.chapter = ch.id;
+      seg.style.setProperty('--ch', CHAPTER_HUES[ci % CHAPTER_HUES.length]);
       const bar = document.createElement('div');
       bar.className = 'progress-steps';
       for (const i of idx) {
         const b = document.createElement('button');
         b.className = 'progress-step';
         b.dataset.index = String(i);
-        b.title = `${title} — ${ui(lang, 'step')} ${i + 1}`;
-        b.setAttribute('aria-label', b.title);
+        // Survol : chapitre › section › étape, dans une infobulle immédiate (pas de title natif, trop lent).
+        const s = sc.steps[i];
+        const sec = s.section ? t(ch.sections?.find((x) => x.id === s.section)?.title, lang, fb) : '';
+        const name = t(s.title, lang, fb) || firstWords(t(s.narration, lang, fb));
+        b.setAttribute('aria-label', [title, sec, name].filter(Boolean).join(' › '));
         b.addEventListener('click', () => this.onGo(i));
+        b.addEventListener('pointerenter', () => this.showTip(b, title, sec, name, i));
+        b.addEventListener('focus', () => this.showTip(b, title, sec, name, i));
+        b.addEventListener('pointerleave', () => this.hideTip());
+        b.addEventListener('blur', () => this.hideTip());
         bar.append(b);
       }
       const lbl = document.createElement('button');
@@ -97,6 +109,24 @@ export class Stepper {
   }
 
   private openKey = '';
+
+  private showTip(b: HTMLElement, chapter: string, section: string, step: string, i: number) {
+    const tip = this.tip;
+    if (!tip.isConnected) { tip.className = 'progress-tip'; tip.setAttribute('role', 'tooltip'); document.body.append(tip); }
+    tip.replaceChildren();
+    const line = (cls: string, text: string) => { const d = document.createElement('div'); d.className = cls; d.textContent = text; tip.append(d); };
+    line('tip-chapter', chapter);
+    if (section) line('tip-section', section);
+    line('tip-step', `${i + 1}. ${step}`);
+    tip.style.setProperty('--ch', b.closest<HTMLElement>('.progress-chapter')?.style.getPropertyValue('--ch') ?? '');
+    tip.hidden = false;
+    const r = b.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    const x = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2));
+    tip.style.left = `${x + window.scrollX}px`;
+    tip.style.top = `${r.top + window.scrollY - h - 8}px`;
+  }
+
+  private hideTip() { this.tip.hidden = true; }
 
   private stepItem(i: number, lang: string) {
     const fb = this.sc.game.languages[0];

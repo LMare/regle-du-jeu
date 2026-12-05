@@ -91,8 +91,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .progress-step {
   flex: 1; height: 8px; border: 0; padding: 0; border-radius: 4px; background: var(--line);
 }
-.progress-step[data-done="true"] { background: #b9c9c2; }
+.progress-step { background: color-mix(in srgb, var(--ch, #b9c9c2) 22%, var(--line)); cursor: pointer; transition: transform .12s; }
+.progress-step[data-done="true"] { background: color-mix(in srgb, var(--ch, #b9c9c2) 75%, white); }
 .progress-step[aria-current="step"] { background: var(--accent); }
+.progress-step:hover, .progress-step:focus-visible { transform: scaleY(1.6); outline: none; }
+.progress-label::before { content: ""; display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: var(--ch); margin-right: .35em; vertical-align: .05em; }
+.progress-tip {
+  position: absolute; z-index: 50; max-width: 280px; pointer-events: none;
+  background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-left: 4px solid var(--ch, var(--accent));
+  border-radius: 8px; padding: 6px 10px; box-shadow: var(--shadow); font-size: .8rem; line-height: 1.3;
+}
+.progress-tip .tip-chapter { font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ch, var(--ink-soft)); }
+.progress-tip .tip-section { color: var(--ink-soft); }
+.progress-tip .tip-step { font-weight: 600; }
 .progress-label {
   font-size: .72rem; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   border: 0; background: none; padding: 0; text-align: left;
@@ -165,6 +176,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .zone-bg { fill: rgb(255 255 255 / .06); stroke: rgb(255 255 255 / .22); stroke-width: 1.5; }
 .zone[data-kind="slot"] .zone-bg, .zone[data-kind="discard"] .zone-bg { stroke-dasharray: 6 5; }
 .zone[data-kind="info"] .zone-bg { fill: rgb(255 253 248 / .92); stroke: none; }
+.zone-place { fill: rgb(0 0 0 / .12); stroke: rgb(255 255 255 / .38); stroke-width: 1.5; stroke-dasharray: 4 3; }
 .zone-label { fill: rgb(255 255 255 / .75); font-size: 13px; font-weight: 700; letter-spacing: .04em; }
 .zone[data-kind="info"] .zone-label { fill: var(--ink-soft); }
 .zone-text { fill: var(--ink); font-size: 18px; font-weight: 600; }
@@ -206,6 +218,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .arrow-path { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 10 8; animation: arrow-flow 0.9s linear infinite; }
 .arrow-head { fill: var(--accent); }
+/* Bascule de plateaux : flèche tracée de l'ancienne à la nouvelle place (animée par board.ts). */
+.view-cue { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1 1; opacity: 0; pointer-events: none; }
 @keyframes arrow-flow { to { stroke-dashoffset: -18; } }
 .arrow-label rect { fill: var(--accent); }
 .arrow-label text { fill: var(--accent-ink); font-size: 14px; font-weight: 800; }

@@ -2,8 +2,8 @@
 //   ./                         → liste des jeux
 //   ./?game=<slug>&lang=fr     → lecteur, étape via #step=<id>
 //   &snap=1                    → sans animation (captures d'écran)
-import { type Scenario, type ResolvedStep, resolveSteps, t, beatView, beatOffsets } from './scenario.ts';
-import { BoardView } from './render/board.ts';
+import { type Scenario, type ResolvedStep, resolveSteps, t, beatView, beatOffsets, spokenText } from './scenario.ts';
+import { BoardView, MOVE_MS, BEAT_MS } from './render/board.ts';
 import { Narrator } from './audio.ts';
 import { Stepper } from './ui/stepper.ts';
 import { renderNarration } from './ui/narration.ts';
@@ -157,7 +157,7 @@ async function player(slug: string) {
   let beatTimer: number | undefined;
   const nBeats = (i: number) => sc.steps[i].beats?.length ?? 0;
   const stateAt = (i: number, k: number) => resolved[i].beats?.[k] ?? resolved[i];
-  const AUTO_BEAT_MS = 1300; // sans lecture : écart entre deux temps
+  const AUTO_BEAT_MS = MOVE_MS + 800; // sans lecture : écart entre deux temps
 
   /** Joue le temps k de l'étape affichée (depuis le temps affiché). */
   function playBeat(k: number, animate = !snap) {
@@ -171,7 +171,7 @@ async function player(slug: string) {
     clearTimeout(beatTimer);
     if (playing || beat >= nBeats(index)) return;
     const seq = beatView(sc.steps[index], beat).sequence?.length ?? 1;
-    beatTimer = window.setTimeout(() => { playBeat(beat + 1); autoBeats(); }, AUTO_BEAT_MS + (seq - 1) * 700);
+    beatTimer = window.setTimeout(() => { playBeat(beat + 1); autoBeats(); }, AUTO_BEAT_MS + (seq - 1) * BEAT_MS);
   }
 
   // ---- Pause : tout se fige (voix, pièces en route, gestes à venir, pulsations), pour relire tranquillement.
@@ -226,11 +226,12 @@ async function player(slug: string) {
     const s = sc.steps[index];
     const fb = sc.game.languages[0];
     clearTimeout(beatTimer);
-    const offsets = beatOffsets(s, lang, fb);
-    if (!offsets?.length) return narrator.speak(s.id, t(s.narration, lang, fb), lang);
+    const { text, shift } = spokenText(sc, index, lang, fb);
+    const offsets = beatOffsets(s, lang, fb)?.map((o) => o + shift);
+    if (!offsets?.length) return narrator.speak(s.id, text, lang);
     // La voix rejoue les temps depuis le début de l'étape.
     if (beat !== 0) playBeat(0);
-    return narrator.speak(s.id, t(s.narration, lang, fb), lang, { offsets, onBeat: (k) => playBeat(k) });
+    return narrator.speak(s.id, text, lang, { offsets, onBeat: (k) => playBeat(k) });
   };
 
   function startLoop() {
@@ -248,7 +249,7 @@ async function player(slug: string) {
         const s = sc.steps[index];
         const lastBeat = s.beats?.[s.beats.length - 1];
         const tail = lastBeat?.end && beatOffsets(s, lang, sc.game.languages[0])?.at(-1) === t(s.narration, lang, sc.game.languages[0]).length
-          ? 600 + 700 * ((lastBeat.sequence?.length ?? 1) - 1) : 0;
+          ? MOVE_MS + 100 + BEAT_MS * ((lastBeat.sequence?.length ?? 1) - 1) : 0;
         await new Promise((res) => setTimeout(res, 700 + tail));
         if (my !== loopId || !playing) return;
         show(index + 1);
@@ -321,6 +322,7 @@ async function player(slug: string) {
   const root = document.documentElement;
   const canFullscreen = !!root.requestFullscreen;
   let fs = false;
+  let sideOpen = true; // panneau latéral (narration + étapes), masquable en plein écran
   let idleTimer: number | undefined;
   const controls = $('controls');
   const hoverable = matchMedia('(hover: hover)');
@@ -331,7 +333,11 @@ async function player(slug: string) {
     document.body.classList.remove('fs-idle');
     updateFsButton();
     if (on) wake();
-    else clearTimeout(idleTimer);
+    else {
+      clearTimeout(idleTimer);
+      // Le masquage du panneau ne vaut que pour le plein écran : en sortant, la narration revient.
+      if (!sideOpen) { sideOpen = true; document.body.classList.remove('fs-noside'); updateSideButton(); }
+    }
   }
 
   async function toggleFullscreen() {
@@ -380,7 +386,6 @@ async function player(slug: string) {
   $('btn-fs').addEventListener('click', toggleFullscreen);
 
   // Panneau latéral (narration + étapes), masquable en plein écran : le plateau prend la place.
-  let sideOpen = true;
   function updateSideButton() {
     const b = $('btn-side');
     b.innerHTML = sideOpen ? ICON_SIDE_HIDE : ICON_SIDE_SHOW;

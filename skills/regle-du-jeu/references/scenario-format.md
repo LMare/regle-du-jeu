@@ -39,7 +39,7 @@ Un composant n'existe sur le plateau que s'il est placé. Déclare dans `compone
 
 **Groupes et plateaux de plusieurs joueurs.** Les zones d'un plateau de joueur déclarent `"group": "mat-p1"`. Mettre en valeur une zone met aussi en valeur les zones qu'elle contient et leurs composants : un groupe entier, ou une ligne (zone `hidden` qui entoure l'action et la rangée d'un habitat).
 Pour montrer le jeu de chaque joueur sans manquer de place, donne aux plateaux des joueurs le **même rectangle d'origine**. Le plateau au second plan reçoit une vue par défaut réduite dans un coin, par exemple `"view": { "x": 690, "y": 578, "scale": 0.22 }`. Quand c'est au tour de Bruno, l'étape échange les plateaux, et le passage est animé :
-`"views": { "mat-p1": { "x": 690, "y": 578, "scale": 0.22 }, "mat-p2": { "x": 8, "y": 8, "scale": 1 } }`. Pour revenir, on met `null`, qui rend la vue par défaut. Les vues persistent d'une étape à l'autre. Le titre d'un groupe réduit reste lisible, placé au-dessus de son cadre. Quand une étape bascule les plateaux, le lecteur joue d'abord la bascule (les pièces suivent leur plateau), puis les déplacements de l'étape : pas besoin d'une étape à part pour la bascule.
+`"views": { "mat-p1": { "x": 690, "y": 578, "scale": 0.22 }, "mat-p2": { "x": 8, "y": 8, "scale": 1 } }`. Pour revenir, on met `null`, qui rend la vue par défaut. Les vues persistent d'une étape à l'autre. Le titre d'un groupe réduit reste lisible, placé au-dessus de son cadre. Quand une étape bascule les plateaux, le lecteur joue d'abord la bascule (les pièces suivent leur plateau), puis les déplacements de l'étape : pas besoin d'une étape à part pour la bascule. Il la rend visible tout seul : une flèche courbe va de l'ancienne à la nouvelle place de chaque plateau (deux plateaux échangés dessinent un ⇄), le cadre du plateau qui s'agrandit s'allume, et les pièces n'attendent la fin de la bascule qu'après un court arrêt. **Annonce-la aussi dans la narration**, en début de phrase (« Passons au domaine de Chloé. »), et mets en valeur le plateau qui arrive : sinon on ne remarque pas qu'on regarde le domaine d'un autre joueur.
 Un groupe peut aussi servir de **sous-découpage** : un plateau commun découpé en colonnes (une par manche), chacune en layout `free`, pour que tout reste aligné.
 
 `layout` peut forcer : `row`, `column`, `stack`, `fan` (éventail centré, idéal pour une main), `grid`, `free` (positions `x`,`y` relatives à la zone dans le placement), `cells` (quadrillage : chaque placement donne sa case `cell: [col, ligne]`, cartes jointives ; voir plus bas).
@@ -47,6 +47,8 @@ Un groupe peut aussi servir de **sous-découpage** : un plateau commun découpé
 Une zone `hidden: true` n'est pas dessinée (emplacement invisible, ex. « carte en l'air »).
 
 **Places fixes (`"slots": true`)**, layouts `row`, `column`, `grid` : l'`index` de chaque composant est sa place (0, 1, 2…). Une pièce qui part laisse un trou, une pièce qui arrive prend une place libre, **les autres ne bougent pas**. C'est ce que fait un joueur à la table : il ne retasse pas les pièces. Utilise-le pour tout ce qui reçoit et perd des pièces une par une : marché, cases d'un plateau commun (maison de commerce, navires, rangée de cartes à prendre), réserve personnelle de marchandises. Garde l'index d'une pièce d'une étape à l'autre, et donne à celle qui arrive la première place libre. Le validateur signale deux pièces sur la même place, ou une pièce sans `index`. Sans `slots`, les pièces se tassent (bien pour une pile de pièces de monnaie où l'on prend toujours la dernière).
+
+**Emplacements vides (`places`)**, avec `slots` : `"places": { "count": 4, "size": [30, 30] }` dessine en pointillé les `count` places de la zone, à la position exacte où une pièce de taille `size` s'y pose (`"shape": "circle"` pour des ronds). Utilise-le dès qu'une zone a une **capacité** que la règle compte : navire de 4 places, maison de commerce à 4 cases, rangée de cartes, cases d'un plateau. Le joueur voit ce qui reste de libre, comme sur le vrai plateau, et le validateur refuse une pièce posée au-delà de la capacité (`index` ≥ `count`). Donne à `size` la taille des pièces qui viennent s'y poser.
 
 ### Composants
 
@@ -164,7 +166,7 @@ Chaque groupe bouge (arrive, part, se déplace) après la fin du précédent : i
 
 ### Mise en valeur (par étape)
 
-**Zoom (`camera`)** : `"camera": ["<zone>", "<composant>"]` cadre la caméra sur ces cibles pendant l'étape, sur tous les écrans (zoom ×3 au plus), pour regarder de près une partie du plateau. Vérifie que les bulles restent dans le cadre zoomé. Les composants posés sur un composant mis en valeur (même zone, par-dessus) passent devant avec lui.
+**Zoom (`camera`)** : `"camera": ["<zone>", "<composant>"]` cadre la caméra sur ces cibles pendant l'étape, sur tous les écrans (zoom ×3 au plus), pour regarder de près une partie du plateau. Le lecteur joue la caméra **avant** les déplacements de pièces (ordre : bascule des plateaux, caméra, pièces) ; d'un gros plan à un autre éloigné, il recule d'abord pour montrer où l'on va. Évite de changer de cadrage à chaque étape : un changement de caméra se remarque mieux quand il est rare et annoncé par la voix. Dans une étape à temps, la caméra ne doit viser que ce qui est déjà là au temps 0 : une pièce qui n'arrive qu'à la fin (ligne de score, carte posée) ferait recadrer quand elle apparaît, souvent après la voix. Vise la zone qui la recevra (le validateur le signale). Vérifie que les bulles restent dans le cadre zoomé. Les composants posés sur un composant mis en valeur (même zone, par-dessus) passent devant avec lui.
 
 - `highlight: [{ "target": "<zone|composant>", "style": "pulse|glow|outline|danger" }]` — anneau doré ; **le reste du plateau est atténué** ; un composant mis en valeur passe au-dessus des anneaux des autres (les composants d'une zone mise en valeur restent nets). `danger` : rouge, pour ce qui est annulé ou menacé.
 - **Parties de carte** : toute cible (`highlight`, `arrows`, `callouts`) peut viser un quart `"<carte>:<n|e|s|w>"` d'une carte à `design` (quart de la carte elle-même, rotation comprise). En `highlight`, la surface du triangle est teintée : un enclos, une route, une forêt qui s'étend sur plusieurs cartes se montre en listant ses quarts.
@@ -186,7 +188,8 @@ Règle d'or : **ce que dit la narration doit être visible** (mis en valeur, fl�
 ### Narration & sources
 
 - `narration` : `{ "fr": "...", "en": "..." }`, 1 à 3 phrases, < 320 caractères (voir writing-guide.md).
-- `title` : facultatif, titre court de l'étape (sinon le menu affiche le début de la narration). Recommandé pour les étapes clés.
+- `title` : facultatif, titre court de l'étape (sinon le menu affiche le début de la narration). Recommandé pour les étapes clés. **Jamais lu par la voix**, comme le titre de section : la narration doit se suffire à elle-même.
+- Voix : à la première étape d'un chapitre, le lecteur et `npm run tts` lisent d'abord le titre du chapitre (« Tour de jeu. »), puis la narration (`spokenText` dans `player/src/scenario.ts`). Rien à écrire dans le scénario ; les temps (`beats`) sont décalés d'eux-mêmes.
 - `sourceRefs` : `["s1#p3"]` — id de source + ancre libre (page, section). Exigé partout sauf chapitre `goal`.
 
 ### Menu à trois niveaux (`sections`)

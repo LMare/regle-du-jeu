@@ -48,6 +48,8 @@ export interface Zone {
   gap?: number;
   /** row/column/grid : index = place fixe, les pièces ne se tassent pas. */
   slots?: boolean;
+  /** Avec slots : emplacements vides dessinés (contour), pour count pièces de taille size. */
+  places?: { count: number; size: [number, number]; shape?: 'rect' | 'circle' };
   hidden?: boolean;
   text?: Text;
   match?: 'edges' | 'parts';
@@ -242,6 +244,19 @@ export function sentenceEnd(text: string, i: number): number {
   return r ? r.index + r[0].length : text.length;
 }
 
+/** Ce que dit la voix pour l'étape i : le titre du chapitre quand l'étape l'ouvre (il situe
+ *  l'auditeur), puis la narration. Les titres de section et d'étape ne sont jamais lus : la
+ *  narration doit se comprendre sans eux. `shift` = longueur du préfixe (décale les temps). */
+export function spokenText(sc: Scenario, i: number, lang: Lang, fallback?: Lang): { text: string; shift: number } {
+  const step = sc.steps[i];
+  const narration = t(step.narration, lang, fallback);
+  if (i > 0 && sc.steps[i - 1].chapter === step.chapter) return { text: narration, shift: 0 };
+  const title = t(sc.chapters.find((c) => c.id === step.chapter)?.title, lang, fallback).trim();
+  if (!title) return { text: narration, shift: 0 };
+  const prefix = (/[.!?…]$/.test(title) ? title : title + '.') + ' ';
+  return { text: prefix + narration, shift: prefix.length };
+}
+
 /** Position (en caractères) où se joue chaque temps : début de la phrase `at`, ou sa fin si `end`.
  *  null si un repère manque. */
 export function beatOffsets(step: Step, lang: Lang, fallback?: Lang): number[] | null {
@@ -394,6 +409,17 @@ export function layoutPositions(sc: Scenario, placements: StateMap, views?: Reco
     res.set(id, { ...pos, x, y, scale: (pos.scale ?? 1) * m.scale });
   }
   return res;
+}
+
+/** Rectangles des emplacements d'une zone à `places` (repère d'origine de la zone, sans vue) : mêmes positions
+ *  que des pièces de cette taille posées aux index 0 à count−1. */
+export function placeRects(sc: Scenario, zone: Zone): [number, number, number, number][] {
+  if (!zone.places) return [];
+  const { count, size } = zone.places;
+  const components = Array.from({ length: count }, (_, k) => ({ id: `__place${k}`, kind: 'token', shape: 'rect', size, image: null }) as unknown as Component);
+  const placements: StateMap = Object.fromEntries(components.map((c, k) => [c.id, { zone: zone.id, index: k }]));
+  const pos = layoutRaw({ ...sc, zones: [{ ...zone, slots: true }], components }, placements);
+  return components.map((c) => { const p = pos.get(c.id)!; return [p.x, p.y, size[0], size[1]]; });
 }
 
 function layoutRaw(sc: Scenario, placements: StateMap): Map<string, Pos> {
