@@ -2,19 +2,41 @@
   "fr": {
     "goal-domain": {
       "file": "fr/goal-domain.mp3",
-      "hash": "c94012867c93"
+      "hash": "901eb30ed59f",
+      "marks": [
+        5.673,
+        9.379
+      ]
+    },
+    "goal-cycle": {
+      "file": "fr/goal-cycle.mp3",
+      "hash": "3acae33ff6cc",
+      "marks": [
+        5.811,
+        10.98
+      ]
     },
     "goal-win": {
       "file": "fr/goal-win.mp3",
-      "hash": "1e22e2d102eb"
+      "hash": "5d6eb325c887",
+      "marks": [
+        3.695,
+        9.199
+      ]
     },
     "components-plantation": {
       "file": "fr/components-plantation.mp3",
-      "hash": "f498e471a833"
+      "hash": "44b3490e8bee"
     },
     "components-building": {
       "file": "fr/components-building.mp3",
-      "hash": "8fd22b43a8cf"
+      "hash": "6e128945a800",
+      "marks": [
+        3.851,
+        6.496,
+        9.311,
+        13.686
+      ]
     },
     "components-role": {
       "file": "fr/components-role.mp3",
@@ -22,7 +44,7 @@
     },
     "components-market": {
       "file": "fr/components-market.mp3",
-      "hash": "254595aaa35c"
+      "hash": "558aec0d6a6f"
     },
     "components-catalogue": {
       "file": "fr/components-catalogue.mp3",
@@ -50,7 +72,7 @@
     },
     "setup-players": {
       "file": "fr/setup-players.mp3",
-      "hash": "67242e0bf828"
+      "hash": "1d0637ecf7cc"
     },
     "setup-supply": {
       "file": "fr/setup-supply.mp3",
@@ -62,7 +84,7 @@
     },
     "turn-choose": {
       "file": "fr/turn-choose.mp3",
-      "hash": "381e774a78cb"
+      "hash": "d1ca57a34fc3"
     },
     "turn-phase": {
       "file": "fr/turn-phase.mp3",
@@ -114,17 +136,17 @@
     },
     "turn-builder-chloe": {
       "file": "fr/turn-builder-chloe.mp3",
-      "hash": "0ad6eb3f6f50",
+      "hash": "74f8d1c58b68",
       "marks": [
-        6.48,
-        9.874
+        8.306,
+        11.807
       ]
     },
     "turn-builder-alice": {
       "file": "fr/turn-builder-alice.mp3",
-      "hash": "6a4046d70c02",
+      "hash": "2e2fcac402d8",
       "marks": [
-        3.177
+        5.076
       ]
     },
     "turn-round-end": {
@@ -200,10 +222,10 @@
     },
     "turn-captain-alice": {
       "file": "fr/turn-captain-alice.mp3",
-      "hash": "4fea354165d8",
+      "hash": "36b56a4c54a4",
       "marks": [
-        13.149,
-        14.785
+        12.787,
+        14.393
       ]
     },
     "turn-captain-bruno": {
@@ -234,29 +256,42 @@
     },
     "special-quarry-cap": {
       "file": "fr/special-quarry-cap.mp3",
-      "hash": "70d383dea8e0"
+      "hash": "989ec05566c4"
     },
     "special-buildings": {
       "file": "fr/special-buildings.mp3",
-      "hash": "eddcf2f326ce"
+      "hash": "176031dd31fa",
+      "marks": [
+        6.611
+      ]
     },
     "special-violet": {
       "file": "fr/special-violet.mp3",
-      "hash": "c2a965ca9d76"
+      "hash": "77b8fc698e17",
+      "marks": [
+        3.677,
+        7.738
+      ]
     },
     "special-prospector": {
       "file": "fr/special-prospector.mp3",
-      "hash": "384292e7f7ad"
+      "hash": "5d32526ad57d"
     },
     "end-triggers": {
       "file": "fr/end-triggers.mp3",
-      "hash": "3117b7fc4b01"
+      "hash": "4cc7c6b698ba",
+      "marks": [
+        5.781,
+        8.556,
+        11.062,
+        16.536
+      ]
     },
     "end-score-tokens": {
       "file": "fr/end-score-tokens.mp3",
-      "hash": "f7b01209b373",
+      "hash": "e49f309b2261",
       "marks": [
-        3.968
+        5.101
       ]
     },
     "end-score-buildings": {
@@ -268,10 +303,10 @@
     },
     "end-score-bonus": {
       "file": "fr/end-score-bonus.mp3",
-      "hash": "c85b43779b56",
+      "hash": "e3b39d83027b",
       "marks": [
-        8.657,
-        10.893
+        4.627,
+        8.519
       ]
     },
     "end-tie": {
@@ -282,19 +317,41 @@
   "en": {
     "goal-domain": {
       "file": "en/goal-domain.mp3",
-      "hash": "a7f7f510ffa1"
+      "hash": "d1d3dc5a9fbf",
+      "marks": [
+        4.617,
+        8.102
+      ]
+    },
+    "goal-cycle": {
+      "file": "en/goal-cycle.mp3",
+      "hash": "368a779072e2",
+      "marks": [
+        5.831,
+        10.007
+      ]
     },
     "goal-win": {
       "file": "en/goal-win.mp3",
-      "hash": "75d6f19da14b"
+      "hash": "89d60cc2655b",
+      "marks": [
+        3.513,
+        8.445
+      ]
     },
     "components-plantation": {
       "file": "en/components-plantation.mp3",
-      "hash": "78417137b44d"
+      "hash": "cece428fc43e"
     },
     "components-building": {
       "file": "en/components-building.mp3",
-      "hash": "5a80683ae1f7"
+      "hash": "17c13dbedd63",
+      "marks": [
+        3.79,
+        6.146,
+        9.179,
+        12.578
+      ]
     },
     "components-role": {
       "file": "en/components-role.mp3",
@@ -302,7 +359,7 @@
     },
     "components-market": {
       "file": "en/components-market.mp3",
-      "hash": "69a1814647cc"
+      "hash": "f83d0d9e2d47"
     },
     "components-catalogue": {
       "file": "en/components-catalogue.mp3",
@@ -330,7 +387,7 @@
     },
     "setup-players": {
       "file": "en/setup-players.mp3",
-      "hash": "1e1e446f8824"
+      "hash": "961cdf6ffafe"
     },
     "setup-supply": {
       "file": "en/setup-supply.mp3",
@@ -342,7 +399,7 @@
     },
     "turn-choose": {
       "file": "en/turn-choose.mp3",
-      "hash": "d4a4199b2d02"
+      "hash": "0c46065ed2be"
     },
     "turn-phase": {
       "file": "en/turn-phase.mp3",
@@ -394,17 +451,17 @@
     },
     "turn-builder-chloe": {
       "file": "en/turn-builder-chloe.mp3",
-      "hash": "ab10cb0eaf06",
+      "hash": "d1ed23289171",
       "marks": [
-        5.283,
-        8.62
+        6.839,
+        10.083
       ]
     },
     "turn-builder-alice": {
       "file": "en/turn-builder-alice.mp3",
-      "hash": "723e4e567e79",
+      "hash": "9fd078eac269",
       "marks": [
-        2.438
+        3.885
       ]
     },
     "turn-round-end": {
@@ -480,10 +537,10 @@
     },
     "turn-captain-alice": {
       "file": "en/turn-captain-alice.mp3",
-      "hash": "98edf1db5177",
+      "hash": "d5c3f6bc9d86",
       "marks": [
-        12.139,
-        13.453
+        11.186,
+        12.669
       ]
     },
     "turn-captain-bruno": {
@@ -514,29 +571,42 @@
     },
     "special-quarry-cap": {
       "file": "en/special-quarry-cap.mp3",
-      "hash": "45a20ea3f30e"
+      "hash": "1ddc8d3498d8"
     },
     "special-buildings": {
       "file": "en/special-buildings.mp3",
-      "hash": "3ce3a2c09eec"
+      "hash": "215fa1802e5e",
+      "marks": [
+        6.421
+      ]
     },
     "special-violet": {
       "file": "en/special-violet.mp3",
-      "hash": "53ef60c22bf2"
+      "hash": "a0741870fc11",
+      "marks": [
+        3.669,
+        7.604
+      ]
     },
     "special-prospector": {
       "file": "en/special-prospector.mp3",
-      "hash": "6103c307bd21"
+      "hash": "4579049140cb"
     },
     "end-triggers": {
       "file": "en/end-triggers.mp3",
-      "hash": "a5e0a93c880a"
+      "hash": "ba49b212eb99",
+      "marks": [
+        5.067,
+        7.895,
+        10.393,
+        16.457
+      ]
     },
     "end-score-tokens": {
       "file": "en/end-score-tokens.mp3",
-      "hash": "3707b5ffce57",
+      "hash": "cb322235e2c8",
       "marks": [
-        3.07
+        4.795
       ]
     },
     "end-score-buildings": {
@@ -548,10 +618,10 @@
     },
     "end-score-bonus": {
       "file": "en/end-score-bonus.mp3",
-      "hash": "8188df5c9bf8",
+      "hash": "6cf0bf2edae8",
       "marks": [
-        8.585,
-        11.024
+        4.511,
+        8.95
       ]
     },
     "end-tie": {

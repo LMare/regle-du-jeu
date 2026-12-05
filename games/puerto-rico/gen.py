@@ -78,12 +78,12 @@ zone({"id": "roles", "kind": "area", "layout": "free", "label": T("Rôles dispon
 zone({"id": "phase", "kind": "group", "label": T("Plateau commun", "Shared board"), "rect": [X0, 176, 737, 228]})
 zone({"id": "plant-row", "kind": "row", "group": "phase", "label": T("Plantations visibles", "Face-up plantations"), "rect": [665, 200, 310, 120]})
 zone({"id": "col-ship", "kind": "area", "group": "phase", "label": T("Bateau de colons", "Colonist ship"), "rect": [990, 200, 160, 120], "gap": 8})
-zone({"id": "th", "kind": "area", "group": "phase", "label": T("Commerce", "Trading"), "rect": [1165, 200, 100, 120]})
+zone({"id": "th", "kind": "area", "group": "phase", "label": T("Commerce", "Trading"), "rect": [1165, 200, 100, 120], "places": {"count": 4, "size": [30, 30]}})
 zone({"id": "th-prices", "kind": "area", "layout": "free", "group": "phase", "rect": [1273, 222, 80, 98]})
 zone({"id": "trading", "kind": "area", "hidden": True, "layout": "free", "group": "phase", "rect": [1165, 200, 188, 120]})
 for cap, x in ((4, 665), (5, 841), (6, 1053)):
     zone({"id": f"ship{cap}", "kind": "row", "gap": 6, "group": "phase", "label": T(f"Navire : {cap} places", f"Cargo ship: {cap} spaces"),
-          "rect": [x, 332, 20 + cap * 30 + (cap - 1) * 6, 62]})
+          "rect": [x, 332, 20 + cap * 30 + (cap - 1) * 6, 62], "places": {"count": cap, "size": [30, 30]}})
 # --- Réserve
 zone({"id": "reserve", "kind": "group", "label": T("Réserve", "Supply"), "rect": [X0, 414, 300, 440]})
 zone({"id": "supply", "kind": "row", "group": "reserve", "label": T("Marchandises", "Goods"), "rect": [665, 438, 280, 70]})
@@ -115,7 +115,8 @@ def plantation(cid, kind, source=None):
         {"id": "bg", "x": 0, "y": 0, "w": 1, "h": 1, "fill": col},
         {"id": "name", "x": 0, "y": 0, "w": 1, "h": 0.24, "text": T(fr, en), "color": tc, "size": 0.15, "bold": True},
         {"id": "icon", "x": 0.4, "y": 0.3, "w": 0.58, "h": 0.6, "text": ic, "size": 0.34},
-        {"id": "circle", "x": 0.03, "y": 0.58, "w": 0.36, "h": 0.4, "text": "◯", "color": tc, "size": 0.32},
+        # Même cercle que sur les bâtiments (glyphe de 18, champ de CIRC_W × 26), centré sous le colon (on_tile).
+        {"id": "circle", "x": (17.5 - CIRC_W * BW / 2) / PL, "y": (62 - 13) / PL, "w": CIRC_W * BW / PL, "h": 26 / PL, "text": "◯", "color": tc, "size": 18 / PL},
     ]})
 
 
@@ -225,8 +226,9 @@ def building(cid, key, source=None):
     ny = 24 / h                      # bandeau du nom (px → fraction)
     fields = [
         {"id": "bg", "x": 0, "y": 0, "w": 1, "h": 1, "fill": bg},
-        {"id": "name", "x": 0, "y": 0, "w": 0.8, "h": ny, "fill": band, "text": T(d["fr"], d["en"]), "color": tc, "size": 12 / h, "bold": True},
-        {"id": "vp", "x": 0.8, "y": 0, "w": 0.2, "h": ny, "fill": "#ffffff", "text": str(d["vp"]), "color": "#c0392b", "bold": True, "size": 17 / h},
+        {"id": "name", "x": 0, "y": 0, "w": 0.76, "h": ny, "fill": band, "text": T(d["fr"], d["en"]), "color": tc, "size": (12 if max(len(d["fr"]), len(d["en"])) <= 17 else 10.5) / h, "bold": True},
+        # « PV » écrit en toutes lettres, comme sur les grandes tuiles : pas de confusion avec les doublons.
+        {"id": "vp", "x": 0.76, "y": 0, "w": 0.24, "h": ny, "fill": "#ffffff", "text": T(f"{d['vp']} PV", f"{d['vp']} VP"), "color": "#c0392b", "bold": True, "size": 13 / h},
     ]
     lines = d["short"]
     ly = 26 / h
@@ -771,11 +773,32 @@ a_smk = A.city[(2, 0)][0]
 step("goal-domain", "goal",
      "Dans Puerto Rico, chacun dirige une colonie dans les Caraïbes. En haut de son domaine, la cité accueille les bâtiments. En dessous, l'île accueille les plantations et les carrières.",
      "In Puerto Rico, each player runs a colony in the Caribbean. The top of your estate is the city, where your buildings go. Below it lies the island, for plantations and quarries.",
-     title=("Ton domaine", "Your estate"), camera=["mat-p1"], highlight=hl("island-p1", "city-p1"))
+     title=("Ton domaine", "Your estate"), camera=["mat-p1"], highlight=hl("mat-p1"),
+     beats=[{"at": ("En haut de son domaine", "The top of your estate"), "highlight": hl("city-p1")},
+            {"at": ("En dessous", "Below it"), "highlight": hl("island-p1")}])
+# Le cycle de l'économie, suivi sur un vrai baril d'Alice : champ → usine → baril → vente ou navire.
+a_sug_barrel = A.goods[0]
+assert A.island[(4, 0)][1] == "sugar" and A.occ.get(a_sugar) and A.occ.get(a_ssug) and A.city[(1, 0)][1] == "ssugar"
+assert S[a_sug_barrel]["zone"] == "goods-p1" and not any(v and v.get("zone") == "ship5" for v in S.values())  # navire vide : tout baril peut y monter
+step("goal-cycle", "goal",
+     "Suivons le sucre d'Alice. Il pousse dans un champ de son île, cultivé par un colon. Sa raffinerie, dans la cité, transforme la récolte en un baril de sucre. Alice peut le vendre à la maison de commerce, ou le charger sur un navire pour l'Europe.",
+     "Let's follow Alice's sugar. It grows in a field on her island, worked by a colonist. Her sugar mill, in the city, turns the harvest into a barrel of sugar. Alice can sell it at the trading house, or load it onto a ship bound for Europe.",
+     title=("Du champ au navire", "From field to ship"), highlight=hl(a_sugar),
+     beats=[{"at": ("Sa raffinerie", "Her sugar mill"), "highlight": hl(a_ssug, a_sug_barrel),
+             "arrows": [ar(a_sugar, a_ssug, "récolte", "harvest"), ar(a_ssug, a_sug_barrel)]},
+            {"at": ("Alice peut le vendre", "Alice can sell it"), "highlight": hl(a_sug_barrel, "th", "ship5"),
+             "arrows": [ar(a_sug_barrel, "th"), ar(a_sug_barrel, "ship5")],
+             "callouts": [co("th", "Vendre : des doublons", "Sell: doubloons", "top"),
+                          co("ship5", "Expédier : des points", "Ship: points", "bottom")]}])
 step("goal-win", "goal",
-     "Tu cultives tes champs, tu transformes la récolte en marchandises, puis tu les vends ou tu les expédies vers l'Europe. Avec l'argent gagné, tu construis. Les expéditions et les bâtiments rapportent des points de victoire, et celui qui en a le plus gagne.",
-     "You farm your fields, turn the harvest into goods, then sell them or ship them to Europe. With the money you earn, you build. Shipping and buildings bring victory points, and whoever has the most wins.",
-     title=("Comment gagner", "How to win"), highlight=hl("vp-p1", "city-p1", "ship4", "ship5", "ship6"))
+     "Avec l'argent des ventes, Alice construit de nouveaux bâtiments. Chaque bâtiment, comme chaque baril chargé sur un navire, rapporte des points de victoire. À la fin de la partie, celui qui en a le plus gagne.",
+     "With the money from her sales, Alice builds new buildings. Every building, like every barrel loaded onto a ship, earns victory points. At the end of the game, whoever has the most wins.",
+     title=("Comment gagner", "How to win"), highlight=hl("gold-p1", "city-p1"),
+     arrows=[ar("market", "city-p1", "construire", "build")],
+     beats=[{"at": ("Chaque bâtiment", "Every building"),
+             "highlight": hl(f"{a_sind}:vp", f"{a_ssug}:vp", f"{a_smk}:vp", "ship5", "vp-p1"),
+             "arrows": [ar("ship5", "vp-p1")]},
+            {"at": ("À la fin de la partie", "At the end of the game"), "highlight": hl(f"{a_sind}:vp", f"{a_ssug}:vp", f"{a_smk}:vp", "vp-p1", "vp-p2", "vp-p3")}])
 
 step("components-plantation", "components",
      "Chaque plantation est un champ, de la couleur de sa marchandise. Pour produire, il lui faut un colon sur son cercle, comme un paysan qui le cultive. Sans colon, le champ reste en friche. Les carrières grises fournissent la pierre, et une carrière exploitée fait baisser le prix des bâtiments.",
@@ -785,13 +808,19 @@ step("components-plantation", "components",
      callouts=[co(a_ind1, "Colon sur le cercle : la tuile fonctionne", "Colonist on the circle: the tile works", "bottom", [190, 10]),
                co(a_tob, "Cercle vide : elle ne fait rien", "Empty circle: it does nothing", "bottom", [-80, 10])])
 step("components-building", "components",
-     "Un bâtiment indique son prix en doublons, ses points de victoire, et un cercle par colon qu'il peut employer. Les bâtiments de production sont des usines qui transforment la récolte. Les bâtiments violets donnent un avantage, décrit sur la tuile.",
-     "A building shows its price in doubloons, its victory points, and one circle per colonist it can employ. Production buildings are factories that process the harvest. Violet buildings give an advantage, described on the tile.",
+     "Un bâtiment indique son prix en doublons, en bas à droite. Ses points de victoire sont en haut à droite. Chaque cercle accueille un colon qui y travaille. Les bâtiments de production sont des usines qui transforment la récolte. Les bâtiments violets donnent un avantage, décrit sur la tuile.",
+     "A building shows its price in doubloons, at the bottom right. Its victory points are at the top right. Each circle holds one colonist who works there. Production buildings are factories that process the harvest. Violet buildings give an advantage, described on the tile.",
      ["s1#p4", "s1#p8"], title=("Les bâtiments", "Buildings"),
-     camera=["city-p1"], highlight=hl(a_sind, a_smk),
-     callouts=[co(f"{a_sind}:cost", "Coût en doublons", "Cost in doubloons", "bottom", [0, 0]),
-               co(f"{a_sind}:vp", "Points de victoire", "Victory points", "top", [-40, 0]),
-               co(f"{a_smk}:effect", "Pouvoir du bâtiment violet", "Violet building power", "bottom", [60, 40])])
+     camera=["city-p1"], highlight=hl(f"{a_smk}:cost"),
+     callouts=[co(f"{a_smk}:cost", "Coût en doublons", "Cost in doubloons", "bottom")],
+     beats=[{"at": ("Ses points de victoire", "Its victory points"), "highlight": hl(f"{a_smk}:vp"),
+             "callouts": [co(f"{a_smk}:vp", "Points de victoire", "Victory points", "right")]},
+            {"at": ("Chaque cercle", "Each circle"), "highlight": hl(f"{a_smk}:c1"),
+             "callouts": [co(f"{a_smk}:c1", "Un colon par cercle", "One colonist per circle", "bottom")]},
+            {"at": ("Les bâtiments de production", "Production buildings"), "highlight": hl(f"{a_sind}:effect", f"{a_ssug}:effect"),
+             "callouts": [co(f"{a_ssug}:effect", "Usines : transforment la récolte", "Factories: process the harvest", "bottom", [0, 30])]},
+            {"at": ("Les bâtiments violets", "Violet buildings"), "highlight": hl(f"{a_smk}:effect"),
+             "callouts": [co(f"{a_smk}:effect", "Pouvoir du bâtiment violet", "Violet building power", "bottom", [0, 30])]}])
 step("components-role", "components",
      "À chaque tour, les joueurs choisissent des rôles. Tout le monde fait l'action du rôle choisi, mais celui qui l'a pris reçoit en plus un privilège, marqué d'une étoile.",
      "Each round, players pick roles. Everyone performs the action of the chosen role, but whoever took it also gets a privilege, marked with a star.",
@@ -800,8 +829,8 @@ step("components-role", "components",
      callouts=[co("r-builder:action", "Action : pour tous", "Action: for everyone", "left"),
                co("r-builder:priv", "Privilège : pour qui l'a choisi", "Privilege: for whoever picked it", "bottom")])
 step("components-market", "components",
-     "Les bâtiments s'achètent sur ce plateau, rangés en quatre colonnes, des moins chers aux plus chers. La colonne limite aussi la réduction des carrières. Un doublon au plus dans la première, et jusqu'à quatre dans la dernière.",
-     "Buildings are bought from this board, in four columns, from cheapest to most expensive. The column also caps the quarry discount, at one doubloon in the first and up to four in the last.",
+     "Les bâtiments s'achètent sur ce plateau, rangés en quatre colonnes, des moins chers aux plus chers. La colonne d'un bâtiment fixe aussi combien de carrières peuvent baisser son prix, une seule dans la première et jusqu'à quatre dans la dernière.",
+     "Buildings are bought from this board, in four columns, from cheapest to most expensive. A building's column also sets how many quarries can lower its price, just one in the first and up to four in the last.",
      ["s1#p2", "s1#p4"], title=("Le marché des bâtiments", "The building market"),
      camera=["mkt1", "mkt4"], callouts=[co("mkt1", "Carrières : −1 au plus", "Quarries: −1 at most", "top", [0, 30])],
      highlight=hl("mkt1", "mkt2", "mkt3", "mkt4"))
@@ -1005,8 +1034,8 @@ def chloe_pay():
 
 
 step("turn-builder-chloe", "turn",
-     "Chloé prend le Bâtisseur. Elle construit une petite raffinerie de sucre, qui coûte deux doublons. Son privilège lui fait économiser un doublon, elle n'en paie donc qu'un.",
-     "Chloé takes the builder. She builds a small sugar mill, which costs two doubloons. Her privilege saves her one, so she pays just one.",
+     "Passons au domaine de Chloé. Elle prend le Bâtisseur. Elle construit une petite raffinerie de sucre, qui coûte deux doublons. Son privilège lui fait économiser un doublon, elle n'en paie donc qu'un.",
+     "Over to Chloé's estate. She takes the builder. She builds a small sugar mill, which costs two doubloons. Her privilege saves her one, so she pays just one.",
      ["s1#p4"], title=("Bâtisseur", "Builder"),
      views={"mat-p3": {"x": 8, "y": 8, "scale": 1}, "mat-p1": {"x": 150, "y": 694, "scale": 0.2}},
      camera=["city-p3", "taken-p3", "gold-p3"],
@@ -1021,11 +1050,11 @@ assert cost == 0
 A1.city[(0, 0)] = (ba, "sindigo")
 A1.place_all()
 step("turn-builder-alice", "turn",
-     "Alice construit une petite teinturerie d'indigo. Sa carrière est exploitée, la pierre lui fait économiser un doublon, et le bâtiment ne lui coûte rien. Bruno passe, car construire n'est jamais obligatoire.",
-     "Alice builds a small indigo plant. Her quarry is worked, and the stone saves her one doubloon, so the building costs her nothing. Bruno passes, since building is never required.",
+     "Retour au domaine d'Alice. Elle construit une petite teinturerie d'indigo. Sa carrière est exploitée, la pierre lui fait économiser un doublon, et le bâtiment ne lui coûte rien. Bruno passe, car construire n'est jamais obligatoire.",
+     "Back to Alice's estate. She builds a small indigo plant. Her quarry is worked, and the stone saves her one doubloon, so the building costs her nothing. Bruno passes, since building is never required.",
      ["s1#p4"], views={"mat-p3": None, "mat-p1": None}, camera=["island-p1", "city-p1"],
      highlight=hl("b-sindigo", q),
-     beats=[{"at": ("Alice construit", "Alice builds"), "take": ["*"], "highlight": hl(ba, q, "b-sindigo"),
+     beats=[{"at": ("Elle construit", "She builds"), "take": ["*"], "highlight": hl(ba, q, "b-sindigo"),
              "callouts": [co(f"{ba}:cost", "1 − 1 carrière = 0", "1 − 1 quarry = 0", "bottom"),
                           co(f"{q}:circle", "Colon sur le cercle : −1", "Colonist on the circle: −1", "bottom", [0, 10])]}])
 assert [len(p.coins) for p in (A1, B1, C1)] == [2, 2, 1]
@@ -1226,8 +1255,8 @@ def alice_score():
 
 
 step("turn-captain-alice", "turn",
-     "Puis vient Alice. Charger est obligatoire, et toujours le plus de barils possible. Elle choisit le sucre. Aucun navire n'en transporte, elle prend donc le plus grand navire vide pour charger ses deux barils. Ils lui rapportent deux points.",
-     "Then comes Alice. Loading is compulsory, always as many barrels as possible. She picks sugar. No ship carries any yet, so she takes the largest empty ship to load her two barrels. They earn her two points.",
+     "C'est ensuite au tour d'Alice. Elle est obligée de charger, et autant de barils qu'elle peut. Elle choisit le sucre. Aucun navire n'en transporte, elle prend donc le plus grand navire vide pour charger ses deux barils. Ils lui rapportent deux points.",
+     "Next it's Alice's turn. She has to load, and as many barrels as she can. She picks sugar. No ship carries any yet, so she takes the largest empty ship to load her two barrels. They earn her two points.",
      ["s1#p5", "s1#p6"], camera=["goods-p1", "ship4", "ship6"], highlight=hl("goods-p1"),
      beats=[{"at": ("Aucun navire n'en", "No ship carries"), "do": alice_sugar, "highlight": hl("ship5", "goods-p1")},
             {"at": ("Ils lui rapportent", "They earn her"), "do": alice_score, "highlight": hl("ship5", "vp-p1", "vp-supply")}])
@@ -1284,27 +1313,30 @@ cost_hut = BLD["hut"]["cost"] - min(qa, BLD["hut"]["col"])
 cost_harbor = BLD["harbor"]["cost"] - min(qa, BLD["harbor"]["col"])
 assert (cost_hut, cost_harbor) == (1, 6)
 step("special-quarry-cap", "special",
-     "La colonne limite l'effet des carrières, une au plus dans la première colonne, deux dans la deuxième, et ainsi de suite. Avec ses deux carrières exploitées, Alice paierait la baraque de chantier un doublon, et le port six.",
-     "The column caps the effect of quarries, one at most in the first column, two in the second, and so on. With her two worked quarries, Alice would pay one doubloon for the construction hut, and six for the harbor.",
+     "Les carrières font baisser le prix d'un bâtiment, dans une limite fixée par sa colonne sur le plateau. Une seule carrière compte dans la première colonne, deux dans la deuxième, et ainsi de suite. Avec ses deux carrières exploitées, Alice paierait donc la baraque de chantier un doublon, et le port six.",
+     "Quarries lower a building's price, up to a limit set by its column on the board. Only one quarry counts in the first column, two in the second, and so on. With her two worked quarries, Alice would therefore pay one doubloon for the construction hut, and six for the harbor.",
      ["s1#p4"], title=("Le plafond des carrières", "The quarry limit"), camera=["island-p1", "mkt3"],
      highlight=hl(a_q1, a_q2, b_hut, b_harbor),
      callouts=[co(b_hut, "2 − 1 = 1", "2 − 1 = 1", "left"), co(b_harbor, "8 − 2 = 6", "8 − 2 = 6", "left")])
 step("special-buildings", "special",
-     "On construit un seul bâtiment par phase, et jamais deux fois le même. Un grand bâtiment occupe deux cases de la cité. Il vaut quatre points, plus un bonus en fin de partie si un colon y travaille.",
-     "You build only one building per phase, and never the same one twice. A large building takes two city spaces. It is worth four points, plus an end-of-game bonus if a colonist works there.",
+     "Pendant la phase du Bâtisseur, chacun construit au plus un bâtiment, et jamais deux fois le même dans sa cité. Un grand bâtiment occupe deux cases de la cité. Il vaut quatre points, plus un bonus en fin de partie si un colon y travaille.",
+     "During the builder phase, each player builds at most one building, and never the same one twice in their city. A large building takes two city spaces. It is worth four points, plus an end-of-game bonus if a colonist works there.",
      ["s1#p4", "s1#p10"], title=("Règles de construction", "Building rules"),
-     highlight=hl("mkt4", "city-p1"))
+     highlight=hl("city-p1"),
+     beats=[{"at": ("Un grand bâtiment", "A large building"), "highlight": hl("mkt4", "city-p1")}])
 step("special-violet", "special",
-     "Un bâtiment violet n'agit que si un colon y travaille. Par exemple, le port rapporte un point de plus à chaque chargement, et le petit entrepôt protège tous les barils d'un type à la fin du Capitaine.",
-     "A violet building only works if a colonist works there. For example, the harbor earns one more point each time you load, and the small warehouse protects all barrels of one kind at the end of the captain phase.",
+     "Un bâtiment violet n'agit que si un colon y travaille. Par exemple, le port rapporte un point de plus à chaque chargement. Le petit entrepôt, lui, protège tous les barils d'un type à la fin du Capitaine.",
+     "A violet building only works if a colonist works there. For example, the harbor earns one more point each time you load. The small warehouse protects all barrels of one kind at the end of the captain phase.",
      ["s1#p9", "s1#p10"], title=("Bâtiments violets", "Violet buildings"),
      camera=["market", "supply"], highlight=hl("b-harbor", "b-swarehouse"),
-     callouts=[co("b-harbor", "Port : +1 point par chargement", "Harbor: +1 point per load", "right"),
-               co("b-swarehouse", "Petit entrepôt : garde 1 type", "Small warehouse: store 1 kind", "left")])
+     beats=[{"at": ("Par exemple, le port", "For example, the harbor"), "highlight": hl("b-harbor"),
+             "callouts": [co("b-harbor", "Port : +1 point par chargement", "Harbor: +1 point per load", "left")]},
+            {"at": ("Le petit entrepôt", "The small warehouse"), "highlight": hl("b-swarehouse"),
+             "callouts": [co("b-swarehouse", "Petit entrepôt : garde 1 type", "Small warehouse: store 1 kind", "left")]}])
 S["r-prospector"] = {"zone": "showcase", "x": 320, "y": 40, "scale": 1.6}
 step("special-prospector", "special",
-     "Ce rôle n'existe pas dans notre partie à trois. À quatre et cinq joueurs, on ajoute un ou deux Chercheurs d'or. Ils n'ont pas d'action, et rapportent simplement un doublon à qui les choisit.",
-     "This role is not used in our three-player game. With four or five players, add one or two prospectors. They have no action and simply give one doubloon to whoever picks them.",
+     "Le Chercheur d'or est un rôle de plus, qui ne sert qu'à quatre ou cinq joueurs. On en ajoute un à quatre, et deux à cinq. Il n'a pas d'action, et rapporte simplement un doublon à qui le choisit.",
+     "The prospector is an extra role, used only with four or five players. Add one with four players, two with five. It has no action and simply gives one doubloon to whoever picks it.",
      ["s1#p2", "s1#p6"], title=("Chercheur d'or", "Prospector"),
      highlight=hl("r-prospector"))
 del S["r-prospector"]
@@ -1334,8 +1366,48 @@ F.place_all()
 # cases de cité : la résidence couvre (3,1) et (3,2)
 used = sum(2 if BLD[k]["large"] else 1 for k in fin_city.values())
 assert used == 9
+
+# Bruno et Chloé : domaines remplis, cohérents avec la feuille de score (TOT).
+def fill(pl, island, city, worked_island, chips5, chips1, coins):
+    for (c, r), k in island.items():
+        t = plantation(new(f"t-{k}"), k)
+        pl.island[(c, r)] = (t, k)
+        if (c, r) in worked_island:
+            pl.occ[t] = [colonist()]
+    for (c, r), k in city.items():
+        b = building(new(f"b-{k}-{pl.p}"), k)
+        pl.city[(c, r)] = (b, k)
+        pl.occ[b] = [colonist() for _ in range(BLD[k]["circ"] if BLD[k]["good"] else 1)][:2]
+    for _ in range(chips5):
+        pl.vp.append(vp(5))
+    for _ in range(chips1):
+        pl.vp.append(vp(1))
+    earn(pl, coins)
+    pl.place_all()
+FB, FC = Player("p2"), Player("p3")
+fill(FB, {(0, 0): "corn", (1, 0): "corn", (2, 0): "indigo", (3, 0): "indigo", (4, 0): "quarry", (5, 0): "corn",
+          (0, 1): "indigo", (1, 1): "sugar", (2, 1): "quarry"},
+     {(0, 0): "sindigo", (1, 0): "lindigo", (2, 0): "hacienda", (3, 0): "office", (0, 1): "wharf", (1, 1): "factory", (2, 1): "lwarehouse"},
+     {(0, 0), (1, 0), (2, 0), (3, 0), (4, 0), (0, 1), (1, 1)}, 5, 0, 3)
+fill(FC, {(0, 0): "corn", (1, 0): "sugar", (2, 0): "coffee", (3, 0): "coffee", (4, 0): "tobacco", (5, 0): "tobacco",
+          (0, 1): "sugar", (1, 1): "quarry", (2, 1): "indigo", (3, 1): "tobacco"},
+     {(0, 0): "ssugar", (1, 0): "coffee", (2, 0): "tobacco", (3, 0): "hospice", (0, 1): "lmarket", (1, 1): "guild"},
+     {(0, 0), (1, 0), (2, 0), (3, 0), (4, 0), (0, 1), (1, 1)}, 3, 3, 2)
+# Vérification des scores de Bruno et Chloé.
+def vp_of(pl):
+    return sum(5 if k.startswith("vp5") else 1 for k in pl.vp)
+assert vp_of(FB) == 25 and vp_of(FC) == 18
+assert sum(BLD[k]["vp"] for _, k in FB.city.values()) == 14 and not any(BLD[k]["large"] for _, k in FB.city.values())
+assert sum(BLD[k]["vp"] for _, k in FC.city.values()) == 15
+# Guilde de Chloé (avec colon) : +1 par petit bâtiment de production, +2 par grand.
+small = sum(1 for _, k in FC.city.values() if BLD[k]["good"] and BLD[k]["col"] == 1)
+big = sum(1 for _, k in FC.city.values() if BLD[k]["good"] and BLD[k]["col"] > 1)
+assert small + 2 * big == 5
 put_market(exclude=())
 del S["b-residence"]
+del S["b-guild"]
+# Fin déclenchée : la réserve de jetons de points est vide.
+del S["vp-sup"], S["vp-sup5"]
 roles_in_slots()
 gov("p2")
 for t in quarry_pile[:1]:
@@ -1367,34 +1439,55 @@ sheet_row("sh-total", "Total", "Total", list(tot.values()), bold=True, fill="#f3
 SH = lambda i: {"zone": "sheet", "x": 20, "y": 10 + i * 46}
 
 fres = F.city[(3, 1)][0]
+# Le dernier jeton de la réserve : Chloé le prend en chargeant un navire, et la fin est déclenchée.
+last_chip = FC.vp[-1]
+assert not last_chip.startswith("vp5")
+S[last_chip] = {"zone": "vp-supply"}
+
+
+def last_chip_taken():
+    S[last_chip] = {"zone": "vp-p3", "index": len(FC.vp) - 1}
+
+
 step("end-triggers", "end",
-     "La partie s'arrête à la fin du tour où l'une de ces trois choses arrive. Le bateau de colons ne peut plus être rempli, une cité remplit ses douze cases, ou il n'y a plus de jetons de points.",
-     "The game ends at the end of the round in which one of three things happens. The colonist ship can no longer be filled, a city fills its twelve spaces, or the victory point tokens run out.",
-     ["s1#p7"], full=True, title=("Fin de partie", "Game end"),
-     highlight=hl("col-supply", "city-p1", "vp-supply"))
+     "La partie s'arrête à la fin du tour où l'une de ces trois choses arrive. Le bateau de colons ne peut plus être rempli. Ou une cité remplit ses douze cases. Ou il n'y a plus de jetons de points. Ici, Chloé vient de prendre le dernier en chargeant un navire.",
+     "The game ends at the end of the round in which one of three things happens. The colonist ship can no longer be filled. Or a city fills its twelve spaces. Or the victory point tokens run out. Here, Chloé has just taken the last one by loading a ship.",
+     ["s1#p7"], full=True, title=("Quand la partie s'arrête", "When the game ends"),
+     highlight=hl("col-ship", "city-p1", "vp-supply"),
+     beats=[{"at": ("Le bateau de colons", "The colonist ship"), "highlight": hl("col-ship", "col-supply"),
+             "callouts": [co("col-supply", "Fin quand il en manque pour le bateau", "Ends when too few are left for the ship", "top")]},
+            {"at": ("Ou une cité", "Or a city"), "highlight": hl("city-p1"),
+             "callouts": [co("city-p1", "Fin quand les 12 cases sont prises", "Ends when all 12 spaces are taken", "right")]},
+            {"at": ("Ou il n'y a plus", "Or the victory point"), "highlight": hl("vp-supply"),
+             "callouts": [co("vp-supply", "Fin quand elle est vide", "Ends when it is empty", "top")]},
+            {"at": ("Ici, Chloé", "Here, Chloé"), "do": last_chip_taken, "highlight": hl("vp-supply", "vp-p3", "mat-p3"),
+             "callouts": [co("vp-supply", "Plus de jetons : dernier tour", "No tokens left: last round", "top")]}])
 S["sh-head"] = SH(0)
 S["sh-tok"] = SH(1)
 step("end-score-tokens", "end",
-     "Chacun compte les points gagnés en expédiant des marchandises. Alice a vingt et un points en jetons.",
-     "Everyone counts the points earned by shipping goods. Alice has 21 points in tokens.",
-     ["s1#p7"], title=("Le décompte", "Scoring"),
+     "Pour le décompte final, chacun compte d'abord les points gagnés en expédiant des marchandises. Alice a vingt et un points en jetons.",
+     "For the final scoring, everyone first counts the points earned by shipping goods. Alice has 21 points in tokens.",
+     ["s1#p7"], title=("Points des expéditions", "Shipping points"),
      highlight=hl("vp-p1", "sh-tok"),
-     beats=[{"at": ("Chacun compte", "Everyone counts"), "take": ["*"]}])
+     beats=[{"at": ("Pour le décompte final", "For the final scoring"), "take": ["*"]}])
 S["sh-bld"] = SH(2)
 step("end-score-buildings", "end",
      "On ajoute les points imprimés sur ses bâtiments, avec ou sans colon. Ceux d'Alice valent seize points.",
      "Add the points printed on your buildings, with or without a colonist. Alice's are worth 16 points.",
-     ["s1#p7"], highlight=hl("city-p1", "sh-bld"),
+     ["s1#p7"], title=("Points des bâtiments", "Building points"), highlight=hl("city-p1", "sh-bld"),
      beats=[{"at": ("On ajoute", "Add the points"), "take": ["*"]}])
 S["sh-bonus"] = SH(3)
 S["sh-total"] = SH(4)
 step("end-score-bonus", "end",
      "Enfin, chaque grand bâtiment où travaille un colon donne son bonus. La résidence d'Alice rapporte six points pour onze cases d'île remplies. Avec quarante-trois points, Alice gagne.",
      "Finally, each large building with a colonist working there gives its bonus. Alice's residence earns six points for eleven filled island spaces. With 43 points, Alice wins.",
-     ["s1#p7", "s1#p11"], camera=["island-p1", "city-p1", "sh-total"], highlight=hl(fres, "island-p1", "sh-bonus", "sh-total"),
-     callouts=[co("sh-total", "Résidence : 9 cases d'île ou moins = 4, 10 = 5, 11 = 6, 12 = 7", "Residence: 9 island spaces or less = 4, 10 = 5, 11 = 6, 12 = 7", "bottom", [0, 10])],
-     beats=[{"at": ("La résidence d'Alice", "Alice's residence"), "take": ["sh-bonus"]},
-            {"at": ("Avec quarante-trois", "With 43 points"), "take": ["*"]}])
+     ["s1#p7", "s1#p11"], title=("Bonus et vainqueur", "Bonuses and winner"),
+     # Cadre fixe sur toute l'étape (la feuille de score entière, même ses lignes pas encore remplies) : pas de recadrage en fin de voix.
+     camera=["island-p1", "city-p1", "sheet"], highlight=hl(fres),
+     beats=[{"at": ("La résidence d'Alice", "Alice's residence"), "highlight": hl(fres, "island-p1"),
+             "callouts": [co("island-p1", "Résidence : 9 cases d'île ou moins = 4, 10 = 5, 11 = 6, 12 = 7", "Residence: 9 island spaces or less = 4, 10 = 5, 11 = 6, 12 = 7", "right")]},
+            {"at": ("Avec quarante-trois", "With 43 points"), "end": False, "take": ["sh-bonus", "sh-total"],
+             "seq": [["sh-bonus"], ["sh-total"]], "highlight": hl("sh-bonus", "sh-total")}])
 step("end-tie", "end",
      "En cas d'égalité, le joueur qui a le plus de doublons et de marchandises l'emporte.",
      "In case of a tie, the player with the most doubloons and goods wins.",
