@@ -6,8 +6,10 @@
 |---|---|---|
 | Sources | 1 source officielle suffit si complète | ≥ 2 sources croisées |
 | Point d'arrêt n°1 (règles) | non | **oui** |
+| Point d'arrêt storyboard | seulement s'il y a des besoins moteur | **oui** |
 | Validation schéma + sémantique | **oui** (bloquante) | **oui** (bloquante) |
 | Relecture des captures | une par chapitre + étapes avec flèches/bulles | toutes, + passage mobile |
+| Relecteur naïf | une passe | jusqu'à ce qu'il n'y ait plus de point bloquant |
 | Point d'arrêt n°2 (tutoriel) | non | **oui** |
 
 En mode `rapide`, ne pose aucune question après le choix du mode, sauf blocage réel (jeu introuvable, ambiguïté d'édition majeure).
@@ -56,8 +58,47 @@ Règles reformulées ; aucun texte ni visuel officiel reproduit.
 ## Fin de partie et score
 - … [s1 p.4]
 
+## Vocabulaire
+| FR | EN | Sens |
+|----|----|------|
+| … | … | … |
+
 ## Points incertains
 - <contradiction / flou> — choix retenu : … (raison)
+```
+
+## Gabarit `storyboard.md`
+
+```markdown
+# Storyboard — <Titre du jeu>
+
+## Partie d'exemple
+- Joueurs : Alice (p1, rouge), Bruno (p2, bleu).
+- Composants montrés : <liste réduite, avec valeurs choisies et pourquoi : « le 41 pour illustrer… »>.
+- Déroulé : <la partie en quelques lignes, de la mise en place au score final, avec les nombres>.
+
+## Plateau
+<repère (1000×640), liste des zones avec rect approximatif et rôle ; croquis ASCII si utile>
+
+## Représentation des composants
+| Type | Représentation (format) | Ce qui doit se voir |
+|------|-------------------------|---------------------|
+| Carte oiseau | `fields` : coût, points, habitat, pouvoir | coût et pouvoir ciblables |
+
+## Étapes
+### goal
+| id | Bouge | Mis en valeur / flèches / bulles | Cadrage | Narration (FR) | Règle |
+|----|-------|----------------------------------|---------|----------------|-------|
+| goal-win | — | `score` | — | « Celui qui… » | [s1 p.1] |
+
+### components
+…
+
+## Besoins moteur
+<vide si le format suffit. Sinon, pour chaque besoin : ce qui manque, étapes concernées, extrait JSON souhaité, contournement possible et pourquoi il ne suffit pas.>
+
+## Vérification
+<chemin du script jetable qui rejoue la partie ; ce qu'il contrôle>
 ```
 
 ## Recherche web

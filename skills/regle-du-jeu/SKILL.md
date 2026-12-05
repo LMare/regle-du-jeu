@@ -25,38 +25,38 @@ Arguments reçus : `$ARGUMENTS`
 4. Si `games/<slug>/` existe déjà, lis-le et demande s'il faut repartir de zéro ou l'améliorer.
 5. Lis les références avant d'écrire : [scenario-format.md](references/scenario-format.md) (obligatoire), [writing-guide.md](references/writing-guide.md) (obligatoire), [pipeline.md](references/pipeline.md) (détail des phases et gabarits).
 
-## 1. Sources → `games/<slug>/sources.md`
+## 1–2. Sources et règles → sous-agent `lecteur-regles`
 
-- PDF fourni : lis-le en entier (skill pdf si besoin).
-- Sinon / en plus : WebSearch puis WebFetch. Priorité : règle officielle de l'éditeur (PDF ou page), puis sites de référence (BoardGameGeek pour la fiche, sites de règles). Croise **au moins 2 sources** pour les points ambigus.
-- Note pour chaque source : id court (`s1`, `s2`…), titre, URL ou fichier, date d'accès, langue, et ce qu'elle couvre.
-- Variantes / éditions : identifie l'édition décrite ; ignore les variantes avancées sauf demande.
+Délègue la lecture au sous-agent **`lecteur-regles`** (outil Agent). Il lit le PDF et regarde ses illustrations dans son propre contexte, puis écrit `games/<slug>/sources.md` et `games/<slug>/rules.md`. Les pages en images ne passent donc pas dans ton contexte. Donne-lui : nom du jeu, slug, chemin absolu du PDF éventuel, mode, et les consignes connues (édition, variantes). S'il n'est pas disponible, fais ce travail toi-même en suivant `agents/lecteur-regles.md`.
 
-## 2. Règles → `games/<slug>/rules.md`
+`rules.md` contient : But · Matériel · **Anatomie des composants** · Mise en place · Tour de jeu · Cas particuliers · Fin de partie & score · Vocabulaire FR/EN · Points incertains, chaque point avec sa référence `[s1 p.3]`.
 
-Extraction structurée **reformulée** (jamais de copier-coller de paragraphes officiels) : But · Matériel · **Anatomie des composants** · Mise en place · Tour de jeu · Cas particuliers · Fin de partie & score. Chaque point porte sa référence `[s1 p.3]`. Liste en fin de fichier les **points incertains** (contradictions entre sources, règles floues).
+À son retour, **lis `rules.md` en entier** : c'est ta source pour toute la suite. Vérifie surtout l'anatomie. Si un mot clé de la règle reste flou parce qu'on ne voit pas le matériel (« enclos fermé », « route complète », « côté correspondant »…), c'est un manque d'anatomie, pas un simple point incertain : relance l'agent avec une question précise.
 
-**Anatomie des composants** : décris ce qui est *dessiné* sur chaque type de composant dès que la règle en dépend (côtés à raccorder, zones, symboles par partie, bords). Regarde les illustrations des règles (PDF scannés : convertis les pages en images et lis-les) ; le texte seul ne suffit pas. Si un mot clé de la règle reste flou parce que tu ne vois pas le matériel (« enclos fermé », « route complète », « côté correspondant »…), c'est un manque d'anatomie, pas un simple point incertain.
+**Questions de l'agent** : il ne peut pas interroger l'utilisateur. Pose ses « Questions pour l'utilisateur » avec AskUserQuestion, puis fais corriger `rules.md` (relance l'agent avec les réponses, ou corrige toi-même si c'est court).
 
 **Matériel inhabituel → point d'arrêt, même en mode `rapide`** : si l'anatomie est incertaine, ou si la mécanique centrale repose sur le dessin des composants (jeux de tuiles, de pose, de connexion), présente l'anatomie à l'utilisateur et demande validation (AskUserQuestion) avant d'aller plus loin.
 
 **Mode `valide` → point d'arrêt n°1** : résume les règles (10 lignes max) et les points incertains, puis demande validation avec AskUserQuestion (Valider / Corriger : préciser quoi). Applique les corrections avant de continuer.
 
-## 3. Mise en scène
+## 3. Mise en scène → `games/<slug>/storyboard.md`
 
-Conçois le tutoriel avant d'écrire le JSON (garde-le en tête ou en brouillon) :
+Conçois le tutoriel **par écrit** avant d'écrire le JSON, selon le gabarit de [pipeline.md](references/pipeline.md#gabarit-storyboardmd) : partie d'exemple, plan du plateau, représentation de chaque type de composant, puis une ligne par étape (id, ce qui bouge, ce qui est mis en valeur, cadrage, narration FR). L'anglais s'écrit au moment du JSON. Ce fichier est le plan de travail : le JSON doit le suivre, et tu le mets à jour si tu changes de plan.
+
 - **Chapitres** dans cet ordre (ids fixes, omettre ceux qui ne servent pas) : `goal`, `components`, `setup`, `turn`, `special`, `end`.
 - **Partie d'exemple** : 2 à 4 joueurs fictifs (`Alice`, `Bruno`, `Chloé`, `David`), un nombre réduit de composants (seulement ce qui est montré), des valeurs choisies pour illustrer chaque règle — y compris les cas particuliers.
 - **Une action ou une idée = une étape.** Viser 15 à 40 étapes. Chaque étape change le plateau ou met quelque chose en valeur.
 - **Plateau** : repère 1000×640 par défaut ; zones calculées selon les tailles de [scenario-format.md](references/scenario-format.md#dimensionner-les-zones). Garde l'action **locale** (la caméra mobile zoome sur les éléments mis en valeur).
 - **Représentation des composants** : pour chaque type, choisis comment le format le dessine. Si la règle dépend du dessin, utilise `design` (+ `terrains`) et un quadrillage `cells` avec `match: "edges"` ([scenario-format.md](references/scenario-format.md#cartes-dessinées-design)). Montre les notions spatiales (enclos, forêt, route…) en mettant en valeur les **parties** de cartes (`"<carte>:<côté>"`).
-- **La partie d'exemple doit respecter la règle à chaque étape**, pas seulement à la fin : chaque pose, chaque pioche (nombre de cartes), chaque score. Le validateur contrôle ce qui est générique (raccords des côtés, contact avec une carte posée). Pour le reste, écris un petit script jetable (hors du dépôt) qui **rejoue toutes les étapes** et vérifie chaque règle de `rules.md` : régions, enclos, nombre de cartes piochées, totaux. Fais correspondre la narration aux résultats.
+- **La partie d'exemple doit respecter la règle à chaque étape**, pas seulement à la fin : chaque pose, chaque pioche (nombre de cartes), chaque score. Le validateur contrôle ce qui est générique (raccords des côtés, contact avec une carte posée). Pour le reste, écris dès le storyboard un petit script jetable (hors du dépôt) qui **rejoue toutes les étapes** et vérifie chaque règle de `rules.md` : régions, enclos, nombre de cartes piochées, totaux. Les nombres de la narration viennent de lui. Relance-le sur le JSON final.
 - **Lis les règles de pose au mot près** : « les dessins correspondent » ne veut pas dire « même terrain » si les dessins portent aussi des couleurs ou des symboles. Dans le doute, demande.
-- **Le format ne suffit pas pour la mécanique centrale ? Arrête-toi** : dis à l'utilisateur ce qui manque et propose une extension du lecteur, au lieu de produire un tutoriel qui ne montre pas la règle. Les contournements (zone `info`, bulle) ne valent que pour des règles secondaires.
+- **Le format ne suffit pas pour la mécanique centrale ? Arrête-toi** : remplis la section « Besoins moteur » du storyboard (ce qui manque, étapes concernées, extrait JSON souhaité), dis-le à l'utilisateur et propose de lancer le skill **`moteur-rdj`** (avec son accord) au lieu de produire un tutoriel qui ne montre pas la règle. Reprends ensuite ici avec le format étendu. Les contournements (zone `info`, bulle) ne valent que pour des règles secondaires.
+
+**Point d'arrêt storyboard** (mode `valide`, et dans tous les modes s'il y a des besoins moteur) : donne le nombre d'étapes par chapitre, la partie d'exemple en 3 lignes, les besoins moteur éventuels, et le chemin du fichier ; demande validation (Valider / Corriger : préciser quoi). C'est le moment le moins coûteux pour changer de plan.
 
 ## 4. Scénario → `games/<slug>/scenario.json`
 
-Écris le fichier conforme à `schema/scenario.schema.json` (commence par `"$schema": "../../schema/scenario.schema.json"`). Puis boucle :
+Traduis le storyboard en un fichier conforme à `schema/scenario.schema.json` (commence par `"$schema": "../../schema/scenario.schema.json"`), étape par étape, en rédigeant l'anglais. Puis boucle :
 
 ```
 bin/rdj npm run validate -- games/<slug>
@@ -72,6 +72,8 @@ RDJ_IMAGE=playwright bin/rdj npm run snapshot -- <slug>
 
 Ouvre les captures (`games/<slug>/.snapshots/*.png`, outil Read) : toutes en mode `valide`, au minimum une par chapitre et toutes celles avec flèches/bulles en mode `rapide`. Vérifie : lisibilité, composants qui se chevauchent ou débordent, contours dorés collés les uns aux autres (espace les composants mis en valeur), bulles qui masquent l'action ou se chevauchent entre elles, bulles d'une même étape mal alignées, cohérence texte ↔ plateau (la carte citée est bien celle mise en valeur), progression logique. Pose-toi surtout la question : **quelqu'un qui n'a jamais vu le jeu reconnaîtrait-il le matériel, et comprendrait-il la règle rien qu'en regardant le plateau ?** Si non, c'est un défaut bloquant, pas un détail. Corrige puis recapture les étapes touchées (`--steps id1,id2`). Fais un passage `--mobile` sur quelques étapes.
 
+**Relecture naïve** : une fois tes corrections faites, recapture tout le tutoriel en français et lance le sous-agent **`relecteur-naif`** (outil Agent) en lui donnant la liste des captures à lire (chemins absolus de `games/<slug>/.snapshots/desktop-fr-*.png`, obtenus avec `ls` : le dossier est ignoré par git, une recherche de fichiers peut ne pas le voir). Ne lui donne **aucune** explication de la règle : il ne doit connaître que l'écran. Compare son « jeu tel que je l'ai compris » à `rules.md` : chaque règle absente, fausse ou mal chiffrée dans son explication est un défaut **bloquant** de l'étape correspondante, même si la capture te semblait correcte. Corrige, recapture, et relance-le si les corrections sont importantes (en mode `rapide`, une seule relecture suffit). Ses remarques « détail » sont à ton jugement.
+
 **Mode `valide` → point d'arrêt n°2** : donne à l'utilisateur la commande pour voir le tutoriel (`RDJ_PORT=5173 bin/rdj npm run dev` puis `http://localhost:5173/?game=<slug>`), le nombre d'étapes par chapitre, et demande validation (Valider / Corriger : préciser quoi).
 
 ## 6. Audio
@@ -84,12 +86,12 @@ Génère un mp3 par étape et par langue avec **Piper** (local, gratuit ; voix `
 
 ## 7. Compte rendu
 
-Termine par : chemin du dossier, nombre de chapitres/étapes, sources utilisées, points incertains restants, avertissements non résolus (avec la raison), commande pour lancer le lecteur.
+Termine par : chemin du dossier, nombre de chapitres/étapes, sources utilisées, points incertains restants, avertissements non résolus (avec la raison), remarques du relecteur naïf laissées de côté (avec la raison), extensions du moteur faites ou souhaitées, commande pour lancer le lecteur.
 
 ## Règles absolues
 
 - **Droits** : reformule toujours ; cite les sources (`game.sources` + `sourceRefs` par étape). Pas d'image officielle : `image` reste `null` (réservé aux accords éditeurs).
 - **Fidélité** : n'invente aucune règle. En cas de doute, choisis la lecture de la règle officielle et note le doute dans `rules.md`.
 - **Langues** : chaque texte existe en `fr` **et** `en` (`game.languages: ["fr", "en"]`). L'anglais est une vraie rédaction, pas un calque ; utilise le nom officiel anglais du jeu et du vocabulaire si tu le connais (ex. *6 qui prend!* = *Take 5* / *6 nimmt!*).
-- **Données seulement** : ne modifie pas `player/`, `schema/` ni `scripts/` pendant la production d'un jeu. Si le format ne permet pas de montrer une règle secondaire, contourne au mieux (zone `info`, bulle) et signale le manque dans le compte rendu. Si c'est la mécanique centrale, arrête-toi et demande (voir § 3) : l'extension du lecteur se fait à part, avec l'accord de l'utilisateur.
+- **Données seulement** : ne modifie pas `player/`, `schema/` ni `scripts/` pendant la production d'un jeu. Si le format ne permet pas de montrer une règle secondaire, contourne au mieux (zone `info`, bulle) et signale le manque dans le compte rendu. Si c'est la mécanique centrale, arrête-toi et demande (voir § 3) : l'extension du lecteur se fait avec le skill `moteur-rdj`, avec l'accord de l'utilisateur.
 - **Vocabulaire** : nomme le matériel comme les joueurs le nomment (demande en cas de doute) ; la règle officielle peut employer un terme moins parlant (ex. « pions » pour des cartes terrain).

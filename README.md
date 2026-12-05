@@ -52,7 +52,7 @@ Le dossier `dist/` peut être déposé tel quel sur n'importe quel hébergement 
 
 Chaque jeu est un fichier de données : `games/<slug>/scenario.json` (format décrit dans `schema/scenario.schema.json`). Le lecteur commun dans `player/` le joue.
 
-Les scénarios sont produits avec le skill Claude Code `regle-du-jeu` (dans `skills/regle-du-jeu/`, disponible automatiquement en ouvrant le dossier avec [Claude Code](https://claude.com/claude-code)) : lancer `/regle-du-jeu` et donner le nom du jeu ou le PDF des règles.
+Les scénarios sont produits avec le skill Claude Code `regle-du-jeu` (dans `skills/regle-du-jeu/`, disponible automatiquement en ouvrant le dossier avec [Claude Code](https://claude.com/claude-code)) : lancer `/regle-du-jeu` et donner le nom du jeu ou le PDF des règles. Il délègue la lecture des règles au sous-agent `lecteur-regles`, écrit un `storyboard.md` à valider, puis fait relire les captures par le sous-agent `relecteur-naif`. Quand le format ne suffit pas, `/moteur-rdj` étend le lecteur.
 
 ### Commandes utiles
 

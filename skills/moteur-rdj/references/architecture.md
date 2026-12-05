@@ -1,0 +1,48 @@
+# Architecture du lecteur
+
+Vite + TypeScript, sans framework. Le lecteur charge `games/<slug>/scenario.json`, calcule l'état de chaque étape, dessine le plateau en SVG et anime le passage d'un état à l'autre (WAAPI).
+
+## Carte du code
+
+| Fichier | Rôle | Quand y toucher |
+|---|---|---|
+| `schema/scenario.schema.json` | **Source de vérité** du format (JSON Schema 2020-12, `$defs` : `placement`, `design`, `part`, `target`, `text`…). Validé par ajv. | Toute nouvelle propriété du format |
+| `player/src/scenario.ts` | Types miroirs du schéma ; **logique pure, sans DOM** : `resolveSteps` (state/delta → placements, `zoneText`, `views`), `layoutPositions`/`layoutRaw` (un `case` par layout : `row`, `column`, `stack`, `fan`, `grid`, `cells`, `free`, `hex`), géométrie (`quarterPolygon`, `fieldPolygon`, `hexGeometry`, `hexTargetPolygon`, `componentOutline`), cibles (`parseTarget` pour `"<carte>:<partie>"`, `parseHexTarget` pour `"<zone>@h\|v\|e…"`), vues de groupes (`zoneMap`, `zoneRect`, `defaultViews`). | Types, nouveau layout, nouvelle géométrie ou nouvelle forme de cible. Partagé par le lecteur **et** le validateur |
+| `player/src/render/board.ts` | `BoardView` : construction des zones (`buildZone`) et composants (`buildComponent`, `drawFields`), puis `render(state, prev, step…)` : focus et atténuation, couches (`zonesLayer`, `compsLayer`, `ringLayer`, `focusLayer`, `overlayLayer`, `leaveLayer`), bascule des vues de groupes, déplacements animés, retours à la `source`, caméra (`frame` : `step.camera`, sinon cadrage auto sous 640 px). `shapeOf`/`ringOf`/`bboxOf` traduisent une cible en forme. | Apparence d'un composant, nouvelle animation, nouvelle cible à mettre en valeur |
+| `player/src/render/design.ts` | Cartes dessinées (`design`) : motifs de terrain, découpage `diagonals`/`none`, clôtures et lisières, icônes, moutons, `mark`. | Nouveau découpage (`split`), nouveau motif, nouvelle icône dessinée |
+| `player/src/render/highlight.ts` | `renderOverlay` : surfaces des parties, anneaux, flèches (`bend`, `labelOffset`), bulles (`callouts`). | Nouveau style de mise en valeur, flèches, bulles |
+| `player/src/render/svg.ts` | `svgEl` (création d'éléments SVG). | Rarement |
+| `player/src/main.ts` | Accueil (liste des jeux), lecteur, langue, liens `?game=&lang=#step=`, `&snap=1` (sans animation, pour les captures), `window.__rdj` (piloté par `snapshot.ts`). | Navigation, nouveau paramètre d'URL |
+| `player/src/ui/` | `stepper.ts` (menu des chapitres, progression), `narration.ts` (texte, sources), `i18n.ts` (textes de l'interface). | UI hors plateau |
+| `player/src/audio.ts` | `Narrator` : mp3 du manifest, sinon Web Speech si une voix de la langue existe. | Lecture audio |
+| `player/src/style.css` | Styles de la page et du plateau. | Apparence |
+| `scripts/validate.ts` | Schéma (ajv), puis sémantique : ids, textes dans toutes les langues, zones dans le plateau, chevauchements, cibles existantes, chapitres contigus, débordements, raccords `cells`/`match`, règles `hex`. Importe la géométrie de `scenario.ts`. | Toute capacité qui peut être mal utilisée |
+| `scripts/snapshot.ts` | Playwright : une capture PNG par étape (`--lang`, `--mobile`, `--steps`), erreurs de console. | Rarement |
+| `scripts/tts.ts` | Audio incrémental (Piper par défaut). | Hors périmètre du moteur |
+| `vite.config.ts` | Sert `games/` en dev, génère `games/index.json`, copie `games/` dans `dist/` (sans `.md` ni `.snapshots`). | Rarement |
+
+## Repères
+
+- Plateau : repère logique `board.width × board.height` (1000×640 par défaut), l'unité de toute la géométrie. Bande d'étiquette des zones : `LABEL_BAND` = 22.
+- Une **cible** est un id de zone ou de composant, une partie `"<carte>:<partie>"` (quart `n|e|s|w` d'un `design`, ou `id` d'un `field`), ou une cible de plateau hexagonal `"<zone>@h…|@v…|@e…"`. Toute nouvelle forme de cible doit être reconnue par : `parseTarget`/`parseHexTarget` (ou équivalent), `shapeOf`/`ringOf`/`bboxOf` dans `board.ts`, et le contrôle `targetExists` de `validate.ts`.
+- Mise en valeur : les composants ciblés passent dans `focusLayer` avec leur anneau juste dessous ; le reste est atténué. Ce qui est posé sur une cible (même zone, au-dessus) la suit.
+- Animation : `render` compare `prev` et `state`. Une capacité qui change la position ou la forme doit s'animer depuis l'état précédent sans étape supplémentaire.
+
+## Chaîne d'une capacité
+
+Exemple : un découpage de carte en bandes horizontales (`design.split: "bands"`).
+
+1. **Schéma** : dans `$defs.design`, ajouter `"bands"` à l'enum de `split` et la propriété `bands: part[]` (avec `description`).
+2. **Types** : `Design` dans `scenario.ts` (`split: 'diagonals' | 'none' | 'bands'`, `bands?: Part[]`). Géométrie pure : polygone d'une bande (comme `quarterPolygon`), et extension de `parseTarget` pour viser `"<carte>:b2"`.
+3. **Rendu** : `drawDesign` dans `design.ts` (un cas `bands`, séparations entre bandes) ; `shapeOf`/`ringOf` dans `board.ts` pour la mise en valeur de `"<carte>:b2"`.
+4. **Validation** : `split: "bands"` sans `bands` → erreur ; terrain inconnu → erreur ; cible `:bN` hors limites → erreur.
+5. **Documentation** : section « Cartes dessinées » de `scenario-format.md`, avec un extrait JSON ; ligne dans le tableau « Mises en scène selon le jeu ».
+6. **Vérification** : typecheck, validate de tous les jeux, captures de la démo et du jeu concerné (desktop et mobile), non-régression sur `la-guerre-des-moutons` (même module de rendu).
+
+## Extensions précédentes (modèles)
+
+`git show --stat <commit>` pour voir la chaîne complète d'une extension réelle :
+- `c2f1418` (Wingspan) : cartes `fields`, zones `group` et vues (`view`/`views`), `scale`, carnet de score.
+- `e7b7e09` (Catan) : `layout: "hex"`, intersections et côtés, règles `distance`/`connected`.
+- `ce93707` (Catan) : `source` (allers-retours avec la banque), `textColor`, flèches (`bend`, `labelOffset`).
+- `e4c0629` (La guerre des moutons) : cartes `design`, terrains, `cells` et `match`.

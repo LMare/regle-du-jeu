@@ -4,7 +4,9 @@ Rendre les règles de jeux de société accessibles : un **scénario JSON** par 
 
 ## Organisation
 
-- `skills/regle-du-jeu/` — le skill de production (aussi exposé via `.claude/skills/` et le plugin `.claude-plugin/`). Il produit **uniquement des données** dans `games/<slug>/`.
+- `skills/regle-du-jeu/` — le skill de production (aussi exposé via `.claude/skills/` et le plugin `.claude-plugin/`). Il produit **uniquement des données** dans `games/<slug>/` : `sources.md`, `rules.md`, `storyboard.md` (plan des étapes, besoins moteur), `scenario.json`, `audio/`.
+- `agents/` — sous-agents appelés par ce skill (exposés via `.claude/agents/`) : `lecteur-regles` (PDF/web → `sources.md` + `rules.md`, anatomie des composants) et `relecteur-naif` (relit les captures sans connaître la règle).
+- `skills/moteur-rdj/` — skill pour étendre le lecteur (`player/`, schéma, validateur) quand un storyboard liste des besoins moteur ; carte du code dans `references/architecture.md`.
 - `schema/scenario.schema.json` — source de vérité du format. Types miroirs : `player/src/scenario.ts` (garder synchronisés).
 - `player/` — Vite + TypeScript sans framework. `render/board.ts` (zones, composants, tuiles hexagonales, animations WAAPI, caméra mobile) ; géométrie du plateau d'hexagones (`layout: "hex"`, intersections, côtés) dans `scenario.ts`, `render/design.ts` (cartes dessinées : terrains, quarts/diagonales, clôtures, moutons), `render/highlight.ts` (anneaux, parties de carte, flèches, bulles), `audio.ts` (mp3 du manifest sinon Web Speech).
 - `scripts/` — `validate.ts` (schéma + sémantique), `snapshot.ts` (Playwright), `tts.ts` (audio incrémental, fournisseur via `TTS_PROVIDER`, défaut `piper`).
