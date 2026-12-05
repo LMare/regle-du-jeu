@@ -4,7 +4,7 @@ Rendre les règles de jeux de société accessibles : un **scénario JSON** par 
 
 ## Organisation
 
-- `skills/regle-du-jeu/` — le skill de production (aussi exposé via `.claude/skills/` et le plugin `.claude-plugin/`). Il produit **uniquement des données** dans `games/<slug>/` : `sources.md`, `rules.md`, `storyboard.md` (plan des étapes, besoins moteur), `scenario.json`, `audio/`.
+- `skills/regle-du-jeu/` — le skill de production (aussi exposé via `.claude/skills/` et le plugin `.claude-plugin/`). Il produit **uniquement des données** dans `games/<slug>/` : `sources.md`, `rules.md`, `storyboard.md` (plan des étapes, besoins moteur), `scenario.json`, `audio/`, et pour les gros jeux `gen.py` (générateur Python qui écrit `scenario.json` et vérifie la partie d'exemple : on retouche le script, jamais le JSON à la main).
 - `agents/` — sous-agents appelés par ce skill (exposés via `.claude/agents/`) : `lecteur-regles` (PDF/web → `sources.md` + `rules.md`, anatomie des composants) et `relecteur-naif` (relit les captures sans connaître la règle).
 - `skills/moteur-rdj/` — skill pour étendre le lecteur (`player/`, schéma, validateur) quand un storyboard liste des besoins moteur ; carte du code dans `references/architecture.md`.
 - `schema/scenario.schema.json` — source de vérité du format. Types miroirs : `player/src/scenario.ts` (garder synchronisés).
@@ -23,6 +23,7 @@ bin/rdj npm run typecheck
 RDJ_PORT=5173 bin/rdj npm run dev          # http://localhost:5173/?game=demo
 RDJ_IMAGE=playwright bin/rdj npm run snapshot -- <slug> [--mobile] [--lang en]
 bin/rdj npm run build                      # dist/ statique (games/ copié)
+python3 games/<slug>/gen.py                # réécrit scenario.json (jeux avec générateur : puerto-rico, wingspan)
 RDJ_IMAGE=tts bin/rdj npm run tts -- <slug>  # audio Piper (image docker/tts.Dockerfile, voix dans .cache/piper-voices)
 RDJ_IMAGE=tts bin/rdj npm run tts -- --sample fr "Texte"   # comparer des voix (TTS_VOICE_FR=…)
 ```

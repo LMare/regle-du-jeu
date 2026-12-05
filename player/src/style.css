@@ -141,17 +141,25 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding: 8px; box-shadow: var(--shadow); overflow: auto; flex: 1; min-height: 0; max-height: 50vh;
 }
 .chapters ol { list-style: none; margin: 0; padding: 0; }
-.chapter > button {
-  width: 100%; text-align: left; border: 0; background: none; padding: 8px 10px; border-radius: 8px;
-  font-weight: 700; display: flex; gap: 10px; align-items: baseline;
+.chapter summary, .section summary {
+  list-style: none; cursor: pointer; border-radius: 8px; display: flex; gap: 10px; align-items: baseline;
 }
+.chapter summary::-webkit-details-marker, .section summary::-webkit-details-marker { display: none; }
+.chapter summary::after, .section summary::after {
+  content: '▸'; margin-left: auto; color: var(--ink-soft); font-size: .8rem; transition: transform .15s;
+}
+.chapter details[open] > summary::after, .section details[open] > summary::after { transform: rotate(90deg); }
+.chapter > details > summary { padding: 8px 10px; font-weight: 700; }
+.section summary { padding: 5px 10px 5px 34px; font-size: .92rem; font-weight: 600; color: var(--ink); }
 .chapter-num { color: var(--ink-soft); font-size: .8rem; font-variant-numeric: tabular-nums; }
-.chapter > button:hover, .chapter-steps button:hover { background: var(--bg); }
+.chapter summary:hover, .chapter-steps button:hover { background: var(--bg); }
 .chapter-steps button {
   width: 100%; text-align: left; border: 0; background: none; padding: 5px 10px 5px 34px; border-radius: 8px;
   font-size: .9rem; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+.section-steps button { padding-left: 50px; font-size: .86rem; }
 .chapter-steps button[aria-current="step"] { color: var(--ink); background: rgb(244 166 42 / .18); font-weight: 600; }
+.section:has(button[aria-current="step"]) > details > summary { color: var(--accent, var(--ink)); }
 
 /* ---------- Plateau SVG ---------- */
 .zone-bg { fill: rgb(255 255 255 / .06); stroke: rgb(255 255 255 / .22); stroke-width: 1.5; }

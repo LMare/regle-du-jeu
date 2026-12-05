@@ -9,13 +9,17 @@
 // pour les voix multi-locuteurs (ex. fr_FR-upmc-medium#1). Vitesse : TTS_SPEED (défaut 1).
 //
 // TTS_PROVIDER=none : pas d'audio pré-généré, le lecteur utilise la voix du navigateur.
+//
+// Étapes à temps (beats) : un morceau par temps, recollés en un mp3 ; le manifest note le début de chaque
+// temps (marks). La pause aux jonctions est celle que la voix fait entre deux phrases, mesurée une fois par
+// voix (.cache/tts-pauses.json) : rien à régler en changeant de fournisseur. Forcer : TTS_JOIN_GAP=0.6.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, mkdtempSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import type { Scenario } from '../player/src/scenario.ts';
+import { type Scenario, beatOffsets } from '../player/src/scenario.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -92,7 +96,98 @@ function openai(): TtsProvider {
 
 const PROVIDERS: Record<string, () => TtsProvider> = { piper, openai };
 
-type Manifest = Record<string, Record<string, { file: string; hash: string }>>;
+type Manifest = Record<string, Record<string, { file: string; hash: string; marks?: number[] }>>;
+
+// ---- Étapes à temps (beats) : un morceau par temps, recollés en un seul mp3, sans blanc audible.
+// Indépendant du fournisseur : on coupe les silences au bord des morceaux, puis on remet entre deux morceaux
+// la pause que CETTE voix fait naturellement entre deux phrases (mesurée une fois, en cache).
+
+const SILENCE = '-45dB';
+const CALIB_TEXT: Record<string, string> = {
+  fr: 'Voici une première phrase pour mesurer la voix. Et voici la seconde, juste après.',
+  en: 'Here is a first sentence to measure the voice. And here is the second one, right after.',
+};
+
+const probe = (f: string) => {
+  const r = run('ffprobe', ['-v', 'error', '-show_entries', 'stream=sample_rate:format=duration', '-of', 'json', f]);
+  const j = JSON.parse(r.stdout);
+  return { duration: Number(j.format.duration), rate: Number(j.streams[0].sample_rate) };
+};
+
+/** Silences d'un fichier audio : [début, fin] en secondes. */
+function silences(f: string): [number, number][] {
+  const r = spawnSync('ffmpeg', ['-hide_banner', '-i', f, '-af', `silencedetect=n=${SILENCE}:d=0.08`, '-f', 'null', '-'], { encoding: 'utf8' });
+  const out: [number, number][] = [];
+  let start = 0;
+  for (const line of (r.stderr ?? '').split('\n')) {
+    const a = /silence_start: ([\d.]+)/.exec(line), b = /silence_end: ([\d.]+)/.exec(line);
+    if (a) start = Number(a[1]);
+    if (b) out.push([start, Number(b[1])]);
+  }
+  return out;
+}
+
+/** Pause naturelle de la voix entre deux phrases (secondes), mesurée une fois par voix et mise en cache. */
+async function sentencePause(provider: TtsProvider, lang: string): Promise<number> {
+  if (process.env.TTS_JOIN_GAP) return Number(process.env.TTS_JOIN_GAP);
+  const cacheFile = join(ROOT, '.cache', 'tts-pauses.json');
+  const cache: Record<string, number> = existsSync(cacheFile) ? JSON.parse(readFileSync(cacheFile, 'utf8')) : {};
+  const key = `${provider.id}|${provider.voiceFor(lang)}|${lang}`;
+  if (cache[key] !== undefined) return cache[key];
+  const tmp = mkdtempSync(join(tmpdir(), 'rdj-calib-'));
+  const f = join(tmp, 'calib.mp3');
+  writeFileSync(f, await provider.synthesize(CALIB_TEXT[lang] ?? CALIB_TEXT.en, lang));
+  const { duration } = probe(f);
+  // La plus longue pause intérieure (ni au début ni à la fin) = la pause entre les deux phrases.
+  const inner = silences(f).filter(([a, b]) => a > 0.05 && b < duration - 0.05).map(([a, b]) => b - a);
+  const pause = inner.length ? Math.round(Math.max(...inner) * 1000) / 1000 : 0.5;
+  rmSync(tmp, { recursive: true, force: true });
+  cache[key] = pause;
+  mkdirSync(dirname(cacheFile), { recursive: true });
+  writeFileSync(cacheFile, JSON.stringify(cache, null, 2) + '\n');
+  console.log(`  pause entre deux phrases (${key}) : ${pause} s`);
+  return pause;
+}
+
+/** Étape à temps : un morceau par temps, bords nettoyés, recollés avec la pause naturelle ; renvoie le début de chaque temps. */
+async function synthesizeBeats(provider: TtsProvider, chunks: string[], lang: string, pause: number): Promise<{ bytes: Uint8Array; marks: number[] }> {
+  const tmp = mkdtempSync(join(tmpdir(), 'rdj-beats-'));
+  const trim = `silenceremove=start_periods=1:start_threshold=${SILENCE}`;
+  const parts: string[] = [];
+  for (const [i, c] of chunks.entries()) {
+    const raw = join(tmp, `c${i}.mp3`), wav = join(tmp, `c${i}.wav`);
+    writeFileSync(raw, await provider.synthesize(c, lang));
+    // On garde le silence du tout début et de la toute fin ; on coupe ceux des jonctions.
+    const filters = [
+      ...(i > 0 ? [trim] : []),
+      ...(i < chunks.length - 1 ? ['areverse', trim, 'areverse'] : []),
+    ];
+    run('ffmpeg', ['-y', '-loglevel', 'error', '-i', raw, ...(filters.length ? ['-af', filters.join(',')] : []), '-ac', '1', wav]);
+    parts.push(wav);
+  }
+  const info = parts.map(probe);
+  const marks: number[] = [];
+  const inputs: string[] = [];
+  let n = 0, t = 0;
+  const labels: string[] = [];
+  parts.forEach((f, i) => {
+    if (i > 0) {
+      inputs.push('-f', 'lavfi', '-t', String(pause), '-i', `anullsrc=r=${info[0].rate}:cl=mono`);
+      labels.push(`[${n++}:a]`);
+      t += pause;
+      marks.push(Math.round(t * 1000) / 1000);
+    }
+    inputs.push('-i', f);
+    labels.push(`[${n++}:a]`);
+    t += info[i].duration;
+  });
+  const out = join(tmp, 'out.mp3');
+  run('ffmpeg', ['-y', '-loglevel', 'error', ...inputs, '-filter_complex', `${labels.join('')}concat=n=${labels.length}:v=0:a=1`,
+    '-ac', '1', '-codec:a', 'libmp3lame', '-b:a', '64k', out]);
+  const bytes = new Uint8Array(readFileSync(out));
+  rmSync(tmp, { recursive: true, force: true });
+  return { bytes, marks };
+}
 
 async function main() {
   const args = process.argv.slice(2);
@@ -136,7 +231,12 @@ async function main() {
     for (const step of sc.steps) {
       const text = step.narration[lang];
       if (!text) continue;
-      const hash = createHash('sha1').update(`${provider.id}|${provider.voiceFor(lang)}|${text}`).digest('hex').slice(0, 12);
+      // Temps : la narration est coupée au début de chaque temps (début de phrase).
+      const offsets = beatOffsets(step, lang) ?? [];
+      const cuts = [0, ...offsets, text.length];
+      const chunks = offsets.length ? cuts.slice(0, -1).map((c, j) => text.slice(c, cuts[j + 1]).trim()) : [];
+      const key = chunks.length ? `${chunks.join('\u241e')}|beats` : text;
+      const hash = createHash('sha1').update(`${provider.id}|${provider.voiceFor(lang)}|${key}`).digest('hex').slice(0, 12);
       const file = `${lang}/${step.id}.mp3`;
       if (!force && current[step.id]?.hash === hash && existsSync(join(dir, 'audio', file))) {
         next[step.id] = current[step.id];
@@ -144,9 +244,15 @@ async function main() {
         continue;
       }
       process.stdout.write(`  ${lang} ${step.id}… `);
-      const bytes = await provider.synthesize(text, lang);
-      writeFileSync(join(dir, 'audio', file), bytes);
-      next[step.id] = { file, hash };
+      if (chunks.length) {
+        const { bytes, marks } = await synthesizeBeats(provider, chunks, lang, await sentencePause(provider, lang));
+        writeFileSync(join(dir, 'audio', file), bytes);
+        next[step.id] = { file, hash, marks };
+      } else {
+        const bytes = await provider.synthesize(text, lang);
+        writeFileSync(join(dir, 'audio', file), bytes);
+        next[step.id] = { file, hash };
+      }
       made++;
       console.log('ok');
     }

@@ -200,7 +200,15 @@
         "required": ["id", "title"],
         "properties": {
           "id": { "$ref": "#/$defs/id" },
-          "title": { "$ref": "#/$defs/text" }
+          "title": { "$ref": "#/$defs/text" },
+          "sections": {
+            "type": "array", "minItems": 1,
+            "description": "Niveau 2 du menu : regroupe des étapes contiguës du chapitre (ex. un rôle, une action). Les étapes s'y rattachent par \"section\".",
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["id", "title"],
+              "properties": { "id": { "$ref": "#/$defs/id" }, "title": { "$ref": "#/$defs/text" } }
+            }
+          }
         }
       }
     },
@@ -285,6 +293,23 @@
             }
           },
           "narration": { "$ref": "#/$defs/text", "description": "Texte affiché et lu à voix haute. 1 à 3 phrases." },
+          "section": { "$ref": "#/$defs/id", "description": "Section du chapitre (chapters[].sections) dans laquelle l'étape apparaît au menu." },
+          "beats": {
+            "type": "array", "minItems": 1,
+            "description": "Temps de l'étape, synchronisés avec la voix. Le texte reste affiché d'un bloc ; chaque temps se joue quand la lecture arrive à la phrase qui commence par \"at\". L'état de l'étape (state/delta) est le temps 0 ; chaque temps ajoute son delta. Ses mises en valeur, s'il en donne, remplacent celles du temps précédent.",
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["at"],
+              "properties": {
+                "at": { "$ref": "#/$defs/text", "description": "Début exact d'une phrase de la narration, dans chaque langue (pas la première phrase)." },
+                "delta": { "$ref": "#/properties/steps/items/properties/delta" },
+                "sequence": { "$ref": "#/properties/steps/items/properties/sequence" },
+                "camera": { "$ref": "#/properties/steps/items/properties/camera" },
+                "highlight": { "$ref": "#/properties/steps/items/properties/highlight" },
+                "arrows": { "$ref": "#/properties/steps/items/properties/arrows" },
+                "callouts": { "$ref": "#/properties/steps/items/properties/callouts" }
+              }
+            }
+          },
           "sourceRefs": {
             "type": "array",
             "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*(#.+)?$" },

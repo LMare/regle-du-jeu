@@ -253,11 +253,66 @@ function check(file: string): Report {
       if (!sourceIds.has(sid)) err(`${where} : source « ${sid} » inconnue`);
     }
     if (!s.sourceRefs?.length && s.chapter !== 'goal') warn(`${where} : aucune sourceRefs`);
+    // Section : dans le chapitre de l'étape.
+    if (s.section) {
+      const ch = sc.chapters.find((c) => c.id === s.chapter);
+      if (!ch?.sections?.some((x) => x.id === s.section)) err(`${where} : section « ${s.section} » absente du chapitre « ${s.chapter} »`);
+      if (!s.title) warn(`${where} : étape sans titre dans une section (le menu affichera le début du texte)`);
+    }
+    // Temps : chaque repère commence une phrase de la narration, dans l'ordre du texte.
+    (s.beats ?? []).forEach((b, k) => {
+      const bw = `${where}.beats[${k}]`;
+      texts(`${bw}.at`, b.at);
+      for (const l of langs) {
+        const text = s.narration[l] ?? '', at = b.at[l] ?? '';
+        const i = at ? text.indexOf(at) : -1;
+        if (i < 0) { err(`${bw} : « ${at} » introuvable dans la narration ${l}`); continue; }
+        if (text.indexOf(at, i + 1) >= 0) err(`${bw} : « ${at} » apparaît plusieurs fois dans la narration ${l}`);
+        if (i === 0 || !/[.!?…]["»”]?\s+$/.test(text.slice(0, i))) err(`${bw} : « ${at} » ne commence pas une phrase (${l}) — un temps commence toujours après « . », « ! » ou « ? », jamais au début du texte`);
+        const prevAt = k > 0 ? s.beats![k - 1].at[l] : undefined;
+        if (prevAt && text.indexOf(prevAt) >= i) err(`${bw} : temps dans le désordre (${l})`);
+      }
+      for (const [cid, p] of Object.entries(b.delta ?? {})) {
+        if (!compIds.has(cid)) err(`${bw} : composant « ${cid} » inconnu`);
+        if (p && !zoneIds.has(p.zone)) err(`${bw} : zone « ${p.zone} » inconnue (pour ${cid})`);
+      }
+      for (const t of b.camera ?? []) if (!targetIds.has(t)) err(`${bw} : camera cible inconnue « ${t} »`);
+      for (const h of b.highlight ?? []) if (!targetIds.has(h.target)) err(`${bw} : highlight cible inconnue « ${h.target} »`);
+      for (const a of b.arrows ?? []) {
+        if (!targetIds.has(a.from) || !targetIds.has(a.to)) err(`${bw} : flèche vers une cible inconnue`);
+        texts(`${bw}.arrow.label`, a.label);
+      }
+      for (const c of b.callouts ?? []) {
+        if (!targetIds.has(c.target)) err(`${bw} : callout cible inconnue « ${c.target} »`);
+        texts(`${bw}.callout`, c.text);
+      }
+      for (const g of b.sequence ?? []) for (const cid of g) {
+        if (!(cid in (b.delta ?? {}))) warn(`${bw} : « ${cid} » est dans sequence mais ne change pas dans ce temps`);
+      }
+      if (!b.delta && !b.highlight && !b.arrows && !b.callouts && !b.camera) warn(`${bw} : ce temps ne change rien`);
+    });
     if (i > 0 && !s.highlight?.length && !s.arrows?.length && !s.callouts?.length && !s.state && !s.delta) {
       warn(`${where} : rien ne change ni n'est mis en valeur sur le plateau`);
     }
   });
   for (const c of sc.chapters) if (!usedChapters.has(c.id)) err(`chapitre « ${c.id} » sans étape`);
+  // Sections : étapes contiguës, et chaque section a au moins une étape.
+  {
+    const seen = new Set<string>();
+    let cur = '';
+    for (const s of sc.steps) {
+      const key = s.section ? `${s.chapter}/${s.section}` : '';
+      if (key !== cur) {
+        if (key && seen.has(key)) err(`étape ${s.id} : section « ${s.section} » non contiguë`);
+        if (key) seen.add(key);
+        cur = key;
+      }
+    }
+    for (const c of sc.chapters) for (const x of c.sections ?? []) {
+      if (!seen.has(`${c.id}/${x.id}`)) warn(`section « ${x.id} » du chapitre « ${c.id} » sans étape`);
+      texts(`chapitre ${c.id}.section ${x.id}`, x.title);
+    }
+  }
   // Les étapes d'un chapitre doivent être contiguës (menu de navigation).
   let prev = '';
   const closed = new Set<string>();
@@ -272,14 +327,19 @@ function check(file: string): Report {
   // Débordements : composant hors de sa zone après mise en page.
   const resolved = resolveSteps(sc);
   // Places fixes (slots) : deux pièces sur la même place d'une zone se superposent.
-  resolved.forEach((r, i) => {
+  // Chaque temps d'une étape est un état à contrôler, comme une étape.
+  const flat = resolved.flatMap((r, i) => (r.beats ?? [r]).map((rs, k, all) => ({
+    i, rs, sid: r.beats ? `${sc.steps[i].id} (temps ${k})` : sc.steps[i].id,
+    prevRs: k > 0 ? all[k - 1] : i > 0 && !sc.steps[i].state ? resolved[i - 1] : null,
+  })));
+  flat.forEach(({ rs: r, sid: fsid }) => {
     const taken = new Map<string, string>();
     for (const [cid, p] of Object.entries(r.placements)) {
       const z = zones.get(p.zone);
       if (!z?.slots) continue;
-      if (p.index === undefined) { warn(`étape ${sc.steps[i].id} : ${cid} dans la zone à places fixes « ${p.zone} » sans "index"`); continue; }
+      if (p.index === undefined) { warn(`étape ${fsid} : ${cid} dans la zone à places fixes « ${p.zone} » sans "index"`); continue; }
       const key = `${p.zone}#${p.index}`;
-      if (taken.has(key)) warn(`étape ${sc.steps[i].id} : ${cid} et ${taken.get(key)} sur la même place ${p.index} de « ${p.zone} »`);
+      if (taken.has(key)) warn(`étape ${fsid} : ${cid} et ${taken.get(key)} sur la même place ${p.index} de « ${p.zone} »`);
       taken.set(key, cid);
     }
   });
@@ -297,8 +357,7 @@ function check(file: string): Report {
     }
     return m;
   };
-  resolved.forEach((rs, i) => {
-    const sid = sc.steps[i].id;
+  flat.forEach(({ rs, sid, prevRs }) => {
     // Quadrillages : une seule carte par case ; côtés raccordés si la zone le demande.
     const byCell = new Map<string, string>();
     for (const [cid, p] of Object.entries(rs.placements)) {
@@ -318,7 +377,7 @@ function check(file: string): Report {
       }
     }
     // Règles de pose des zones 'match' : raccords des côtés, et toute nouvelle carte touche une carte posée.
-    const prevCells = i > 0 && !sc.steps[i].state ? cellsOf(resolved[i - 1].placements) : null;
+    const prevCells = prevRs ? cellsOf(prevRs.placements) : null;
     for (const [key, cid] of byCell) {
       const zid = key.split('@')[0];
       const mode = zones.get(zid)!.match;

@@ -2,7 +2,7 @@
 //   ./                         → liste des jeux
 //   ./?game=<slug>&lang=fr     → lecteur, étape via #step=<id>
 //   &snap=1                    → sans animation (captures d'écran)
-import { type Scenario, type ResolvedStep, resolveSteps, t } from './scenario.ts';
+import { type Scenario, type ResolvedStep, resolveSteps, t, beatView, beatOffsets } from './scenario.ts';
 import { BoardView } from './render/board.ts';
 import { Narrator } from './audio.ts';
 import { Stepper } from './ui/stepper.ts';
@@ -17,7 +17,7 @@ if (snap) document.body.classList.add('snap');
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
 declare global {
-  interface Window { __rdj?: { ready: boolean; steps: string[]; go: (i: number) => void; error?: string } }
+  interface Window { __rdj?: { ready: boolean; steps: string[]; go: (i: number, beat?: number) => void; beats?: number[]; error?: string } }
 }
 
 function pickLang(available: string[]): string {
@@ -152,13 +152,40 @@ async function player(slug: string) {
     $('btn-speed').textContent = speedLabel();
   }
 
-  function show(i: number, animate = !snap) {
+  // ---- Temps d'une étape (beats) : sous-états joués au fil de la voix.
+  let beat = 0;              // temps affiché de l'étape courante
+  let beatTimer: number | undefined;
+  const nBeats = (i: number) => sc.steps[i].beats?.length ?? 0;
+  const stateAt = (i: number, k: number) => resolved[i].beats?.[k] ?? resolved[i];
+  const AUTO_BEAT_MS = 1300; // sans lecture : écart entre deux temps
+
+  /** Joue le temps k de l'étape affichée (depuis le temps affiché). */
+  function playBeat(k: number, animate = !snap) {
+    if (k === beat || k < 0 || k > nBeats(index)) return;
+    board.render(stateAt(index, k), stateAt(index, beat), beatView(sc.steps[index], k), lang, animate, true);
+    beat = k;
+  }
+
+  /** Sans lecture : les temps s'enchaînent seuls, assez vite pour voir l'ordre des gestes. */
+  function autoBeats() {
+    clearTimeout(beatTimer);
+    if (playing || beat >= nBeats(index)) return;
+    const seq = beatView(sc.steps[index], beat).sequence?.length ?? 1;
+    beatTimer = window.setTimeout(() => { playBeat(beat + 1); autoBeats(); }, AUTO_BEAT_MS + (seq - 1) * 700);
+  }
+
+  function show(i: number, animate = !snap, at?: number) {
+    clearTimeout(beatTimer);
     index = Math.max(0, Math.min(last, i));
-    const prev = shownIndex === null ? null : resolved[shownIndex];
+    const prev = shownIndex === null ? null : stateAt(shownIndex, beat);
     // Les allers-retours avec la banque (source) ne s'animent qu'entre deux étapes voisines.
     const flows = shownIndex !== null && Math.abs(index - shownIndex) === 1;
-    board.render(resolved[index], prev, sc.steps[index], lang, animate && shownIndex !== null, flows);
+    const anim = animate && shownIndex !== null;
+    // Étape à temps : on part du temps 0 si on anime, sinon on montre directement l'état final.
+    beat = at ?? (anim && nBeats(index) ? 0 : nBeats(index));
+    board.render(stateAt(index, beat), prev, beatView(sc.steps[index], beat), lang, anim, flows);
     shownIndex = index;
+    if (anim) autoBeats();
     renderNarration(sc, index, lang);
     stepper.update(index);
     ($('btn-prev') as HTMLButtonElement).disabled = index === 0;
@@ -169,6 +196,7 @@ async function player(slug: string) {
 
   /** Abandonne la narration en cours (et sa position de pause). */
   function stopNarration() {
+    clearTimeout(beatTimer);
     loopId++;
     narrator.stop();
     stepDone = false;
@@ -182,7 +210,13 @@ async function player(slug: string) {
 
   const speakCurrent = () => {
     const s = sc.steps[index];
-    return narrator.speak(s.id, t(s.narration, lang, sc.game.languages[0]), lang);
+    const fb = sc.game.languages[0];
+    clearTimeout(beatTimer);
+    const offsets = beatOffsets(s, lang, fb);
+    if (!offsets?.length) return narrator.speak(s.id, t(s.narration, lang, fb), lang);
+    // La voix rejoue les temps depuis le début de l'étape.
+    if (beat !== 0) playBeat(0);
+    return narrator.speak(s.id, t(s.narration, lang, fb), lang, { offsets, onBeat: (k) => playBeat(k) });
   };
 
   function startLoop() {
@@ -376,7 +410,7 @@ async function player(slug: string) {
 
   applyLang();
   show(indexFromHash() ?? 0, false);
-  window.__rdj = { ready: true, steps: sc.steps.map((s) => s.id), go: (i) => show(i, false) };
+  window.__rdj = { ready: true, steps: sc.steps.map((s) => s.id), go: (i, b) => show(i, false, b), beats: sc.steps.map((s) => s.beats?.length ?? 0) };
 }
 
 const svgIcon = (d: string) =>

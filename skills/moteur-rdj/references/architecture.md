@@ -47,3 +47,4 @@ Exemple : un découpage de carte en bandes horizontales (`design.split: "bands"`
 - `ce93707` (Catan) : `source` (allers-retours avec la banque), `textColor`, flèches (`bend`, `labelOffset`).
 - `e4c0629` (La guerre des moutons) : cartes `design`, terrains, `cells` et `match`.
 - (Puerto Rico) : `step.sequence` (mouvements d'une étape les uns après les autres, `beat` dans `render`) et `zone.slots` (places fixes en row/column/grid, dans `layoutRaw`) ; validation des deux.
+- (Puerto Rico) : `chapters[].sections` + `step.section` (menu à trois niveaux, `<details>` dans `stepper.ts`) et `step.beats` (temps : sous-états dans `resolveSteps`, `beatView`/`beatOffsets` dans `scenario.ts`, `playBeat`/`autoBeats` dans `main.ts`, rappel `onBeat` dans `Narrator.speak`, morceaux recollés et `marks` dans `tts.ts`, `--beats` dans `snapshot.ts`).

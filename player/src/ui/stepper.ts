@@ -57,29 +57,57 @@ export class Stepper {
       seg.append(bar, lbl);
       this.progress.append(seg);
 
-      // Menu des chapitres
+      // Menu des chapitres : chapitre ▸ section ▸ étapes, chaque niveau se déplie / se replie.
       const li = document.createElement('li');
       li.className = 'chapter';
-      li.dataset.chapter = ch.id;
-      const head = document.createElement('button');
+      const det = document.createElement('details');
+      det.dataset.chapter = ch.id;
+      const head = document.createElement('summary');
       head.innerHTML = `<span class="chapter-num">${String(ci + 1).padStart(2, '0')}</span>`;
       head.append(title);
-      head.addEventListener('click', () => { this.onGo(idx[0]); this.setOpen(false); });
       const sub = document.createElement('ol');
       sub.className = 'chapter-steps';
+      let secList: HTMLOListElement | null = null;
+      let secId = '';
       for (const i of idx) {
         const s = sc.steps[i];
-        const b = document.createElement('button');
-        b.dataset.index = String(i);
-        b.textContent = t(s.title, lang, fb) || firstWords(t(s.narration, lang, fb));
-        b.addEventListener('click', () => { this.onGo(i); this.setOpen(false); });
-        const sli = document.createElement('li');
-        sli.append(b);
-        sub.append(sli);
+        const sec = s.section ? ch.sections?.find((x) => x.id === s.section) : undefined;
+        if (!sec) { secList = null; secId = ''; sub.append(this.stepItem(i, lang)); continue; }
+        if (sec.id !== secId) {
+          secId = sec.id;
+          const sli = document.createElement('li');
+          sli.className = 'section';
+          const sd = document.createElement('details');
+          sd.dataset.section = `${ch.id}/${sec.id}`;
+          const sh = document.createElement('summary');
+          sh.textContent = t(sec.title, lang, fb);
+          secList = document.createElement('ol');
+          secList.className = 'section-steps';
+          sd.append(sh, secList);
+          sli.append(sd);
+          sub.append(sli);
+        }
+        secList!.append(this.stepItem(i, lang));
       }
-      li.append(head, sub);
+      det.append(head, sub);
+      li.append(det);
       ol.append(li);
     });
+    this.openKey = '';
+  }
+
+  private openKey = '';
+
+  private stepItem(i: number, lang: string) {
+    const fb = this.sc.game.languages[0];
+    const s = this.sc.steps[i];
+    const b = document.createElement('button');
+    b.dataset.index = String(i);
+    b.textContent = t(s.title, lang, fb) || firstWords(t(s.narration, lang, fb));
+    b.addEventListener('click', () => { this.onGo(i); this.setOpen(false); });
+    const li = document.createElement('li');
+    li.append(b);
+    return li;
   }
 
   update(index: number) {
@@ -92,6 +120,14 @@ export class Stepper {
     this.progress.querySelectorAll<HTMLElement>('.progress-chapter').forEach((seg) => {
       seg.querySelector<HTMLElement>('.progress-label')!.dataset.active = String(seg.dataset.chapter === chapter);
     });
+    // Déplie le chapitre et la section en cours (et replie les autres) quand on en change.
+    const step = this.sc.steps[index];
+    const key = `${chapter}/${step.section ?? ''}`;
+    if (key !== this.openKey) {
+      this.openKey = key;
+      this.chapters.querySelectorAll<HTMLDetailsElement>('details[data-chapter]').forEach((d) => { d.open = d.dataset.chapter === chapter; });
+      this.chapters.querySelectorAll<HTMLDetailsElement>('details[data-section]').forEach((d) => { d.open = d.dataset.section === key; });
+    }
     this.chapters.querySelectorAll<HTMLElement>('.chapter-steps button').forEach((b) => {
       const cur = Number(b.dataset.index) === index;
       if (cur) {

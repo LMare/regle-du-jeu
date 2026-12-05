@@ -1,5 +1,6 @@
 // Capture chaque étape d'un jeu pour relecture visuelle (humaine ou par Claude).
-//   RDJ_IMAGE=playwright bin/rdj npm run snapshot -- <slug> [--lang en] [--mobile] [--steps a,b,c]
+//   RDJ_IMAGE=playwright bin/rdj npm run snapshot -- <slug> [--lang en] [--mobile] [--steps a,b,c] [--beats]
+// --beats : capture aussi chaque temps des étapes qui en ont (…-<NN>-<stepId>-t<k>.png ; t0 = début de l'étape).
 // Sortie : games/<slug>/.snapshots/<viewport>-<lang>-<NN>-<stepId>.png
 import { mkdirSync, rmSync, existsSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
@@ -13,6 +14,7 @@ const slug = args.find((a) => !a.startsWith('--') && !args[args.indexOf(a) - 1]?
 const opt = (name: string) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : undefined; };
 const lang = opt('lang') ?? 'fr';
 const only = opt('steps')?.split(',');
+const withBeats = args.includes('--beats');
 const viewports = [
   { name: 'desktop', width: 1280, height: 800, full: false },
   ...(args.includes('--mobile') ? [{ name: 'mobile', width: 390, height: 844, full: true }] : []),
@@ -43,8 +45,16 @@ try {
     const err = await page.evaluate(() => window.__rdj?.error);
     if (err) throw new Error(`Le lecteur n'a pas chargé le jeu : ${err}`);
     const steps = await page.evaluate(() => window.__rdj!.steps);
+    const beats = await page.evaluate(() => window.__rdj!.beats ?? []);
     for (let i = 0; i < steps.length; i++) {
       if (only && !only.includes(steps[i])) continue;
+      const n = withBeats ? beats[i] : 0;
+      for (let k = 0; k < n; k++) {
+        await page.evaluate(([s, b]) => window.__rdj!.go(s, b), [i, k]);
+        await page.waitForTimeout(60);
+        await page.screenshot({ path: join(out, `${vp.name}-${lang}-${String(i + 1).padStart(2, '0')}-${steps[i]}-t${k}.png`), fullPage: vp.full });
+        count++;
+      }
       await page.evaluate((n) => window.__rdj!.go(n), i);
       await page.waitForTimeout(60);
       const file = join(out, `${vp.name}-${lang}-${String(i + 1).padStart(2, '0')}-${steps[i]}.png`);

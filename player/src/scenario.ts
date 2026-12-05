@@ -171,9 +171,25 @@ export interface Step {
   callouts?: Callout[];
   narration: Text;
   sourceRefs?: string[];
+  /** Section (niveau 2 du menu) du chapitre de l'étape. */
+  section?: string;
+  /** Temps de l'étape : chacun démarre au début d'une phrase de la narration, synchronisé avec la voix. */
+  beats?: Beat[];
 }
 
-export interface Chapter { id: string; title: Text }
+/** Un temps : ce qui change quand la voix arrive à la phrase qui commence par `at`. */
+export interface Beat {
+  at: Text;
+  delta?: Record<string, Placement | null>;
+  sequence?: string[][];
+  camera?: string[];
+  highlight?: Highlight[];
+  arrows?: Arrow[];
+  callouts?: Callout[];
+}
+
+export interface Section { id: string; title: Text }
+export interface Chapter { id: string; title: Text; sections?: Section[] }
 
 export interface Scenario {
   schemaVersion: '0.1';
@@ -193,6 +209,41 @@ export interface ResolvedStep {
   zoneText: Record<string, Text>;
   /** Vue courante de chaque groupe qui en a une (hors vue identité). */
   views: Record<string, View>;
+  /** Étape à temps : sous-états, du temps 0 (début de l'étape) au dernier (= cet état final). */
+  beats?: ResolvedStep[];
+}
+
+/** Ce que montre le temps k d'une étape : mises en valeur héritées du temps précédent si le temps n'en donne pas. */
+export function beatView(step: Step, k: number): Step {
+  if (!step.beats?.length || k <= 0) return { ...step, beats: undefined };
+  let v: Step = { ...step, beats: undefined };
+  for (let j = 0; j < Math.min(k, step.beats.length); j++) {
+    const b = step.beats[j];
+    const marks = b.highlight || b.arrows || b.callouts;
+    v = {
+      ...v,
+      sequence: b.sequence,
+      camera: b.camera ?? v.camera,
+      highlight: marks ? b.highlight : v.highlight,
+      arrows: marks ? b.arrows : v.arrows,
+      callouts: marks ? b.callouts : v.callouts,
+    };
+  }
+  return v;
+}
+
+/** Position (en caractères) du début de chaque temps dans la narration, ou null si un repère manque. */
+export function beatOffsets(step: Step, lang: Lang, fallback?: Lang): number[] | null {
+  if (!step.beats?.length) return [];
+  const text = t(step.narration, lang, fallback);
+  const out: number[] = [];
+  for (const b of step.beats) {
+    const at = t(b.at, lang, fallback);
+    const i = at ? text.indexOf(at) : -1;
+    if (i <= 0) return null;
+    out.push(i);
+  }
+  return out;
 }
 
 /** Transformation d'une zone (de son groupe), ou null si elle reste sur place. */
@@ -254,7 +305,19 @@ export function resolveSteps(sc: Scenario): ResolvedStep[] {
         else delete views[g];
       }
     }
-    out.push({ placements, zoneText, views });
+    const rs: ResolvedStep = { placements, zoneText, views };
+    if (step.beats?.length) {
+      const subs: ResolvedStep[] = [rs];
+      for (const b of step.beats) {
+        placements = { ...placements };
+        for (const [id, p] of Object.entries(b.delta ?? {})) {
+          if (p === null) delete placements[id];
+          else placements[id] = p;
+        }
+        subs.push({ placements, zoneText, views });
+      }
+      out.push({ ...subs[subs.length - 1], beats: subs });
+    } else out.push(rs);
   }
   return out;
 }

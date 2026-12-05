@@ -91,6 +91,11 @@ Règles reformulées ; aucun texte ni visuel officiel reproduit.
 |----|-------|----------------------------------|---------|----------------|-------|
 | goal-win | — | `score` | — | « Celui qui… » | [s1 p.1] |
 
+### turn — section « Marchand » (une sous-section par section du menu)
+| id (titre) | Temps : phrase de départ → ce qui bouge | Mis en valeur | Narration (FR) | Règle |
+|----|----|----|----|----|
+| turn-trader-bruno (Bruno vend) | 0 : rôle pris · « Bruno y vend » → indigo au commerce, puis doublons | `th`, `gold-p2` | « Bruno prend le Marchand. … » | [s1 p.5] |
+
 ### components
 …
 
@@ -98,7 +103,7 @@ Règles reformulées ; aucun texte ni visuel officiel reproduit.
 <vide si le format suffit. Sinon, pour chaque besoin : ce qui manque, étapes concernées, extrait JSON souhaité, contournement possible et pourquoi il ne suffit pas.>
 
 ## Vérification
-<chemin du script jetable qui rejoue la partie ; ce qu'il contrôle>
+<script qui rejoue la partie (games/<slug>/gen.py pour un gros jeu, sinon script jetable) ; ce qu'il contrôle>
 ```
 
 ## Recherche web

@@ -143,7 +143,7 @@ Pour les jeux à plateau d'hexagones où l'on pose des pièces **aux intersectio
 - Tuile hexagonale : `{ "kind": "tile", "shape": "hex", "size": [2×radius, 2×radius], "color": …, "value": "🌲" }`. Le symbole est dans le tiers haut, ce qui laisse le centre libre pour un jeton. Pour un chiffre sombre sur un jeton clair, utilise `textColor`.
 - Cibles en plus des ids : `"<zone>@h<col>,<ligne>"` (case), `"<zone>@v<col>,<ligne>,<coin>"` (intersection, même vide : idéal pour montrer une règle de distance), `"<zone>@e<col>,<ligne>,<côté>"` (côté). Les anneaux suivent la forme : hexagone, route tournée, petit cercle d'intersection.
 - Ce qui est posé sur une case (jeton, voleur) partage la mise en valeur de la tuile.
-- `rules` (validateur, à chaque étape) : une seule pièce par intersection et par côté, toujours vérifié. `distance` : deux pièces d'intersection jamais voisines. `connected` : chaque pièce de côté d'un joueur (`owner`) est reliée à une de ses pièces d'intersection par ses pièces de côté, sans traverser la pièce d'un autre joueur ; chaque pièce d'intersection touche une de ses pièces de côté. La production, les cartes et les scores restent à vérifier par ton script jetable.
+- `rules` (validateur, à chaque étape) : une seule pièce par intersection et par côté, toujours vérifié. `distance` : deux pièces d'intersection jamais voisines. `connected` : chaque pièce de côté d'un joueur (`owner`) est reliée à une de ses pièces d'intersection par ses pièces de côté, sans traverser la pièce d'un autre joueur ; chaque pièce d'intersection touche une de ses pièces de côté. La production, les cartes et les scores restent à vérifier par ton script (générateur `gen.py` ou script jetable).
 - Ordre d'affichage : cases, puis côtés, puis intersections.
 
 ### Placement
@@ -188,6 +188,38 @@ Règle d'or : **ce que dit la narration doit être visible** (mis en valeur, fl�
 - `narration` : `{ "fr": "...", "en": "..." }`, 1 à 3 phrases, < 320 caractères (voir writing-guide.md).
 - `title` : facultatif, titre court de l'étape (sinon le menu affiche le début de la narration). Recommandé pour les étapes clés.
 - `sourceRefs` : `["s1#p3"]` — id de source + ancre libre (page, section). Exigé partout sauf chapitre `goal`.
+
+### Menu à trois niveaux (`sections`)
+
+Un chapitre long se découpe en **sections** (niveau 2 du menu), par rôle, action ou moment du tour. Les étapes deviennent le niveau 3 ; chaque niveau se déplie et se replie, et le menu ouvre de lui-même le chapitre et la section en cours.
+
+```json
+"chapters": [{ "id": "turn", "title": { "fr": "Tour de jeu", "en": "A round" },
+  "sections": [{ "id": "trader", "title": { "fr": "Marchand", "en": "Trader" } }] }],
+"steps": [{ "id": "turn-trader-bruno", "chapter": "turn", "section": "trader", "title": { "fr": "Bruno vend", "en": "Bruno sells" }, … }]
+```
+
+- Les étapes d'une section se suivent. Une étape sans `section` reste directement sous son chapitre (chapitres courts : `goal`, `setup`…).
+- Dans une section, **chaque étape a un `title`** court qui la distingue des autres (« Bruno vend », « Fin de phase ») : le nom de la section n'a pas à y être répété.
+
+### Temps synchronisés avec la voix (`beats`)
+
+Quand la narration décrit **plusieurs gestes l'un après l'autre**, montre chaque geste au moment où la voix le dit. Le texte reste affiché d'un bloc ; l'étape est découpée en temps invisibles :
+
+```json
+"narration": { "fr": "Plus personne ne peut charger, la phase se termine. Alice garde son indigo et rend son maïs.", "en": "…" },
+"highlight": [{ "target": "goods-p1" }],
+"beats": [
+  { "at": { "fr": "Alice garde son indigo", "en": "Alice keeps her indigo" },
+    "delta": { "g-corn-3": null },
+    "highlight": [{ "target": "goods-p1" }, { "target": "supply" }] }
+]
+```
+
+- L'état de l'étape (`state` / `delta`) est le **temps 0**, montré dès le début de la lecture. Chaque temps ajoute son `delta`, et peut avoir sa `sequence`, sa `camera` et ses mises en valeur (qui remplacent alors celles du temps précédent ; un temps sans `delta` ne fait que déplacer la mise en valeur).
+- `at` est le **début exact d'une phrase** de la narration, dans chaque langue (jamais la première phrase). Le validateur le vérifie. Une phrase par geste : c'est ce qui permet de couper sans blanc.
+- Lecture : avec la voix, chaque temps part quand l'audio arrive à sa phrase (le script `tts` note ces instants dans le manifest) ; sans voix, les temps s'enchaînent seuls, à peu près une seconde d'écart ; capture et saut direct montrent l'état final. `snapshot --beats` capture aussi chaque temps.
+- **Étape, temps ou `sequence` ?** Une étape = une idée, avec un titre au menu. Un temps = un geste montré quand la phrase le dit. `sequence` = l'ordre des pièces à l'intérieur d'un même geste (le rôle, puis la marchandise, puis l'argent).
 
 ## Mises en scène selon le jeu
 

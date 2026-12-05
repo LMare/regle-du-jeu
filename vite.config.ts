@@ -26,7 +26,7 @@ function gamesIndex() {
     .filter(Boolean);
 }
 
-/** Sert games/ sous /games/ en dev, et le copie dans dist/ au build (sans les .snapshots). */
+/** Sert games/ sous /games/ en dev, et le copie dans dist/ au build (sans les .snapshots, ni les .md et gen.py de travail). */
 function gamesPlugin(): Plugin {
   let outDir = '';
   return {
@@ -52,7 +52,7 @@ function gamesPlugin(): Plugin {
     closeBundle() {
       const dest = join(outDir, 'games');
       mkdirSync(dest, { recursive: true });
-      cpSync(GAMES, dest, { recursive: true, filter: (src) => !src.includes('.snapshots') && !src.endsWith('.md') });
+      cpSync(GAMES, dest, { recursive: true, filter: (src) => !src.includes('.snapshots') && !src.endsWith('.md') && !src.endsWith('.py') });
       writeFileSync(join(dest, 'index.json'), JSON.stringify(gamesIndex()));
     },
   };

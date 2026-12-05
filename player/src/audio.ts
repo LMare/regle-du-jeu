@@ -1,8 +1,12 @@
 // Narration : fichier audio pré-généré (games/<slug>/audio/manifest.json) sinon Web Speech API.
 // Muet : on attend un temps de lecture estimé, pour que la lecture auto reste utilisable.
 
-/** manifest.json : { "fr": { "<stepId>": { "file": "fr/<stepId>.mp3", "hash": "…" } }, "en": … } */
-export type AudioManifest = Record<string, Record<string, { file: string; hash?: string }>>;
+/** manifest.json : { "fr": { "<stepId>": { "file": "fr/<stepId>.mp3", "hash": "…", "marks": [2.4] } }, "en": … }
+ *  marks : début (en secondes) de chaque temps de l'étape, après le temps 0. */
+export type AudioManifest = Record<string, Record<string, { file: string; hash?: string; marks?: number[] }>>;
+
+/** Temps d'une étape : position (caractères) du début de chaque temps, et rappel quand la voix y arrive (k = 1, 2…). */
+export interface BeatCues { offsets: number[]; onBeat: (k: number) => void }
 
 export type SpeakResult = 'ended' | 'cancelled';
 
@@ -16,6 +20,8 @@ export class Narrator {
   private token = 0;
   private audio: HTMLAudioElement | null = null;
   private utter: SpeechSynthesisUtterance | null = null; // référence gardée (bug Chrome : onend perdu si GC)
+  private utters: SpeechSynthesisUtterance[] = [];
+  private beatTimer: number | undefined;
   private timer: number | undefined;
   private voices: SpeechSynthesisVoice[] = [];
   /** Attente muette en cours : temps restant et déclencheur, pour pouvoir la suspendre. */
@@ -65,6 +71,8 @@ export class Narrator {
       speechSynthesis.cancel();
     }
     this.utter = null;
+    this.utters = [];
+    clearInterval(this.beatTimer);
     clearTimeout(this.timer);
     this.waitFire = undefined;
     this.cancelWait?.();
@@ -93,28 +101,57 @@ export class Narrator {
     else if (this.waitFire) this.armWait();
   }
 
-  async speak(stepId: string, text: string, lang: string): Promise<SpeakResult> {
+  async speak(stepId: string, text: string, lang: string, cues?: BeatCues): Promise<SpeakResult> {
     this.stop();
     const my = this.token;
-    if (this.muted) return this.wait(readingMs(text) / this.rate, my);
+    const offsets = cues?.offsets ?? [];
+    let fired = 0;
+    const fire = (k: number) => { while (fired < k && my === this.token) cues!.onBeat(++fired); };
+    const finish = (r: SpeakResult) => { if (r === 'ended') fire(offsets.length); return r; };
+    if (this.muted) return finish(await this.waitBeats(text, offsets, fire, my));
 
     const entry = this.manifest?.[lang]?.[stepId];
     if (entry) {
-      const r = await this.playFile(this.baseUrl + 'audio/' + entry.file, my);
-      if (r !== 'error') return r;
+      const r = await this.playFile(this.baseUrl + 'audio/' + entry.file, my, offsets, text.length, entry.marks, fire);
+      if (r !== 'error') return finish(r);
     }
     // Voix du navigateur seulement s'il en a une dans la bonne langue : sinon un français lu par
     // une voix étrangère est pire que le silence (le texte reste affiché).
-    if ('speechSynthesis' in window && (this.voices.length === 0 || this.pickVoice(lang))) return this.tts(text, lang, my);
-    return this.wait(readingMs(text) / this.rate, my);
+    if ('speechSynthesis' in window && (this.voices.length === 0 || this.pickVoice(lang))) return finish(await this.tts(text, lang, my, offsets, fire));
+    return finish(await this.waitBeats(text, offsets, fire, my));
   }
 
-  private playFile(url: string, my: number): Promise<SpeakResult | 'error'> {
+  /** Attente muette, découpée aux temps (temps de lecture estimé de chaque morceau). */
+  private async waitBeats(text: string, offsets: number[], fire: (k: number) => void, my: number): Promise<SpeakResult> {
+    const total = readingMs(text) / this.rate;
+    const cuts = [0, ...offsets, text.length];
+    for (let j = 0; j + 1 < cuts.length; j++) {
+      if (j > 0) fire(j);
+      const r = await this.wait(total * (cuts[j + 1] - cuts[j]) / Math.max(1, text.length), my);
+      if (r !== 'ended') return r;
+    }
+    return 'ended';
+  }
+
+  private playFile(url: string, my: number, offsets: number[] = [], len = 1, marks?: number[], fire?: (k: number) => void): Promise<SpeakResult | 'error'> {
     return new Promise((resolve) => {
       const a = new Audio(url);
       this.audio = a;
       a.playbackRate = this.rate;
+      if (offsets.length && fire) {
+        // Temps : marques du manifest, sinon au prorata du texte.
+        const at = () => (marks?.length === offsets.length ? marks : offsets.map((o) => (o / len) * (a.duration || 0)));
+        clearInterval(this.beatTimer);
+        this.beatTimer = window.setInterval(() => {
+          if (my !== this.token || !a.duration) return;
+          const m = at();
+          let k = 0;
+          while (k < m.length && a.currentTime >= m[k]) k++;
+          fire(k);
+        }, 50);
+      }
       const done = (r: SpeakResult | 'error') => {
+        if (my === this.token) clearInterval(this.beatTimer);
         if (my === this.token) { this.audio = null; this.paused = false; resolve(r); }
         else resolve('cancelled');
       };
@@ -135,21 +172,29 @@ export class Narrator {
     return cands.sort((a, b) => score(b) - score(a))[0];
   }
 
-  private tts(text: string, lang: string, my: number): Promise<SpeakResult> {
+  /** Voix du navigateur : un énoncé par temps, mis en file (pas de blanc) ; le temps se joue au début de son énoncé. */
+  private tts(text: string, lang: string, my: number, offsets: number[] = [], fire?: (k: number) => void): Promise<SpeakResult> {
     return new Promise((resolve) => {
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = BCP47[lang] ?? lang;
+      const cuts = [0, ...offsets, text.length];
       const v = this.pickVoice(lang);
-      if (v) u.voice = v;
-      u.rate = this.rate;
+      const us = cuts.slice(0, -1).map((c, j) => {
+        const u = new SpeechSynthesisUtterance(text.slice(c, cuts[j + 1]).trim());
+        u.lang = BCP47[lang] ?? lang;
+        if (v) u.voice = v;
+        u.rate = this.rate;
+        if (j > 0 && fire) u.onstart = () => fire(j);
+        return u;
+      });
+      const last = us[us.length - 1];
       const done = () => {
-        if (my === this.token) { this.utter = null; this.paused = false; resolve('ended'); }
+        if (my === this.token) { this.utter = null; this.utters = []; this.paused = false; resolve('ended'); }
         else resolve('cancelled');
       };
-      u.onend = done;
-      u.onerror = done;
-      this.utter = u;
-      speechSynthesis.speak(u);
+      last.onend = done;
+      for (const u of us) u.onerror = done;
+      this.utters = us;
+      this.utter = last;
+      for (const u of us) speechSynthesis.speak(u);
     });
   }
 
