@@ -1,0 +1,446 @@
+{
+  "fr": {
+    "goal-aviary": {
+      "file": "fr/goal-aviary.mp3",
+      "hash": "4a780075420e"
+    },
+    "goal-win": {
+      "file": "fr/goal-win.mp3",
+      "hash": "294b647cc8c8"
+    },
+    "components-mat": {
+      "file": "fr/components-mat.mp3",
+      "hash": "f61eea070d99"
+    },
+    "components-slots": {
+      "file": "fr/components-slots.mp3",
+      "hash": "9390aa24bd60"
+    },
+    "components-bonus-slots": {
+      "file": "fr/components-bonus-slots.mp3",
+      "hash": "84f4a78f98fa"
+    },
+    "components-card": {
+      "file": "fr/components-card.mp3",
+      "hash": "faed44da52a1"
+    },
+    "components-card-play": {
+      "file": "fr/components-card-play.mp3",
+      "hash": "59790047e4f9"
+    },
+    "components-card-points": {
+      "file": "fr/components-card-points.mp3",
+      "hash": "5aacf376d048"
+    },
+    "components-card-eggs": {
+      "file": "fr/components-card-eggs.mp3",
+      "hash": "d11451abe2a0"
+    },
+    "components-card-wingspan": {
+      "file": "fr/components-card-wingspan.mp3",
+      "hash": "51e02cb3cec9"
+    },
+    "components-powers": {
+      "file": "fr/components-powers.mp3",
+      "hash": "be3575ab0e4d"
+    },
+    "components-food": {
+      "file": "fr/components-food.mp3",
+      "hash": "9650318c6ec1"
+    },
+    "setup-board": {
+      "file": "fr/setup-board.mp3",
+      "hash": "80374e047fb7"
+    },
+    "setup-deal": {
+      "file": "fr/setup-deal.mp3",
+      "hash": "b1ba3ad37f19"
+    },
+    "setup-keep-choose": {
+      "file": "fr/setup-keep-choose.mp3",
+      "hash": "ab528ee76a11"
+    },
+    "setup-keep": {
+      "file": "fr/setup-keep.mp3",
+      "hash": "9c86f4246be9"
+    },
+    "turn-actions": {
+      "file": "fr/turn-actions.mp3",
+      "hash": "0025dd852474"
+    },
+    "turn-play-choose": {
+      "file": "fr/turn-play-choose.mp3",
+      "hash": "9f3eecb1a739"
+    },
+    "turn-play-bird": {
+      "file": "fr/turn-play-bird.mp3",
+      "hash": "78e913466f8b"
+    },
+    "turn-bruno-1": {
+      "file": "fr/turn-bruno-1.mp3",
+      "hash": "a84a8498478b"
+    },
+    "turn-food": {
+      "file": "fr/turn-food.mp3",
+      "hash": "53185505504d"
+    },
+    "turn-food-power": {
+      "file": "fr/turn-food-power.mp3",
+      "hash": "1bf1455940e4"
+    },
+    "turn-food-end": {
+      "file": "fr/turn-food-end.mp3",
+      "hash": "bf4f92afc00a"
+    },
+    "turn-bruno-2": {
+      "file": "fr/turn-bruno-2.mp3",
+      "hash": "8c6e6446ac12"
+    },
+    "turn-play-second-choose": {
+      "file": "fr/turn-play-second-choose.mp3",
+      "hash": "7dd0f82cc654"
+    },
+    "turn-play-second": {
+      "file": "fr/turn-play-second.mp3",
+      "hash": "e81e19d81d91"
+    },
+    "turn-bruno-3": {
+      "file": "fr/turn-bruno-3.mp3",
+      "hash": "41c5394f23a6"
+    },
+    "turn-eggs": {
+      "file": "fr/turn-eggs.mp3",
+      "hash": "a728d253f676"
+    },
+    "turn-bruno-4": {
+      "file": "fr/turn-bruno-4.mp3",
+      "hash": "17d952cab425"
+    },
+    "turn-draw-choose": {
+      "file": "fr/turn-draw-choose.mp3",
+      "hash": "1a1affbee8b7"
+    },
+    "turn-draw": {
+      "file": "fr/turn-draw.mp3",
+      "hash": "0218d75f179d"
+    },
+    "turn-bruno-5": {
+      "file": "fr/turn-bruno-5.mp3",
+      "hash": "a820b7803e25"
+    },
+    "turn-egg-cost-choose": {
+      "file": "fr/turn-egg-cost-choose.mp3",
+      "hash": "558a92b7851f"
+    },
+    "turn-egg-cost": {
+      "file": "fr/turn-egg-cost.mp3",
+      "hash": "47991156baab"
+    },
+    "turn-bruno-6": {
+      "file": "fr/turn-bruno-6.mp3",
+      "hash": "ca3776910786"
+    },
+    "turn-pink": {
+      "file": "fr/turn-pink.mp3",
+      "hash": "8b411f3a622c"
+    },
+    "special-feeder-same": {
+      "file": "fr/special-feeder-same.mp3",
+      "hash": "e2f1f9b68b22"
+    },
+    "special-feeder-reroll": {
+      "file": "fr/special-feeder-reroll.mp3",
+      "hash": "e19d845d07ff"
+    },
+    "special-feeder-take": {
+      "file": "fr/special-feeder-take.mp3",
+      "hash": "90c087547164"
+    },
+    "special-hop-pink": {
+      "file": "fr/special-hop-pink.mp3",
+      "hash": "46cbb39202ba"
+    },
+    "special-hop-brown": {
+      "file": "fr/special-hop-brown.mp3",
+      "hash": "3a2ff7ef3266"
+    },
+    "special-hop-end": {
+      "file": "fr/special-hop-end.mp3",
+      "hash": "5d5c026e60d5"
+    },
+    "special-bruno-7": {
+      "file": "fr/special-bruno-7.mp3",
+      "hash": "879c7eeb5be4"
+    },
+    "special-two-for-one-choose": {
+      "file": "fr/special-two-for-one-choose.mp3",
+      "hash": "85cf024dc7dd"
+    },
+    "special-two-for-one": {
+      "file": "fr/special-two-for-one.mp3",
+      "hash": "651345167696"
+    },
+    "special-effects": {
+      "file": "fr/special-effects.mp3",
+      "hash": "378518bdc58d"
+    },
+    "special-effects-points": {
+      "file": "fr/special-effects-points.mp3",
+      "hash": "4c7d6bc5fe68"
+    },
+    "end-bruno-8": {
+      "file": "fr/end-bruno-8.mp3",
+      "hash": "9252ca3f1e12"
+    },
+    "end-round-goal": {
+      "file": "fr/end-round-goal.mp3",
+      "hash": "ec581a469ea9"
+    },
+    "end-round-reset": {
+      "file": "fr/end-round-reset.mp3",
+      "hash": "6f80cb01b545"
+    },
+    "end-round-4": {
+      "file": "fr/end-round-4.mp3",
+      "hash": "891392b99405"
+    },
+    "end-score-birds": {
+      "file": "fr/end-score-birds.mp3",
+      "hash": "5d1a2c08f4de"
+    },
+    "end-score-goals": {
+      "file": "fr/end-score-goals.mp3",
+      "hash": "1df3ba32b9ac"
+    },
+    "end-score-tokens": {
+      "file": "fr/end-score-tokens.mp3",
+      "hash": "3e61d85df52f"
+    },
+    "end-score-total": {
+      "file": "fr/end-score-total.mp3",
+      "hash": "67b3b4c6096d"
+    }
+  },
+  "en": {
+    "goal-aviary": {
+      "file": "en/goal-aviary.mp3",
+      "hash": "9ace60aedd4a"
+    },
+    "goal-win": {
+      "file": "en/goal-win.mp3",
+      "hash": "3dc5eddee4c4"
+    },
+    "components-mat": {
+      "file": "en/components-mat.mp3",
+      "hash": "2416b43a7bc0"
+    },
+    "components-slots": {
+      "file": "en/components-slots.mp3",
+      "hash": "e860e8f7695c"
+    },
+    "components-bonus-slots": {
+      "file": "en/components-bonus-slots.mp3",
+      "hash": "8f49ff6e01a0"
+    },
+    "components-card": {
+      "file": "en/components-card.mp3",
+      "hash": "f2387c2e371b"
+    },
+    "components-card-play": {
+      "file": "en/components-card-play.mp3",
+      "hash": "5b514ff4e78b"
+    },
+    "components-card-points": {
+      "file": "en/components-card-points.mp3",
+      "hash": "1c0405170a82"
+    },
+    "components-card-eggs": {
+      "file": "en/components-card-eggs.mp3",
+      "hash": "86900ff40ffd"
+    },
+    "components-card-wingspan": {
+      "file": "en/components-card-wingspan.mp3",
+      "hash": "0889621b6ffa"
+    },
+    "components-powers": {
+      "file": "en/components-powers.mp3",
+      "hash": "3254d945be7b"
+    },
+    "components-food": {
+      "file": "en/components-food.mp3",
+      "hash": "81c3bcdf54b1"
+    },
+    "setup-board": {
+      "file": "en/setup-board.mp3",
+      "hash": "480f8097f89b"
+    },
+    "setup-deal": {
+      "file": "en/setup-deal.mp3",
+      "hash": "46243ddd7a3f"
+    },
+    "setup-keep-choose": {
+      "file": "en/setup-keep-choose.mp3",
+      "hash": "22c0f9941d19"
+    },
+    "setup-keep": {
+      "file": "en/setup-keep.mp3",
+      "hash": "e73883dac759"
+    },
+    "turn-actions": {
+      "file": "en/turn-actions.mp3",
+      "hash": "9d7b9648f958"
+    },
+    "turn-play-choose": {
+      "file": "en/turn-play-choose.mp3",
+      "hash": "ff4ce3007ed4"
+    },
+    "turn-play-bird": {
+      "file": "en/turn-play-bird.mp3",
+      "hash": "e20e9660a35f"
+    },
+    "turn-bruno-1": {
+      "file": "en/turn-bruno-1.mp3",
+      "hash": "88c792fb20be"
+    },
+    "turn-food": {
+      "file": "en/turn-food.mp3",
+      "hash": "46365539432d"
+    },
+    "turn-food-power": {
+      "file": "en/turn-food-power.mp3",
+      "hash": "dad48ec3f09b"
+    },
+    "turn-food-end": {
+      "file": "en/turn-food-end.mp3",
+      "hash": "d81a185f0356"
+    },
+    "turn-bruno-2": {
+      "file": "en/turn-bruno-2.mp3",
+      "hash": "22be01af7714"
+    },
+    "turn-play-second-choose": {
+      "file": "en/turn-play-second-choose.mp3",
+      "hash": "6e4c8d7fd5b4"
+    },
+    "turn-play-second": {
+      "file": "en/turn-play-second.mp3",
+      "hash": "106117549b5c"
+    },
+    "turn-bruno-3": {
+      "file": "en/turn-bruno-3.mp3",
+      "hash": "a4a9be1f3c7b"
+    },
+    "turn-eggs": {
+      "file": "en/turn-eggs.mp3",
+      "hash": "93eb0a031ce6"
+    },
+    "turn-bruno-4": {
+      "file": "en/turn-bruno-4.mp3",
+      "hash": "b9ff0cb2dc8a"
+    },
+    "turn-draw-choose": {
+      "file": "en/turn-draw-choose.mp3",
+      "hash": "fff2a8b9b323"
+    },
+    "turn-draw": {
+      "file": "en/turn-draw.mp3",
+      "hash": "727215c4dc67"
+    },
+    "turn-bruno-5": {
+      "file": "en/turn-bruno-5.mp3",
+      "hash": "d706fe07a648"
+    },
+    "turn-egg-cost-choose": {
+      "file": "en/turn-egg-cost-choose.mp3",
+      "hash": "3ddb16be2483"
+    },
+    "turn-egg-cost": {
+      "file": "en/turn-egg-cost.mp3",
+      "hash": "5b3ed7dd45bb"
+    },
+    "turn-bruno-6": {
+      "file": "en/turn-bruno-6.mp3",
+      "hash": "922d82394008"
+    },
+    "turn-pink": {
+      "file": "en/turn-pink.mp3",
+      "hash": "ff16cdf53153"
+    },
+    "special-feeder-same": {
+      "file": "en/special-feeder-same.mp3",
+      "hash": "3c55b2bc3b22"
+    },
+    "special-feeder-reroll": {
+      "file": "en/special-feeder-reroll.mp3",
+      "hash": "2cc233234bfd"
+    },
+    "special-feeder-take": {
+      "file": "en/special-feeder-take.mp3",
+      "hash": "3fa64bfa8c3c"
+    },
+    "special-hop-pink": {
+      "file": "en/special-hop-pink.mp3",
+      "hash": "fc534f127c42"
+    },
+    "special-hop-brown": {
+      "file": "en/special-hop-brown.mp3",
+      "hash": "c9f6524fc7c5"
+    },
+    "special-hop-end": {
+      "file": "en/special-hop-end.mp3",
+      "hash": "ccd5ceb84e97"
+    },
+    "special-bruno-7": {
+      "file": "en/special-bruno-7.mp3",
+      "hash": "46de52209777"
+    },
+    "special-two-for-one-choose": {
+      "file": "en/special-two-for-one-choose.mp3",
+      "hash": "aa9b64f621fb"
+    },
+    "special-two-for-one": {
+      "file": "en/special-two-for-one.mp3",
+      "hash": "262d21e77f9e"
+    },
+    "special-effects": {
+      "file": "en/special-effects.mp3",
+      "hash": "22051473a03d"
+    },
+    "special-effects-points": {
+      "file": "en/special-effects-points.mp3",
+      "hash": "da473b3f2bae"
+    },
+    "end-bruno-8": {
+      "file": "en/end-bruno-8.mp3",
+      "hash": "ccb9ac185487"
+    },
+    "end-round-goal": {
+      "file": "en/end-round-goal.mp3",
+      "hash": "7691f488992b"
+    },
+    "end-round-reset": {
+      "file": "en/end-round-reset.mp3",
+      "hash": "87afa445fb15"
+    },
+    "end-round-4": {
+      "file": "en/end-round-4.mp3",
+      "hash": "a955e0f0d949"
+    },
+    "end-score-birds": {
+      "file": "en/end-score-birds.mp3",
+      "hash": "f1c75285cbde"
+    },
+    "end-score-goals": {
+      "file": "en/end-score-goals.mp3",
+      "hash": "07c0fdcc1cd6"
+    },
+    "end-score-tokens": {
+      "file": "en/end-score-tokens.mp3",
+      "hash": "36f2b8a86c12"
+    },
+    "end-score-total": {
+      "file": "en/end-score-total.mp3",
+      "hash": "adeda06dd749"
+    }
+  }
+}
