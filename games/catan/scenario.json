@@ -1063,63 +1063,72 @@
    "kind": "card",
    "value": "🌾",
    "color": "#d9a91c",
-   "image": null
+   "image": null,
+   "source": "bank-grain"
   },
   {
    "id": "c-wood-1",
    "kind": "card",
    "value": "🪵",
    "color": "#2f7d3a",
-   "image": null
+   "image": null,
+   "source": "bank-wood"
   },
   {
    "id": "c-wool-1",
    "kind": "card",
    "value": "🐑",
    "color": "#7fb24a",
-   "image": null
+   "image": null,
+   "source": "bank-wool"
   },
   {
    "id": "c-brick-1",
    "kind": "card",
    "value": "🧱",
    "color": "#c4643a",
-   "image": null
+   "image": null,
+   "source": "bank-brick"
   },
   {
    "id": "c-wood-2",
    "kind": "card",
    "value": "🪵",
    "color": "#2f7d3a",
-   "image": null
+   "image": null,
+   "source": "bank-wood"
   },
   {
    "id": "c-wool-2",
    "kind": "card",
    "value": "🐑",
    "color": "#7fb24a",
-   "image": null
+   "image": null,
+   "source": "bank-wool"
   },
   {
    "id": "c-brick-2",
    "kind": "card",
    "value": "🧱",
    "color": "#c4643a",
-   "image": null
+   "image": null,
+   "source": "bank-brick"
   },
   {
    "id": "c-grain-2",
    "kind": "card",
    "value": "🌾",
    "color": "#d9a91c",
-   "image": null
+   "image": null,
+   "source": "bank-grain"
   },
   {
    "id": "c-ore-1",
    "kind": "card",
    "value": "🪨",
    "color": "#6f7686",
-   "image": null
+   "image": null,
+   "source": "bank-ore"
   },
   {
    "id": "die-r3",
@@ -1137,21 +1146,24 @@
    "kind": "card",
    "value": "🪵",
    "color": "#2f7d3a",
-   "image": null
+   "image": null,
+   "source": "bank-wood"
   },
   {
    "id": "c-wood-4",
    "kind": "card",
    "value": "🪵",
    "color": "#2f7d3a",
-   "image": null
+   "image": null,
+   "source": "bank-wood"
   },
   {
    "id": "c-grain-3",
    "kind": "card",
    "value": "🌾",
    "color": "#d9a91c",
-   "image": null
+   "image": null,
+   "source": "bank-grain"
   },
   {
    "id": "r-p1-3",
@@ -1169,49 +1181,56 @@
    "kind": "card",
    "value": "🧱",
    "color": "#c4643a",
-   "image": null
+   "image": null,
+   "source": "bank-brick"
   },
   {
    "id": "c-wood-5",
    "kind": "card",
    "value": "🪵",
    "color": "#2f7d3a",
-   "image": null
+   "image": null,
+   "source": "bank-wood"
   },
   {
    "id": "c-ore-2",
    "kind": "card",
    "value": "🪨",
    "color": "#6f7686",
-   "image": null
+   "image": null,
+   "source": "bank-ore"
   },
   {
    "id": "c-ore-3",
    "kind": "card",
    "value": "🪨",
    "color": "#6f7686",
-   "image": null
+   "image": null,
+   "source": "bank-ore"
   },
   {
    "id": "c-ore-4",
    "kind": "card",
    "value": "🪨",
    "color": "#6f7686",
-   "image": null
+   "image": null,
+   "source": "bank-ore"
   },
   {
    "id": "c-grain-4",
    "kind": "card",
    "value": "🌾",
    "color": "#d9a91c",
-   "image": null
+   "image": null,
+   "source": "bank-grain"
   },
   {
    "id": "c-grain-5",
    "kind": "card",
    "value": "🌾",
    "color": "#d9a91c",
-   "image": null
+   "image": null,
+   "source": "bank-grain"
   },
   {
    "id": "die-y6",
@@ -1273,21 +1292,24 @@
    "kind": "card",
    "value": "🪨",
    "color": "#6f7686",
-   "image": null
+   "image": null,
+   "source": "bank-ore"
   },
   {
    "id": "c-ore-6",
    "kind": "card",
    "value": "🪨",
    "color": "#6f7686",
-   "image": null
+   "image": null,
+   "source": "bank-ore"
   },
   {
    "id": "c-wood-6",
    "kind": "card",
    "value": "🪵",
    "color": "#2f7d3a",
-   "image": null
+   "image": null,
+   "source": "bank-wood"
   },
   {
    "id": "r-p1-4",
@@ -1327,133 +1349,152 @@
    "kind": "card",
    "value": "🐑",
    "color": "#7fb24a",
-   "image": null
+   "image": null,
+   "source": "bank-wool"
   },
   {
    "id": "c-wool-4",
    "kind": "card",
    "value": "🐑",
    "color": "#7fb24a",
-   "image": null
+   "image": null,
+   "source": "bank-wool"
   },
   {
    "id": "c-wool-5",
    "kind": "card",
    "value": "🐑",
    "color": "#7fb24a",
-   "image": null
+   "image": null,
+   "source": "bank-wool"
   },
   {
    "id": "c-grain-6",
    "kind": "card",
    "value": "🌾",
    "color": "#d9a91c",
-   "image": null
+   "image": null,
+   "source": "bank-grain"
   },
   {
    "id": "c-brick-4",
    "kind": "card",
    "value": "🧱",
    "color": "#c4643a",
-   "image": null
+   "image": null,
+   "source": "bank-brick"
   },
   {
    "id": "c-wood-7",
    "kind": "card",
    "value": "🪵",
    "color": "#2f7d3a",
-   "image": null
+   "image": null,
+   "source": "bank-wood"
   },
   {
    "id": "c-ore-7",
    "kind": "card",
    "value": "🪨",
    "color": "#6f7686",
-   "image": null
+   "image": null,
+   "source": "bank-ore"
   },
   {
    "id": "c-ore-8",
    "kind": "card",
    "value": "🪨",
    "color": "#6f7686",
-   "image": null
+   "image": null,
+   "source": "bank-ore"
   },
   {
    "id": "c-wool-6",
    "kind": "card",
    "value": "🐑",
    "color": "#7fb24a",
-   "image": null
+   "image": null,
+   "source": "bank-wool"
   },
   {
    "id": "c-grain-7",
    "kind": "card",
    "value": "🌾",
    "color": "#d9a91c",
-   "image": null
+   "image": null,
+   "source": "bank-grain"
   },
   {
    "id": "c-grain-8",
    "kind": "card",
    "value": "🌾",
    "color": "#d9a91c",
-   "image": null
+   "image": null,
+   "source": "bank-grain"
   },
   {
    "id": "c-grain-9",
    "kind": "card",
    "value": "🌾",
    "color": "#d9a91c",
-   "image": null
+   "image": null,
+   "source": "bank-grain"
   },
   {
    "id": "c-brick-5",
    "kind": "card",
    "value": "🧱",
    "color": "#c4643a",
-   "image": null
+   "image": null,
+   "source": "bank-brick"
   },
   {
    "id": "c-brick-6",
    "kind": "card",
    "value": "🧱",
    "color": "#c4643a",
-   "image": null
+   "image": null,
+   "source": "bank-brick"
   },
   {
    "id": "c-wood-8",
    "kind": "card",
    "value": "🪵",
    "color": "#2f7d3a",
-   "image": null
+   "image": null,
+   "source": "bank-wood"
   },
   {
    "id": "c-ore-9",
    "kind": "card",
    "value": "🪨",
    "color": "#6f7686",
-   "image": null
+   "image": null,
+   "source": "bank-ore"
   },
   {
    "id": "c-ore-10",
    "kind": "card",
    "value": "🪨",
    "color": "#6f7686",
-   "image": null
+   "image": null,
+   "source": "bank-ore"
   },
   {
    "id": "c-wool-7",
    "kind": "card",
    "value": "🐑",
    "color": "#7fb24a",
-   "image": null
+   "image": null,
+   "source": "bank-wool"
   },
   {
    "id": "c-wool-8",
    "kind": "card",
    "value": "🐑",
    "color": "#7fb24a",
-   "image": null
+   "image": null,
+   "source": "bank-wool"
   },
   {
    "id": "die-y3",
@@ -1493,7 +1534,8 @@
    "kind": "card",
    "value": "🪨",
    "color": "#6f7686",
-   "image": null
+   "image": null,
+   "source": "bank-ore"
   },
   {
    "id": "r-p2-3",
@@ -1588,56 +1630,64 @@
    "kind": "card",
    "value": "🌾",
    "color": "#d9a91c",
-   "image": null
+   "image": null,
+   "source": "bank-grain"
   },
   {
    "id": "c-ore-12",
    "kind": "card",
    "value": "🪨",
    "color": "#6f7686",
-   "image": null
+   "image": null,
+   "source": "bank-ore"
   },
   {
    "id": "c-wool-9",
    "kind": "card",
    "value": "🐑",
    "color": "#7fb24a",
-   "image": null
+   "image": null,
+   "source": "bank-wool"
   },
   {
    "id": "c-brick-7",
    "kind": "card",
    "value": "🧱",
    "color": "#c4643a",
-   "image": null
+   "image": null,
+   "source": "bank-brick"
   },
   {
    "id": "c-wood-9",
    "kind": "card",
    "value": "🪵",
    "color": "#2f7d3a",
-   "image": null
+   "image": null,
+   "source": "bank-wood"
   },
   {
    "id": "c-wood-10",
    "kind": "card",
    "value": "🪵",
    "color": "#2f7d3a",
-   "image": null
+   "image": null,
+   "source": "bank-wood"
   },
   {
    "id": "c-wood-11",
    "kind": "card",
    "value": "🪵",
    "color": "#2f7d3a",
-   "image": null
+   "image": null,
+   "source": "bank-wood"
   },
   {
    "id": "c-grain-11",
    "kind": "card",
    "value": "🌾",
    "color": "#d9a91c",
-   "image": null
+   "image": null,
+   "source": "bank-grain"
   },
   {
    "id": "die-y1",
@@ -2774,11 +2824,49 @@
    ]
   },
   {
-   "id": "turn-trade",
+   "id": "turn-trade-offer",
    "chapter": "turn",
    "title": {
     "fr": "Commerce entre joueurs",
     "en": "Trading with players"
+   },
+   "highlight": [
+    {
+     "target": "c-wood-1"
+    },
+    {
+     "target": "c-wood-3"
+    },
+    {
+     "target": "c-brick-2"
+    }
+   ],
+   "arrows": [
+    {
+     "from": "c-wood-3",
+     "to": "c-brick-2",
+     "bend": 2.5
+    },
+    {
+     "from": "c-brick-2",
+     "to": "c-wood-3",
+     "bend": 2.5
+    }
+   ],
+   "narration": {
+    "fr": "Alice passe ensuite au commerce. Il lui manque de l'argile : elle propose à Chloé deux bois contre une argile.",
+    "en": "Next, Alice trades. She needs brick, so she offers Chloé two lumber for one brick."
+   },
+   "sourceRefs": [
+    "s1#p4"
+   ]
+  },
+  {
+   "id": "turn-trade",
+   "chapter": "turn",
+   "title": {
+    "fr": "L'échange",
+    "en": "The trade"
    },
    "delta": {
     "c-grain-1": {
@@ -2825,19 +2913,9 @@
      "target": "c-brick-2"
     }
    ],
-   "arrows": [
-    {
-     "from": "hand-p1",
-     "to": "c-wood-1"
-    },
-    {
-     "from": "hand-p3",
-     "to": "c-brick-2"
-    }
-   ],
    "narration": {
-    "fr": "Alice passe ensuite au commerce. Il lui manque de l'argile : elle propose deux bois à Chloé, qui accepte et lui donne une argile. Seul le joueur dont c'est le tour peut échanger.",
-    "en": "Next, Alice trades. She needs brick, so she offers Chloé two lumber, and Chloé gives her one brick. Only the player whose turn it is may trade."
+    "fr": "Chloé accepte : les cartes changent de main. Seul le joueur dont c'est le tour peut échanger, avec n'importe quel autre joueur.",
+    "en": "Chloé agrees, and the cards change hands. Only the player whose turn it is may trade, with any other player."
    },
    "sourceRefs": [
     "s1#p4"
@@ -4634,15 +4712,21 @@
    "arrows": [
     {
      "from": "hand-p1",
-     "to": "bank",
+     "to": "bank-wool",
      "label": {
       "fr": "3 🐑",
       "en": "3 🐑"
-     }
+     },
+     "bend": -1,
+     "labelOffset": [
+      38,
+      -4
+     ]
     },
     {
-     "from": "bank",
-     "to": "c-ore-11"
+     "from": "bank-ore",
+     "to": "c-ore-11",
+     "bend": -1
     }
    ],
    "narration": {

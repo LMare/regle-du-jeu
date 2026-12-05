@@ -104,6 +104,10 @@ function check(file: string): Report {
     terrainIds.add(tr.id);
   }
   for (const c of sc.components) {
+    if (c.source && !compIds.has(c.source)) err(`composant ${c.id}.source : composant « ${c.source} » inconnu`);
+    if (c.source === c.id) err(`composant ${c.id}.source : pointe sur lui-même`);
+  }
+  for (const c of sc.components) {
     const d = c.design;
     if (!d) continue;
     const where = `composant ${c.id}.design`;

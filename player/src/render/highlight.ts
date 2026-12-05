@@ -75,15 +75,15 @@ export function renderOverlay(
     const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
     const len = Math.hypot(p2.x - p1.x, p2.y - p1.y);
     // Courbe douce : point de contrôle décalé perpendiculairement.
-    const k = Math.min(0.18 * len, 80);
+    const k = Math.min(0.18 * len, 80) * (a.bend ?? 1);
     const nx = -(p2.y - p1.y) / (len || 1), ny = (p2.x - p1.x) / (len || 1);
     const cx = mx + nx * k, cy = my + ny * k;
     const g = svgEl('g', { class: 'arrow' }, layer);
     svgEl('path', { class: 'arrow-path', d: `M${p1.x},${p1.y} Q${cx},${cy} ${p2.x},${p2.y}`, 'marker-end': 'url(#arrowhead)' }, g);
     if (a.label) {
       const text = t(a.label, lang, fb);
-      const lx = 0.25 * p1.x + 0.5 * cx + 0.25 * p2.x;
-      const ly = 0.25 * p1.y + 0.5 * cy + 0.25 * p2.y;
+      const lx = 0.25 * p1.x + 0.5 * cx + 0.25 * p2.x + (a.labelOffset?.[0] ?? 0);
+      const ly = 0.25 * p1.y + 0.5 * cy + 0.25 * p2.y + (a.labelOffset?.[1] ?? 0);
       const w = text.length * 8.5 + 18;
       const lg = svgEl('g', { class: 'arrow-label' }, g);
       svgEl('rect', { x: lx - w / 2, y: ly - 13, width: w, height: 26, rx: 13 }, lg);

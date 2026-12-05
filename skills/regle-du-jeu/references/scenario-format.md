@@ -117,11 +117,20 @@ Pour les jeux à plateau d'hexagones où l'on pose des pièces **aux intersectio
 
 `{ "zone": "row1", "index": 2, "faceUp": false, "rotate": 90, "x": 10, "y": 30 }` — seul `zone` est obligatoire. Sans `index`, l'ordre suit l'ordre de déclaration dans `components`. `faceUp: false` montre le dos.
 
+**Cartes prises dans une réserve / rendues à la banque** : quand une pile de la réserve est représentée par une seule carte (`bank-wood`) et que chaque carte en main est un composant distinct qui apparaît et disparaît, mets `"source": "bank-wood"` sur ces cartes. Entre deux étapes voisines, une carte qui apparaît s'envole depuis sa source, et une carte qui disparaît y retourne, au lieu d'un simple fondu. La source doit rester visible aux deux étapes.
+
 ### Mise en valeur (par étape)
 
 - `highlight: [{ "target": "<zone|composant>", "style": "pulse|glow|outline|danger" }]` — anneau doré ; **le reste du plateau est atténué** ; un composant mis en valeur passe au-dessus des anneaux des autres (les composants d'une zone mise en valeur restent nets). `danger` : rouge, pour ce qui est annulé ou menacé.
 - **Parties de carte** : toute cible (`highlight`, `arrows`, `callouts`) peut viser un quart `"<carte>:<n|e|s|w>"` d'une carte à `design` (quart de la carte elle-même, rotation comprise). En `highlight`, la surface du triangle est teintée : un enclos, une route, une forêt qui s'étend sur plusieurs cartes se montre en listant ses quarts.
-- `arrows: [{ "from": "...", "to": "...", "label": {fr,en} }]` — flèche animée (déplacement, comparaison). L'étiquette doit être très courte (`41 > 27`).
+- `arrows: [{ "from": "...", "to": "...", "label": {fr,en}, "bend": 1, "labelOffset": [dx, dy] }]` — flèche animée (déplacement, comparaison). L'étiquette doit être très courte (`41 > 27`).
+  - **Pars de la carte, pas de la zone.** Une flèche dont `from` est une zone part du bord de la zone, ou de son **centre** si la zone touche la cible : elle semble alors sortir d'une carte quelconque. Vise la carte concernée (`bank-ore` → `c-ore-11`, pas `bank` → `c-ore-11`).
+  - **Montre un déplacement avant qu'il ait lieu.** Si les cartes changent de main pendant l'étape, celle d'où elles partent n'existe plus. Ajoute une étape juste avant : cartes encore à leur place d'origine, flèches depuis elles ; l'étape suivante fait le déplacement (animé), sans flèche.
+  - **Échange** : deux flèches en sens opposés entre les deux cartes (`A → B` et `B → A`) dessinent un ovale ; `bend: 2.5` l'élargit.
+  - `bend` : courbure (1 par défaut, `-1` côté opposé, `0` droite, `2` plus marquée). Utile quand deux flèches proches se gênent.
+  - `labelOffset` : décale l'étiquette (en unités du plateau) quand elle cache le départ d'une flèche ou une carte.
+  - Une flèche qui passe sur des cartes atténuées (hors mise en valeur) n'est pas gênante : elles sont à l'arrière-plan.
+  - Vérifie chaque étape à flèches sur la capture : départ, arrivée, étiquette lisible.
 - `callouts: [{ "target": "...", "text": {fr,en}, "position": "top|bottom|left|right" }]` — bulle de 240 de large, 1 phrase courte.
 - `zoneText: { "<zoneInfo>": {fr,en} }` — met à jour un encart `info` (persiste aux étapes suivantes).
 

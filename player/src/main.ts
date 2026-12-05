@@ -149,7 +149,9 @@ async function player(slug: string) {
   function show(i: number, animate = !snap) {
     index = Math.max(0, Math.min(last, i));
     const prev = shownIndex === null ? null : resolved[shownIndex];
-    board.render(resolved[index], prev, sc.steps[index], lang, animate && shownIndex !== null);
+    // Les allers-retours avec la banque (source) ne s'animent qu'entre deux étapes voisines.
+    const flows = shownIndex !== null && Math.abs(index - shownIndex) === 1;
+    board.render(resolved[index], prev, sc.steps[index], lang, animate && shownIndex !== null, flows);
     shownIndex = index;
     renderNarration(sc, index, lang);
     stepper.update(index);

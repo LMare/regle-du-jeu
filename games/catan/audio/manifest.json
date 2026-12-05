@@ -64,9 +64,13 @@
       "file": "fr/turn-produce.mp3",
       "hash": "218cbc44c2b4"
     },
+    "turn-trade-offer": {
+      "file": "fr/turn-trade-offer.mp3",
+      "hash": "813236c47348"
+    },
     "turn-trade": {
       "file": "fr/turn-trade.mp3",
-      "hash": "92f95991e484"
+      "hash": "d0bac3fd8d2c"
     },
     "turn-costs": {
       "file": "fr/turn-costs.mp3",
@@ -210,9 +214,13 @@
       "file": "en/turn-produce.mp3",
       "hash": "e4b58244f191"
     },
+    "turn-trade-offer": {
+      "file": "en/turn-trade-offer.mp3",
+      "hash": "c88eff2a1c12"
+    },
     "turn-trade": {
       "file": "en/turn-trade.mp3",
-      "hash": "d4c511f35eee"
+      "hash": "60c42bc22575"
     },
     "turn-costs": {
       "file": "en/turn-costs.mp3",

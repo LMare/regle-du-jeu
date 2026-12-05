@@ -159,7 +159,8 @@
           "image": { "type": ["string", "null"], "description": "Réservé : visuel officiel (accord éditeur). Ignoré tant que null." },
           "back": { "type": "string", "description": "Texte affiché au dos (face cachée)." },
           "design": { "$ref": "#/$defs/design" },
-          "textColor": { "$ref": "#/$defs/color", "description": "Couleur du texte de value/label (ex. chiffre sombre sur jeton clair)." }
+          "textColor": { "$ref": "#/$defs/color", "description": "Couleur du texte de value/label (ex. chiffre sombre sur jeton clair)." },
+          "source": { "$ref": "#/$defs/id", "description": "Composant d'où il vient quand il apparaît, et où il retourne quand il disparaît (ex. carte ressource ↔ sa pile en banque). Animé entre deux étapes voisines." }
         }
       }
     },
@@ -222,7 +223,9 @@
               "properties": {
                 "from": { "$ref": "#/$defs/target" },
                 "to": { "$ref": "#/$defs/target" },
-                "label": { "$ref": "#/$defs/text" }
+                "label": { "$ref": "#/$defs/text" },
+                "bend": { "type": "number", "minimum": -3, "maximum": 3, "description": "Courbure : 1 par défaut, -1 inverse le sens, 0 droite, 2 plus marquée." },
+                "labelOffset": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2, "description": "Décalage [dx, dy] de l'étiquette depuis le milieu de la flèche, quand elle cache quelque chose." }
               }
             }
           },

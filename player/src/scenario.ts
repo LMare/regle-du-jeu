@@ -100,6 +100,8 @@ export interface Component {
   back?: string;
   design?: Design;
   textColor?: string;
+  /** Composant d'où il vient en apparaissant et où il retourne en disparaissant (pile de la banque). */
+  source?: string;
 }
 
 export interface Placement {
@@ -113,7 +115,8 @@ export interface Placement {
 export type StateMap = Record<string, Placement>;
 
 export interface Highlight { target: string; style?: 'pulse' | 'glow' | 'outline' | 'danger' }
-export interface Arrow { from: string; to: string; label?: Text }
+/** bend : courbure (1 par défaut, -1 côté opposé, 0 droite) ; labelOffset : décalage de l'étiquette. */
+export interface Arrow { from: string; to: string; label?: Text; bend?: number; labelOffset?: [number, number] }
 export interface Callout { target: string; text: Text; position?: 'top' | 'bottom' | 'left' | 'right' }
 
 export interface Step {

@@ -14,6 +14,8 @@ const TONES: Record<Tone, string> = {
 };
 
 const MOVE_MS = 520;
+/** Décalage entre deux cartes qui partent de (ou rentrent dans) la même pile. */
+const FLOW_STAGGER_MS = 90;
 /** Largeur (px écran) du plateau sous laquelle la caméra suit l'action. */
 const CAMERA_BELOW_PX = 640;
 const EASE = 'cubic-bezier(.2,.75,.25,1)';
@@ -26,6 +28,8 @@ export class BoardView {
   private ringLayer: SVGGElement;
   /** Composants mis en valeur, chacun précédé de son anneau : ils passent au-dessus des anneaux des autres. */
   private focusLayer: SVGGElement;
+  /** Cartes qui retournent à leur source : au premier plan, hors des couches reconstruites à chaque rendu. */
+  private leaveLayer: SVGGElement;
   private zoneEls = new Map<string, SVGGElement>();
   private compEls = new Map<string, SVGGElement>();
   private shown = new Map<string, string>(); // id → transform courant
@@ -50,6 +54,7 @@ export class BoardView {
     this.compsLayer = svgEl('g', { class: 'comps' }, svg);
     this.ringLayer = svgEl('g', { class: 'rings' }, svg);
     this.focusLayer = svgEl('g', { class: 'comps focus' }, svg);
+    this.leaveLayer = svgEl('g', { class: 'comps leaving' }, svg);
     this.overlayLayer = svgEl('g', { class: 'overlay' }, svg);
     for (const z of sc.zones) this.buildZone(z);
     for (const c of sc.components) this.buildComponent(c);
@@ -240,9 +245,24 @@ export class BoardView {
     return null;
   }
 
-  render(state: ResolvedStep, prev: ResolvedStep | null, step: Step, lang: Lang, animate: boolean) {
+  render(state: ResolvedStep, prev: ResolvedStep | null, step: Step, lang: Lang, animate: boolean, flows = false) {
     this.applyLang(lang, state.zoneText);
     const pos = layoutPositions(this.sc, state.placements);
+
+    // Allers-retours avec la source (pile de la banque) : position de la source, visible avant et après.
+    const sourceTf = (id: string) => {
+      const src = this.comps.get(id)?.source;
+      if (!animate || !flows || !src || !pos.has(src)) return undefined;
+      return this.shown.get(src);
+    };
+    // Plusieurs cartes d'une même source partent l'une après l'autre.
+    const flowCount = new Map<string, number>();
+    const flowDelay = (id: string) => {
+      const src = this.comps.get(id)!.source!;
+      const n = flowCount.get(src) ?? 0;
+      flowCount.set(src, n + 1);
+      return Math.min(n, 5) * FLOW_STAGGER_MS;
+    };
 
     // Ordre d'affichage : par zone puis rang ; les composants qui changent de zone passent devant.
     const moved = (id: string) => !!prev && prev.placements[id]?.zone !== state.placements[id]?.zone;
@@ -290,8 +310,12 @@ export class BoardView {
       el.style.transform = tf;
       el.style.opacity = '';
       el.getAnimations().forEach((a) => a.cancel());
+      const from = !before ? sourceTf(id) : undefined;
       if (animate && before && before !== tf) {
         el.animate([{ transform: before }, { transform: tf }], { duration: MOVE_MS, easing: EASE });
+      } else if (from) {
+        el.animate([{ transform: from }, { transform: tf }],
+          { duration: MOVE_MS, easing: EASE, delay: flowDelay(id), fill: 'backwards' });
       } else if (animate && !before) {
         el.animate([{ opacity: 0, transform: `${tf} scale(.9)` }, { opacity: 1, transform: tf }], { duration: 300, easing: 'ease-out' });
       }
@@ -300,16 +324,30 @@ export class BoardView {
 
     for (const [id, el] of this.compEls) {
       if (pos.has(id) || !this.shown.has(id)) continue;
+      const before = this.shown.get(id)!;
       this.shown.delete(id);
       el.getAnimations().forEach((a) => a.cancel());
-      const hide = () => { if (!this.shown.has(id)) { el.style.display = 'none'; el.style.opacity = '0'; } };
-      if (animate) el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250 }).onfinish = hide;
+      const hide = () => {
+        if (this.shown.has(id)) return;
+        el.style.display = 'none'; el.style.opacity = '0';
+        if (el.parentNode === this.leaveLayer) this.compsLayer.appendChild(el);
+      };
+      const to = sourceTf(id);
+      if (to) {
+        // Retour à la source : la carte rejoint sa pile, passe devant, puis s'efface dessus.
+        this.leaveLayer.appendChild(el);
+        el.animate([
+          { transform: before, opacity: 1 },
+          { transform: to, opacity: 1, offset: 0.85 },
+          { transform: to, opacity: 0 },
+        ], { duration: MOVE_MS + 120, easing: EASE, delay: flowDelay(id), fill: 'backwards' }).onfinish = hide;
+      } else if (animate) el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250 }).onfinish = hide;
       else hide();
     }
 
     this.svg.classList.toggle('has-focus', (step.highlight?.length ?? 0) > 0);
     for (const [id, el] of this.zoneEls) el.classList.toggle('is-focus', focus.has(id));
-    for (const [id, el] of this.compEls) el.classList.toggle('is-focus', focus.has(id));
+    for (const [id, el] of this.compEls) el.classList.toggle('is-focus', focus.has(id) || el.parentNode === this.leaveLayer);
 
     this.svg.style.setProperty('--overlay-delay', animate ? `${MOVE_MS * 0.7}ms` : '0ms');
     this.ringLayer.replaceChildren();
