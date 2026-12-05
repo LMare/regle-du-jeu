@@ -23,7 +23,8 @@ export interface Game {
 export interface Board { width: number; height: number; cardSize?: [number, number]; tokenSize?: number }
 export interface Player { id: string; name: Text; color: string }
 
-export type ZoneKind = 'row' | 'hand' | 'pile' | 'deck' | 'discard' | 'area' | 'slot' | 'track' | 'info';
+/** group : cadre qui entoure d'autres zones (le plateau complet d'un joueur), dessiné dessous, sans composant. */
+export type ZoneKind = 'row' | 'hand' | 'pile' | 'deck' | 'discard' | 'area' | 'slot' | 'track' | 'info' | 'group';
 export type ZoneLayout = 'row' | 'column' | 'stack' | 'fan' | 'grid' | 'free' | 'cells' | 'hex';
 
 /** Plateau d'hexagones (pointe en haut) : longueur de chaque rangée, rayon, décalage des rangées. */
@@ -49,7 +50,14 @@ export interface Zone {
   text?: Text;
   match?: 'edges' | 'parts';
   hex?: HexGrid;
+  /** Zone groupe qui contient cette zone : elle suit sa vue (déplacement, réduction). */
+  group?: string;
+  /** Zone groupe : vue par défaut (où se place son coin haut-gauche, et à quelle échelle). Défaut : sur place, échelle 1. */
+  view?: View;
 }
+
+/** Vue d'un groupe de zones : coin haut-gauche du groupe sur le plateau, et échelle. */
+export interface View { x: number; y: number; scale: number }
 
 export interface Terrain {
   id: string;
@@ -85,6 +93,24 @@ export interface Design {
 
 export type Tone = 'neutral' | 'info' | 'success' | 'warning' | 'danger' | 'accent';
 
+/**
+ * Champ d'une carte détaillée : rectangle (fractions 0–1 de la carte) avec un fond et un texte.
+ * Ciblable comme partie de carte : '<carte>:<id du champ>'.
+ */
+export interface CardField {
+  id: string;
+  x: number; y: number; w: number; h: number;
+  text?: string | Text;
+  fill?: string;
+  color?: string;
+  /** Taille du texte en fraction de la hauteur de la carte (défaut : 60 % de la hauteur du champ). */
+  size?: number;
+  align?: 'start' | 'middle' | 'end';
+  bold?: boolean;
+  /** Dessine un dos de carte miniature dans le champ (ex. « piocher une carte »). */
+  back?: boolean;
+}
+
 export interface Component {
   id: string;
   kind: 'card' | 'token' | 'pawn' | 'die' | 'tile' | 'marker';
@@ -99,6 +125,10 @@ export interface Component {
   image?: string | null;
   back?: string;
   design?: Design;
+  /** Jeton ou dé à deux faces au choix : deux symboles séparés par une diagonale (remplace value). */
+  choice?: [string, string];
+  /** Carte détaillée : champs positionnés (remplace bandeau, value et badge). */
+  fields?: CardField[];
   textColor?: string;
   /** Composant d'où il vient en apparaissant et où il retourne en disparaissant (pile de la banque). */
   source?: string;
@@ -108,6 +138,8 @@ export interface Placement {
   zone: string; index?: number; faceUp?: boolean; x?: number; y?: number; rotate?: number;
   cell?: [number, number];
   cover?: boolean;
+  /** Agrandissement du composant (ex. 3 pour présenter une carte de près). Animé comme un déplacement. */
+  scale?: number;
   /** Zone 'hex' : intersection [col, ligne, coin] ou côté [col, ligne, côté] d'une case. */
   vertex?: [number, number, HexCorner];
   edge?: [number, number, HexSide];
@@ -117,7 +149,7 @@ export type StateMap = Record<string, Placement>;
 export interface Highlight { target: string; style?: 'pulse' | 'glow' | 'outline' | 'danger' }
 /** bend : courbure (1 par défaut, -1 côté opposé, 0 droite) ; labelOffset : décalage de l'étiquette. */
 export interface Arrow { from: string; to: string; label?: Text; bend?: number; labelOffset?: [number, number] }
-export interface Callout { target: string; text: Text; position?: 'top' | 'bottom' | 'left' | 'right' }
+export interface Callout { target: string; text: Text; position?: 'top' | 'bottom' | 'left' | 'right'; offset?: [number, number] }
 
 export interface Step {
   id: string;
@@ -126,6 +158,10 @@ export interface Step {
   state?: StateMap;
   delta?: Record<string, Placement | null>;
   zoneText?: Record<string, Text>;
+  /** Vues des groupes à partir de cette étape (null : vue par défaut du groupe). Ex. passer au premier plan le plateau d'un autre joueur. */
+  views?: Record<string, View | null>;
+  /** Zoom de la caméra sur ces cibles pendant l'étape (sur tous les écrans). */
+  camera?: string[];
   highlight?: Highlight[];
   arrows?: Arrow[];
   callouts?: Callout[];
@@ -151,6 +187,39 @@ export interface Scenario {
 export interface ResolvedStep {
   placements: StateMap;
   zoneText: Record<string, Text>;
+  /** Vue courante de chaque groupe qui en a une (hors vue identité). */
+  views: Record<string, View>;
+}
+
+/** Transformation d'une zone (de son groupe), ou null si elle reste sur place. */
+export interface ZoneMap { gx: number; gy: number; x: number; y: number; scale: number }
+
+export function zoneMap(sc: Scenario, zoneId: string, views: Record<string, View>): ZoneMap | null {
+  const z = sc.zones.find((q) => q.id === zoneId);
+  const gid = z?.kind === 'group' ? z.id : z?.group;
+  const g = gid ? sc.zones.find((q) => q.id === gid) : undefined;
+  const v = gid ? views[gid] : undefined;
+  if (!g || !v) return null;
+  return { gx: g.rect[0], gy: g.rect[1], x: v.x, y: v.y, scale: v.scale };
+}
+
+export function mapPoint(m: ZoneMap | null, x: number, y: number): [number, number] {
+  return m ? [m.x + (x - m.gx) * m.scale, m.y + (y - m.gy) * m.scale] : [x, y];
+}
+
+/** Rectangle d'une zone tel qu'affiché (vue de son groupe appliquée). */
+export function zoneRect(sc: Scenario, z: Zone, views: Record<string, View>): [number, number, number, number] {
+  const m = zoneMap(sc, z.id, views);
+  const [x, y] = mapPoint(m, z.rect[0], z.rect[1]);
+  const s = m?.scale ?? 1;
+  return [x, y, z.rect[2] * s, z.rect[3] * s];
+}
+
+/** Vues par défaut des groupes (celles déclarées sur les zones). */
+export function defaultViews(sc: Scenario): Record<string, View> {
+  const v: Record<string, View> = {};
+  for (const z of sc.zones) if (z.kind === 'group' && z.view) v[z.id] = z.view;
+  return v;
 }
 
 /** Applique state/delta étape par étape pour obtenir l'état complet de chacune. */
@@ -159,6 +228,8 @@ export function resolveSteps(sc: Scenario): ResolvedStep[] {
   let placements: StateMap = {};
   let zoneText: Record<string, Text> = {};
   for (const z of sc.zones) if (z.text) zoneText[z.id] = z.text;
+  const defaults = defaultViews(sc);
+  let views: Record<string, View> = { ...defaults };
 
   for (const step of sc.steps) {
     if (step.state) {
@@ -171,7 +242,15 @@ export function resolveSteps(sc: Scenario): ResolvedStep[] {
       }
     }
     if (step.zoneText) zoneText = { ...zoneText, ...step.zoneText };
-    out.push({ placements, zoneText });
+    if (step.views) {
+      views = { ...views };
+      for (const [g, v] of Object.entries(step.views)) {
+        if (v) views[g] = v;
+        else if (defaults[g]) views[g] = defaults[g];
+        else delete views[g];
+      }
+    }
+    out.push({ placements, zoneText, views });
   }
   return out;
 }
@@ -203,13 +282,43 @@ export function componentSize(c: Component, board: Board): [number, number] {
   return [d, d];
 }
 
-export interface Pos { x: number; y: number; rotate: number; z: number }
+export interface Pos { x: number; y: number; rotate: number; z: number; scale?: number }
+
+/** Taille affichée d'un composant placé (agrandissement compris). */
+export function placedSize(c: Component, board: Board, scale = 1): [number, number] {
+  const [w, h] = componentSize(c, board);
+  return [w * scale, h * scale];
+}
+
+/** Rectangle d'un champ de carte détaillée, dans le repère de la carte (w×h). */
+export function fieldPolygon(c: Component, id: string, w: number, h: number): [number, number][] | null {
+  const f = c.fields?.find((x) => x.id === id);
+  if (!f) return null;
+  const x0 = f.x * w, y0 = f.y * h, x1 = (f.x + f.w) * w, y1 = (f.y + f.h) * h;
+  return [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+}
 
 /**
  * Calcule la position (coin haut-gauche, repère plateau) de chaque composant placé.
  * Les composants d'une zone sont triés par index explicite, puis ordre de déclaration.
  */
-export function layoutPositions(sc: Scenario, placements: StateMap): Map<string, Pos> {
+/**
+ * Positions de chaque composant posé. Avec `views`, les composants des zones d'un groupe suivent sa vue ;
+ * sans, tout est dans le repère d'origine des zones (utile pour vérifier les débordements).
+ */
+export function layoutPositions(sc: Scenario, placements: StateMap, views?: Record<string, View>): Map<string, Pos> {
+  const res = layoutRaw(sc, placements);
+  if (!views || !Object.keys(views).length) return res;
+  for (const [id, pos] of res) {
+    const m = zoneMap(sc, placements[id].zone, views);
+    if (!m) continue;
+    const [x, y] = mapPoint(m, pos.x, pos.y);
+    res.set(id, { ...pos, x, y, scale: (pos.scale ?? 1) * m.scale });
+  }
+  return res;
+}
+
+function layoutRaw(sc: Scenario, placements: StateMap): Map<string, Pos> {
   const zones = new Map(sc.zones.map((z) => [z.id, z]));
   const comps = new Map(sc.components.map((c, i) => [c.id, { c, order: i }]));
   const byZone = new Map<string, { id: string; p: Placement; order: number }[]>();
@@ -231,7 +340,7 @@ export function layoutPositions(sc: Scenario, placements: StateMap): Map<string,
     const zy = zy0 + top, zh = zh0 - top;
     const layout = zone.layout ?? defaultLayout(zone.kind);
     items.sort((a, b) => (a.p.cover ? 1 : 0) - (b.p.cover ? 1 : 0) || (a.p.index ?? 1e6 + a.order) - (b.p.index ?? 1e6 + b.order));
-    const sizes = items.map((it) => componentSize(comps.get(it.id)!.c, sc.board));
+    const sizes = items.map((it) => placedSize(comps.get(it.id)!.c, sc.board, it.p.scale ?? 1));
     const pad = 10;
     const gap = zone.gap ?? 8;
     const n = items.length;
@@ -310,11 +419,11 @@ export function layoutPositions(sc: Scenario, placements: StateMap): Map<string,
           }
           x = c[0] - w / 2 + (p.x ?? 0);
           y = c[1] - h / 2 + (p.y ?? 0);
-          res.set(it.id, { x, y, rotate: rot, z: rank(p) * 1000 + i });
+          res.set(it.id, { x, y, rotate: rot, z: rank(p) * 1000 + i, scale: it.p.scale ?? 1 });
           return;
         }
       }
-      res.set(it.id, { x, y, rotate: rot, z: i });
+      res.set(it.id, { x, y, rotate: rot, z: i, scale: it.p.scale ?? 1 });
     });
   }
   return res;
@@ -367,8 +476,9 @@ export function quarterAnchor(side: Side, w: number, h: number): [number, number
 /** Passe un point du repère de la carte au repère du plateau (rotation autour du centre). */
 export function toBoard(pt: [number, number], pos: Pos, w: number, h: number): [number, number] {
   const a = (pos.rotate * Math.PI) / 180;
-  const dx = pt[0] - w / 2, dy = pt[1] - h / 2;
-  return [pos.x + w / 2 + dx * Math.cos(a) - dy * Math.sin(a), pos.y + h / 2 + dx * Math.sin(a) + dy * Math.cos(a)];
+  const s = pos.scale ?? 1;
+  const dx = (pt[0] - w / 2) * s, dy = (pt[1] - h / 2) * s;
+  return [pos.x + (w * s) / 2 + dx * Math.cos(a) - dy * Math.sin(a), pos.y + (h * s) / 2 + dx * Math.sin(a) + dy * Math.cos(a)];
 }
 
 // ------------------------------------------------------------------ Plateau d'hexagones (layout 'hex')
@@ -505,6 +615,6 @@ export function componentOutline(c: Component, pos: Pos, board: Board): [number,
       return toBoard([w / 2 + (w / 2) * Math.cos(a), h / 2 + (h / 2) * Math.sin(a)], pos, w, h);
     });
   }
-  if (((pos.rotate % 360) + 360) % 360 === 0) return null;
+  if (((pos.rotate % 360) + 360) % 360 === 0 && (pos.scale ?? 1) === 1) return null;
   return ([[0, 0], [w, 0], [w, h], [0, h]] as [number, number][]).map((pt) => toBoard(pt, pos, w, h));
 }

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import {
-  type Scenario, type Text, type Side, type Part, type Placement, resolveSteps, layoutPositions, componentSize,
+  type Scenario, type Text, type Side, type Part, type Placement, resolveSteps, layoutPositions, componentSize, placedSize, zoneRect, defaultViews,
   DIVIDERS, SIDES, parseTarget, partAt, partsMatch, unrotateSide, parseHexTarget, hexGeometry,
 } from '../player/src/scenario.ts';
 
@@ -93,7 +93,9 @@ function check(file: string): Report {
       }
       const [id, side] = parseTarget(target);
       if (!side) return zoneIds.has(id) || compIds.has(id);
-      return !!comps.get(id)?.design; // une partie n'existe que sur une carte dessinée
+      const c = comps.get(id);
+      // Une partie n'existe que sur une carte dessinée (quart) ou détaillée (champ).
+      return (!!c?.design && SIDES.includes(side)) || !!c?.fields?.some((f) => f.id === side);
     },
   };
 
@@ -142,22 +144,50 @@ function check(file: string): Report {
   sc.chapters.forEach((c) => texts(`chapitre ${c.id}.title`, c.title));
   sc.components.forEach((c) => {
     texts(`composant ${c.id}.label`, c.label);
+    const fieldIds = new Set<string>();
+    for (const f of c.fields ?? []) {
+      const where = `composant ${c.id}.fields.${f.id}`;
+      if (fieldIds.has(f.id)) err(`${where} : champ dupliqué`);
+      fieldIds.add(f.id);
+      if ([f.x, f.y, f.w, f.h].some((v) => v < 0 || v > 1) || f.x + f.w > 1.001 || f.y + f.h > 1.001) err(`${where} : rectangle hors de la carte (fractions 0–1)`);
+      if (f.text && typeof f.text !== 'string') texts(where, f.text);
+    }
+    if (c.fields && c.kind !== 'card' && c.kind !== 'tile') err(`composant ${c.id}.fields : réservé aux cartes et tuiles (kind ${c.kind})`);
+    if (c.fields && c.design) warn(`composant ${c.id} : "fields" ignoré avec "design"`);
     if (c.owner && !playerIds.has(c.owner)) err(`composant ${c.id} : owner « ${c.owner} » inconnu`);
   });
 
   // Zones dans le plateau.
   const { width: W, height: H } = sc.board;
+  // Rectangles tels qu'affichés par défaut (vue par défaut des groupes appliquée).
+  const dv = defaultViews(sc);
+  const shown = new Map(sc.zones.map((z) => [z.id, zoneRect(sc, z, dv)]));
   for (const z of sc.zones) {
     texts(`zone ${z.id}.label`, z.label);
     texts(`zone ${z.id}.text`, z.text);
-    const [x, y, w, h] = z.rect;
+    if (z.group) {
+      const g = zones.get(z.group);
+      if (!g || g.kind !== 'group') err(`zone ${z.id} : group « ${z.group} » n'est pas une zone groupe`);
+      else if (z.kind === 'group') err(`zone ${z.id} : un groupe ne peut pas être dans un groupe`);
+      else {
+        const [gx, gy, gw, gh] = g.rect, [zx, zy, zw, zh] = z.rect;
+        if (zx < gx || zy < gy || zx + zw > gx + gw || zy + zh > gy + gh) err(`zone ${z.id} : sort de son groupe « ${z.group} »`);
+      }
+    }
+    if (z.view && z.kind !== 'group') err(`zone ${z.id} : "view" réservé aux zones groupe`);
+    const [x, y, w, h] = shown.get(z.id)!;
     if (x < 0 || y < 0 || x + w > W || y + h > H) err(`zone ${z.id} : rect [${z.rect}] sort du plateau ${W}×${H}`);
     if (z.owner && !playerIds.has(z.owner)) err(`zone ${z.id} : owner « ${z.owner} » inconnu`);
   }
   // Chevauchement de zones visibles (souvent une erreur de mise en page).
   const vis = sc.zones.filter((z) => !z.hidden);
+  const inside = (a: number[], b: number[]) => a[0] >= b[0] - 0.01 && a[1] >= b[1] - 0.01 && a[0] + a[2] <= b[0] + b[2] + 0.01 && a[1] + a[3] <= b[1] + b[3] + 0.01;
   for (let i = 0; i < vis.length; i++) for (let j = i + 1; j < vis.length; j++) {
-    const [ax, ay, aw, ah] = vis[i].rect, [bx, by, bw, bh] = vis[j].rect;
+    const ra = shown.get(vis[i].id)!, rb = shown.get(vis[j].id)!;
+    const [ax, ay, aw, ah] = ra, [bx, by, bw, bh] = rb;
+    // Un groupe entoure ses zones : seul un chevauchement partiel est suspect.
+    if (vis[i].kind === 'group' && inside(rb, ra)) continue;
+    if (vis[j].kind === 'group' && inside(ra, rb)) continue;
     if (ax < bx + bw && bx < ax + aw && ay < by + bh && by < ay + ah) {
       warn(`zones ${vis[i].id} et ${vis[j].id} se chevauchent`);
     }
@@ -180,6 +210,8 @@ function check(file: string): Report {
     for (const [cid, p] of Object.entries(placements)) {
       if (!compIds.has(cid)) err(`${where} : composant « ${cid} » inconnu`);
       if (p && !zoneIds.has(p.zone)) err(`${where} : zone « ${p.zone} » inconnue (pour ${cid})`);
+      if (p && zones.get(p.zone)?.kind === 'group') err(`${where} : ${cid} posé dans la zone groupe « ${p.zone} » (un groupe ne contient que des zones)`);
+      if (p?.scale !== undefined && !(p.scale > 0)) err(`${where} : ${cid} a un "scale" invalide (${p.scale})`);
       if (p && zones.get(p.zone)?.layout === 'cells' && !p.cell) err(`${where} : ${cid} posé dans la zone « ${p.zone} » (cells) sans "cell"`);
       const zl = p && zones.get(p.zone)?.layout;
       if (p && zl === 'hex') {
@@ -190,6 +222,10 @@ function check(file: string): Report {
       } else if (p && (p.vertex || p.edge)) warn(`${where} : "vertex"/"edge" ignoré pour ${cid} (zone « ${p.zone} » n'est pas en layout hex)`);
       if (p?.cell && zones.get(p.zone) && zl !== 'cells' && zl !== 'hex') warn(`${where} : "cell" ignoré pour ${cid} (zone « ${p.zone} » n'est pas en layout cells)`);
       if (p?.rotate !== undefined && p.rotate % 90 !== 0 && zones.get(p.zone)?.layout === 'cells') warn(`${where} : ${cid} tourné de ${p.rotate}° dans un quadrillage`);
+    }
+    for (const t of s.camera ?? []) if (!targetIds.has(t)) err(`${where} : camera cible inconnue « ${t} »`);
+    for (const gid of Object.keys(s.views ?? {})) {
+      if (zones.get(gid)?.kind !== 'group') err(`${where} : views vers « ${gid} », qui n'est pas une zone groupe`);
     }
     for (const zid of Object.keys(s.zoneText ?? {})) {
       if (!zoneIds.has(zid)) err(`${where} : zoneText vers zone inconnue « ${zid} »`);
@@ -355,7 +391,7 @@ function check(file: string): Report {
     const pos = layoutPositions(sc, rs.placements);
     for (const [cid, p] of pos) {
       const c = comps.get(cid)!;
-      const [w, h] = componentSize(c, sc.board);
+      const [w, h] = placedSize(c, sc.board, p.scale ?? 1);
       const [zx, zy, zw, zh] = zones.get(rs.placements[cid].zone)!.rect;
       if (p.x < zx - 1 || p.y < zy - 1 || p.x + w > zx + zw + 1 || p.y + h > zy + zh + 1) {
         warn(`étape ${sid} : ${cid} déborde de la zone ${rs.placements[cid].zone}`);

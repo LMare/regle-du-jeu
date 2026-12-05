@@ -182,11 +182,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .board.has-focus .comp:not(.is-focus) { filter: brightness(.55) saturate(.6); }
 
 .hl-ring { fill: none; stroke: var(--accent); stroke-width: 4; filter: drop-shadow(0 0 8px rgb(244 166 42 / .9)); }
-.hl-ring[data-style="pulse"] { animation: hl-pulse 1.4s ease-in-out infinite; }
+.hl-ring[data-style="pulse"] { animation: fade-in .3s ease both var(--overlay-delay, .35s), hl-pulse 1.4s ease-in-out var(--overlay-delay, .35s) infinite; }
 .hl-ring[data-style="outline"] { stroke-width: 3; stroke-dasharray: 8 6; filter: none; }
 @keyframes hl-pulse { 50% { stroke-opacity: .35; stroke-width: 7; } }
 .hl-area { fill: rgb(255 214 120 / .22); stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
-.hl-area[data-style="pulse"] { animation: hl-area-pulse 1.4s ease-in-out infinite; }
+.hl-area[data-style="pulse"] { animation: fade-in .3s ease both var(--overlay-delay, .35s), hl-area-pulse 1.4s ease-in-out var(--overlay-delay, .35s) infinite; }
 .hl-area[data-style="outline"] { fill: none; stroke-dasharray: 6 4; }
 .hl-area[data-style="danger"] { fill: rgb(214 69 69 / .22); stroke: #ff5252; stroke-width: 3; }
 .hl-ring[data-style="danger"] { stroke: #ff6b6b; filter: drop-shadow(0 0 8px rgb(214 69 69 / .9)); }
@@ -237,3 +237,11 @@ body.snap *, body.snap *::before, body.snap *::after { animation: none !importan
 @media (min-width: 901px) {
   #btn-chapters { display: none; }
 }
+
+/* Zone groupe : cadre du plateau complet d'un joueur, sous ses zones. */
+.zone[data-kind="group"] .zone-bg { fill: rgb(255 255 255 / .03); stroke-width: 3; }
+.board.has-focus .zone[data-kind="group"]:not(.is-focus) .zone-bg { opacity: .6; }
+/* Carte détaillée : champs. */
+.field-text { fill: #2b2b2b; font-weight: 600; }
+.choice-line { stroke-width: 1.5; stroke-linecap: round; }
+.token-choice { font-weight: 800; }

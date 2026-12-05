@@ -35,6 +35,12 @@ Un composant n'existe sur le plateau que s'il est placé. Déclare dans `compone
 | `pile`, `deck`, `discard` | `stack` (pile légèrement décalée) | pioches, défausses, pénalités |
 | `area` | `grid` | réserve, plateau personnel |
 | `info` | `free` | encart de texte (`text`, multi-ligne avec `\n`) : score, rappel de règle |
+| `group` | — | **cadre** autour d'autres zones (le plateau complet d'un joueur, avec `owner` pour sa couleur). Dessiné dessous, ne contient aucun composant ; ses zones intérieures ne comptent pas comme chevauchement. Ciblable pour montrer « tout ce qui appartient à Alice ». |
+
+**Groupes et plateaux de plusieurs joueurs.** Les zones d'un plateau de joueur déclarent `"group": "mat-p1"`. Mettre en valeur une zone met aussi en valeur les zones qu'elle contient et leurs composants : un groupe entier, ou une ligne (zone `hidden` qui entoure l'action et la rangée d'un habitat).
+Pour montrer le jeu de chaque joueur sans manquer de place, donne aux plateaux des joueurs le **même rectangle d'origine**. Le plateau au second plan reçoit une vue par défaut réduite dans un coin, par exemple `"view": { "x": 690, "y": 578, "scale": 0.22 }`. Quand c'est au tour de Bruno, l'étape échange les plateaux, et le passage est animé :
+`"views": { "mat-p1": { "x": 690, "y": 578, "scale": 0.22 }, "mat-p2": { "x": 8, "y": 8, "scale": 1 } }`. Pour revenir, on met `null`, qui rend la vue par défaut. Les vues persistent d'une étape à l'autre. Le titre d'un groupe réduit reste lisible, placé au-dessus de son cadre. Quand une étape bascule les plateaux, le lecteur joue d'abord la bascule (les pièces suivent leur plateau), puis les déplacements de l'étape : pas besoin d'une étape à part pour la bascule.
+Un groupe peut aussi servir de **sous-découpage** : un plateau commun découpé en colonnes (une par manche), chacune en layout `free`, pour que tout reste aligné.
 
 `layout` peut forcer : `row`, `column`, `stack`, `fan` (éventail centré, idéal pour une main), `grid`, `free` (positions `x`,`y` relatives à la zone dans le placement), `cells` (quadrillage : chaque placement donne sa case `cell: [col, ligne]`, cartes jointives ; voir plus bas).
 
@@ -49,7 +55,30 @@ Une zone `hidden: true` n'est pas dessinée (emplacement invisible, ex. « carte
 - `shape` : `rect`, `circle`, `hex`, `diamond`, `house` (maison à toit pointu), `city` (bâtiment à clocher) pour les jetons et pions.
 - `back` : texte au dos (face cachée).
 - `design` : dessin de la carte découpée en parties (voir ci-dessous). Remplace bandeau, `value` et `badge`.
+- `fields` : **carte détaillée** (voir ci-dessous). Remplace aussi bandeau, `value` et `badge`.
+- `choice: ["🐛", "🌾"]` : jeton ou dé dont la face donne **le choix** entre deux symboles. Ils sont séparés par une diagonale. Dis dans la narration que c'est au choix.
 - Visuels abstraits uniquement : `image` reste `null`.
+
+### Cartes détaillées (`fields`)
+
+Quand la carte porte **plusieurs informations utiles au jeu** (coût, points, type de pouvoir, habitat, limite…), décris-la en champs plutôt qu'avec `value`/`badge` :
+
+```json
+"fields": [
+  { "id": "cost",   "x": 0.3, "y": 0,    "w": 0.7, "h": 0.18, "fill": "#ece3cf", "text": "🐛+🍒", "size": 0.1 },
+  { "id": "points", "x": 0,   "y": 0.19, "w": 0.3, "h": 0.16, "text": "4🪶", "bold": true },
+  { "id": "power",  "x": 0,   "y": 0.68, "w": 1,   "h": 0.32, "fill": "#8b5a2b", "color": "#fff",
+    "text": { "fr": "Activation", "en": "When activated" } }
+]
+```
+
+- `x, y, w, h` en fractions de la carte ; `text` court (symboles) ou traduit ; `fill`, `color` (texte), `size` (fraction de la hauteur de la carte), `align`, `bold`, `back: true` (dos de carte miniature, `text` = symbole du dos).
+- **Une carte s'illustre par son dos** (`back: true`), pas par un emoji 🃏 (qui évoque un joker) : cases « piocher N cartes », échanges, cartes glissées. Ces cases peuvent être des tuiles `fields`.
+- Chaque champ est **ciblable** : `"<carte>:<id>"` (highlight, callout, flèche) entoure seulement cette zone de la carte.
+- Garde la même grille pour toutes les cartes d'un type : le joueur apprend où regarder.
+- Les petites tuiles avec texte traduit (ex. places d'un classement « 1er : 4 ») peuvent aussi utiliser un seul champ plein.
+
+**Présenter une carte de près** : place-la dans une zone `hidden` (layout `free`) qui recouvre le plateau avec `"scale": 3` ; le passage d'une échelle à l'autre est animé (zoom). Enchaîne ensuite une étape par notion en ciblant ses champs (`"b-merle:cost"`, `"b-merle:points"`…) avec une bulle qui dit à quoi sert l'information (jouer la carte, marquer, objectifs). Pour comparer des variantes (types de pouvoir), montre 2 ou 3 cartes côte à côte en `scale: 2`. Puis remets les cartes à leur place.
 
 ### Cartes dessinées (`design`)
 
@@ -115,11 +144,13 @@ Pour les jeux à plateau d'hexagones où l'on pose des pièces **aux intersectio
 
 ### Placement
 
-`{ "zone": "row1", "index": 2, "faceUp": false, "rotate": 90, "x": 10, "y": 30 }` — seul `zone` est obligatoire. Sans `index`, l'ordre suit l'ordre de déclaration dans `components`. `faceUp: false` montre le dos.
+`{ "zone": "row1", "index": 2, "faceUp": false, "rotate": 90, "x": 10, "y": 30, "scale": 2 }` — seul `zone` est obligatoire. `scale` agrandit le composant (mise en page et débordements en tiennent compte). Sans `index`, l'ordre suit l'ordre de déclaration dans `components`. `faceUp: false` montre le dos.
 
 **Cartes prises dans une réserve / rendues à la banque** : quand une pile de la réserve est représentée par une seule carte (`bank-wood`) et que chaque carte en main est un composant distinct qui apparaît et disparaît, mets `"source": "bank-wood"` sur ces cartes. Entre deux étapes voisines, une carte qui apparaît s'envole depuis sa source, et une carte qui disparaît y retourne, au lieu d'un simple fondu. La source doit rester visible aux deux étapes.
 
 ### Mise en valeur (par étape)
+
+**Zoom (`camera`)** : `"camera": ["<zone>", "<composant>"]` cadre la caméra sur ces cibles pendant l'étape, sur tous les écrans (zoom ×3 au plus), pour regarder de près une partie du plateau. Vérifie que les bulles restent dans le cadre zoomé. Les composants posés sur un composant mis en valeur (même zone, par-dessus) passent devant avec lui.
 
 - `highlight: [{ "target": "<zone|composant>", "style": "pulse|glow|outline|danger" }]` — anneau doré ; **le reste du plateau est atténué** ; un composant mis en valeur passe au-dessus des anneaux des autres (les composants d'une zone mise en valeur restent nets). `danger` : rouge, pour ce qui est annulé ou menacé.
 - **Parties de carte** : toute cible (`highlight`, `arrows`, `callouts`) peut viser un quart `"<carte>:<n|e|s|w>"` d'une carte à `design` (quart de la carte elle-même, rotation comprise). En `highlight`, la surface du triangle est teintée : un enclos, une route, une forêt qui s'étend sur plusieurs cartes se montre en listant ses quarts.
@@ -131,7 +162,7 @@ Pour les jeux à plateau d'hexagones où l'on pose des pièces **aux intersectio
   - `labelOffset` : décale l'étiquette (en unités du plateau) quand elle cache le départ d'une flèche ou une carte.
   - Une flèche qui passe sur des cartes atténuées (hors mise en valeur) n'est pas gênante : elles sont à l'arrière-plan.
   - Vérifie chaque étape à flèches sur la capture : départ, arrivée, étiquette lisible.
-- `callouts: [{ "target": "...", "text": {fr,en}, "position": "top|bottom|left|right" }]` — bulle de 240 de large, 1 phrase courte.
+- `callouts: [{ "target": "...", "text": {fr,en}, "position": "top|bottom|left|right", "offset": [dx, dy] }]` — bulle de 240 de large, 1 phrase courte. Deux bulles sur des cibles voisines se chevauchent : écarte-les avec `offset` (ex. `[0, -26]` et `[0, 26]`). Pour des cartes comparées côte à côte, mets toutes les bulles du même côté (même `position`), alignées, et espace les cartes d'au moins 240.
 - `zoneText: { "<zoneInfo>": {fr,en} }` — met à jour un encart `info` (persiste aux étapes suivantes).
 
 Règle d'or : **ce que dit la narration doit être visible** (mis en valeur, fléché ou annoté) sur la même étape.
@@ -143,6 +174,22 @@ Règle d'or : **ce que dit la narration doit être visible** (mis en valeur, fl�
 - `narration` : `{ "fr": "...", "en": "..." }`, 1 à 3 phrases, < 320 caractères (voir writing-guide.md).
 - `title` : facultatif, titre court de l'étape (sinon le menu affiche le début de la narration). Recommandé pour les étapes clés.
 - `sourceRefs` : `["s1#p3"]` — id de source + ancre libre (page, section). Exigé partout sauf chapitre `goal`.
+
+## Mises en scène selon le jeu
+
+Ces recettes ne valent **que si le jeu s'y prête** : choisis celles qui servent la règle, ignore les autres.
+
+| Si le jeu… | alors | exemples |
+|---|---|---|
+| a un **plateau personnel** par joueur | zone `group` par joueur ; plateaux au même rectangle d'origine, celui qui ne joue pas réduit dans un coin (`view`), bascule par `views` | Wingspan |
+| se joue **à tour de rôle** avec des effets entre joueurs | alterne les tours des joueurs (sauter des tours complets est permis si l'état reste cohérent : pièces, ressources, cartes restantes) | Wingspan, Catan |
+| se joue **en simultané** | une étape pour la révélation commune, puis la résolution dans l'ordre de la règle | 6 qui prend |
+| a des **cartes riches** (plusieurs informations utiles) | cartes `fields` ; une carte présentée de près (`scale`), une étape par notion, puis comparaison de variantes côte à côte | Wingspan |
+| a des **cartes ou tuiles dont le dessin compte** | `design` + `cells` + `match` | La guerre des moutons |
+| a un **plateau commun d'hexagones** | `layout: "hex"`, intersections et côtés | Catan |
+| a une **réserve commune** dont les pièces vont et viennent | `source` sur les pièces, zone `discard` pour ce qui est défaussé | Catan, Wingspan |
+| a un **décompte final à plusieurs sources** | carnet de score : une tuile `fields` (une ligne par source, une colonne par joueur) dans une zone `hidden` au-dessus du matériel commun ; les valeurs apparaissent ligne par ligne, en mettant en valeur la ligne (`"<carnet>:<ligne>"`) et l'endroit du plateau d'où viennent les points | Wingspan |
+| a un score simple | une zone `info` suffit | 6 qui prend |
 
 ## Ids
 

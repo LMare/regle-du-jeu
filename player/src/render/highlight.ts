@@ -102,6 +102,8 @@ export function renderOverlay(
     if (pos === 'bottom') { y = b.y + b.h + 8; align = 'flex-start'; }
     if (pos === 'left') { x = b.x - CALLOUT_W - 8; y = ce.y - CALLOUT_H / 2; justify = 'flex-end'; align = 'center'; }
     if (pos === 'right') { x = b.x + b.w + 8; y = ce.y - CALLOUT_H / 2; justify = 'flex-start'; align = 'center'; }
+    x += c.offset?.[0] ?? 0;
+    y += c.offset?.[1] ?? 0;
     x = Math.max(4, Math.min(W - CALLOUT_W - 4, x));
     y = Math.max(4, Math.min(H - CALLOUT_H - 4, y));
     const fo = svgEl('foreignObject', { x, y, width: CALLOUT_W, height: CALLOUT_H, class: 'callout' }, layer);

@@ -103,7 +103,7 @@
         "properties": {
           "id": { "$ref": "#/$defs/id" },
           "kind": {
-            "enum": ["row", "hand", "pile", "deck", "discard", "area", "slot", "track", "info"],
+            "enum": ["row", "hand", "pile", "deck", "discard", "area", "slot", "track", "info", "group"],
             "description": "Nature de la zone. 'info' = encart de texte (score, rappel)."
           },
           "label": { "$ref": "#/$defs/text" },
@@ -117,6 +117,8 @@
             "description": "Disposition des composants. Défaut selon kind : row/hand/slot/track→row, pile/deck/discard→stack, area→grid, info→free. 'cells' : quadrillage où chaque placement donne sa case 'cell' (jeux de tuiles posées côte à côte). 'hex' : plateau d'hexagones (voir 'hex') ; chaque placement donne sa case 'cell', son intersection 'vertex' ou son côté 'edge'."
           },
           "match": { "enum": ["edges", "parts"], "description": "Zone 'cells' : règles de pose vérifiées à chaque étape. Toute nouvelle carte doit toucher une carte déjà posée. edges : les côtés qui se touchent ont le même terrain. parts : même terrain ET même couleur de symbole (une icône sans couleur ne compte pas)." },
+          "group": { "$ref": "#/$defs/id", "description": "Zone groupe qui contient cette zone (ex. plateau d'un joueur) : la zone suit la vue du groupe." },
+          "view": { "$ref": "#/$defs/view", "description": "Zone groupe : vue par défaut (coin haut-gauche affiché et échelle), ex. plateau d'un adversaire réduit dans un coin." },
           "hex": {
             "type": "object",
             "additionalProperties": false,
@@ -152,6 +154,7 @@
           "badge": { "type": "string", "description": "Info secondaire courte (ex. '🐮×5')." },
           "label": { "$ref": "#/$defs/text", "description": "Nom traduit (ex. 'Joker'), affiché si pas de value." },
           "tone": { "enum": ["neutral", "info", "success", "warning", "danger", "accent"] },
+          "choice": { "type": "array", "items": { "type": "string" }, "minItems": 2, "maxItems": 2, "description": "Jeton ou dé : face à deux symboles au choix, séparés par une diagonale (remplace value)." },
           "color": { "$ref": "#/$defs/color", "description": "Couleur explicite (prioritaire sur tone)." },
           "owner": { "$ref": "#/$defs/id" },
           "shape": { "enum": ["rect", "circle", "hex", "diamond", "house", "city"], "description": "Forme des jetons et pions. house : maison à toit pointu ; city : bâtiment à clocher (plus grand). Une tuile 'hex' est dessinée en hexagone." },
@@ -160,6 +163,29 @@
           "back": { "type": "string", "description": "Texte affiché au dos (face cachée)." },
           "design": { "$ref": "#/$defs/design" },
           "textColor": { "$ref": "#/$defs/color", "description": "Couleur du texte de value/label (ex. chiffre sombre sur jeton clair)." },
+          "fields": {
+            "type": "array",
+            "description": "Carte détaillée : champs positionnés en fractions de la carte (remplacent bandeau, value et badge). Chaque champ est ciblable : '<carte>:<id>'.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "x", "y", "w", "h"],
+              "properties": {
+                "id": { "$ref": "#/$defs/id" },
+                "x": { "type": "number", "minimum": 0, "maximum": 1 },
+                "y": { "type": "number", "minimum": 0, "maximum": 1 },
+                "w": { "type": "number", "minimum": 0, "maximum": 1 },
+                "h": { "type": "number", "minimum": 0, "maximum": 1 },
+                "text": { "oneOf": [{ "type": "string" }, { "$ref": "#/$defs/text" }], "description": "Texte court (symboles) ou traduit." },
+                "fill": { "$ref": "#/$defs/color" },
+                "color": { "$ref": "#/$defs/color", "description": "Couleur du texte." },
+                "size": { "type": "number", "minimum": 0, "maximum": 1, "description": "Taille du texte en fraction de la hauteur de la carte. Défaut : 60 % de la hauteur du champ." },
+                "align": { "enum": ["start", "middle", "end"] },
+                "bold": { "type": "boolean" },
+                "back": { "type": "boolean", "description": "Dessine un dos de carte miniature dans le champ (text : symbole du dos). Ex. « piocher une carte »." }
+              }
+            }
+          },
           "source": { "$ref": "#/$defs/id", "description": "Composant d'où il vient quand il apparaît, et où il retourne quand il disparaît (ex. carte ressource ↔ sa pile en banque). Animé entre deux étapes voisines." }
         }
       }
@@ -196,6 +222,15 @@
             "description": "Modifications par rapport à l'étape précédente. null = retirer le composant.",
             "type": "object",
             "additionalProperties": { "oneOf": [{ "$ref": "#/$defs/placement" }, { "type": "null" }] }
+          },
+          "camera": {
+            "type": "array", "items": { "$ref": "#/$defs/target" }, "minItems": 1,
+            "description": "Zoom de la caméra sur ces cibles pendant l'étape, sur tous les écrans (zoom ×3 au plus). Pour regarder de près une zone ou un groupe de composants."
+          },
+          "views": {
+            "description": "Vues des zones groupe à partir de cette étape (persiste ensuite) ; null rend la vue par défaut. Le passage est animé : sert à basculer au premier plan le plateau d'un autre joueur.",
+            "type": "object",
+            "additionalProperties": { "oneOf": [{ "$ref": "#/$defs/view" }, { "type": "null" }] }
           },
           "zoneText": {
             "description": "Remplace le texte de zones 'info' pour cette étape (persiste ensuite).",
@@ -238,7 +273,8 @@
               "properties": {
                 "target": { "$ref": "#/$defs/target" },
                 "text": { "$ref": "#/$defs/text" },
-                "position": { "enum": ["top", "bottom", "left", "right"] }
+                "position": { "enum": ["top", "bottom", "left", "right"] },
+                "offset": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2, "description": "Décalage [dx, dy] de la bulle, ex. pour séparer deux bulles voisines." }
               }
             }
           },
@@ -255,11 +291,15 @@
   },
 
   "$defs": {
+    "view": {
+      "type": "object", "additionalProperties": false, "required": ["x", "y", "scale"],
+      "properties": { "x": { "type": "number" }, "y": { "type": "number" }, "scale": { "type": "number", "exclusiveMinimum": 0, "maximum": 4 } }
+    },
     "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
     "target": {
       "type": "string",
-      "pattern": "^[a-z0-9][a-z0-9-]*(:(n|e|s|w)|@(h[0-9]+,[0-9]+|v[0-9]+,[0-9]+,(n|ne|se|s|sw|nw)|e[0-9]+,[0-9]+,(ne|e|se|sw|w|nw)))?$",
-      "description": "Id de zone ou de composant ; partie de carte '<carte>:<n|e|s|w>' ; ou, sur une zone 'hex', case '<zone>@h<col>,<ligne>', intersection '<zone>@v<col>,<ligne>,<coin>', côté '<zone>@e<col>,<ligne>,<côté>'."
+      "pattern": "^[a-z0-9][a-z0-9-]*(:[a-z0-9][a-z0-9-]*|@(h[0-9]+,[0-9]+|v[0-9]+,[0-9]+,(n|ne|se|s|sw|nw)|e[0-9]+,[0-9]+,(ne|e|se|sw|w|nw)))?$",
+      "description": "Id de zone ou de composant ; partie de carte '<carte>:<n|e|s|w>' (carte dessinée) ou '<carte>:<champ>' (carte détaillée) ; ou, sur une zone 'hex', case '<zone>@h<col>,<ligne>', intersection '<zone>@v<col>,<ligne>,<coin>', côté '<zone>@e<col>,<ligne>,<côté>'."
     },
     "part": {
       "type": "object",
@@ -324,6 +364,7 @@
         },
         "cover": { "type": "boolean", "description": "Zone 'cells' : carte posée par-dessus celle qui occupe déjà la case (ex. une carte qui en annule une autre). Dessinée légèrement décalée ; c'est elle qui compte pour les raccords." },
         "rotate": { "type": "number" },
+        "scale": { "type": "number", "exclusiveMinimum": 0, "maximum": 8, "description": "Agrandissement (ex. 3 pour présenter une carte de près). Le passage d'une échelle à l'autre est animé." },
         "vertex": {
           "type": "array", "minItems": 3, "maxItems": 3,
           "prefixItems": [{ "type": "integer", "minimum": 0 }, { "type": "integer", "minimum": 0 }, { "enum": ["n", "ne", "se", "s", "sw", "nw"] }],
