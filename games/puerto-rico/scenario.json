@@ -13047,7 +13047,30 @@
    "title": {
     "fr": "Matériel",
     "en": "Components"
-   }
+   },
+   "sections": [
+    {
+     "id": "tiles",
+     "title": {
+      "fr": "Tuiles et rôles",
+      "en": "Tiles and roles"
+     }
+    },
+    {
+     "id": "catalogue",
+     "title": {
+      "fr": "Tous les bâtiments",
+      "en": "All buildings"
+     }
+    },
+    {
+     "id": "shared",
+     "title": {
+      "fr": "Matériel commun",
+      "en": "Shared components"
+     }
+    }
+   ]
   },
   {
    "id": "setup",
@@ -13061,7 +13084,65 @@
    "title": {
     "fr": "Tour de jeu",
     "en": "A round"
-   }
+   },
+   "sections": [
+    {
+     "id": "round",
+     "title": {
+      "fr": "Tour et phase",
+      "en": "Round and phase"
+     }
+    },
+    {
+     "id": "settler",
+     "title": {
+      "fr": "Paysan",
+      "en": "Settler"
+     }
+    },
+    {
+     "id": "mayor",
+     "title": {
+      "fr": "Maire",
+      "en": "Mayor"
+     }
+    },
+    {
+     "id": "builder",
+     "title": {
+      "fr": "Bâtisseur",
+      "en": "Builder"
+     }
+    },
+    {
+     "id": "round-end",
+     "title": {
+      "fr": "Fin du tour",
+      "en": "End of round"
+     }
+    },
+    {
+     "id": "craftsman",
+     "title": {
+      "fr": "Producteur",
+      "en": "Craftsman"
+     }
+    },
+    {
+     "id": "trader",
+     "title": {
+      "fr": "Marchand",
+      "en": "Trader"
+     }
+    },
+    {
+     "id": "captain",
+     "title": {
+      "fr": "Capitaine",
+      "en": "Captain"
+     }
+    }
+   ]
   },
   {
    "id": "special",
@@ -14052,6 +14133,7 @@
   {
    "id": "components-plantation",
    "chapter": "components",
+   "section": "tiles",
    "title": {
     "fr": "Plantations et colons",
     "en": "Plantations and colonists"
@@ -14108,6 +14190,7 @@
   {
    "id": "components-building",
    "chapter": "components",
+   "section": "tiles",
    "title": {
     "fr": "Les bâtiments",
     "en": "Buildings"
@@ -14173,6 +14256,7 @@
   {
    "id": "components-role",
    "chapter": "components",
+   "section": "tiles",
    "title": {
     "fr": "Les rôles",
     "en": "Roles"
@@ -14215,9 +14299,10 @@
   {
    "id": "components-market",
    "chapter": "components",
+   "section": "tiles",
    "title": {
-    "fr": "Le marché des bâtiments",
-    "en": "The building market"
+    "fr": "Le plateau des bâtiments",
+    "en": "The building board"
    },
    "camera": [
     "mkt1",
@@ -14263,9 +14348,10 @@
   {
    "id": "components-catalogue",
    "chapter": "components",
+   "section": "catalogue",
    "title": {
-    "fr": "Tous les bâtiments",
-    "en": "All the buildings"
+    "fr": "Vue d'ensemble",
+    "en": "Overview"
    },
    "delta": {
     "cat-bg": {
@@ -14421,6 +14507,7 @@
   {
    "id": "components-catalogue-prod",
    "chapter": "components",
+   "section": "catalogue",
    "title": {
     "fr": "Bâtiments de production",
     "en": "Production buildings"
@@ -14456,6 +14543,7 @@
   {
    "id": "components-catalogue-violet",
    "chapter": "components",
+   "section": "catalogue",
    "title": {
     "fr": "Petits bâtiments violets",
     "en": "Small violet buildings"
@@ -14510,6 +14598,7 @@
   {
    "id": "components-catalogue-large",
    "chapter": "components",
+   "section": "catalogue",
    "title": {
     "fr": "Grands bâtiments",
     "en": "Large buildings"
@@ -14543,9 +14632,10 @@
   {
    "id": "components-board",
    "chapter": "components",
+   "section": "shared",
    "title": {
-    "fr": "Le matériel commun",
-    "en": "Shared components"
+    "fr": "Les quatre blocs",
+    "en": "The four blocks"
    },
    "delta": {
     "cat-bg": null,
@@ -14602,6 +14692,7 @@
   {
    "id": "components-ships",
    "chapter": "components",
+   "section": "shared",
    "title": {
     "fr": "Navires et commerce",
     "en": "Ships and trade"
@@ -15381,9 +15472,10 @@
   {
    "id": "turn-choose",
    "chapter": "turn",
+   "section": "round",
    "title": {
-    "fr": "Un tour de jeu",
-    "en": "A round"
+    "fr": "Choisir un rôle",
+    "en": "Picking a role"
    },
    "highlight": [
     {
@@ -15404,6 +15496,7 @@
   {
    "id": "turn-phase",
    "chapter": "turn",
+   "section": "round",
    "title": {
     "fr": "Une phase",
     "en": "A phase"
@@ -15424,9 +15517,10 @@
   {
    "id": "turn-settler",
    "chapter": "turn",
+   "section": "settler",
    "title": {
-    "fr": "Paysan",
-    "en": "Settler"
+    "fr": "Alice prend le Paysan",
+    "en": "Alice takes the settler"
    },
    "delta": {
     "r-settler": {
@@ -15434,11 +15528,6 @@
      "x": 19,
      "y": 24,
      "scale": 0.8
-    },
-    "t-quarry-6": {
-     "zone": "island-p1",
-     "x": 112,
-     "y": 30
     }
    },
    "highlight": [
@@ -15446,38 +15535,68 @@
      "target": "r-settler"
     },
     {
-     "target": "t-quarry-6"
-    },
-    {
-     "target": "quarries"
+     "target": "plant-row"
     }
-   ],
-   "callouts": [
-    {
-     "target": "r-settler:priv",
-     "text": {
-      "fr": "Privilège : une carrière",
-      "en": "Privilege: a quarry"
-     },
-     "position": "right",
-     "offset": [
-      0,
-      20
-     ]
-    }
-   ],
-   "sequence": [
-    [
-     "r-settler"
-    ],
-    [
-     "t-quarry-6"
-    ]
    ],
    "narration": {
     "fr": "Alice prend le Paysan, et sa phase commence. Chacun va défricher un nouveau champ en prenant une plantation visible. Grâce à son privilège, Alice peut prendre une carrière à la place. Elle la pose sur une case libre de son île.",
     "en": "Alice takes the settler, and its phase begins. Everyone will clear a new field by taking a face-up plantation. Thanks to her privilege, Alice may take a quarry instead. She places it on a free space of her island."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Grâce à son privilège",
+      "en": "Thanks to her privilege"
+     },
+     "highlight": [
+      {
+       "target": "r-settler"
+      },
+      {
+       "target": "quarries"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "r-settler:priv",
+       "text": {
+        "fr": "Privilège : une carrière",
+        "en": "Privilege: a quarry"
+       },
+       "position": "right",
+       "offset": [
+        0,
+        20
+       ]
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Elle la pose",
+      "en": "She places it"
+     },
+     "end": true,
+     "delta": {
+      "t-quarry-6": {
+       "zone": "island-p1",
+       "x": 112,
+       "y": 30
+      }
+     },
+     "highlight": [
+      {
+       "target": "r-settler"
+      },
+      {
+       "target": "t-quarry-6"
+      },
+      {
+       "target": "quarries"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p3"
    ]
@@ -15485,18 +15604,7 @@
   {
    "id": "turn-settler-others",
    "chapter": "turn",
-   "delta": {
-    "t-corn-8": {
-     "zone": "island-p2",
-     "x": 112,
-     "y": 30
-    },
-    "t-sugar-3": {
-     "zone": "island-p3",
-     "x": 112,
-     "y": 30
-    }
-   },
+   "section": "settler",
    "highlight": [
     {
      "target": "t-corn-8"
@@ -15508,86 +15616,126 @@
      "target": "plant-row"
     }
    ],
-   "sequence": [
-    [
-     "t-corn-8"
-    ],
-    [
-     "t-sugar-3"
-    ]
-   ],
    "narration": {
     "fr": "Puis, dans le sens des aiguilles d'une montre, Bruno prend un maïs et Chloé un sucre. Une tuile posée sur l'île n'en bouge plus jamais.",
     "en": "Then, clockwise, Bruno takes a corn and Chloé a sugar. A tile placed on the island never moves again."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Puis, dans le sens",
+      "en": "Then, clockwise"
+     },
+     "end": true,
+     "delta": {
+      "t-corn-8": {
+       "zone": "island-p2",
+       "x": 112,
+       "y": 30
+      },
+      "t-sugar-3": {
+       "zone": "island-p3",
+       "x": 112,
+       "y": 30
+      }
+     },
+     "sequence": [
+      [
+       "t-corn-8"
+      ],
+      [
+       "t-sugar-3"
+      ]
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p3"
-   ]
+   ],
+   "title": {
+    "fr": "Bruno et Chloé",
+    "en": "Bruno and Chloé"
+   }
   },
   {
    "id": "turn-settler-refill",
    "chapter": "turn",
+   "section": "settler",
    "title": {
-    "fr": "Fin de phase : Paysan",
-    "en": "End of phase: settler"
-   },
-   "delta": {
-    "t-coffee-4": {
-     "zone": "plant-discard",
-     "scale": 0.8
-    },
-    "t-indigo-7": {
-     "zone": "plant-discard",
-     "scale": 0.8
-    },
-    "t-tobacco-4": {
-     "zone": "plant-row",
-     "scale": 0.8,
-     "index": 0
-    },
-    "t-corn-9": {
-     "zone": "plant-row",
-     "scale": 0.8,
-     "index": 1
-    },
-    "t-indigo-8": {
-     "zone": "plant-row",
-     "scale": 0.8,
-     "index": 2
-    },
-    "t-sugar-4": {
-     "zone": "plant-row",
-     "scale": 0.8,
-     "index": 3
-    }
+    "fr": "Fin de phase",
+    "en": "End of phase"
    },
    "highlight": [
     {
      "target": "plant-row"
-    },
-    {
-     "target": "plant-discard"
-    },
-    {
-     "target": "plant-deck"
     }
-   ],
-   "sequence": [
-    [
-     "t-coffee-4",
-     "t-indigo-7"
-    ],
-    [
-     "t-tobacco-4",
-     "t-corn-9",
-     "t-indigo-8",
-     "t-sugar-4"
-    ]
    ],
    "narration": {
     "fr": "Tout le monde a pris sa tuile, la phase du Paysan se termine. Les plantations restantes vont à la défausse, et on en retourne quatre nouvelles. Le tour, lui, continue, et c'est à Bruno de choisir un rôle.",
     "en": "Everyone has taken a tile, so the settler phase ends. The remaining plantations are discarded, and four new ones are turned up. The round goes on, and it is now Bruno's turn to pick a role."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Les plantations restantes",
+      "en": "The remaining plantations"
+     },
+     "end": true,
+     "delta": {
+      "t-coffee-4": {
+       "zone": "plant-discard",
+       "scale": 0.8
+      },
+      "t-indigo-7": {
+       "zone": "plant-discard",
+       "scale": 0.8
+      },
+      "t-tobacco-4": {
+       "zone": "plant-row",
+       "scale": 0.8,
+       "index": 0
+      },
+      "t-corn-9": {
+       "zone": "plant-row",
+       "scale": 0.8,
+       "index": 1
+      },
+      "t-indigo-8": {
+       "zone": "plant-row",
+       "scale": 0.8,
+       "index": 2
+      },
+      "t-sugar-4": {
+       "zone": "plant-row",
+       "scale": 0.8,
+       "index": 3
+      }
+     },
+     "sequence": [
+      [
+       "t-coffee-4",
+       "t-indigo-7"
+      ],
+      [
+       "t-tobacco-4",
+       "t-corn-9",
+       "t-indigo-8",
+       "t-sugar-4"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "plant-row"
+      },
+      {
+       "target": "plant-discard"
+      },
+      {
+       "target": "plant-deck"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p3"
    ]
@@ -15595,9 +15743,10 @@
   {
    "id": "turn-mayor",
    "chapter": "turn",
+   "section": "mayor",
    "title": {
-    "fr": "Maire",
-    "en": "Mayor"
+    "fr": "Bruno prend le Maire",
+    "en": "Bruno takes the mayor"
    },
    "delta": {
     "r-mayor": {
@@ -15605,65 +15754,89 @@
      "x": 19,
      "y": 24,
      "scale": 0.8
-    },
-    "col-23": {
-     "zone": "sanjuan-p2",
-     "index": 0
-    },
-    "col-24": {
-     "zone": "sanjuan-p3",
-     "index": 0
-    },
-    "col-25": {
-     "zone": "sanjuan-p1",
-     "index": 0
-    },
-    "col-26": {
-     "zone": "sanjuan-p2",
-     "index": 1
     }
    },
    "highlight": [
     {
      "target": "r-mayor"
-    },
-    {
-     "target": "col-supply"
-    },
-    {
-     "target": "col-ship"
-    },
-    {
-     "target": "sanjuan-p1"
-    },
-    {
-     "target": "sanjuan-p2"
-    },
-    {
-     "target": "sanjuan-p3"
     }
-   ],
-   "sequence": [
-    [
-     "r-mayor"
-    ],
-    [
-     "col-26"
-    ],
-    [
-     "col-23"
-    ],
-    [
-     "col-24"
-    ],
-    [
-     "col-25"
-    ]
    ],
    "narration": {
     "fr": "Bruno prend le Maire. Son privilège, c'est un colon de plus, pris dans la réserve. Puis on débarque les colons du bateau, un par un, en commençant par Bruno. Le bateau en a toujours au moins un par joueur. Ici chacun en reçoit un, mais s'il en reste, les premiers servis en ont un de plus.",
     "en": "Bruno takes the mayor. His privilege is one extra colonist from the supply. Then the ship is unloaded one colonist at a time, starting with Bruno. It always holds at least one per player. Here everyone gets one, but any extra ones go to the first players served."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Son privilège",
+      "en": "His privilege"
+     },
+     "end": true,
+     "delta": {
+      "col-26": {
+       "zone": "sanjuan-p2",
+       "index": 0
+      }
+     },
+     "highlight": [
+      {
+       "target": "r-mayor:priv"
+      },
+      {
+       "target": "col-supply"
+      },
+      {
+       "target": "sanjuan-p2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Puis on débarque",
+      "en": "Then the ship is unloaded"
+     },
+     "end": true,
+     "delta": {
+      "col-23": {
+       "zone": "sanjuan-p2",
+       "index": 1
+      },
+      "col-24": {
+       "zone": "sanjuan-p3",
+       "index": 0
+      },
+      "col-25": {
+       "zone": "sanjuan-p1",
+       "index": 0
+      }
+     },
+     "sequence": [
+      [
+       "col-23"
+      ],
+      [
+       "col-24"
+      ],
+      [
+       "col-25"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "col-ship"
+      },
+      {
+       "target": "sanjuan-p1"
+      },
+      {
+       "target": "sanjuan-p2"
+      },
+      {
+       "target": "sanjuan-p3"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p4"
    ]
@@ -15671,28 +15844,7 @@
   {
    "id": "turn-mayor-place",
    "chapter": "turn",
-   "delta": {
-    "col-23": {
-     "zone": "island-p2",
-     "x": 119.5,
-     "y": 82
-    },
-    "col-24": {
-     "zone": "island-p3",
-     "x": 19.5,
-     "y": 82
-    },
-    "col-25": {
-     "zone": "island-p1",
-     "x": 119.5,
-     "y": 82
-    },
-    "col-26": {
-     "zone": "island-p2",
-     "x": 19.5,
-     "y": 82
-    }
-   },
+   "section": "mayor",
    "camera": [
     "island-p1",
     "sanjuan-p1"
@@ -15705,43 +15857,68 @@
      "target": "sanjuan-p1"
     }
    ],
-   "sequence": [
-    [
-     "col-23",
-     "col-26"
-    ],
-    [
-     "col-24"
-    ],
-    [
-     "col-25"
-    ]
-   ],
    "narration": {
     "fr": "Chacun installe ses colons sur les cercles libres de ses plantations, carrières et bâtiments, et peut réorganiser les anciens. Alice met le sien sur sa carrière. Un colon n'attend à San Juan que si tous les cercles sont déjà pris. Ensuite, tout le monde reste en place jusqu'au prochain Maire.",
     "en": "Everyone puts their colonists on free circles of their plantations, quarries and buildings, and may rearrange the ones already there. Alice puts hers on her quarry. A colonist only waits in San Juan when every circle is taken. After that, they all stay put until the next mayor."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Chacun installe",
+      "en": "Everyone puts"
+     },
+     "end": true,
+     "delta": {
+      "col-23": {
+       "zone": "island-p2",
+       "x": 119.5,
+       "y": 82
+      },
+      "col-24": {
+       "zone": "island-p3",
+       "x": 19.5,
+       "y": 82
+      },
+      "col-25": {
+       "zone": "island-p1",
+       "x": 119.5,
+       "y": 82
+      },
+      "col-26": {
+       "zone": "island-p2",
+       "x": 19.5,
+       "y": 82
+      }
+     },
+     "sequence": [
+      [
+       "col-23",
+       "col-26"
+      ],
+      [
+       "col-24"
+      ],
+      [
+       "col-25"
+      ]
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p4"
-   ]
+   ],
+   "title": {
+    "fr": "Placer ses colons",
+    "en": "Placing colonists"
+   }
   },
   {
    "id": "turn-mayor-refill",
    "chapter": "turn",
+   "section": "mayor",
    "title": {
-    "fr": "Fin de phase : Maire",
-    "en": "End of phase: mayor"
-   },
-   "delta": {
-    "col-27": {
-     "zone": "col-ship"
-    },
-    "col-28": {
-     "zone": "col-ship"
-    },
-    "col-29": {
-     "zone": "col-ship"
-    }
+    "fr": "Fin de phase",
+    "en": "End of phase"
    },
    "highlight": [
     {
@@ -15758,6 +15935,26 @@
     "fr": "Tout le monde est installé, la phase du Maire se termine. Le bateau repart chercher un colon par cercle vide sur les bâtiments de toutes les cités, et au moins un par joueur. Aucun bâtiment n'est encore construit, il en ramène donc trois.",
     "en": "Everyone is settled, so the mayor phase ends. The ship goes back for one colonist per empty circle on the buildings of all cities, and at least one per player. No building exists yet, so it brings back three."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Aucun bâtiment n'est",
+      "en": "No building exists"
+     },
+     "end": true,
+     "delta": {
+      "col-27": {
+       "zone": "col-ship"
+      },
+      "col-28": {
+       "zone": "col-ship"
+      },
+      "col-29": {
+       "zone": "col-ship"
+      }
+     }
+    }
+   ],
    "sourceRefs": [
     "s1#p4"
    ]
@@ -15765,9 +15962,10 @@
   {
    "id": "turn-builder-chloe",
    "chapter": "turn",
+   "section": "builder",
    "title": {
-    "fr": "Bâtisseur",
-    "en": "Builder"
+    "fr": "Chloé construit",
+    "en": "Chloé builds"
    },
    "delta": {
     "r-builder": {
@@ -15775,13 +15973,7 @@
      "x": 19,
      "y": 24,
      "scale": 0.8
-    },
-    "b-ssugar-c-2": {
-     "zone": "city-p3",
-     "x": 8,
-     "y": 30
-    },
-    "coin-18": null
+    }
    },
    "views": {
     "mat-p3": {
@@ -15803,45 +15995,70 @@
    "highlight": [
     {
      "target": "r-builder"
-    },
-    {
-     "target": "b-ssugar-c-2"
-    },
-    {
-     "target": "gold-p3"
-    },
-    {
-     "target": "b-ssugar"
-    },
-    {
-     "target": "bank"
     }
-   ],
-   "callouts": [
-    {
-     "target": "b-ssugar-c-2:cost",
-     "text": {
-      "fr": "2 − 1 = 1 doublon",
-      "en": "2 − 1 = 1 doubloon"
-     },
-     "position": "bottom"
-    }
-   ],
-   "sequence": [
-    [
-     "r-builder"
-    ],
-    [
-     "b-ssugar-c-2"
-    ],
-    [
-     "coin-18"
-    ]
    ],
    "narration": {
     "fr": "Chloé prend le Bâtisseur. Elle construit une petite raffinerie de sucre, qui coûte deux doublons. Son privilège lui fait économiser un doublon, elle n'en paie donc qu'un.",
     "en": "Chloé takes the builder. She builds a small sugar mill, which costs two doubloons. Her privilege saves her one, so she pays just one."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Elle construit",
+      "en": "She builds"
+     },
+     "end": true,
+     "delta": {
+      "b-ssugar-c-2": {
+       "zone": "city-p3",
+       "x": 8,
+       "y": 30
+      }
+     },
+     "highlight": [
+      {
+       "target": "b-ssugar-c-2"
+      },
+      {
+       "target": "b-ssugar"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Son privilège",
+      "en": "Her privilege"
+     },
+     "end": true,
+     "delta": {
+      "coin-18": null
+     },
+     "highlight": [
+      {
+       "target": "r-builder:priv"
+      },
+      {
+       "target": "b-ssugar-c-2"
+      },
+      {
+       "target": "gold-p3"
+      },
+      {
+       "target": "bank"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "b-ssugar-c-2:cost",
+       "text": {
+        "fr": "2 − 1 = 1 doublon",
+        "en": "2 − 1 = 1 doubloon"
+       },
+       "position": "bottom"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p4"
    ]
@@ -15849,13 +16066,7 @@
   {
    "id": "turn-builder-alice",
    "chapter": "turn",
-   "delta": {
-    "b-sindigo-a-2": {
-     "zone": "city-p1",
-     "x": 8,
-     "y": 30
-    }
-   },
+   "section": "builder",
    "views": {
     "mat-p3": null,
     "mat-p1": null
@@ -15866,68 +16077,80 @@
    ],
    "highlight": [
     {
-     "target": "b-sindigo-a-2"
+     "target": "b-sindigo"
     },
     {
      "target": "t-quarry-6"
-    },
-    {
-     "target": "b-sindigo"
-    }
-   ],
-   "callouts": [
-    {
-     "target": "b-sindigo-a-2:cost",
-     "text": {
-      "fr": "1 − 1 carrière = 0",
-      "en": "1 − 1 quarry = 0"
-     },
-     "position": "bottom"
-    },
-    {
-     "target": "t-quarry-6:circle",
-     "text": {
-      "fr": "Colon sur le cercle : −1",
-      "en": "Colonist on the circle: −1"
-     },
-     "position": "bottom",
-     "offset": [
-      0,
-      10
-     ]
     }
    ],
    "narration": {
     "fr": "Alice construit une petite teinturerie d'indigo. Sa carrière est exploitée, la pierre lui fait économiser un doublon, et le bâtiment ne lui coûte rien. Bruno passe, car construire n'est jamais obligatoire.",
     "en": "Alice builds a small indigo plant. Her quarry is worked, and the stone saves her one doubloon, so the building costs her nothing. Bruno passes, since building is never required."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Alice construit",
+      "en": "Alice builds"
+     },
+     "end": true,
+     "delta": {
+      "b-sindigo-a-2": {
+       "zone": "city-p1",
+       "x": 8,
+       "y": 30
+      }
+     },
+     "highlight": [
+      {
+       "target": "b-sindigo-a-2"
+      },
+      {
+       "target": "t-quarry-6"
+      },
+      {
+       "target": "b-sindigo"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "b-sindigo-a-2:cost",
+       "text": {
+        "fr": "1 − 1 carrière = 0",
+        "en": "1 − 1 quarry = 0"
+       },
+       "position": "bottom"
+      },
+      {
+       "target": "t-quarry-6:circle",
+       "text": {
+        "fr": "Colon sur le cercle : −1",
+        "en": "Colonist on the circle: −1"
+       },
+       "position": "bottom",
+       "offset": [
+        0,
+        10
+       ]
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p4"
-   ]
+   ],
+   "title": {
+    "fr": "Alice construit",
+    "en": "Alice builds"
+   }
   },
   {
    "id": "turn-round-end",
    "chapter": "turn",
+   "section": "round-end",
    "title": {
-    "fr": "Fin du tour",
-    "en": "End of the round"
-   },
-   "delta": {
-    "coin-19": {
-     "zone": "roles",
-     "x": 338,
-     "y": 58
-    },
-    "coin-20": {
-     "zone": "roles",
-     "x": 446,
-     "y": 58
-    },
-    "coin-21": {
-     "zone": "roles",
-     "x": 554,
-     "y": 58
-    }
+    "fr": "Doublons sur les rôles",
+    "en": "Doubloons on roles"
    },
    "highlight": [
     {
@@ -15947,6 +16170,32 @@
     "fr": "Chaque joueur a choisi un rôle et toutes les phases sont jouées, le tour est fini. On pose un doublon de la banque sur chacun des trois rôles que personne n'a pris. Celui qui les choisira plus tard empochera ces doublons.",
     "en": "Each player has picked a role and every phase has been played, so the round is over. One doubloon from the bank goes on each of the three roles nobody took. Whoever picks them later will pocket those doubloons."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "On pose un doublon",
+      "en": "One doubloon from"
+     },
+     "end": true,
+     "delta": {
+      "coin-19": {
+       "zone": "roles",
+       "x": 338,
+       "y": 58
+      },
+      "coin-20": {
+       "zone": "roles",
+       "x": 446,
+       "y": 58
+      },
+      "coin-21": {
+       "zone": "roles",
+       "x": 554,
+       "y": 58
+      }
+     }
+    }
+   ],
    "sourceRefs": [
     "s1#p3",
     "s1#p7"
@@ -15955,32 +16204,10 @@
   {
    "id": "turn-governor",
    "chapter": "turn",
+   "section": "round-end",
    "title": {
     "fr": "Nouveau gouverneur",
     "en": "New governor"
-   },
-   "delta": {
-    "r-settler": {
-     "zone": "roles",
-     "x": 6,
-     "y": 26
-    },
-    "r-mayor": {
-     "zone": "roles",
-     "x": 114,
-     "y": 26
-    },
-    "r-builder": {
-     "zone": "roles",
-     "x": 222,
-     "y": 26
-    },
-    "governor": {
-     "zone": "taken-p2",
-     "x": 19,
-     "y": 129,
-     "scale": 0.8
-    }
    },
    "highlight": [
     {
@@ -15990,20 +16217,52 @@
      "target": "roles"
     }
    ],
-   "sequence": [
-    [
-     "r-settler",
-     "r-mayor",
-     "r-builder"
-    ],
-    [
-     "governor"
-    ]
-   ],
    "narration": {
     "fr": "Les rôles choisis reviennent au milieu, et la carte Gouverneur passe au joueur de gauche. Au tour suivant, c'est Bruno qui choisira son rôle le premier.",
     "en": "The chosen roles go back to the middle, and the governor card passes to the left. Next round, Bruno will be the first to pick a role."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Les rôles choisis",
+      "en": "The chosen roles"
+     },
+     "end": true,
+     "delta": {
+      "r-settler": {
+       "zone": "roles",
+       "x": 6,
+       "y": 26
+      },
+      "r-mayor": {
+       "zone": "roles",
+       "x": 114,
+       "y": 26
+      },
+      "r-builder": {
+       "zone": "roles",
+       "x": 222,
+       "y": 26
+      },
+      "governor": {
+       "zone": "taken-p2",
+       "x": 19,
+       "y": 129,
+       "scale": 0.8
+      }
+     },
+     "sequence": [
+      [
+       "r-settler",
+       "r-mayor",
+       "r-builder"
+      ],
+      [
+       "governor"
+      ]
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p3",
     "s1#p7"
@@ -16012,6 +16271,7 @@
   {
    "id": "turn-later",
    "chapter": "turn",
+   "section": "craftsman",
    "title": {
     "fr": "Quelques tours plus tard",
     "en": "A few rounds later"
@@ -16956,20 +17216,10 @@
   {
    "id": "turn-craft-rule",
    "chapter": "turn",
+   "section": "craftsman",
    "title": {
-    "fr": "Producteur",
-    "en": "Craftsman"
-   },
-   "delta": {
-    "r-craftsman": {
-     "zone": "taken-p1",
-     "x": 19,
-     "y": 24,
-     "scale": 0.8
-    },
-    "coin-10": {
-     "zone": "gold-p1"
-    }
+    "fr": "Une usine, une récolte",
+    "en": "One factory, one crop"
    },
    "camera": [
     "mat-p1",
@@ -17003,18 +17253,38 @@
      ]
     }
    ],
-   "sequence": [
-    [
-     "r-craftsman"
-    ],
-    [
-     "coin-10"
-    ]
-   ],
    "narration": {
     "fr": "Alice prend le Producteur, avec le doublon posé dessus. Pour faire de l'indigo, il faut des paysans dans les champs d'indigo et des ouvriers à la teinturerie. Alice a deux champs cultivés, mais sa petite teinturerie n'a qu'une place. Elle ne traite qu'une récolte, et Alice ne produit qu'un baril d'indigo.",
     "en": "Alice takes the craftsman, along with the doubloon on it. Making indigo takes farmers in the indigo fields and workers in the indigo plant. Alice has two worked fields, but her small indigo plant has room for one worker. It processes only one crop, so Alice makes a single barrel of indigo."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Alice prend le Producteur",
+      "en": "Alice takes the craftsman"
+     },
+     "end": true,
+     "delta": {
+      "r-craftsman": {
+       "zone": "taken-p1",
+       "x": 19,
+       "y": 24,
+       "scale": 0.8
+      },
+      "coin-10": {
+       "zone": "gold-p1"
+      }
+     },
+     "sequence": [
+      [
+       "r-craftsman"
+      ],
+      [
+       "coin-10"
+      ]
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p5",
     "s1#p8"
@@ -17023,107 +17293,155 @@
   {
    "id": "turn-craft-produce",
    "chapter": "turn",
-   "delta": {
-    "g-corn-3": {
-     "zone": "goods-p1",
-     "index": 1
-    },
-    "g-indigo-1": {
-     "zone": "goods-p1",
-     "index": 2
-    },
-    "g-sugar-2": {
-     "zone": "goods-p1",
-     "index": 3
-    },
-    "g-sugar-3": {
-     "zone": "goods-p1",
-     "index": 4
-    },
-    "g-corn-4": {
-     "zone": "goods-p2",
-     "index": 1
-    },
-    "g-corn-5": {
-     "zone": "goods-p2",
-     "index": 2
-    },
-    "g-corn-6": {
-     "zone": "goods-p2",
-     "index": 3
-    },
-    "g-indigo-2": {
-     "zone": "goods-p2",
-     "index": 4
-    },
-    "g-coffee-1": {
-     "zone": "goods-p3",
-     "index": 1
-    },
-    "g-coffee-2": {
-     "zone": "goods-p3",
-     "index": 2
-    }
-   },
+   "section": "craftsman",
    "highlight": [
     {
      "target": "goods-p1"
     },
     {
-     "target": "t-corn-1"
-    },
-    {
-     "target": "t-sugar-1"
-    },
-    {
-     "target": "b-ssugar-a-1"
-    },
-    {
-     "target": "r-craftsman:priv"
-    },
-    {
-     "target": "goods-p2"
-    },
-    {
-     "target": "goods-p3"
-    },
-    {
      "target": "supply"
     }
-   ],
-   "sequence": [
-    [
-     "g-corn-3",
-     "g-indigo-1",
-     "g-sugar-2",
-     "g-sugar-3"
-    ],
-    [
-     "g-corn-4",
-     "g-corn-5",
-     "g-corn-6",
-     "g-indigo-2"
-    ],
-    [
-     "g-coffee-1",
-     "g-coffee-2"
-    ]
    ],
    "narration": {
     "fr": "Alice produit un maïs, un indigo et un sucre. Le maïs n'a pas besoin d'usine. Son privilège lui donne un baril de plus d'un type qu'elle vient de produire, et elle prend un sucre. Bruno et Chloé produisent aussi.",
     "en": "Alice produces one corn, one indigo and one sugar. Corn needs no factory. Her privilege gives her one more barrel of a kind she just produced, and she takes a sugar. Bruno and Chloé produce too."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Alice produit un maïs",
+      "en": "Alice produces one corn"
+     },
+     "end": true,
+     "delta": {
+      "g-corn-3": {
+       "zone": "goods-p1",
+       "index": 1
+      },
+      "g-indigo-1": {
+       "zone": "goods-p1",
+       "index": 2
+      },
+      "g-sugar-2": {
+       "zone": "goods-p1",
+       "index": 3
+      }
+     },
+     "highlight": [
+      {
+       "target": "goods-p1"
+      },
+      {
+       "target": "t-corn-1"
+      },
+      {
+       "target": "t-sugar-1"
+      },
+      {
+       "target": "b-ssugar-a-1"
+      },
+      {
+       "target": "supply"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Son privilège",
+      "en": "Her privilege"
+     },
+     "end": true,
+     "delta": {
+      "g-sugar-3": {
+       "zone": "goods-p1",
+       "index": 4
+      }
+     },
+     "highlight": [
+      {
+       "target": "r-craftsman:priv"
+      },
+      {
+       "target": "goods-p1"
+      },
+      {
+       "target": "supply"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Bruno et Chloé",
+      "en": "Bruno and Chloé"
+     },
+     "end": true,
+     "delta": {
+      "g-corn-4": {
+       "zone": "goods-p2",
+       "index": 1
+      },
+      "g-corn-5": {
+       "zone": "goods-p2",
+       "index": 2
+      },
+      "g-corn-6": {
+       "zone": "goods-p2",
+       "index": 3
+      },
+      "g-indigo-2": {
+       "zone": "goods-p2",
+       "index": 4
+      },
+      "g-coffee-1": {
+       "zone": "goods-p3",
+       "index": 1
+      },
+      "g-coffee-2": {
+       "zone": "goods-p3",
+       "index": 2
+      }
+     },
+     "sequence": [
+      [
+       "g-corn-4",
+       "g-corn-5",
+       "g-corn-6",
+       "g-indigo-2"
+      ],
+      [
+       "g-coffee-1",
+       "g-coffee-2"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "goods-p2"
+      },
+      {
+       "target": "goods-p3"
+      },
+      {
+       "target": "supply"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p5",
     "s1#p8"
-   ]
+   ],
+   "title": {
+    "fr": "Alice produit",
+    "en": "Alice produces"
+   }
   },
   {
    "id": "turn-trader-bruno",
    "chapter": "turn",
+   "section": "trader",
    "title": {
-    "fr": "Marchand",
-    "en": "Trader"
+    "fr": "Bruno vend",
+    "en": "Bruno sells"
    },
    "delta": {
     "r-trader": {
@@ -17131,48 +17449,72 @@
      "x": 19,
      "y": 24,
      "scale": 0.8
-    },
-    "g-indigo-2": {
-     "zone": "th",
-     "index": 1
-    },
-    "coin-22": {
-     "zone": "gold-p2"
-    },
-    "coin-23": {
-     "zone": "gold-p2"
     }
    },
    "highlight": [
     {
      "target": "r-trader"
-    },
-    {
-     "target": "th"
-    },
-    {
-     "target": "th-price:indigo"
-    },
-    {
-     "target": "gold-p2"
     }
-   ],
-   "sequence": [
-    [
-     "r-trader"
-    ],
-    [
-     "g-indigo-2"
-    ],
-    [
-     "coin-22",
-     "coin-23"
-    ]
    ],
    "narration": {
     "fr": "Bruno prend le Marchand. La maison de commerce contient déjà un maïs, vendu lors d'un tour précédent. Bruno y vend un indigo, qui lui rapporte un doublon, plus un pour son privilège.",
     "en": "Bruno takes the trader. The trading house already holds a corn, sold in an earlier round. Bruno sells an indigo there, which earns him one doubloon, plus one for his privilege."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "La maison de commerce contient",
+      "en": "The trading house already"
+     },
+     "highlight": [
+      {
+       "target": "th"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Bruno y vend",
+      "en": "Bruno sells"
+     },
+     "end": true,
+     "delta": {
+      "g-indigo-2": {
+       "zone": "th",
+       "index": 1
+      },
+      "coin-22": {
+       "zone": "gold-p2"
+      },
+      "coin-23": {
+       "zone": "gold-p2"
+      }
+     },
+     "sequence": [
+      [
+       "g-indigo-2"
+      ],
+      [
+       "coin-22",
+       "coin-23"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "th"
+      },
+      {
+       "target": "th-price:indigo"
+      },
+      {
+       "target": "gold-p2"
+      },
+      {
+       "target": "bank"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p5"
    ]
@@ -17180,21 +17522,7 @@
   {
    "id": "turn-trader-chloe",
    "chapter": "turn",
-   "delta": {
-    "g-tobacco-1": {
-     "zone": "th",
-     "index": 2
-    },
-    "coin-24": {
-     "zone": "gold-p3"
-    },
-    "coin-25": {
-     "zone": "gold-p3"
-    },
-    "coin-26": {
-     "zone": "gold-p3"
-    }
-   },
+   "section": "trader",
    "highlight": [
     {
      "target": "th"
@@ -17206,42 +17534,56 @@
      "target": "gold-p3"
     }
    ],
-   "sequence": [
-    [
-     "g-tobacco-1"
-    ],
-    [
-     "coin-24",
-     "coin-25",
-     "coin-26"
-    ]
-   ],
    "narration": {
     "fr": "Chloé vend un tabac, pour trois doublons. Chacun ne vend qu'un baril par phase, et la maison de commerce n'a que quatre places.",
     "en": "Chloé sells a tobacco for three doubloons. Each player sells only one barrel per phase, and the trading house has just four spaces."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Chloé vend un tabac",
+      "en": "Chloé sells a tobacco"
+     },
+     "end": true,
+     "delta": {
+      "g-tobacco-1": {
+       "zone": "th",
+       "index": 2
+      },
+      "coin-24": {
+       "zone": "gold-p3"
+      },
+      "coin-25": {
+       "zone": "gold-p3"
+      },
+      "coin-26": {
+       "zone": "gold-p3"
+      }
+     },
+     "sequence": [
+      [
+       "g-tobacco-1"
+      ],
+      [
+       "coin-24",
+       "coin-25",
+       "coin-26"
+      ]
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p5"
-   ]
+   ],
+   "title": {
+    "fr": "Chloé vend",
+    "en": "Chloé sells"
+   }
   },
   {
    "id": "turn-trader-alice",
    "chapter": "turn",
-   "delta": {
-    "g-sugar-1": {
-     "zone": "th",
-     "index": 3
-    },
-    "coin-27": {
-     "zone": "gold-p1"
-    },
-    "coin-28": {
-     "zone": "gold-p1"
-    },
-    "coin-29": {
-     "zone": "gold-p1"
-    }
-   },
+   "section": "trader",
    "highlight": [
     {
      "target": "g-indigo-1",
@@ -17249,15 +17591,6 @@
     },
     {
      "target": "th"
-    },
-    {
-     "target": "th-price:sugar"
-    },
-    {
-     "target": "b-smarket-a-1"
-    },
-    {
-     "target": "gold-p1"
     }
    ],
    "callouts": [
@@ -17270,37 +17603,77 @@
      "position": "bottom"
     }
    ],
-   "sequence": [
-    [
-     "g-sugar-1"
-    ],
-    [
-     "coin-27",
-     "coin-28",
-     "coin-29"
-    ]
-   ],
    "narration": {
     "fr": "Alice voudrait vendre son indigo, mais la maison en a déjà un, et elle n'achète que des marchandises qu'elle n'a pas encore. Alice vend donc un sucre, pour deux doublons, plus un grâce au colon de son petit marché.",
     "en": "Alice would like to sell her indigo, but the house already has one, and it only buys goods it does not have yet. So Alice sells a sugar for two doubloons, plus one thanks to the colonist in her small market."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Alice vend donc",
+      "en": "So Alice sells"
+     },
+     "end": true,
+     "delta": {
+      "g-sugar-1": {
+       "zone": "th",
+       "index": 3
+      },
+      "coin-27": {
+       "zone": "gold-p1"
+      },
+      "coin-28": {
+       "zone": "gold-p1"
+      },
+      "coin-29": {
+       "zone": "gold-p1"
+      }
+     },
+     "sequence": [
+      [
+       "g-sugar-1"
+      ],
+      [
+       "coin-27",
+       "coin-28",
+       "coin-29"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "th"
+      },
+      {
+       "target": "th-price:sugar"
+      },
+      {
+       "target": "b-smarket-a-1"
+      },
+      {
+       "target": "gold-p1"
+      },
+      {
+       "target": "bank"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p5",
     "s1#p9"
-   ]
+   ],
+   "title": {
+    "fr": "Jamais deux fois le même type",
+    "en": "No duplicate goods"
+   }
   },
   {
    "id": "turn-trader-end",
    "chapter": "turn",
+   "section": "trader",
    "title": {
-    "fr": "Fin de phase : Marchand",
-    "en": "End of phase: trader"
-   },
-   "delta": {
-    "g-sugar-1": null,
-    "g-tobacco-1": null,
-    "g-corn-2": null,
-    "g-indigo-2": null
+    "fr": "Fin de phase",
+    "en": "End of phase"
    },
    "camera": [
     "trading",
@@ -17318,6 +17691,21 @@
     "fr": "Tout le monde a vendu ou passé, la phase du Marchand se termine. La maison de commerce est pleine avec quatre barils, on la vide dans la réserve. Si elle n'était pas pleine, elle garderait ses barils pour la prochaine fois.",
     "en": "Everyone has sold or passed, so the trader phase ends. The trading house is full with four barrels, so it is emptied into the supply. Had it not been full, it would keep its barrels for next time."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "La maison de commerce est pleine",
+      "en": "The trading house is full"
+     },
+     "end": true,
+     "delta": {
+      "g-sugar-1": null,
+      "g-tobacco-1": null,
+      "g-corn-2": null,
+      "g-indigo-2": null
+     }
+    }
+   ],
    "sourceRefs": [
     "s1#p5"
    ]
@@ -17325,9 +17713,10 @@
   {
    "id": "turn-captain-chloe",
    "chapter": "turn",
+   "section": "captain",
    "title": {
-    "fr": "Capitaine",
-    "en": "Captain"
+    "fr": "Chloé charge",
+    "en": "Chloé loads"
    },
    "delta": {
     "r-captain": {
@@ -17335,26 +17724,6 @@
      "x": 19,
      "y": 24,
      "scale": 0.8
-    },
-    "g-coffee-1": {
-     "zone": "ship6",
-     "index": 0
-    },
-    "g-coffee-2": {
-     "zone": "ship6",
-     "index": 1
-    },
-    "vp-13": {
-     "zone": "vp-p3",
-     "index": 5
-    },
-    "vp-14": {
-     "zone": "vp-p3",
-     "index": 6
-    },
-    "vp-15": {
-     "zone": "vp-p3",
-     "index": 7
     }
    },
    "highlight": [
@@ -17365,30 +17734,81 @@
      "target": "ship6"
     },
     {
-     "target": "vp-p3"
-    },
-    {
-     "target": "vp-supply"
+     "target": "goods-p3"
     }
    ],
-   "sequence": [
-    [
-     "r-captain"
-    ],
-    [
-     "g-coffee-1",
-     "g-coffee-2"
-    ],
-    [
-     "vp-13",
-     "vp-14",
-     "vp-15"
-    ]
-   ],
    "narration": {
-    "fr": "Chloé prend le Capitaine et charge ses deux cafés. Tous les navires sont vides, elle doit donc prendre le plus grand. Chaque baril rapporte un point, plus un pour son privilège, soit trois points.",
-    "en": "Chloé takes the captain and loads her two coffees. All the ships are empty, so she must use the largest. Each barrel earns one point, plus one for her privilege, three points in all."
+    "fr": "Chloé prend le Capitaine. Tous les navires sont vides, elle doit donc prendre le plus grand pour charger ses deux cafés. Chaque baril rapporte un point, plus un pour son privilège, soit trois points.",
+    "en": "Chloé takes the captain. All the ships are empty, so she must use the largest one to load her two coffees. Each barrel earns one point, plus one for her privilege, three points in all."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Tous les navires",
+      "en": "All the ships"
+     },
+     "end": true,
+     "delta": {
+      "g-coffee-1": {
+       "zone": "ship6",
+       "index": 0
+      },
+      "g-coffee-2": {
+       "zone": "ship6",
+       "index": 1
+      }
+     },
+     "highlight": [
+      {
+       "target": "ship4"
+      },
+      {
+       "target": "ship5"
+      },
+      {
+       "target": "ship6"
+      },
+      {
+       "target": "goods-p3"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Chaque baril rapporte",
+      "en": "Each barrel earns"
+     },
+     "end": true,
+     "delta": {
+      "vp-13": {
+       "zone": "vp-p3",
+       "index": 5
+      },
+      "vp-14": {
+       "zone": "vp-p3",
+       "index": 6
+      },
+      "vp-15": {
+       "zone": "vp-p3",
+       "index": 7
+      }
+     },
+     "highlight": [
+      {
+       "target": "r-captain:priv"
+      },
+      {
+       "target": "ship6"
+      },
+      {
+       "target": "vp-p3"
+      },
+      {
+       "target": "vp-supply"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p5",
     "s1#p6"
@@ -17397,24 +17817,7 @@
   {
    "id": "turn-captain-alice",
    "chapter": "turn",
-   "delta": {
-    "g-sugar-2": {
-     "zone": "ship5",
-     "index": 0
-    },
-    "g-sugar-3": {
-     "zone": "ship5",
-     "index": 1
-    },
-    "vp-16": {
-     "zone": "vp-p1",
-     "index": 3
-    },
-    "vp-17": {
-     "zone": "vp-p1",
-     "index": 4
-    }
-   },
+   "section": "captain",
    "camera": [
     "goods-p1",
     "ship4",
@@ -17422,71 +17825,81 @@
    ],
    "highlight": [
     {
-     "target": "ship5"
-    },
-    {
-     "target": "vp-p1"
-    },
-    {
      "target": "goods-p1"
     }
    ],
-   "sequence": [
-    [
-     "g-sugar-2",
-     "g-sugar-3"
-    ],
-    [
-     "vp-16",
-     "vp-17"
-    ]
-   ],
    "narration": {
-    "fr": "Puis vient Alice. Charger est obligatoire, et toujours le plus de barils possible. Elle choisit le sucre. Aucun navire n'en transporte, elle prend donc le plus grand navire vide, et ses deux barils lui rapportent deux points.",
-    "en": "Then comes Alice. Loading is compulsory, always as many barrels as possible. She picks sugar. No ship carries any yet, so she takes the largest empty ship, and her two barrels earn her two points."
+    "fr": "Puis vient Alice. Charger est obligatoire, et toujours le plus de barils possible. Elle choisit le sucre. Aucun navire n'en transporte, elle prend donc le plus grand navire vide pour charger ses deux barils. Ils lui rapportent deux points.",
+    "en": "Then comes Alice. Loading is compulsory, always as many barrels as possible. She picks sugar. No ship carries any yet, so she takes the largest empty ship to load her two barrels. They earn her two points."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Aucun navire n'en",
+      "en": "No ship carries"
+     },
+     "end": true,
+     "delta": {
+      "g-sugar-2": {
+       "zone": "ship5",
+       "index": 0
+      },
+      "g-sugar-3": {
+       "zone": "ship5",
+       "index": 1
+      }
+     },
+     "highlight": [
+      {
+       "target": "ship5"
+      },
+      {
+       "target": "goods-p1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Ils lui rapportent",
+      "en": "They earn her"
+     },
+     "end": true,
+     "delta": {
+      "vp-16": {
+       "zone": "vp-p1",
+       "index": 3
+      },
+      "vp-17": {
+       "zone": "vp-p1",
+       "index": 4
+      }
+     },
+     "highlight": [
+      {
+       "target": "ship5"
+      },
+      {
+       "target": "vp-p1"
+      },
+      {
+       "target": "vp-supply"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p5",
     "s1#p6"
-   ]
+   ],
+   "title": {
+    "fr": "Alice charge",
+    "en": "Alice loads"
+   }
   },
   {
    "id": "turn-captain-bruno",
    "chapter": "turn",
-   "delta": {
-    "g-corn-1": {
-     "zone": "ship4",
-     "index": 0
-    },
-    "g-corn-4": {
-     "zone": "ship4",
-     "index": 1
-    },
-    "g-corn-5": {
-     "zone": "ship4",
-     "index": 2
-    },
-    "g-corn-6": {
-     "zone": "ship4",
-     "index": 3
-    },
-    "vp-18": {
-     "zone": "vp-p2",
-     "index": 4
-    },
-    "vp-19": {
-     "zone": "vp-p2",
-     "index": 5
-    },
-    "vp-20": {
-     "zone": "vp-p2",
-     "index": 6
-    },
-    "vp-21": {
-     "zone": "vp-p2",
-     "index": 7
-    }
-   },
+   "section": "captain",
    "camera": [
     "ship4",
     "ship6",
@@ -17497,35 +17910,89 @@
      "target": "ship4"
     },
     {
-     "target": "vp-p2"
+     "target": "goods-p2"
     }
    ],
-   "sequence": [
-    [
-     "g-corn-1",
-     "g-corn-4",
-     "g-corn-5",
-     "g-corn-6"
-    ],
-    [
-     "vp-18",
-     "vp-19",
-     "vp-20",
-     "vp-21"
-    ]
-   ],
    "narration": {
-    "fr": "Bruno charge ses quatre maïs sur le dernier navire vide, celui de quatre places, qui est maintenant plein. Il gagne quatre points.",
-    "en": "Bruno loads his four corn onto the last empty ship, the one with four spaces, which is now full. He scores four points."
+    "fr": "Bruno prend le dernier navire vide, celui de quatre places, pour charger ses quatre maïs. Le navire est maintenant plein, et Bruno gagne quatre points.",
+    "en": "Bruno takes the last empty ship, the one with four spaces, to load his four corn. The ship is now full, and Bruno scores four points."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Bruno prend le dernier",
+      "en": "Bruno takes the last"
+     },
+     "end": true,
+     "delta": {
+      "g-corn-1": {
+       "zone": "ship4",
+       "index": 0
+      },
+      "g-corn-4": {
+       "zone": "ship4",
+       "index": 1
+      },
+      "g-corn-5": {
+       "zone": "ship4",
+       "index": 2
+      },
+      "g-corn-6": {
+       "zone": "ship4",
+       "index": 3
+      }
+     }
+    },
+    {
+     "at": {
+      "fr": "Le navire est maintenant",
+      "en": "The ship is now"
+     },
+     "end": true,
+     "delta": {
+      "vp-18": {
+       "zone": "vp-p2",
+       "index": 4
+      },
+      "vp-19": {
+       "zone": "vp-p2",
+       "index": 5
+      },
+      "vp-20": {
+       "zone": "vp-p2",
+       "index": 6
+      },
+      "vp-21": {
+       "zone": "vp-p2",
+       "index": 7
+      }
+     },
+     "highlight": [
+      {
+       "target": "ship4"
+      },
+      {
+       "target": "vp-p2"
+      },
+      {
+       "target": "vp-supply"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p5",
     "s1#p6"
-   ]
+   ],
+   "title": {
+    "fr": "Bruno charge",
+    "en": "Bruno loads"
+   }
   },
   {
    "id": "turn-captain-stuck",
    "chapter": "turn",
+   "section": "captain",
    "camera": [
     "goods-p1",
     "ship4",
@@ -17574,33 +18041,55 @@
    },
    "sourceRefs": [
     "s1#p5"
-   ]
+   ],
+   "title": {
+    "fr": "Plus personne ne charge",
+    "en": "Nobody can load"
+   }
   },
   {
    "id": "turn-captain-store",
    "chapter": "turn",
+   "section": "captain",
    "title": {
-    "fr": "Fin de phase : Capitaine",
-    "en": "End of phase: captain"
-   },
-   "delta": {
-    "g-corn-3": null
+    "fr": "Stockage",
+    "en": "Storage"
    },
    "highlight": [
     {
      "target": "goods-p1"
-    },
-    {
-     "target": "supply"
-    },
-    {
-     "target": "b-swarehouse"
     }
    ],
    "narration": {
     "fr": "Plus personne ne peut charger, la phase se termine. Sans entrepôt, les marchandises s'abîment, et chacun ne garde qu'un seul baril. Alice garde son indigo et rend son maïs. Un entrepôt où travaille un colon permet d'en garder plus.",
     "en": "Nobody can load any more, so the phase ends. Without a warehouse, goods spoil, and each player keeps just one barrel. Alice keeps her indigo and returns her corn. A warehouse with a colonist working there lets you keep more."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Alice garde son indigo",
+      "en": "Alice keeps her indigo"
+     },
+     "end": true,
+     "delta": {
+      "g-corn-3": null
+     },
+     "highlight": [
+      {
+       "target": "goods-p1"
+      },
+      {
+       "target": "supply"
+      },
+      {
+       "target": "b-swarehouse"
+      },
+      {
+       "target": "b-lwarehouse"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p6"
    ]
@@ -17608,12 +18097,7 @@
   {
    "id": "turn-captain-ships",
    "chapter": "turn",
-   "delta": {
-    "g-corn-1": null,
-    "g-corn-4": null,
-    "g-corn-5": null,
-    "g-corn-6": null
-   },
+   "section": "captain",
    "camera": [
     "ship4",
     "ship6",
@@ -17637,9 +18121,28 @@
     "fr": "Toujours en fin de phase, seuls les navires pleins partent pour l'Europe, et les quatre maïs retournent à la réserve. Le sucre et le café restent à bord jusqu'au prochain Capitaine.",
     "en": "Still at the end of the phase, only full ships sail for Europe, and the four corn go back to the supply. The sugar and coffee stay on board until the next captain."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Toujours en fin de phase",
+      "en": "Still at the end"
+     },
+     "end": true,
+     "delta": {
+      "g-corn-1": null,
+      "g-corn-4": null,
+      "g-corn-5": null,
+      "g-corn-6": null
+     }
+    }
+   ],
    "sourceRefs": [
     "s1#p6"
-   ]
+   ],
+   "title": {
+    "fr": "Navires pleins",
+    "en": "Full ships"
+   }
   },
   {
    "id": "special-quarry-cap",
@@ -18605,18 +19108,6 @@
     "fr": "Le décompte",
     "en": "Scoring"
    },
-   "delta": {
-    "sh-head": {
-     "zone": "sheet",
-     "x": 20,
-     "y": 10
-    },
-    "sh-tok": {
-     "zone": "sheet",
-     "x": 20,
-     "y": 56
-    }
-   },
    "highlight": [
     {
      "target": "vp-p1"
@@ -18629,6 +19120,27 @@
     "fr": "Chacun compte les points gagnés en expédiant des marchandises. Alice a vingt et un points en jetons.",
     "en": "Everyone counts the points earned by shipping goods. Alice has 21 points in tokens."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Chacun compte",
+      "en": "Everyone counts"
+     },
+     "end": true,
+     "delta": {
+      "sh-head": {
+       "zone": "sheet",
+       "x": 20,
+       "y": 10
+      },
+      "sh-tok": {
+       "zone": "sheet",
+       "x": 20,
+       "y": 56
+      }
+     }
+    }
+   ],
    "sourceRefs": [
     "s1#p7"
    ]
@@ -18636,13 +19148,6 @@
   {
    "id": "end-score-buildings",
    "chapter": "end",
-   "delta": {
-    "sh-bld": {
-     "zone": "sheet",
-     "x": 20,
-     "y": 102
-    }
-   },
    "highlight": [
     {
      "target": "city-p1"
@@ -18655,6 +19160,22 @@
     "fr": "On ajoute les points imprimés sur ses bâtiments, avec ou sans colon. Ceux d'Alice valent seize points.",
     "en": "Add the points printed on your buildings, with or without a colonist. Alice's are worth 16 points."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "On ajoute",
+      "en": "Add the points"
+     },
+     "end": true,
+     "delta": {
+      "sh-bld": {
+       "zone": "sheet",
+       "x": 20,
+       "y": 102
+      }
+     }
+    }
+   ],
    "sourceRefs": [
     "s1#p7"
    ]
@@ -18662,18 +19183,6 @@
   {
    "id": "end-score-bonus",
    "chapter": "end",
-   "delta": {
-    "sh-bonus": {
-     "zone": "sheet",
-     "x": 20,
-     "y": 148
-    },
-    "sh-total": {
-     "zone": "sheet",
-     "x": 20,
-     "y": 194
-    }
-   },
    "camera": [
     "island-p1",
     "city-p1",
@@ -18711,6 +19220,36 @@
     "fr": "Enfin, chaque grand bâtiment où travaille un colon donne son bonus. La résidence d'Alice rapporte six points pour onze cases d'île remplies. Avec quarante-trois points, Alice gagne.",
     "en": "Finally, each large building with a colonist working there gives its bonus. Alice's residence earns six points for eleven filled island spaces. With 43 points, Alice wins."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "La résidence d'Alice",
+      "en": "Alice's residence"
+     },
+     "end": true,
+     "delta": {
+      "sh-bonus": {
+       "zone": "sheet",
+       "x": 20,
+       "y": 148
+      }
+     }
+    },
+    {
+     "at": {
+      "fr": "Avec quarante-trois",
+      "en": "With 43 points"
+     },
+     "end": true,
+     "delta": {
+      "sh-total": {
+       "zone": "sheet",
+       "x": 20,
+       "y": 194
+      }
+     }
+    }
+   ],
    "sourceRefs": [
     "s1#p7",
     "s1#p11"

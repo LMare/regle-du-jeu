@@ -52,3 +52,8 @@ Script générateur + vérification hors dépôt (`$CLAUDE_JOB_DIR/tmp/gen.py`) 
 ## Mouvements
 - Un geste à la fois : les étapes à plusieurs gestes ont une `sequence` (rôle pris → geste → paiement/gain ; joueur après joueur pour le Paysan, le Maire et le Producteur).
 - Places fixes (`slots`) : maison de commerce, navires, plantations visibles, colonnes du plateau des bâtiments, marchandises et San Juan de chaque joueur. Une pièce qui arrive prend la première place libre, les autres ne bougent pas.
+
+## Menu et temps
+- Sections : Matériel (Tuiles et rôles, Tous les bâtiments, Matériel commun) ; Tour de jeu (Tour et phase, Paysan, Maire, Bâtisseur, Fin du tour, Producteur, Marchand, Capitaine). Chaque étape d'une section a un titre court.
+- Temps (`beats`, synchronisés avec la voix) : chaque geste se joue à la fin de la phrase qui le dit (`end`, par défaut dans gen.py pour tout temps qui bouge). Toutes les étapes du Tour de jeu qui font bouger quelque chose en ont, ainsi que le décompte final. Seuls restent au début de l'étape : le rôle pris et l'état de départ.
+- Générateur : `gen.py` (on retouche le script, puis `python3 games/puerto-rico/gen.py`).

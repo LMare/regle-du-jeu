@@ -70,43 +70,76 @@
     },
     "turn-settler": {
       "file": "fr/turn-settler.mp3",
-      "hash": "3af94edf32ce"
+      "hash": "dc42aa34d6d7",
+      "marks": [
+        7.555,
+        14.263
+      ]
     },
     "turn-settler-others": {
       "file": "fr/turn-settler-others.mp3",
-      "hash": "fe6a355e1fb0"
+      "hash": "73f32055d5e9",
+      "marks": [
+        5.727
+      ]
     },
     "turn-settler-refill": {
       "file": "fr/turn-settler-refill.mp3",
-      "hash": "10d969a5a275"
+      "hash": "d970a9d4cc13",
+      "marks": [
+        8.501
+      ]
     },
     "turn-mayor": {
       "file": "fr/turn-mayor.mp3",
-      "hash": "1fcf0db50d8a"
+      "hash": "5fe308e55eee",
+      "marks": [
+        5.776,
+        10.413
+      ]
     },
     "turn-mayor-place": {
       "file": "fr/turn-mayor-place.mp3",
-      "hash": "d18282314301"
+      "hash": "c84ec7bb7fa9",
+      "marks": [
+        7.172
+      ]
     },
     "turn-mayor-refill": {
       "file": "fr/turn-mayor-refill.mp3",
-      "hash": "48413d5ccecc"
+      "hash": "6eb558955417",
+      "marks": [
+        13.244
+      ]
     },
     "turn-builder-chloe": {
       "file": "fr/turn-builder-chloe.mp3",
-      "hash": "04babbfe233b"
+      "hash": "0ad6eb3f6f50",
+      "marks": [
+        6.48,
+        9.874
+      ]
     },
     "turn-builder-alice": {
       "file": "fr/turn-builder-alice.mp3",
-      "hash": "a19a008dd988"
+      "hash": "6a4046d70c02",
+      "marks": [
+        3.177
+      ]
     },
     "turn-round-end": {
       "file": "fr/turn-round-end.mp3",
-      "hash": "b2eebe61648a"
+      "hash": "64f46e019e06",
+      "marks": [
+        8.864
+      ]
     },
     "turn-governor": {
       "file": "fr/turn-governor.mp3",
-      "hash": "20b30efdb709"
+      "hash": "cadd98500d6a",
+      "marks": [
+        4.829
+      ]
     },
     "turn-later": {
       "file": "fr/turn-later.mp3",
@@ -114,39 +147,72 @@
     },
     "turn-craft-rule": {
       "file": "fr/turn-craft-rule.mp3",
-      "hash": "bbbacaab757d"
+      "hash": "73aff2321673",
+      "marks": [
+        3.706
+      ]
     },
     "turn-craft-produce": {
       "file": "fr/turn-craft-produce.mp3",
-      "hash": "7d051c48289e"
+      "hash": "16cd1bdee6a8",
+      "marks": [
+        3.925,
+        11.479,
+        13.74
+      ]
     },
     "turn-trader-bruno": {
       "file": "fr/turn-trader-bruno.mp3",
-      "hash": "3cb41213f0f9"
+      "hash": "bd5f92df5d22",
+      "marks": [
+        1.925,
+        11.024
+      ]
     },
     "turn-trader-chloe": {
       "file": "fr/turn-trader-chloe.mp3",
-      "hash": "699a743e5ef6"
+      "hash": "f85c96623605",
+      "marks": [
+        2.986
+      ]
     },
     "turn-trader-alice": {
       "file": "fr/turn-trader-alice.mp3",
-      "hash": "def0877e24bb"
+      "hash": "a0584a6aeaa8",
+      "marks": [
+        12.173
+      ]
     },
     "turn-trader-end": {
       "file": "fr/turn-trader-end.mp3",
-      "hash": "fb8d30c20af9"
+      "hash": "27fe4a440b86",
+      "marks": [
+        8.811
+      ]
     },
     "turn-captain-chloe": {
       "file": "fr/turn-captain-chloe.mp3",
-      "hash": "87af0009228f"
+      "hash": "f95f366ea7bd",
+      "marks": [
+        6.98,
+        11.572
+      ]
     },
     "turn-captain-alice": {
       "file": "fr/turn-captain-alice.mp3",
-      "hash": "df11241c0556"
+      "hash": "4fea354165d8",
+      "marks": [
+        13.149,
+        14.785
+      ]
     },
     "turn-captain-bruno": {
       "file": "fr/turn-captain-bruno.mp3",
-      "hash": "c09923d67e0f"
+      "hash": "d35ca76c0eca",
+      "marks": [
+        5.874,
+        9.195
+      ]
     },
     "turn-captain-stuck": {
       "file": "fr/turn-captain-stuck.mp3",
@@ -154,11 +220,17 @@
     },
     "turn-captain-store": {
       "file": "fr/turn-captain-store.mp3",
-      "hash": "5cd60cde8e13"
+      "hash": "59c85aa76496",
+      "marks": [
+        12.356
+      ]
     },
     "turn-captain-ships": {
       "file": "fr/turn-captain-ships.mp3",
-      "hash": "caa6d19ab032"
+      "hash": "8a3ea52b4f8a",
+      "marks": [
+        6.694
+      ]
     },
     "special-quarry-cap": {
       "file": "fr/special-quarry-cap.mp3",
@@ -182,15 +254,25 @@
     },
     "end-score-tokens": {
       "file": "fr/end-score-tokens.mp3",
-      "hash": "417cd1201478"
+      "hash": "f7b01209b373",
+      "marks": [
+        3.968
+      ]
     },
     "end-score-buildings": {
       "file": "fr/end-score-buildings.mp3",
-      "hash": "cd4686bd4422"
+      "hash": "e191ac7de33d",
+      "marks": [
+        3.998
+      ]
     },
     "end-score-bonus": {
       "file": "fr/end-score-bonus.mp3",
-      "hash": "2c29a3de88ad"
+      "hash": "c85b43779b56",
+      "marks": [
+        8.657,
+        10.893
+      ]
     },
     "end-tie": {
       "file": "fr/end-tie.mp3",
@@ -268,43 +350,76 @@
     },
     "turn-settler": {
       "file": "en/turn-settler.mp3",
-      "hash": "89e074d82e5c"
+      "hash": "d1514aa34475",
+      "marks": [
+        7.3,
+        12.878
+      ]
     },
     "turn-settler-others": {
       "file": "en/turn-settler-others.mp3",
-      "hash": "81ad01f7f0e6"
+      "hash": "8bc3a2fc5d45",
+      "marks": [
+        3.885
+      ]
     },
     "turn-settler-refill": {
       "file": "en/turn-settler-refill.mp3",
-      "hash": "1ec1e8d06748"
+      "hash": "9d0f1fbe60e5",
+      "marks": [
+        8.152
+      ]
     },
     "turn-mayor": {
       "file": "en/turn-mayor.mp3",
-      "hash": "e06d1386e415"
+      "hash": "6ef0568762d3",
+      "marks": [
+        4.804,
+        9.26
+      ]
     },
     "turn-mayor-place": {
       "file": "en/turn-mayor-place.mp3",
-      "hash": "ba323b33d031"
+      "hash": "e81ed2be4810",
+      "marks": [
+        8.154
+      ]
     },
     "turn-mayor-refill": {
       "file": "en/turn-mayor-refill.mp3",
-      "hash": "17fff6a42863"
+      "hash": "5f301350b5a2",
+      "marks": [
+        12.852
+      ]
     },
     "turn-builder-chloe": {
       "file": "en/turn-builder-chloe.mp3",
-      "hash": "3e6beac3fc78"
+      "hash": "ab10cb0eaf06",
+      "marks": [
+        5.283,
+        8.62
+      ]
     },
     "turn-builder-alice": {
       "file": "en/turn-builder-alice.mp3",
-      "hash": "39052b65337c"
+      "hash": "723e4e567e79",
+      "marks": [
+        2.438
+      ]
     },
     "turn-round-end": {
       "file": "en/turn-round-end.mp3",
-      "hash": "8fc916ac44e1"
+      "hash": "16b339c709db",
+      "marks": [
+        8.903
+      ]
     },
     "turn-governor": {
       "file": "en/turn-governor.mp3",
-      "hash": "a01e44b9824b"
+      "hash": "f2c0c8f6d5bf",
+      "marks": [
+        4.73
+      ]
     },
     "turn-later": {
       "file": "en/turn-later.mp3",
@@ -312,39 +427,72 @@
     },
     "turn-craft-rule": {
       "file": "en/turn-craft-rule.mp3",
-      "hash": "f2f90c561b71"
+      "hash": "9059ea5858c7",
+      "marks": [
+        3.47
+      ]
     },
     "turn-craft-produce": {
       "file": "en/turn-craft-produce.mp3",
-      "hash": "8fd0bb41cef6"
+      "hash": "b0ae0efa5abc",
+      "marks": [
+        3.817,
+        11.013,
+        12.983
+      ]
     },
     "turn-trader-bruno": {
       "file": "en/turn-trader-bruno.mp3",
-      "hash": "919a95242ecc"
+      "hash": "8223b5695aca",
+      "marks": [
+        1.639,
+        11.05
+      ]
     },
     "turn-trader-chloe": {
       "file": "en/turn-trader-chloe.mp3",
-      "hash": "8e024809aa88"
+      "hash": "3f839dca4cce",
+      "marks": [
+        2.705
+      ]
     },
     "turn-trader-alice": {
       "file": "en/turn-trader-alice.mp3",
-      "hash": "ba5dcd611368"
+      "hash": "b2e00c1fd635",
+      "marks": [
+        11.546
+      ]
     },
     "turn-trader-end": {
       "file": "en/turn-trader-end.mp3",
-      "hash": "5df890daa1f4"
+      "hash": "323dc95ad273",
+      "marks": [
+        8.332
+      ]
     },
     "turn-captain-chloe": {
       "file": "en/turn-captain-chloe.mp3",
-      "hash": "fca459158821"
+      "hash": "e4c15a68b845",
+      "marks": [
+        6.839,
+        11.442
+      ]
     },
     "turn-captain-alice": {
       "file": "en/turn-captain-alice.mp3",
-      "hash": "aeaa5d2c8380"
+      "hash": "98edf1db5177",
+      "marks": [
+        12.139,
+        13.453
+      ]
     },
     "turn-captain-bruno": {
       "file": "en/turn-captain-bruno.mp3",
-      "hash": "19104c84076c"
+      "hash": "493e3b6948f5",
+      "marks": [
+        5.331,
+        8.385
+      ]
     },
     "turn-captain-stuck": {
       "file": "en/turn-captain-stuck.mp3",
@@ -352,11 +500,17 @@
     },
     "turn-captain-store": {
       "file": "en/turn-captain-store.mp3",
-      "hash": "122781c99595"
+      "hash": "47e8f1633230",
+      "marks": [
+        10.903
+      ]
     },
     "turn-captain-ships": {
       "file": "en/turn-captain-ships.mp3",
-      "hash": "901a5ad46c8c"
+      "hash": "f394840da86d",
+      "marks": [
+        6.201
+      ]
     },
     "special-quarry-cap": {
       "file": "en/special-quarry-cap.mp3",
@@ -380,15 +534,25 @@
     },
     "end-score-tokens": {
       "file": "en/end-score-tokens.mp3",
-      "hash": "827553e6ffd3"
+      "hash": "3707b5ffce57",
+      "marks": [
+        3.07
+      ]
     },
     "end-score-buildings": {
       "file": "en/end-score-buildings.mp3",
-      "hash": "f8778abc931b"
+      "hash": "d813c7139c83",
+      "marks": [
+        3.767
+      ]
     },
     "end-score-bonus": {
       "file": "en/end-score-bonus.mp3",
-      "hash": "d78845133e40"
+      "hash": "8188df5c9bf8",
+      "marks": [
+        8.585,
+        11.024
+      ]
     },
     "end-tie": {
       "file": "en/end-tie.mp3",
