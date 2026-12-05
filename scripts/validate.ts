@@ -224,6 +224,13 @@ function check(file: string): Report {
       if (p?.rotate !== undefined && p.rotate % 90 !== 0 && zones.get(p.zone)?.layout === 'cells') warn(`${where} : ${cid} tourné de ${p.rotate}° dans un quadrillage`);
     }
     for (const t of s.camera ?? []) if (!targetIds.has(t)) err(`${where} : camera cible inconnue « ${t} »`);
+    const seen = new Set<string>();
+    for (const g of s.sequence ?? []) for (const cid of g) {
+      if (!compIds.has(cid)) err(`${where} : sequence vers composant inconnu « ${cid} »`);
+      else if (seen.has(cid)) err(`${where} : « ${cid} » apparaît deux fois dans sequence`);
+      else if (!(cid in placements)) warn(`${where} : « ${cid} » est dans sequence mais ne change pas dans cette étape`);
+      seen.add(cid);
+    }
     for (const gid of Object.keys(s.views ?? {})) {
       if (zones.get(gid)?.kind !== 'group') err(`${where} : views vers « ${gid} », qui n'est pas une zone groupe`);
     }
@@ -264,6 +271,18 @@ function check(file: string): Report {
 
   // Débordements : composant hors de sa zone après mise en page.
   const resolved = resolveSteps(sc);
+  // Places fixes (slots) : deux pièces sur la même place d'une zone se superposent.
+  resolved.forEach((r, i) => {
+    const taken = new Map<string, string>();
+    for (const [cid, p] of Object.entries(r.placements)) {
+      const z = zones.get(p.zone);
+      if (!z?.slots) continue;
+      if (p.index === undefined) { warn(`étape ${sc.steps[i].id} : ${cid} dans la zone à places fixes « ${p.zone} » sans "index"`); continue; }
+      const key = `${p.zone}#${p.index}`;
+      if (taken.has(key)) warn(`étape ${sc.steps[i].id} : ${cid} et ${taken.get(key)} sur la même place ${p.index} de « ${p.zone} »`);
+      taken.set(key, cid);
+    }
+  });
   const OPP: Record<Side, Side> = { n: 's', s: 'n', e: 'w', w: 'e' };
   const DIR: Record<Side, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
   const reportedEdges = new Set<string>();

@@ -46,3 +46,4 @@ Exemple : un découpage de carte en bandes horizontales (`design.split: "bands"`
 - `e7b7e09` (Catan) : `layout: "hex"`, intersections et côtés, règles `distance`/`connected`.
 - `ce93707` (Catan) : `source` (allers-retours avec la banque), `textColor`, flèches (`bend`, `labelOffset`).
 - `e4c0629` (La guerre des moutons) : cartes `design`, terrains, `cells` et `match`.
+- (Puerto Rico) : `step.sequence` (mouvements d'une étape les uns après les autres, `beat` dans `render`) et `zone.slots` (places fixes en row/column/grid, dans `layoutRaw`) ; validation des deux.

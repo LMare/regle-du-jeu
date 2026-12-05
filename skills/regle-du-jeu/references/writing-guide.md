@@ -13,8 +13,18 @@ Le texte est **affiché et lu à voix haute**. Il s'adresse à quelqu'un qui dé
 
 - Pas de symboles qui se lisent mal : écrire « plus grand que » et non `>`, « six » ou « 6 » mais pas « 6e » ambigu, « tête de bœuf » plutôt que 🐮 (les emojis sont pour les badges, pas la narration).
 - Pas de parenthèses ni de listes dans la narration. Pas d'abréviations (« par exemple », pas « ex. »).
+- **Pas de deux-points** (« : ») dans la narration, ni en FR ni en EN : c'est une ponctuation de l'écrit, la synthèse vocale la lit mal (pas de pause, intonation plate). Remplace par une virgule, un point, « donc », « c'est », « soit » : ✗ « Son privilège : un colon de plus » → ✓ « Son privilège, c'est un colon de plus ». Les bulles et titres (non lus) peuvent en garder.
+- Écris des phrases **françaises naturelles**, pas un calque de l'anglais ni un style télégraphique : relis chaque narration à voix haute. ✗ « Deux plantations mais un seul cercle : un seul indigo. » ✓ « Alice a deux champs cultivés, mais sa teinturerie n'a qu'une place. Elle ne produit qu'un baril d'indigo. »
 - Nombres : chiffres pour les valeurs de cartes (« le 41 »), lettres pour les petites quantités (« deux cartes »).
 - 1 à 3 phrases, < 320 caractères. Si c'est plus long, découpe en deux étapes.
+
+## Donner du sens par le réel
+
+Quand le jeu a un thème concret (colonie, ferme, commerce, construction), explique les règles par ce qu'elles représentent : c'est plus facile à retenir qu'un mécanisme abstrait.
+- Un colon sur une plantation est **un paysan qui cultive le champ** ; un colon dans un bâtiment de production est **un ouvrier à l'usine** ; une usine à une place ne traite qu'une récolte.
+- Un bâtiment sans colon est **une boutique sans employé** ; des marchandises non stockées **s'abîment** ; le bateau de colons **amène la main-d'œuvre**.
+- Garde le terme officiel à côté de l'image (« colon sur son cercle ») pour que le joueur reconnaisse le matériel. L'analogie explique, elle n'invente pas de règle : vérifie qu'elle ne suggère rien de faux.
+- Si le jeu est abstrait (6 qui prend, jeux de pose), ne force pas : décris simplement.
 
 ## Structure type
 
@@ -32,7 +42,7 @@ Utilise les termes officiels du jeu (dans chaque langue) et garde-les constants 
 ## Exemples
 
 ✗ « Les cartes jouées sont placées dans l'ordre croissant (cf. règle p.3) sur la rangée dont la dernière carte est la plus proche inférieure. »
-✓ « Alice joue le 41. Il va après la carte la plus proche en dessous de lui : ici, le 27. »
+✓ « Alice joue le 41. Il va juste après la carte la plus proche en dessous de lui, ici le 27. »
 
 ✗ *"Cards are put in increasing order on the row whose last card is the closest lower one."*
-✓ *"Alice plays 41. It goes right after the closest lower card: here, 27."*
+✓ *"Alice plays 41. It goes right after the closest lower card, here 27."*

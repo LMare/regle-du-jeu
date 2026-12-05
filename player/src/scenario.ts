@@ -46,6 +46,8 @@ export interface Zone {
   rect: [number, number, number, number];
   layout?: ZoneLayout;
   gap?: number;
+  /** row/column/grid : index = place fixe, les pièces ne se tassent pas. */
+  slots?: boolean;
   hidden?: boolean;
   text?: Text;
   match?: 'edges' | 'parts';
@@ -160,6 +162,8 @@ export interface Step {
   zoneText?: Record<string, Text>;
   /** Vues des groupes à partir de cette étape (null : vue par défaut du groupe). Ex. passer au premier plan le plateau d'un autre joueur. */
   views?: Record<string, View | null>;
+  /** Ordre des mouvements : chaque groupe bouge après le précédent ; les composants non listés bougent avec le premier. */
+  sequence?: string[][];
   /** Zoom de la caméra sur ces cibles pendant l'étape (sur tous les écrans). */
   camera?: string[];
   highlight?: Highlight[];
@@ -355,6 +359,13 @@ function layoutRaw(sc: Scenario, placements: StateMap): Map<string, Pos> {
       switch (layout) {
         case 'row': {
           // Centré verticalement, aligné à gauche ; se resserre si ça déborde.
+          if (zone.slots) {
+            // Places fixes : la place k est à k × (largeur + écart), resserrées si elles débordent.
+            const k = it.p.index ?? i, m = Math.max(n, ...items.map((o) => (o.p.index ?? 0) + 1));
+            const step = m > 1 ? Math.min(w + gap, (zw - 2 * pad - w) / (m - 1)) : 0;
+            x = zx + pad + k * step;
+            break;
+          }
           const total = sizes.reduce((s, [sw]) => s + sw, 0) + gap * (n - 1);
           const avail = zw - 2 * pad;
           // Tailles différentes : on cumule les largeurs qui précèdent.
@@ -363,6 +374,13 @@ function layoutRaw(sc: Scenario, placements: StateMap): Map<string, Pos> {
           break;
         }
         case 'column': {
+          if (zone.slots) {
+            const k = it.p.index ?? i, m = Math.max(n, ...items.map((o) => (o.p.index ?? 0) + 1));
+            const step = m > 1 ? Math.min(h + gap, (zh - 2 * pad - h) / (m - 1)) : 0;
+            x = zx + (zw - w) / 2;
+            y = zy + pad + k * step;
+            break;
+          }
           const total = sizes.reduce((s, [, sh]) => s + sh, 0) + gap * (n - 1);
           const avail = zh - 2 * pad;
           const before = sizes.slice(0, i).reduce((s, [, sh]) => s + sh + gap, 0);
@@ -388,8 +406,9 @@ function layoutRaw(sc: Scenario, placements: StateMap): Map<string, Pos> {
         }
         case 'grid': {
           const cols = Math.max(1, Math.floor((zw - 2 * pad + gap) / (w + gap)));
-          x = zx + pad + (i % cols) * (w + gap);
-          y = zy + pad + Math.floor(i / cols) * (h + gap);
+          const k = zone.slots ? it.p.index ?? i : i;
+          x = zx + pad + (k % cols) * (w + gap);
+          y = zy + pad + Math.floor(k / cols) * (h + gap);
           break;
         }
         case 'cells': {

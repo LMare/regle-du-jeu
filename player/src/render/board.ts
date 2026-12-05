@@ -15,6 +15,8 @@ const TONES: Record<Tone, string> = {
 };
 
 const MOVE_MS = 520;
+// Pause entre deux groupes d'une séquence (step.sequence) : le mouvement précédent est fini avant le suivant.
+const BEAT_MS = MOVE_MS + 180;
 /** Décalage entre deux cartes qui partent de (ou rentrent dans) la même pile. */
 const FLOW_STAGGER_MS = 90;
 /** Largeur (px écran) du plateau sous laquelle la caméra suit l'action. */
@@ -391,6 +393,11 @@ export class BoardView {
     const twoPhase = animate && !!prev && JSON.stringify(prev.views) !== JSON.stringify(state.views);
     const midPos = twoPhase ? layoutPositions(this.sc, prev!.placements, state.views) : null;
     const PH = twoPhase ? MOVE_MS : 0;
+    // Séquence : chaque groupe de composants bouge après le précédent.
+    const beatOf = new Map<string, number>();
+    if (animate) (step.sequence ?? []).forEach((g, i) => g.forEach((id) => beatOf.set(id, i)));
+    const beats = animate ? Math.max(0, (step.sequence?.length ?? 1) - 1) : 0;
+    const beat = (id: string) => (beatOf.get(id) ?? 0) * BEAT_MS;
     const midTf = (id: string) => {
       const q = midPos?.get(id);
       return q ? tfOf(this.comps.get(id)!, q) : undefined;
@@ -416,15 +423,15 @@ export class BoardView {
       const mid = before ? midTf(id) : undefined;
       if (animate && before && mid) {
         el.animate([{ transform: before, easing: EASE }, { transform: mid, offset: 0.5, easing: EASE }, { transform: tf }],
-          { duration: 2 * MOVE_MS });
+          { duration: 2 * MOVE_MS, delay: beat(id), fill: 'backwards' });
       } else if (animate && before && before !== tf) {
-        el.animate([{ transform: before }, { transform: tf }], { duration: MOVE_MS, easing: EASE });
+        el.animate([{ transform: before }, { transform: tf }], { duration: MOVE_MS, easing: EASE, delay: beat(id), fill: 'backwards' });
       } else if (from) {
         el.animate([{ transform: from }, { transform: tf }],
-          { duration: MOVE_MS, easing: EASE, delay: PH + flowDelay(id), fill: 'backwards' });
+          { duration: MOVE_MS, easing: EASE, delay: PH + beat(id) + flowDelay(id), fill: 'backwards' });
       } else if (animate && !before) {
         el.animate([{ opacity: 0, transform: `${tf} scale(.9)` }, { opacity: 1, transform: tf }],
-          { duration: 300, easing: 'ease-out', delay: PH, fill: 'backwards' });
+          { duration: 300, easing: 'ease-out', delay: PH + beat(id), fill: 'backwards' });
       }
       this.shown.set(id, tf);
     }
@@ -448,11 +455,11 @@ export class BoardView {
           ? [{ transform: before, opacity: 1, easing: EASE }, { transform: mid, opacity: 1, offset: 0.45, easing: EASE },
             { transform: to, opacity: 1, offset: 0.9 }, { transform: to, opacity: 0 }]
           : [{ transform: before, opacity: 1 }, { transform: to, opacity: 1, offset: 0.85 }, { transform: to, opacity: 0 }];
-        el.animate(frames, { duration: (mid ? 2 * MOVE_MS : MOVE_MS) + 120, easing: mid ? 'linear' : EASE, delay: flowDelay(id), fill: 'backwards' }).onfinish = hide;
+        el.animate(frames, { duration: (mid ? 2 * MOVE_MS : MOVE_MS) + 120, easing: mid ? 'linear' : EASE, delay: beat(id) + flowDelay(id), fill: 'backwards' }).onfinish = hide;
       } else if (animate && mid) {
         el.animate([{ transform: before, opacity: 1, easing: EASE }, { transform: mid, opacity: 1, offset: 0.65 }, { transform: mid, opacity: 0 }],
-          { duration: MOVE_MS + 250 }).onfinish = hide;
-      } else if (animate) el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250 }).onfinish = hide;
+          { duration: MOVE_MS + 250, delay: beat(id), fill: 'backwards' }).onfinish = hide;
+      } else if (animate) el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, delay: beat(id), fill: 'backwards' }).onfinish = hide;
       else hide();
     }
 
@@ -460,7 +467,7 @@ export class BoardView {
     for (const [id, el] of this.zoneEls) el.classList.toggle('is-focus', focus.has(id));
     for (const [id, el] of this.compEls) el.classList.toggle('is-focus', focus.has(id) || el.parentNode === this.leaveLayer);
 
-    this.svg.style.setProperty('--overlay-delay', animate ? `${MOVE_MS * (twoPhase ? 1.7 : 0.7)}ms` : '0ms');
+    this.svg.style.setProperty('--overlay-delay', animate ? `${MOVE_MS * (twoPhase ? 1.7 : 0.7) + beats * BEAT_MS}ms` : '0ms');
     this.ringLayer.replaceChildren();
     renderOverlay(this.overlayLayer, step, lang, this.sc, (id) => this.bboxOf(id, pos), (id) => this.shapeOf(id, pos),
       (id) => this.ringOf(id, pos), (id) => ringSlots.get(id) ?? this.ringLayer);

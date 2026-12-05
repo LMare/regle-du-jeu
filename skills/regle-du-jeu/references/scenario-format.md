@@ -46,6 +46,8 @@ Un groupe peut aussi servir de **sous-découpage** : un plateau commun découpé
 
 Une zone `hidden: true` n'est pas dessinée (emplacement invisible, ex. « carte en l'air »).
 
+**Places fixes (`"slots": true`)**, layouts `row`, `column`, `grid` : l'`index` de chaque composant est sa place (0, 1, 2…). Une pièce qui part laisse un trou, une pièce qui arrive prend une place libre, **les autres ne bougent pas**. C'est ce que fait un joueur à la table : il ne retasse pas les pièces. Utilise-le pour tout ce qui reçoit et perd des pièces une par une : marché, cases d'un plateau commun (maison de commerce, navires, rangée de cartes à prendre), réserve personnelle de marchandises. Garde l'index d'une pièce d'une étape à l'autre, et donne à celle qui arrive la première place libre. Le validateur signale deux pièces sur la même place, ou une pièce sans `index`. Sans `slots`, les pièces se tassent (bien pour une pile de pièces de monnaie où l'on prend toujours la dernière).
+
 ### Composants
 
 - `kind` : `card`, `tile` (rectangles) ; `token`, `pawn`, `marker` (rond par défaut) ; `die` (carré).
@@ -76,6 +78,8 @@ Quand la carte porte **plusieurs informations utiles au jeu** (coût, points, ty
 - **Une carte s'illustre par son dos** (`back: true`), pas par un emoji 🃏 (qui évoque un joker) : cases « piocher N cartes », échanges, cartes glissées. Ces cases peuvent être des tuiles `fields`.
 - Chaque champ est **ciblable** : `"<carte>:<id>"` (highlight, callout, flèche) entoure seulement cette zone de la carte.
 - Garde la même grille pour toutes les cartes d'un type : le joueur apprend où regarder.
+- Le texte d'un champ tient sur **une seule ligne** (pas de retour à la ligne) : pour un pouvoir sur deux lignes, fais deux champs (`effect`, `effect2`). Vérifie sur la capture qu'il ne déborde pas, dans les deux langues.
+- Cercles, cases ou symboles répétés (places de colons, emplacements) : espace les champs pour qu'ils ne se touchent pas, et pose les pions au centre exact du champ (calcule la position depuis les fractions du champ).
 - Les petites tuiles avec texte traduit (ex. places d'un classement « 1er : 4 ») peuvent aussi utiliser un seul champ plein.
 
 **Présenter une carte de près** : place-la dans une zone `hidden` (layout `free`) qui recouvre le plateau avec `"scale": 3` ; le passage d'une échelle à l'autre est animé (zoom). Enchaîne ensuite une étape par notion en ciblant ses champs (`"b-merle:cost"`, `"b-merle:points"`…) avec une bulle qui dit à quoi sert l'information (jouer la carte, marquer, objectifs). Pour comparer des variantes (types de pouvoir), montre 2 ou 3 cartes côte à côte en `scale: 2`. Puis remets les cartes à leur place.
@@ -148,6 +152,16 @@ Pour les jeux à plateau d'hexagones où l'on pose des pièces **aux intersectio
 
 **Cartes prises dans une réserve / rendues à la banque** : quand une pile de la réserve est représentée par une seule carte (`bank-wood`) et que chaque carte en main est un composant distinct qui apparaît et disparaît, mets `"source": "bank-wood"` sur ces cartes. Entre deux étapes voisines, une carte qui apparaît s'envole depuis sa source, et une carte qui disparaît y retourne, au lieu d'un simple fondu. La source doit rester visible aux deux étapes.
 
+### Ordre des mouvements (`sequence`, par étape)
+
+Quand une étape contient **plusieurs gestes successifs**, ne les fais pas bouger en même temps : l'œil ne sait pas quoi suivre. Liste-les dans l'ordre du jeu :
+
+```json
+"sequence": [["r-trader"], ["g-indigo-2"], ["coin-22", "coin-23"]]
+```
+
+Chaque groupe bouge (arrive, part, se déplace) après la fin du précédent : ici, Bruno prend le rôle, puis vend son indigo, puis reçoit l'argent. Les composants modifiés mais non listés bougent avec le premier groupe. Bulles, flèches et anneaux apparaissent après le dernier groupe. Un groupe contient ce qui se passe vraiment en même temps (les pièces d'un même paiement). Ordre type : **rôle ou carte jouée → geste du joueur → paiement ou gain → remise en place**, et joueur par joueur quand plusieurs joueurs agissent dans la même étape.
+
 ### Mise en valeur (par étape)
 
 **Zoom (`camera`)** : `"camera": ["<zone>", "<composant>"]` cadre la caméra sur ces cibles pendant l'étape, sur tous les écrans (zoom ×3 au plus), pour regarder de près une partie du plateau. Vérifie que les bulles restent dans le cadre zoomé. Les composants posés sur un composant mis en valeur (même zone, par-dessus) passent devant avec lui.
@@ -190,6 +204,9 @@ Ces recettes ne valent **que si le jeu s'y prête** : choisis celles qui servent
 | a une **réserve commune** dont les pièces vont et viennent | `source` sur les pièces, zone `discard` pour ce qui est défaussé | Catan, Wingspan |
 | a un **décompte final à plusieurs sources** | carnet de score : une tuile `fields` (une ligne par source, une colonne par joueur) dans une zone `hidden` au-dessus du matériel commun ; les valeurs apparaissent ligne par ligne, en mettant en valeur la ligne (`"<carnet>:<ligne>"`) et l'endroit du plateau d'où viennent les points | Wingspan |
 | a un score simple | une zone `info` suffit | 6 qui prend |
+| a **beaucoup de types de composants** à présenter (bâtiments, pouvoirs) | **catalogue plein plateau** : zone `hidden` `free` déclarée **en dernier** (elle passe devant), une tuile de fond opaque à la taille du plateau, des en-têtes en tuiles `fields` (les étiquettes de zones restent dessous), puis une tuile grand format par type avec son descriptif complet. On l'affiche le temps de quelques étapes (vue d'ensemble, puis une famille mise en valeur par étape) et on la retire ensuite | Puerto Rico |
+| fait **choisir des rôles / actions** communs | une zone unique « rôles disponibles » ; le rôle pris va dans un emplacement du joueur (près de son domaine), avec le marqueur de premier joueur ; les bonus posés sur les rôles non choisis sont des pièces placées sur la carte | Puerto Rico |
+| a des **phases avec remise en place** | une étape « Fin de phase : … » par phase concernée, puis « Fin du tour » et « Nouveau premier joueur » | Puerto Rico |
 
 ## Ids
 

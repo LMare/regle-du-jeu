@@ -24,8 +24,10 @@ Seulement `games/<slug>/sources.md` et `games/<slug>/rules.md`, selon les gabari
    - comment deux composants se raccordent ou se combinent, s'il y a lieu ;
    - nombre d'exemplaires et répartition (par couleur, par valeur).
    Test : quelqu'un qui n'a jamais vu le jeu doit pouvoir en dessiner un à partir de ta description. Décris ce que **tu vois** sur les illustrations. Si tu n'as pas pu le voir (pas d'image, scan illisible), dis-le explicitement au lieu de deviner.
-5. **Vocabulaire.** Donne une table des termes du jeu en FR et en EN (noms officiels si tu les trouves), et le nom anglais officiel du jeu.
-6. **Relecture.** Relis `rules.md` en entier contre les sources. Chaque règle de mise en place, de tour, de cas particulier et de score doit y être, avec les **nombres exacts** (cartes distribuées, limites, points).
+5. **Structure du tour et moments clés.** Écris explicitement les niveaux de la partie (tour, manche, phase, action…) avec le nom que leur donne la règle, et **à quel niveau** se fait chaque remise en place (pioche retournée, marché vidé, matériel rechargé, changement de premier joueur). Les joueurs confondent souvent ces niveaux, et les règles « maison » les déplacent.
+   **Recoupe les règles de placement et de remise en place** dans au moins une autre édition ou langue (souvent l'édition d'origine) : une traduction peut abréger une phrase et en changer le sens. Note les écarts dans « Points incertains », avec la lecture retenue.
+6. **Vocabulaire.** Donne une table des termes du jeu en FR et en EN (noms officiels si tu les trouves), et le nom anglais officiel du jeu.
+7. **Relecture.** Relis `rules.md` en entier contre les sources. Chaque règle de mise en place, de tour, de cas particulier et de score doit y être, avec les **nombres exacts** (cartes distribuées, limites, points).
 
 ## Ce que tu ne fais pas
 

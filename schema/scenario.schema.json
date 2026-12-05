@@ -135,6 +135,7 @@
             }
           },
           "gap": { "type": "number", "description": "Espacement entre composants (row/column/grid)." },
+          "slots": { "type": "boolean", "description": "Layouts row/column/grid : l'index de chaque composant est une place fixe (0, 1, 2…). Une pièce qui part laisse sa place vide, une pièce qui arrive prend la sienne : les autres ne bougent pas. Défaut false (les pièces se tassent)." },
           "hidden": { "type": "boolean", "description": "Zone invisible (sert juste d'emplacement)." },
           "text": { "$ref": "#/$defs/text", "description": "Contenu d'une zone 'info'." }
         }
@@ -222,6 +223,11 @@
             "description": "Modifications par rapport à l'étape précédente. null = retirer le composant.",
             "type": "object",
             "additionalProperties": { "oneOf": [{ "$ref": "#/$defs/placement" }, { "type": "null" }] }
+          },
+          "sequence": {
+            "type": "array", "minItems": 2,
+            "items": { "type": "array", "items": { "$ref": "#/$defs/id" }, "minItems": 1 },
+            "description": "Ordre des mouvements de l'étape : chaque groupe de composants bouge (arrive, part, se déplace) après la fin du groupe précédent. Les composants qui changent sans être listés bougent avec le premier groupe. Ex. [[\"carte-role\"], [\"baril-1\"], [\"piece-1\", \"piece-2\"]] : le rôle est pris, puis le baril est vendu, puis l'argent arrive. Bulles, flèches et anneaux apparaissent après le dernier groupe."
           },
           "camera": {
             "type": "array", "items": { "$ref": "#/$defs/target" }, "minItems": 1,
