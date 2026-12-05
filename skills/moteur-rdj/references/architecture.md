@@ -14,7 +14,7 @@ Vite + TypeScript, sans framework. Le lecteur charge `games/<slug>/scenario.json
 | `player/src/render/svg.ts` | `svgEl` (création d'éléments SVG). | Rarement |
 | `player/src/main.ts` | Accueil (liste des jeux), lecteur, langue, liens `?game=&lang=#step=`, `&snap=1` (sans animation, pour les captures), `window.__rdj` (piloté par `snapshot.ts`). | Navigation, nouveau paramètre d'URL |
 | `player/src/ui/` | `stepper.ts` (menu des chapitres, progression), `narration.ts` (texte, sources), `i18n.ts` (textes de l'interface). | UI hors plateau |
-| `player/src/audio.ts` | `Narrator` : mp3 du manifest, sinon Web Speech si une voix de la langue existe. | Lecture audio |
+| `player/src/audio.ts` | `Narrator` : mp3 du manifest, sinon Web Speech si une voix de la langue existe ; `pause()`/`resume()` gardent la position, `rate` s’applique en direct au mp3. | Lecture audio |
 | `player/src/style.css` | Styles de la page et du plateau. | Apparence |
 | `scripts/validate.ts` | Schéma (ajv), puis sémantique : ids, textes dans toutes les langues, zones dans le plateau, chevauchements, cibles existantes, chapitres contigus, débordements, raccords `cells`/`match`, règles `hex`. Importe la géométrie de `scenario.ts`. | Toute capacité qui peut être mal utilisée |
 | `scripts/snapshot.ts` | Playwright : une capture PNG par étape (`--lang`, `--mobile`, `--steps`), erreurs de console. | Rarement |

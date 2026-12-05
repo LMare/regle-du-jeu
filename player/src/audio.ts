@@ -10,12 +10,19 @@ const BCP47: Record<string, string> = { fr: 'fr-FR', en: 'en-US', de: 'de-DE', e
 
 export class Narrator {
   muted = false;
-  rate = 1;
+  /** Une narration est en pause (reprise possible avec resume()). */
+  paused = false;
+  private _rate = 1;
   private token = 0;
   private audio: HTMLAudioElement | null = null;
   private utter: SpeechSynthesisUtterance | null = null; // référence gardée (bug Chrome : onend perdu si GC)
   private timer: number | undefined;
   private voices: SpeechSynthesisVoice[] = [];
+  /** Attente muette en cours : temps restant et déclencheur, pour pouvoir la suspendre. */
+  private waitLeft = 0;
+  private waitStart = 0;
+  private waitFire: (() => void) | undefined;
+  private cancelWait: (() => void) | undefined;
 
   private constructor(private baseUrl: string, private manifest: AudioManifest | null) {
     if ('speechSynthesis' in window) {
@@ -36,17 +43,55 @@ export class Narrator {
 
   get hasRecorded() { return !!this.manifest; }
 
+  get rate() { return this._rate; }
+  /** S'applique aussitôt au fichier en cours ; la voix du navigateur, elle, change à l'étape suivante. */
+  set rate(r: number) {
+    this._rate = r;
+    if (this.audio) this.audio.playbackRate = r;
+  }
+
+  /** Coupe/rétablit le son. Renvoie true si la lecture en cours a suivi sans redémarrer (fichier audio). */
+  setMuted(m: boolean): boolean {
+    this.muted = m;
+    if (this.audio) { this.audio.muted = m; return true; }
+    return false;
+  }
+
   stop() {
     this.token++;
     if (this.audio) { this.audio.pause(); this.audio = null; }
-    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    if ('speechSynthesis' in window) {
+      if (this.paused) speechSynthesis.resume(); // Chrome : sinon la file reste en pause après cancel()
+      speechSynthesis.cancel();
+    }
     this.utter = null;
     clearTimeout(this.timer);
+    this.waitFire = undefined;
     this.cancelWait?.();
     this.cancelWait = undefined;
+    this.paused = false;
   }
 
-  private cancelWait: (() => void) | undefined;
+  /** Suspend la narration en cours sans perdre la position. Sans effet si rien ne joue. */
+  pause() {
+    if (this.paused) return;
+    if (this.audio) this.audio.pause();
+    else if (this.utter) speechSynthesis.pause();
+    else if (this.waitFire) {
+      clearTimeout(this.timer);
+      this.waitLeft -= performance.now() - this.waitStart;
+    } else return;
+    this.paused = true;
+  }
+
+  /** Reprend là où pause() s'est arrêtée. */
+  resume() {
+    if (!this.paused) return;
+    this.paused = false;
+    if (this.audio) this.audio.play().catch(() => {});
+    else if (this.utter) speechSynthesis.resume();
+    else if (this.waitFire) this.armWait();
+  }
 
   async speak(stepId: string, text: string, lang: string): Promise<SpeakResult> {
     this.stop();
@@ -69,10 +114,14 @@ export class Narrator {
       const a = new Audio(url);
       this.audio = a;
       a.playbackRate = this.rate;
-      a.onended = () => resolve(my === this.token ? 'ended' : 'cancelled');
-      a.onerror = () => resolve(my === this.token ? 'error' : 'cancelled');
+      const done = (r: SpeakResult | 'error') => {
+        if (my === this.token) { this.audio = null; this.paused = false; resolve(r); }
+        else resolve('cancelled');
+      };
+      a.onended = () => done('ended');
+      a.onerror = () => done('error');
       a.onpause = () => { if (my !== this.token) resolve('cancelled'); };
-      a.play().catch(() => resolve(my === this.token ? 'error' : 'cancelled'));
+      a.play().catch(() => { if (!this.paused) done('error'); });
     });
   }
 
@@ -93,8 +142,12 @@ export class Narrator {
       const v = this.pickVoice(lang);
       if (v) u.voice = v;
       u.rate = this.rate;
-      u.onend = () => resolve(my === this.token ? 'ended' : 'cancelled');
-      u.onerror = () => resolve(my === this.token ? 'ended' : 'cancelled');
+      const done = () => {
+        if (my === this.token) { this.utter = null; this.paused = false; resolve('ended'); }
+        else resolve('cancelled');
+      };
+      u.onend = done;
+      u.onerror = done;
       this.utter = u;
       speechSynthesis.speak(u);
     });
@@ -103,8 +156,19 @@ export class Narrator {
   private wait(ms: number, my: number): Promise<SpeakResult> {
     return new Promise((resolve) => {
       this.cancelWait = () => resolve('cancelled');
-      this.timer = window.setTimeout(() => resolve(my === this.token ? 'ended' : 'cancelled'), ms);
+      this.waitLeft = ms;
+      this.waitFire = () => {
+        this.waitFire = undefined;
+        this.cancelWait = undefined;
+        resolve(my === this.token ? 'ended' : 'cancelled');
+      };
+      this.armWait();
     });
+  }
+
+  private armWait() {
+    this.waitStart = performance.now();
+    this.timer = window.setTimeout(() => this.waitFire?.(), Math.max(0, this.waitLeft));
   }
 }
 

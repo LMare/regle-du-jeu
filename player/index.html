@@ -32,6 +32,17 @@
           <p id="board-desc" class="sr-only"></p>
         </div>
         <nav class="progress" id="progress" aria-label="Progression"></nav>
+        <div class="controls" id="controls" role="toolbar" aria-label="Contrôles">
+          <button class="ctl" id="btn-prev" data-i18n-title="prev"><span aria-hidden="true">←</span></button>
+          <button class="ctl ctl-main" id="btn-play" data-i18n-title="play"><span aria-hidden="true" id="play-icon">▶</span></button>
+          <button class="ctl" id="btn-next" data-i18n-title="next"><span aria-hidden="true">→</span></button>
+          <span class="ctl-sep" aria-hidden="true"></span>
+          <button class="ctl" id="btn-listen" data-i18n-title="listen"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8M3 3v5h5"/></svg></button>
+          <button class="ctl" id="btn-mute" data-i18n-title="mute" aria-pressed="false"><span aria-hidden="true" id="mute-icon">🔊</span></button>
+          <button class="ctl ctl-text" id="btn-speed" data-i18n-title="speed">1×</button>
+          <button class="ctl ctl-fs-only" id="btn-side" aria-pressed="true"></button>
+          <button class="ctl" id="btn-fs" data-i18n-title="fullscreen"></button>
+        </div>
       </section>
 
       <aside class="side">
@@ -41,16 +52,6 @@
           <p id="narration-text" class="narration-text"></p>
           <p id="step-sources" class="step-sources"></p>
         </article>
-
-        <div class="controls" role="toolbar" aria-label="Contrôles">
-          <button class="ctl" id="btn-prev" data-i18n-title="prev"><span aria-hidden="true">←</span></button>
-          <button class="ctl ctl-main" id="btn-play" data-i18n-title="play"><span aria-hidden="true" id="play-icon">▶</span></button>
-          <button class="ctl" id="btn-next" data-i18n-title="next"><span aria-hidden="true">→</span></button>
-          <span class="ctl-sep" aria-hidden="true"></span>
-          <button class="ctl" id="btn-listen" data-i18n-title="listen"><span aria-hidden="true">🔈</span></button>
-          <button class="ctl" id="btn-mute" data-i18n-title="mute" aria-pressed="false"><span aria-hidden="true" id="mute-icon">🔊</span></button>
-          <button class="ctl ctl-text" id="btn-speed" data-i18n-title="speed">1×</button>
-        </div>
 
         <nav id="chapters" class="chapters" aria-label="Chapitres"></nav>
       </aside>

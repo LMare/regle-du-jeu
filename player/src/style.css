@@ -83,7 +83,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: radial-gradient(ellipse at 30% 20%, #2d5a4e, var(--felt) 55%, var(--felt-dark));
   border-radius: 20px; padding: 12px; box-shadow: var(--shadow), inset 0 0 0 1px rgb(255 255 255 / .06);
 }
-.board { display: block; width: 100%; height: auto; max-height: calc(100vh - 160px); }
+.board { display: block; width: 100%; height: auto; max-height: calc(100vh - 270px); }
 
 .progress { display: flex; gap: 4px; }
 .progress-chapter { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
@@ -122,7 +122,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding: 10px 12px; box-shadow: var(--shadow);
 }
 .ctl {
-  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
+  flex-shrink: 1; min-width: 30px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
   border: 1px solid var(--line); background: var(--panel); font-size: 1rem;
 }
 .ctl:hover:not(:disabled) { background: var(--bg); }
@@ -130,7 +130,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #btn-prev span { display: inline-block; transform: scaleX(1); }
 .ctl-main { width: 56px; height: 56px; border-radius: 50%; background: var(--accent); border-color: transparent; color: var(--accent-ink); font-size: 1.2rem; }
 .ctl-main:hover:not(:disabled) { background: #f7b84d; }
-.ctl-text { width: auto; padding: 0 12px; font-weight: 700; font-size: .9rem; }
+.ctl-text { width: 4.2em; padding: 0; font-weight: 700; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.ctl-fs-only { display: none; }
+.ctl-main, .ctl-text { flex-shrink: 0; } /* taille fixe : ce sont les petits boutons qui cèdent */
 .ctl-sep { flex: 1; }
 .ctl[aria-pressed="true"] { background: var(--bg); }
 
@@ -221,7 +223,11 @@ body.snap *, body.snap *::before, body.snap *::after { animation: none !importan
   .board { max-height: none; }
   .brand-name { display: none; }
   .topbar { padding: 8px 12px; gap: 10px; }
+  .ctl { width: 40px; height: 40px; }
+  .ctl-text { width: 3.9em; font-size: .82rem; }
+  .ctl-main { width: 50px; height: 50px; }
   .controls {
+    gap: 4px; padding: 8px 10px;
     position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 20;
     justify-content: space-between;
   }
@@ -245,3 +251,58 @@ body.snap *, body.snap *::before, body.snap *::after { animation: none !importan
 .field-text { fill: #2b2b2b; font-weight: 600; }
 .choice-line { stroke-width: 1.5; stroke-linecap: round; }
 .token-choice { font-weight: 800; }
+
+/* ---------- Plein écran ---------- */
+/* Plateau sur tout l'écran ; panneau latéral (narration + étapes) à droite en paysage, dessous en
+   portrait, masquable (body.fs-noside) ; barre de contrôle flottante masquée après inactivité (body.fs-idle). */
+body.fs { overflow: hidden; background: var(--felt-dark); }
+body.fs .topbar, body.fs .progress, body.fs .step-sources { display: none; }
+body.fs .player {
+  position: fixed; inset: 0; z-index: 40; max-width: none; margin: 0; min-height: 0;
+  display: flex; flex-direction: row; gap: 0; padding: 0; background: var(--felt-dark);
+}
+body.fs .stage { flex: 1; min-height: 0; position: relative; }
+body.fs .board-wrap { flex: 1; min-height: 0; display: flex; border-radius: 0; padding: 8px; box-shadow: none; }
+body.fs .board { flex: 1; width: 100%; height: 100%; max-height: none; }
+body.fs .side {
+  width: clamp(240px, 28vw, 420px); flex-shrink: 0; gap: 0; background: var(--panel);
+  overflow: hidden; padding-right: env(safe-area-inset-right);
+}
+body.fs-noside .side { display: none; }
+body.fs .narration { flex-shrink: 0; max-height: 55%; overflow: auto; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; padding: 16px 18px; }
+body.fs .narration-text { font-size: clamp(.95rem, 1.5vw, 1.15rem); }
+body.fs .chapters {
+  position: static; transform: none; width: auto; max-height: none; flex: 1; min-height: 0;
+  border: 0; border-radius: 0; box-shadow: none;
+}
+body.fs .ctl-fs-only { display: grid; }
+body.fs .controls {
+  position: absolute; left: 50%; right: auto; transform: translateX(-50%); z-index: 50;
+  bottom: calc(12px + env(safe-area-inset-bottom)); gap: 8px;
+  justify-content: center; box-shadow: 0 6px 30px rgb(0 0 0 / .35);
+  transition: opacity .3s, transform .3s;
+}
+body.fs .ctl-sep { display: block; flex: 0 0 8px; }
+body.fs-idle { cursor: none; }
+body.fs-idle .controls { opacity: 0; transform: translate(-50%, 12px); pointer-events: none; }
+@media (orientation: portrait) {
+  body.fs .player { flex-direction: column; }
+  body.fs .side { width: auto; height: 40vh; padding-right: 0; }
+  body.fs .narration { max-height: 50%; }
+  body.fs .controls { left: 8px; right: 8px; transform: none; gap: 4px; padding: 6px 8px; justify-content: space-between; }
+  body.fs .ctl { width: 38px; height: 38px; }
+  body.fs .ctl-text { width: 3.9em; }
+  body.fs .ctl-main { width: 46px; height: 46px; }
+  body.fs .ctl-sep { display: none; }
+  body.fs-idle .controls { transform: translateY(12px); }
+}
+@media (max-height: 500px) {
+  body.fs .narration { padding: 12px 14px; }
+  body.fs .narration-meta { margin-bottom: 2px; }
+  body.fs .step-title { font-size: 1rem; margin-bottom: 4px; }
+  body.fs .narration-text { font-size: .9rem; line-height: 1.45; }
+  body.fs .controls { gap: 4px; padding: 6px 8px; }
+  body.fs .ctl { width: 38px; height: 38px; }
+  body.fs .ctl-text { width: 3.9em; }
+  body.fs .ctl-main { width: 46px; height: 46px; }
+}

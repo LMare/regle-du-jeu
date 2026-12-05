@@ -124,6 +124,8 @@ async function player(slug: string) {
   let index = 0;
   let shownIndex: number | null = null;
   let playing = false;
+  let once = false;      // lecture d'une seule étape (bouton « recommencer »), sans enchaîner
+  let stepDone = false;  // la narration de l'étape affichée est allée au bout
   let loopId = 0;
   const last = sc.steps.length - 1;
 
@@ -138,12 +140,16 @@ async function player(slug: string) {
       lang = l;
       setUrlParam('lang', l);
       applyLang();
+      stopNarration();
       show(index, false);
       if (playing) startLoop();
     });
     stepper.build(lang);
     updatePlayButton();
     updateMuteButton();
+    updateFsButton();
+    updateSideButton();
+    $('btn-speed').textContent = speedLabel();
   }
 
   function show(i: number, animate = !snap) {
@@ -161,8 +167,15 @@ async function player(slug: string) {
     if (location.hash !== hash) history.replaceState(null, '', hash);
   }
 
-  function goUser(i: number) {
+  /** Abandonne la narration en cours (et sa position de pause). */
+  function stopNarration() {
+    loopId++;
     narrator.stop();
+    stepDone = false;
+  }
+
+  function goUser(i: number) {
+    stopNarration();
     show(i);
     if (playing) startLoop();
   }
@@ -174,21 +187,25 @@ async function player(slug: string) {
 
   function startLoop() {
     const my = ++loopId;
+    stepDone = false;
     (async () => {
-      while (playing && my === loopId) {
+      while (my === loopId) {
         const r = await speakCurrent();
-        if (my !== loopId || !playing || r === 'cancelled') return;
-        if (index >= last) { setPlaying(false); return; }
+        if (my !== loopId || r === 'cancelled') return;
+        stepDone = true;
+        // En pause (voix du navigateur qui n'a pas su s'interrompre) : la reprise passera à la suite.
+        if (!playing) return;
+        if (once || index >= last) { setPlaying(false); return; }
         await new Promise((res) => setTimeout(res, 700));
         if (my !== loopId || !playing) return;
         show(index + 1);
+        stepDone = false;
       }
     })();
   }
 
   function setPlaying(p: boolean) {
     playing = p;
-    if (!p) { loopId++; narrator.stop(); }
     updatePlayButton();
   }
 
@@ -210,31 +227,117 @@ async function player(slug: string) {
   }
 
   function togglePlay() {
-    if (playing) { setPlaying(false); return; }
-    if (index === last) show(0);
+    if (playing) { narrator.pause(); setPlaying(false); return; }
+    once = false;
     setPlaying(true);
+    if (narrator.paused) { narrator.resume(); return; } // reprend là où on s'était arrêté
+    if (stepDone) { stopNarration(); show(index >= last ? 0 : index + 1); }
     startLoop();
+  }
+
+  /** Recommence la narration de l'étape depuis le début (son forcé). En pause : cette étape seulement. */
+  function restartStep() {
+    if (!playing) once = true;
+    setPlaying(true);
+    const was = narrator.muted;
+    narrator.muted = false; // recommencer = forcer le son pour cette étape
+    startLoop();            // speak() lit `muted` avant sa première attente
+    narrator.muted = was;
   }
 
   $('btn-prev').addEventListener('click', () => goUser(index - 1));
   $('btn-next').addEventListener('click', () => goUser(index + 1));
   $('btn-play').addEventListener('click', togglePlay);
-  $('btn-listen').addEventListener('click', () => {
-    setPlaying(false);
-    const was = narrator.muted;
-    narrator.muted = false; // écouter = forcer le son
-    speakCurrent();
-    narrator.muted = was;
-  });
+  $('btn-listen').addEventListener('click', restartStep);
   $('btn-mute').addEventListener('click', () => {
-    narrator.muted = !narrator.muted;
+    if (narrator.setMuted(!narrator.muted)) { updateMuteButton(); return; } // fichier audio : continue sans couper
     updateMuteButton();
-    if (playing) { narrator.stop(); startLoop(); }
+    if (playing) startLoop();
+    else if (narrator.paused) stopNarration();
   });
-  const speeds = [1, 1.25, 0.85];
+  const speeds = [1, 1.25, 1.5, 1.75, 2, 0.75];
+  const speedLabel = () => `${String(narrator.rate).replace('.', lang === 'fr' ? ',' : '.')}×`;
   $('btn-speed').addEventListener('click', () => {
     narrator.rate = speeds[(speeds.indexOf(narrator.rate) + 1) % speeds.length];
-    $('btn-speed').textContent = `${narrator.rate}×`;
+    $('btn-speed').textContent = speedLabel();
+  });
+
+  // ---- Plein écran : plateau + narration, barre de contrôle masquée après inactivité.
+  const root = document.documentElement;
+  const canFullscreen = !!root.requestFullscreen;
+  let fs = false;
+  let idleTimer: number | undefined;
+  const controls = $('controls');
+  const hoverable = matchMedia('(hover: hover)');
+
+  function setFsClass(on: boolean) {
+    fs = on;
+    document.body.classList.toggle('fs', on);
+    document.body.classList.remove('fs-idle');
+    updateFsButton();
+    if (on) wake();
+    else clearTimeout(idleTimer);
+  }
+
+  async function toggleFullscreen() {
+    if (fs) {
+      if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
+      else setFsClass(false);
+      return;
+    }
+    if (canFullscreen) {
+      try {
+        await root.requestFullscreen({ navigationUI: 'hide' });
+      } catch { setFsClass(true); return; }
+      // Téléphone : basculer en paysage (Android ; ignoré ailleurs).
+      if (matchMedia('(pointer: coarse)').matches) {
+        (screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> }).lock?.('landscape').catch(() => {});
+      }
+    } else setFsClass(true); // iPhone : pas d'API plein écran, on remplit la fenêtre
+  }
+
+  document.addEventListener('fullscreenchange', () => {
+    const on = !!document.fullscreenElement;
+    if (!on) screen.orientation?.unlock?.();
+    setFsClass(on);
+  });
+
+  function wake() {
+    if (!fs) return;
+    document.body.classList.remove('fs-idle');
+    clearTimeout(idleTimer);
+    idleTimer = window.setTimeout(() => {
+      // Reste visible sous la souris ou au clavier (pas après un simple tap : :hover colle sur tactile).
+      const busy = (hoverable.matches && controls.matches(':hover')) || !!controls.querySelector(':focus-visible');
+      if (fs && !busy) document.body.classList.add('fs-idle');
+      else wake();
+    }, 2500);
+  }
+  for (const ev of ['pointermove', 'pointerdown', 'keydown'] as const) document.addEventListener(ev, wake, { passive: true });
+
+  function updateFsButton() {
+    const b = $('btn-fs');
+    b.innerHTML = fs ? ICON_FS_EXIT : ICON_FS_ENTER;
+    const label = ui(lang, fs ? 'exitFullscreen' : 'fullscreen');
+    b.title = label;
+    b.setAttribute('aria-label', label);
+  }
+  $('btn-fs').addEventListener('click', toggleFullscreen);
+
+  // Panneau latéral (narration + étapes), masquable en plein écran : le plateau prend la place.
+  let sideOpen = true;
+  function updateSideButton() {
+    const b = $('btn-side');
+    b.innerHTML = sideOpen ? ICON_SIDE_HIDE : ICON_SIDE_SHOW;
+    b.setAttribute('aria-pressed', String(sideOpen));
+    const label = ui(lang, sideOpen ? 'hideSide' : 'showSide');
+    b.title = label;
+    b.setAttribute('aria-label', label);
+  }
+  $('btn-side').addEventListener('click', () => {
+    sideOpen = !sideOpen;
+    document.body.classList.toggle('fs-noside', !sideOpen);
+    updateSideButton();
   });
 
   document.addEventListener('keydown', (e) => {
@@ -244,6 +347,8 @@ async function player(slug: string) {
     else if (e.key === 'Home') { e.preventDefault(); goUser(0); }
     else if (e.key === 'End') { e.preventDefault(); goUser(last); }
     else if (e.key === ' ' && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); togglePlay(); }
+    else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullscreen(); }
+    else if (e.key === 'Escape' && fs && !document.fullscreenElement) setFsClass(false);
   });
 
   const indexFromHash = () => {
@@ -256,16 +361,30 @@ async function player(slug: string) {
     if (i !== null && i !== index) goUser(i);
   });
 
+  // Taille du plateau changée (fenêtre, plein écran, panneau latéral) : recadrer sans animation.
   let resizeTimer: number | undefined;
-  window.addEventListener('resize', () => {
+  let lastWidth = 0;
+  new ResizeObserver(([e]) => {
+    const w = Math.round(e.contentRect.width);
+    if (!w || w === lastWidth) return;
+    const first = !lastWidth;
+    lastWidth = w;
+    if (first) return;
     clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(() => show(index, false), 150);
-  });
+  }).observe(document.querySelector('.board-wrap')!);
 
   applyLang();
   show(indexFromHash() ?? 0, false);
   window.__rdj = { ready: true, steps: sc.steps.map((s) => s.id), go: (i) => show(i, false) };
 }
+
+const svgIcon = (d: string) =>
+  `<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const ICON_FS_ENTER = svgIcon('M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5');
+const ICON_FS_EXIT = svgIcon('M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5');
+const ICON_SIDE_HIDE = svgIcon('M4 5h16v14H4zM15 5v14M8 10l2 2-2 2');
+const ICON_SIDE_SHOW = svgIcon('M4 5h16v14H4zM15 5v14M11 10l-2 2 2 2');
 
 if (slug) player(slug);
 else home();
