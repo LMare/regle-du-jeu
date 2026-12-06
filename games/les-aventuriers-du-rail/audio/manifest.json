@@ -1,0 +1,808 @@
+{
+  "fr": {
+    "goal-intro": {
+      "file": "fr/goal-intro.mp3",
+      "hash": "3aa857095aa8"
+    },
+    "goal-win": {
+      "file": "fr/goal-win.mp3",
+      "hash": "666e4346b2a0"
+    },
+    "comp-map": {
+      "file": "fr/comp-map.mp3",
+      "hash": "37e138a9c622",
+      "marks": [
+        4.201
+      ]
+    },
+    "comp-gray": {
+      "file": "fr/comp-gray.mp3",
+      "hash": "38c1b2b8040f",
+      "marks": [
+        4.126,
+        7.452
+      ]
+    },
+    "comp-double": {
+      "file": "fr/comp-double.mp3",
+      "hash": "93335076d1a3"
+    },
+    "comp-cards": {
+      "file": "fr/comp-cards.mp3",
+      "hash": "cd9a3f095185"
+    },
+    "comp-loco": {
+      "file": "fr/comp-loco.mp3",
+      "hash": "2c4abad829fb"
+    },
+    "comp-ticket": {
+      "file": "fr/comp-ticket.mp3",
+      "hash": "d18eac20febe",
+      "marks": [
+        4.066,
+        10.064
+      ]
+    },
+    "comp-blocks": {
+      "file": "fr/comp-blocks.mp3",
+      "hash": "ce2f2224cdab",
+      "marks": [
+        6.917,
+        9.898
+      ]
+    },
+    "setup-wagons": {
+      "file": "fr/setup-wagons.mp3",
+      "hash": "65ec7df0ce60",
+      "marks": [
+        7.476
+      ]
+    },
+    "setup-deal": {
+      "file": "fr/setup-deal.mp3",
+      "hash": "307d4504545c",
+      "marks": [
+        2.221,
+        4.049
+      ]
+    },
+    "setup-market": {
+      "file": "fr/setup-market.mp3",
+      "hash": "12b30a384aed",
+      "marks": [
+        3.507
+      ]
+    },
+    "setup-tickets": {
+      "file": "fr/setup-tickets.mp3",
+      "hash": "3e3d5ebd8fd8",
+      "marks": [
+        3.588
+      ]
+    },
+    "setup-keep": {
+      "file": "fr/setup-keep.mp3",
+      "hash": "d6d247395d28",
+      "marks": [
+        6.208,
+        10.882,
+        13.714
+      ]
+    },
+    "setup-first": {
+      "file": "fr/setup-first.mp3",
+      "hash": "93508addfa99",
+      "marks": [
+        6.679
+      ]
+    },
+    "turn-actions": {
+      "file": "fr/turn-actions.mp3",
+      "hash": "663b0c8471b2",
+      "marks": [
+        4.625,
+        6.758,
+        8.98
+      ]
+    },
+    "turn-draw-alice": {
+      "file": "fr/turn-draw-alice.mp3",
+      "hash": "b69c13e26f0c",
+      "marks": [
+        4.711,
+        7.246,
+        11.312,
+        13.897
+      ]
+    },
+    "turn-draw-alice-2": {
+      "file": "fr/turn-draw-alice-2.mp3",
+      "hash": "31488d4764d6"
+    },
+    "turn-draw-loco": {
+      "file": "fr/turn-draw-loco.mp3",
+      "hash": "333eee0deee4",
+      "marks": [
+        6.938,
+        10.746,
+        12.722
+      ]
+    },
+    "turn-draw-blind-loco": {
+      "file": "fr/turn-draw-blind-loco.mp3",
+      "hash": "86c5b7ff5272",
+      "marks": [
+        1.627,
+        4.87
+      ]
+    },
+    "turn-draw-second": {
+      "file": "fr/turn-draw-second.mp3",
+      "hash": "58574a10d41d",
+      "marks": [
+        2.785,
+        6.787,
+        9.613
+      ]
+    },
+    "turn-claim-cards": {
+      "file": "fr/turn-claim-cards.mp3",
+      "hash": "6b03987f290a",
+      "marks": [
+        6.814,
+        10.957,
+        15.569
+      ]
+    },
+    "turn-claim-wagons": {
+      "file": "fr/turn-claim-wagons.mp3",
+      "hash": "305952a57b1a",
+      "marks": [
+        4.278
+      ]
+    },
+    "turn-claim-points": {
+      "file": "fr/turn-claim-points.mp3",
+      "hash": "471e4164778e",
+      "marks": [
+        7.421,
+        11.363
+      ]
+    },
+    "turn-tickets-draw": {
+      "file": "fr/turn-tickets-draw.mp3",
+      "hash": "3b462e7ae996",
+      "marks": [
+        3.579,
+        5.773
+      ]
+    },
+    "turn-tickets-keep": {
+      "file": "fr/turn-tickets-keep.mp3",
+      "hash": "057fce14ad34",
+      "marks": [
+        2.324,
+        6.81
+      ]
+    },
+    "turn-claim-gray": {
+      "file": "fr/turn-claim-gray.mp3",
+      "hash": "dd60fb36356d",
+      "marks": [
+        1.62,
+        9.978,
+        11.703
+      ]
+    },
+    "turn-claim-gray-2": {
+      "file": "fr/turn-claim-gray-2.mp3",
+      "hash": "74054ac8c2a3",
+      "marks": [
+        2.957,
+        4.441
+      ]
+    },
+    "turn-claim-free": {
+      "file": "fr/turn-claim-free.mp3",
+      "hash": "2b1a4b146360"
+    },
+    "special-double": {
+      "file": "fr/special-double.mp3",
+      "hash": "d3fd815f6ee6",
+      "marks": [
+        8.721
+      ]
+    },
+    "special-three-locos": {
+      "file": "fr/special-three-locos.mp3",
+      "hash": "9d97637b7bb7",
+      "marks": [
+        2.669,
+        5.346,
+        10.188
+      ]
+    },
+    "special-three-locos-2": {
+      "file": "fr/special-three-locos-2.mp3",
+      "hash": "60df5911452c",
+      "marks": [
+        4.666,
+        7.281,
+        10.815
+      ]
+    },
+    "special-reshuffle": {
+      "file": "fr/special-reshuffle.mp3",
+      "hash": "6e98ca0d8451"
+    },
+    "end-trigger": {
+      "file": "fr/end-trigger.mp3",
+      "hash": "e214ef503269",
+      "marks": [
+        8.857,
+        12.617
+      ]
+    },
+    "end-last-round": {
+      "file": "fr/end-last-round.mp3",
+      "hash": "ddbb5c829dd1",
+      "marks": [
+        9.627
+      ]
+    },
+    "end-last-chloe": {
+      "file": "fr/end-last-chloe.mp3",
+      "hash": "94152709976a",
+      "marks": [
+        1.575,
+        7.503,
+        10.318
+      ]
+    },
+    "end-last-alice": {
+      "file": "fr/end-last-alice.mp3",
+      "hash": "a319a878d123",
+      "marks": [
+        1.691,
+        5.31,
+        8.15
+      ]
+    },
+    "end-last-bruno": {
+      "file": "fr/end-last-bruno.mp3",
+      "hash": "620cffeb806a",
+      "marks": [
+        2.555,
+        7.724
+      ]
+    },
+    "end-tickets-alice": {
+      "file": "fr/end-tickets-alice.mp3",
+      "hash": "01a3a411168f",
+      "marks": [
+        2.214,
+        6.761,
+        11.154
+      ]
+    },
+    "end-tickets-bruno": {
+      "file": "fr/end-tickets-bruno.mp3",
+      "hash": "2c736408f772",
+      "marks": [
+        1.726,
+        7.358,
+        10.568,
+        14.054
+      ]
+    },
+    "end-tickets-chloe": {
+      "file": "fr/end-tickets-chloe.mp3",
+      "hash": "de7dc1bd410e",
+      "marks": [
+        1.609,
+        5.549,
+        11.1,
+        14.383,
+        18.155
+      ]
+    },
+    "end-longest": {
+      "file": "fr/end-longest.mp3",
+      "hash": "88c5fd39dd8c",
+      "marks": [
+        8.01,
+        11.229,
+        16.34
+      ]
+    },
+    "end-winner": {
+      "file": "fr/end-winner.mp3",
+      "hash": "cd1eedd2176d",
+      "marks": [
+        6.67
+      ]
+    },
+    "var-eu-intro": {
+      "file": "fr/var-eu-intro.mp3",
+      "hash": "7ea7274146ee"
+    },
+    "var-eu-setup": {
+      "file": "fr/var-eu-setup.mp3",
+      "hash": "129cae885e33",
+      "marks": [
+        4.493,
+        12.63
+      ]
+    },
+    "var-eu-ferry": {
+      "file": "fr/var-eu-ferry.mp3",
+      "hash": "4c624ef9535d",
+      "marks": [
+        3.924,
+        8.288,
+        11.387,
+        15.438
+      ]
+    },
+    "var-eu-ferry-2": {
+      "file": "fr/var-eu-ferry-2.mp3",
+      "hash": "44967a73ba49",
+      "marks": [
+        2.46,
+        5.486
+      ]
+    },
+    "var-eu-tunnel": {
+      "file": "fr/var-eu-tunnel.mp3",
+      "hash": "0fd51410243f",
+      "marks": [
+        4.806,
+        9.691,
+        12.826
+      ]
+    },
+    "var-eu-tunnel-2": {
+      "file": "fr/var-eu-tunnel-2.mp3",
+      "hash": "93c9ae268a3b",
+      "marks": [
+        10.25,
+        12.983
+      ]
+    },
+    "var-eu-tunnel-3": {
+      "file": "fr/var-eu-tunnel-3.mp3",
+      "hash": "275afc8c06df",
+      "marks": [
+        3.681,
+        6.747
+      ]
+    },
+    "var-eu-station": {
+      "file": "fr/var-eu-station.mp3",
+      "hash": "17185cbe76a1",
+      "marks": [
+        3.633,
+        11.36,
+        15.099
+      ]
+    },
+    "var-eu-station-use": {
+      "file": "fr/var-eu-station-use.mp3",
+      "hash": "fa5702f389a6",
+      "marks": [
+        6.429,
+        11.531
+      ]
+    },
+    "var-eu-scoring": {
+      "file": "fr/var-eu-scoring.mp3",
+      "hash": "7cbfd988824e",
+      "marks": [
+        3.556
+      ]
+    }
+  },
+  "en": {
+    "goal-intro": {
+      "file": "en/goal-intro.mp3",
+      "hash": "77d6522d557e"
+    },
+    "goal-win": {
+      "file": "en/goal-win.mp3",
+      "hash": "24b42192b753"
+    },
+    "comp-map": {
+      "file": "en/comp-map.mp3",
+      "hash": "856c922f9d8f",
+      "marks": [
+        3.424
+      ]
+    },
+    "comp-gray": {
+      "file": "en/comp-gray.mp3",
+      "hash": "81519cfea86c",
+      "marks": [
+        3.296,
+        7.247
+      ]
+    },
+    "comp-double": {
+      "file": "en/comp-double.mp3",
+      "hash": "9f6a85335938"
+    },
+    "comp-cards": {
+      "file": "en/comp-cards.mp3",
+      "hash": "61da2460f7a1"
+    },
+    "comp-loco": {
+      "file": "en/comp-loco.mp3",
+      "hash": "952c9865426d"
+    },
+    "comp-ticket": {
+      "file": "en/comp-ticket.mp3",
+      "hash": "d1ed287fdc21",
+      "marks": [
+        3.481,
+        8.957
+      ]
+    },
+    "comp-blocks": {
+      "file": "en/comp-blocks.mp3",
+      "hash": "b06b105d7ab7",
+      "marks": [
+        6.58,
+        9.099
+      ]
+    },
+    "setup-wagons": {
+      "file": "en/setup-wagons.mp3",
+      "hash": "fa6f0346bf5f",
+      "marks": [
+        6.24
+      ]
+    },
+    "setup-deal": {
+      "file": "en/setup-deal.mp3",
+      "hash": "131e38e0433c",
+      "marks": [
+        1.77,
+        3.396
+      ]
+    },
+    "setup-market": {
+      "file": "en/setup-market.mp3",
+      "hash": "17cd5c364050",
+      "marks": [
+        3.3
+      ]
+    },
+    "setup-tickets": {
+      "file": "en/setup-tickets.mp3",
+      "hash": "2f7680b201f0",
+      "marks": [
+        3.24
+      ]
+    },
+    "setup-keep": {
+      "file": "en/setup-keep.mp3",
+      "hash": "c0211c283d6b",
+      "marks": [
+        5.964,
+        10.778,
+        13.531
+      ]
+    },
+    "setup-first": {
+      "file": "en/setup-first.mp3",
+      "hash": "fb0371af4f3b",
+      "marks": [
+        5.613
+      ]
+    },
+    "turn-actions": {
+      "file": "en/turn-actions.mp3",
+      "hash": "eb33b895eaf4",
+      "marks": [
+        4.652,
+        6.405,
+        8.293
+      ]
+    },
+    "turn-draw-alice": {
+      "file": "en/turn-draw-alice.mp3",
+      "hash": "3a08f30083bc",
+      "marks": [
+        4.149,
+        6.872,
+        10.656,
+        13.349
+      ]
+    },
+    "turn-draw-alice-2": {
+      "file": "en/turn-draw-alice-2.mp3",
+      "hash": "1d5e36737c46"
+    },
+    "turn-draw-loco": {
+      "file": "en/turn-draw-loco.mp3",
+      "hash": "03e269c342f8",
+      "marks": [
+        5.987,
+        9.883,
+        12.121
+      ]
+    },
+    "turn-draw-blind-loco": {
+      "file": "en/turn-draw-blind-loco.mp3",
+      "hash": "6a18f668b8c9",
+      "marks": [
+        1.216,
+        4.004
+      ]
+    },
+    "turn-draw-second": {
+      "file": "en/turn-draw-second.mp3",
+      "hash": "723f76cec6d0",
+      "marks": [
+        2.212,
+        5.8,
+        8.986
+      ]
+    },
+    "turn-claim-cards": {
+      "file": "en/turn-claim-cards.mp3",
+      "hash": "fb41e5cf6ec7",
+      "marks": [
+        5.758,
+        10.14,
+        14.916
+      ]
+    },
+    "turn-claim-wagons": {
+      "file": "en/turn-claim-wagons.mp3",
+      "hash": "f3f4d55ee9b4",
+      "marks": [
+        4.129
+      ]
+    },
+    "turn-claim-points": {
+      "file": "en/turn-claim-points.mp3",
+      "hash": "5da2cbf2182c",
+      "marks": [
+        7.245,
+        11.572
+      ]
+    },
+    "turn-tickets-draw": {
+      "file": "en/turn-tickets-draw.mp3",
+      "hash": "82f5a9a5a7e0",
+      "marks": [
+        3.473,
+        5.93
+      ]
+    },
+    "turn-tickets-keep": {
+      "file": "en/turn-tickets-keep.mp3",
+      "hash": "70459b7076dc",
+      "marks": [
+        1.919,
+        6.388
+      ]
+    },
+    "turn-claim-gray": {
+      "file": "en/turn-claim-gray.mp3",
+      "hash": "f663e065be21",
+      "marks": [
+        1.329,
+        10.39,
+        12.33
+      ]
+    },
+    "turn-claim-gray-2": {
+      "file": "en/turn-claim-gray-2.mp3",
+      "hash": "8d93371dc8b1",
+      "marks": [
+        2.407,
+        4.519
+      ]
+    },
+    "turn-claim-free": {
+      "file": "en/turn-claim-free.mp3",
+      "hash": "07e127222d47"
+    },
+    "special-double": {
+      "file": "en/special-double.mp3",
+      "hash": "36860c315be0",
+      "marks": [
+        8.158
+      ]
+    },
+    "special-three-locos": {
+      "file": "en/special-three-locos.mp3",
+      "hash": "7c807b70a6f3",
+      "marks": [
+        2.506,
+        5.369,
+        9.927
+      ]
+    },
+    "special-three-locos-2": {
+      "file": "en/special-three-locos-2.mp3",
+      "hash": "7a77758d598f",
+      "marks": [
+        5.009,
+        7.644,
+        10.945
+      ]
+    },
+    "special-reshuffle": {
+      "file": "en/special-reshuffle.mp3",
+      "hash": "977f890ee970"
+    },
+    "end-trigger": {
+      "file": "en/end-trigger.mp3",
+      "hash": "4590c9994a7d",
+      "marks": [
+        7.096,
+        11.154
+      ]
+    },
+    "end-last-round": {
+      "file": "en/end-last-round.mp3",
+      "hash": "3408c112ebcc",
+      "marks": [
+        9.789
+      ]
+    },
+    "end-last-chloe": {
+      "file": "en/end-last-chloe.mp3",
+      "hash": "09f34338a1c6",
+      "marks": [
+        1.337,
+        7.45,
+        10.501
+      ]
+    },
+    "end-last-alice": {
+      "file": "en/end-last-alice.mp3",
+      "hash": "6e97e116baf0",
+      "marks": [
+        1.425,
+        5.601,
+        8.647
+      ]
+    },
+    "end-last-bruno": {
+      "file": "en/end-last-bruno.mp3",
+      "hash": "202436abe3d8",
+      "marks": [
+        2.473,
+        7.282
+      ]
+    },
+    "end-tickets-alice": {
+      "file": "en/end-tickets-alice.mp3",
+      "hash": "15e85163277a",
+      "marks": [
+        2.533,
+        6.78,
+        11.651
+      ]
+    },
+    "end-tickets-bruno": {
+      "file": "en/end-tickets-bruno.mp3",
+      "hash": "06c80c51f497",
+      "marks": [
+        1.396,
+        6.111,
+        8.709,
+        13.322
+      ]
+    },
+    "end-tickets-chloe": {
+      "file": "en/end-tickets-chloe.mp3",
+      "hash": "5eba5580ecf4",
+      "marks": [
+        1.441,
+        5.091,
+        10.97,
+        14.137,
+        17.816
+      ]
+    },
+    "end-longest": {
+      "file": "en/end-longest.mp3",
+      "hash": "32409c1de3d5",
+      "marks": [
+        7.483,
+        10.766,
+        15.188
+      ]
+    },
+    "end-winner": {
+      "file": "en/end-winner.mp3",
+      "hash": "130d436e910b",
+      "marks": [
+        5.588
+      ]
+    },
+    "var-eu-intro": {
+      "file": "en/var-eu-intro.mp3",
+      "hash": "2d4a0ecee31a"
+    },
+    "var-eu-setup": {
+      "file": "en/var-eu-setup.mp3",
+      "hash": "e5dc4dc0fb5e",
+      "marks": [
+        4.076,
+        12.395
+      ]
+    },
+    "var-eu-ferry": {
+      "file": "en/var-eu-ferry.mp3",
+      "hash": "a30bfbcfd02a",
+      "marks": [
+        2.958,
+        6.904,
+        9.547,
+        13.662
+      ]
+    },
+    "var-eu-ferry-2": {
+      "file": "en/var-eu-ferry-2.mp3",
+      "hash": "246dd570aeba",
+      "marks": [
+        2.471,
+        5.094
+      ]
+    },
+    "var-eu-tunnel": {
+      "file": "en/var-eu-tunnel.mp3",
+      "hash": "83f3e7ec8474",
+      "marks": [
+        4.83,
+        9.465,
+        12.591
+      ]
+    },
+    "var-eu-tunnel-2": {
+      "file": "en/var-eu-tunnel-2.mp3",
+      "hash": "f9ee59750a30",
+      "marks": [
+        9.058,
+        11.337
+      ]
+    },
+    "var-eu-tunnel-3": {
+      "file": "en/var-eu-tunnel-3.mp3",
+      "hash": "460dc6bd19f2",
+      "marks": [
+        3.106,
+        5.874
+      ]
+    },
+    "var-eu-station": {
+      "file": "en/var-eu-station.mp3",
+      "hash": "39f244c4800b",
+      "marks": [
+        3.17,
+        10.625,
+        14.211
+      ]
+    },
+    "var-eu-station-use": {
+      "file": "en/var-eu-station-use.mp3",
+      "hash": "571d4be98113",
+      "marks": [
+        5.741,
+        10.959
+      ]
+    },
+    "var-eu-scoring": {
+      "file": "en/var-eu-scoring.mp3",
+      "hash": "e210f402a297",
+      "marks": [
+        3.174
+      ]
+    }
+  }
+}
