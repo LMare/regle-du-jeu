@@ -11,6 +11,7 @@
     "validate": "tsx scripts/validate.ts",
     "snapshot": "tsx scripts/snapshot.ts",
     "tts": "tsx scripts/tts.ts",
+    "video": "tsx scripts/video.ts",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

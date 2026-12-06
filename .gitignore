@@ -3,3 +3,4 @@ dist/
 .cache/
 games/*/.snapshots/
 .env
+videos/

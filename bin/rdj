@@ -6,6 +6,7 @@
 #   bin/rdj npm run validate -- games/6-qui-prend
 #   RDJ_PORT=5173 bin/rdj npm run dev
 #   RDJ_IMAGE=playwright bin/rdj npm run snapshot -- 6-qui-prend
+#   RDJ_IMAGE=video bin/rdj npm run video -- 6-qui-prend
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -20,10 +21,15 @@ if [[ "${RDJ_IMAGE:-}" == "tts" ]]; then
   # Node + Piper + ffmpeg (docker/tts.Dockerfile), construite au premier usage.
   IMAGE="rdj-tts"
   docker image inspect "$IMAGE" >/dev/null 2>&1 || docker build -q -t "$IMAGE" -f "$ROOT/docker/tts.Dockerfile" "$ROOT/docker" >&2
-elif [[ "${RDJ_IMAGE:-}" == "playwright" ]]; then
+elif [[ "${RDJ_IMAGE:-}" == "playwright" || "${RDJ_IMAGE:-}" == "video" ]]; then
   # Doit correspondre à la version du paquet npm "playwright" (package.json).
   PW_VERSION="$(sed -n 's/.*"playwright": *"[^0-9]*\([0-9.]*\)".*/\1/p' package.json | head -1)"
   IMAGE="mcr.microsoft.com/playwright:v${PW_VERSION}-noble"
+  if [[ "${RDJ_IMAGE}" == "video" ]]; then
+    # Playwright + ffmpeg (docker/video.Dockerfile), construite au premier usage.
+    IMAGE="rdj-video:${PW_VERSION}"
+    docker image inspect "$IMAGE" >/dev/null 2>&1 || docker build -q -t "$IMAGE" --build-arg "PW_VERSION=${PW_VERSION}" -f "$ROOT/docker/video.Dockerfile" "$ROOT/docker" >&2
+  fi
 fi
 
 ARGS=(--rm -v "$ROOT:/work" -w /work

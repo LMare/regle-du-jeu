@@ -324,6 +324,12 @@ body.fs-idle .controls { opacity: 0; transform: translate(-50%, 12px); pointer-e
   body.fs .ctl-sep { display: none; }
   body.fs-idle .controls { transform: translateY(12px); }
 }
+/* Vidéo (?video=1, scripts/video.ts) : en vertical, seule la narration reste sous le plateau. */
+@media (orientation: portrait) {
+  body.video .side { height: auto; }
+  body.video .chapters { display: none; }
+  body.video .narration { max-height: none; border-bottom: 0; }
+}
 @media (max-height: 500px) {
   body.fs .narration { padding: 12px 14px; }
   body.fs .narration-meta { margin-bottom: 2px; }

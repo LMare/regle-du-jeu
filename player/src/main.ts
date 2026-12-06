@@ -2,6 +2,7 @@
 //   ./                         → liste des jeux
 //   ./?game=<slug>&lang=fr     → lecteur, étape via #step=<id>
 //   &snap=1                    → sans animation (captures d'écran)
+//   &video=1                   → plein écran sans contrôles, lecture pilotée par scripts/video.ts
 import { type Scenario, type ResolvedStep, resolveSteps, t, beatView, beatOffsets, spokenText } from './scenario.ts';
 import { BoardView, MOVE_MS, BEAT_MS } from './render/board.ts';
 import { Narrator } from './audio.ts';
@@ -12,12 +13,21 @@ import { applyUi, ui } from './ui/i18n.ts';
 const params = new URLSearchParams(location.search);
 const slug = params.get('game');
 const snap = params.has('snap');
+const video = params.has('video');
 if (snap) document.body.classList.add('snap');
+if (video) document.body.classList.add('fs', 'fs-idle', 'video');
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
 declare global {
-  interface Window { __rdj?: { ready: boolean; steps: string[]; go: (i: number, beat?: number) => void; beats?: number[]; error?: string } }
+  interface Window {
+    __rdj?: {
+      ready: boolean; steps: string[]; go: (i: number, beat?: number) => void; beats?: number[]; error?: string;
+      /** Lecture continue de l'étape `from` à l'étape `to` (incluses), puis arrêt. */
+      play?: (from: number, to: number) => void;
+      playing?: () => boolean;
+    }
+  }
 }
 
 function pickLang(available: string[]): string {
@@ -127,7 +137,7 @@ async function player(slug: string) {
   let once = false;      // lecture d'une seule étape (bouton « recommencer »), sans enchaîner
   let stepDone = false;  // la narration de l'étape affichée est allée au bout
   let loopId = 0;
-  const last = sc.steps.length - 1;
+  let last = sc.steps.length - 1; // réduit par __rdj.play(from, to) pour un extrait
 
   const stepper = new Stepper(sc, (i) => goUser(i));
 
@@ -436,7 +446,18 @@ async function player(slug: string) {
 
   applyLang();
   show(indexFromHash() ?? 0, false);
-  window.__rdj = { ready: true, steps: sc.steps.map((s) => s.id), go: (i, b) => show(i, false, b), beats: sc.steps.map((s) => s.beats?.length ?? 0) };
+  window.__rdj = {
+    ready: true, steps: sc.steps.map((s) => s.id), go: (i, b) => show(i, false, b), beats: sc.steps.map((s) => s.beats?.length ?? 0),
+    play: (from, to) => {
+      last = Math.max(0, Math.min(sc.steps.length - 1, to));
+      stopNarration();
+      show(from, false);
+      once = false;
+      setPlaying(true);
+      startLoop();
+    },
+    playing: () => playing,
+  };
 }
 
 const svgIcon = (d: string) =>
