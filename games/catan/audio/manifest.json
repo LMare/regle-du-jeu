@@ -2,301 +2,585 @@
   "fr": {
     "goal-island": {
       "file": "fr/goal-island.mp3",
-      "hash": "360cdb21dba7"
+      "hash": "1be57e7465b6"
     },
     "goal-win": {
       "file": "fr/goal-win.mp3",
-      "hash": "1c68479c7563"
+      "hash": "b68e0775240b"
     },
     "components-terrain": {
       "file": "fr/components-terrain.mp3",
-      "hash": "989c2119b572"
+      "hash": "e16c1d76348a",
+      "marks": [
+        4.152,
+        10.098
+      ]
     },
     "components-resources": {
       "file": "fr/components-resources.mp3",
-      "hash": "49d7b7878665"
+      "hash": "ab0170db61db",
+      "marks": [
+        8.894
+      ]
     },
     "components-numbers": {
       "file": "fr/components-numbers.mp3",
-      "hash": "a5be0d39139f"
+      "hash": "e1b396842497",
+      "marks": [
+        4.206,
+        6.799
+      ]
+    },
+    "components-blocks": {
+      "file": "fr/components-blocks.mp3",
+      "hash": "1f548143b8a6",
+      "marks": [
+        7.288,
+        9.896
+      ]
     },
     "components-pieces": {
       "file": "fr/components-pieces.mp3",
-      "hash": "215697f732db"
+      "hash": "c68ec438f213",
+      "marks": [
+        2.724
+      ]
+    },
+    "components-harbor": {
+      "file": "fr/components-harbor.mp3",
+      "hash": "fea49a35e816",
+      "marks": [
+        8.263
+      ]
     },
     "setup-board": {
       "file": "fr/setup-board.mp3",
-      "hash": "f29bf6f03904"
+      "hash": "41b9d4d503b7",
+      "marks": [
+        10.23
+      ]
     },
     "setup-first-alice": {
       "file": "fr/setup-first-alice.mp3",
-      "hash": "5fcda62cb81d"
+      "hash": "304602440b17",
+      "marks": [
+        3.651,
+        6.598,
+        14.498
+      ]
     },
     "setup-first-others": {
       "file": "fr/setup-first-others.mp3",
-      "hash": "c132cdbbb011"
+      "hash": "85bff23cb60e",
+      "marks": [
+        3.345,
+        6.713
+      ]
     },
     "setup-distance": {
       "file": "fr/setup-distance.mp3",
-      "hash": "2cb1d21bf136"
+      "hash": "14b6f1b10a5f",
+      "marks": [
+        5.238
+      ]
     },
     "setup-second-chloe": {
       "file": "fr/setup-second-chloe.mp3",
-      "hash": "02959c1aa0bc"
+      "hash": "5d417ccb3ef2",
+      "marks": [
+        2.911,
+        7.314
+      ]
     },
     "setup-second-others": {
       "file": "fr/setup-second-others.mp3",
-      "hash": "6a585176cdf9"
+      "hash": "72abade9e3d3",
+      "marks": [
+        2.067,
+        5.303
+      ]
     },
     "setup-resources": {
       "file": "fr/setup-resources.mp3",
-      "hash": "844a6de88fc4"
+      "hash": "5670b2504974",
+      "marks": [
+        5.066,
+        8.452,
+        11.311
+      ]
     },
     "turn-phases": {
       "file": "fr/turn-phases.mp3",
-      "hash": "45710b2c89f1"
+      "hash": "531ba6754d02",
+      "marks": [
+        8.892
+      ]
     },
     "turn-roll": {
       "file": "fr/turn-roll.mp3",
-      "hash": "8497e0b283c2"
+      "hash": "7d694f3b539d",
+      "marks": [
+        2.033,
+        4.467
+      ]
     },
     "turn-produce": {
       "file": "fr/turn-produce.mp3",
-      "hash": "218cbc44c2b4"
-    },
-    "turn-trade-offer": {
-      "file": "fr/turn-trade-offer.mp3",
-      "hash": "813236c47348"
+      "hash": "5b082a80bf61",
+      "marks": [
+        3.835,
+        9.162,
+        13.322
+      ]
     },
     "turn-trade": {
       "file": "fr/turn-trade.mp3",
-      "hash": "d0bac3fd8d2c"
+      "hash": "17102eccd534",
+      "marks": [
+        1.79,
+        6.77,
+        9.736
+      ]
     },
     "turn-costs": {
       "file": "fr/turn-costs.mp3",
-      "hash": "bd2eb757fcfe"
+      "hash": "c7e5f9bcdb5a"
     },
     "turn-road": {
       "file": "fr/turn-road.mp3",
-      "hash": "b5cb9f60cd54"
+      "hash": "22cb245d5f15",
+      "marks": [
+        3.398,
+        7.1
+      ]
     },
     "turn-pass": {
       "file": "fr/turn-pass.mp3",
-      "hash": "5efcfdadd848"
+      "hash": "8e0148bee97e",
+      "marks": [
+        4.557
+      ]
     },
     "turn-settlement": {
       "file": "fr/turn-settlement.mp3",
-      "hash": "d0b980707eab"
+      "hash": "578ef1d24d71",
+      "marks": [
+        3.093,
+        6.904,
+        11.18
+      ]
     },
     "turn-city": {
       "file": "fr/turn-city.mp3",
-      "hash": "f926df17cb69"
+      "hash": "23c8bb480ebc",
+      "marks": [
+        3.345,
+        6.014
+      ]
     },
     "turn-city-produce": {
       "file": "fr/turn-city-produce.mp3",
-      "hash": "090f3e628fd4"
+      "hash": "ccc5b4d39d58",
+      "marks": [
+        2.801,
+        6.391,
+        10.177,
+        13.349
+      ]
     },
     "special-seven": {
       "file": "fr/special-seven.mp3",
-      "hash": "1dc5c481dfbe"
+      "hash": "d89d9dca26f1",
+      "marks": [
+        4.358,
+        5.942
+      ]
     },
     "special-discard": {
       "file": "fr/special-discard.mp3",
-      "hash": "36b14a7853d7"
+      "hash": "01b3b4059f38",
+      "marks": [
+        4.524
+      ]
     },
     "special-robber": {
       "file": "fr/special-robber.mp3",
-      "hash": "c78d7956b273"
+      "hash": "58a10cd0bfdd",
+      "marks": [
+        4.417,
+        8.03
+      ]
     },
     "special-steal": {
       "file": "fr/special-steal.mp3",
-      "hash": "27e70944242d"
+      "hash": "9e4b95633a30",
+      "marks": [
+        6.378,
+        9.378
+      ]
     },
     "special-buy-dev": {
       "file": "fr/special-buy-dev.mp3",
-      "hash": "1f2de8773de8"
+      "hash": "3d02404bc254",
+      "marks": [
+        4.436,
+        8.008
+      ]
     },
     "special-knight": {
       "file": "fr/special-knight.mp3",
-      "hash": "29bfcdaed152"
+      "hash": "4b2f950603f8",
+      "marks": [
+        5.478,
+        9.644,
+        13.61
+      ]
     },
     "special-army": {
       "file": "fr/special-army.mp3",
-      "hash": "9cc5db43c87c"
+      "hash": "4c39d49ba4a6",
+      "marks": [
+        5.762,
+        9.556
+      ]
     },
     "special-road-building": {
       "file": "fr/special-road-building.mp3",
-      "hash": "180526c263b2"
+      "hash": "aeb37e58954d",
+      "marks": [
+        1.921,
+        5.65,
+        8.279,
+        11.964
+      ]
     },
     "special-longest-road": {
       "file": "fr/special-longest-road.mp3",
-      "hash": "9ec380915527"
+      "hash": "ed030d770d09",
+      "marks": [
+        5.394,
+        8.647
+      ]
     },
     "special-dev-cards": {
       "file": "fr/special-dev-cards.mp3",
-      "hash": "6320f504726c"
+      "hash": "f3fd4f8cb94f"
     },
     "special-harbor": {
       "file": "fr/special-harbor.mp3",
-      "hash": "26eedb48a33a"
+      "hash": "d52fdced91a0",
+      "marks": [
+        6.166,
+        9.133,
+        11.86
+      ]
     },
     "end-count": {
       "file": "fr/end-count.mp3",
-      "hash": "467a326cf7a0"
+      "hash": "e38ef20353a9",
+      "marks": [
+        4.59,
+        8.791
+      ]
     },
     "end-win": {
       "file": "fr/end-win.mp3",
-      "hash": "eb61deabe139"
+      "hash": "936b8c75d147",
+      "marks": [
+        3.347
+      ]
     }
   },
   "en": {
     "goal-island": {
       "file": "en/goal-island.mp3",
-      "hash": "17ca714ea1c8"
+      "hash": "38fe3f100bc4"
     },
     "goal-win": {
       "file": "en/goal-win.mp3",
-      "hash": "d21bdd1920e8"
+      "hash": "bd731b030106"
     },
     "components-terrain": {
       "file": "en/components-terrain.mp3",
-      "hash": "eb35f6eb575c"
+      "hash": "c14699519b9f",
+      "marks": [
+        3.866,
+        9.081
+      ]
     },
     "components-resources": {
       "file": "en/components-resources.mp3",
-      "hash": "dd8c7322062f"
+      "hash": "e0a85b253265",
+      "marks": [
+        7.971
+      ]
     },
     "components-numbers": {
       "file": "en/components-numbers.mp3",
-      "hash": "eec7aaba72dd"
+      "hash": "3ee3a3478a0e",
+      "marks": [
+        3.467,
+        5.92
+      ]
+    },
+    "components-blocks": {
+      "file": "en/components-blocks.mp3",
+      "hash": "3c6303cb0bca",
+      "marks": [
+        6.856,
+        9.58
+      ]
     },
     "components-pieces": {
       "file": "en/components-pieces.mp3",
-      "hash": "dc7f97f7224d"
+      "hash": "ae91d2b10a2c",
+      "marks": [
+        2.308
+      ]
+    },
+    "components-harbor": {
+      "file": "en/components-harbor.mp3",
+      "hash": "8930b605bd9d",
+      "marks": [
+        7.067
+      ]
     },
     "setup-board": {
       "file": "en/setup-board.mp3",
-      "hash": "158a8d68e816"
+      "hash": "71dc83d60cce",
+      "marks": [
+        8.555
+      ]
     },
     "setup-first-alice": {
       "file": "en/setup-first-alice.mp3",
-      "hash": "e7f865f74cda"
+      "hash": "1bc8036f7559",
+      "marks": [
+        3.8,
+        6.303,
+        14.237
+      ]
     },
     "setup-first-others": {
       "file": "en/setup-first-others.mp3",
-      "hash": "c2ac9d7f54ef"
+      "hash": "4cb4a11d305e",
+      "marks": [
+        2.72,
+        5.721
+      ]
     },
     "setup-distance": {
       "file": "en/setup-distance.mp3",
-      "hash": "febbd416dba8"
+      "hash": "786daeda3eb4",
+      "marks": [
+        4.316
+      ]
     },
     "setup-second-chloe": {
       "file": "en/setup-second-chloe.mp3",
-      "hash": "81c7e0886b83"
+      "hash": "cf3612eac380",
+      "marks": [
+        2.454,
+        7.602
+      ]
     },
     "setup-second-others": {
       "file": "en/setup-second-others.mp3",
-      "hash": "5606075ab1b6"
+      "hash": "86f0c0e64e77",
+      "marks": [
+        1.607,
+        5.277
+      ]
     },
     "setup-resources": {
       "file": "en/setup-resources.mp3",
-      "hash": "be6f82c2d931"
+      "hash": "d2b0153b5a55",
+      "marks": [
+        4.805,
+        7.574,
+        10.162
+      ]
     },
     "turn-phases": {
       "file": "en/turn-phases.mp3",
-      "hash": "2cbe24b6a135"
+      "hash": "92885041c07a",
+      "marks": [
+        7.729
+      ]
     },
     "turn-roll": {
       "file": "en/turn-roll.mp3",
-      "hash": "2b93ae46a2ab"
+      "hash": "87c9b1f5f88e",
+      "marks": [
+        2.017,
+        3.976
+      ]
     },
     "turn-produce": {
       "file": "en/turn-produce.mp3",
-      "hash": "e4b58244f191"
-    },
-    "turn-trade-offer": {
-      "file": "en/turn-trade-offer.mp3",
-      "hash": "c88eff2a1c12"
+      "hash": "7a25758b0dde",
+      "marks": [
+        3.544,
+        8.689,
+        13.218
+      ]
     },
     "turn-trade": {
       "file": "en/turn-trade.mp3",
-      "hash": "60c42bc22575"
+      "hash": "f64b8523f2ea",
+      "marks": [
+        1.614,
+        5.728,
+        8.533
+      ]
     },
     "turn-costs": {
       "file": "en/turn-costs.mp3",
-      "hash": "03bc6ca7f0b0"
+      "hash": "05e87daf4a51"
     },
     "turn-road": {
       "file": "en/turn-road.mp3",
-      "hash": "f31af8e5e71d"
+      "hash": "fa554f05e317",
+      "marks": [
+        2.947,
+        6.224
+      ]
     },
     "turn-pass": {
       "file": "en/turn-pass.mp3",
-      "hash": "7959928ac334"
+      "hash": "f74123043a79",
+      "marks": [
+        4.917
+      ]
     },
     "turn-settlement": {
       "file": "en/turn-settlement.mp3",
-      "hash": "cfa3bcadd48b"
+      "hash": "343af86e9533",
+      "marks": [
+        2.942,
+        6.856,
+        11.076
+      ]
     },
     "turn-city": {
       "file": "en/turn-city.mp3",
-      "hash": "4d359c4317dc"
+      "hash": "eb14e48700c1",
+      "marks": [
+        3.401,
+        6.014
+      ]
     },
     "turn-city-produce": {
       "file": "en/turn-city-produce.mp3",
-      "hash": "528af9d29eba"
+      "hash": "e71704ac7df0",
+      "marks": [
+        2.351,
+        4.989,
+        7.891,
+        11.05
+      ]
     },
     "special-seven": {
       "file": "en/special-seven.mp3",
-      "hash": "7289336ae802"
+      "hash": "6a990d878f33",
+      "marks": [
+        3.563,
+        5.246
+      ]
     },
     "special-discard": {
       "file": "en/special-discard.mp3",
-      "hash": "d459a3eff216"
+      "hash": "8025152b06e9",
+      "marks": [
+        4.213
+      ]
     },
     "special-robber": {
       "file": "en/special-robber.mp3",
-      "hash": "35609bac6b4c"
+      "hash": "6ded98325708",
+      "marks": [
+        3.007,
+        6.089
+      ]
     },
     "special-steal": {
       "file": "en/special-steal.mp3",
-      "hash": "7e856f42f26a"
+      "hash": "696e4020eca8",
+      "marks": [
+        5.8,
+        8.908
+      ]
     },
     "special-buy-dev": {
       "file": "en/special-buy-dev.mp3",
-      "hash": "c6fa7f7bcca2"
+      "hash": "1ad6284d4699",
+      "marks": [
+        4.657,
+        7.594
+      ]
     },
     "special-knight": {
       "file": "en/special-knight.mp3",
-      "hash": "6273292a7a0d"
+      "hash": "0bc273bb7d76",
+      "marks": [
+        5.95,
+        9.773,
+        14.184
+      ]
     },
     "special-army": {
       "file": "en/special-army.mp3",
-      "hash": "e99708f19006"
+      "hash": "b3c630cf95f9",
+      "marks": [
+        4.757,
+        8.833
+      ]
     },
     "special-road-building": {
       "file": "en/special-road-building.mp3",
-      "hash": "25fade17361b"
+      "hash": "3f2570417084",
+      "marks": [
+        1.928,
+        4.677,
+        7.748,
+        10.789
+      ]
     },
     "special-longest-road": {
       "file": "en/special-longest-road.mp3",
-      "hash": "b122f73dd4ec"
+      "hash": "cdf8a1cc17cd",
+      "marks": [
+        4.673,
+        7.915
+      ]
     },
     "special-dev-cards": {
       "file": "en/special-dev-cards.mp3",
-      "hash": "363986a979fb"
+      "hash": "bd55fec251a6"
     },
     "special-harbor": {
       "file": "en/special-harbor.mp3",
-      "hash": "ae89f2c83c38"
+      "hash": "f631664e48d3",
+      "marks": [
+        5.498,
+        8.275,
+        11.128
+      ]
     },
     "end-count": {
       "file": "en/end-count.mp3",
-      "hash": "52e2e74de34a"
+      "hash": "859a6d773e57",
+      "marks": [
+        4.346,
+        8.852
+      ]
     },
     "end-win": {
       "file": "en/end-win.mp3",
-      "hash": "67fdd62622d4"
+      "hash": "20eb63ca25a0",
+      "marks": [
+        3.201
+      ]
     }
   }
 }

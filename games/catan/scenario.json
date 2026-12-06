@@ -42,13 +42,13 @@
   ]
  },
  "board": {
-  "width": 1000,
-  "height": 640,
+  "width": 1180,
+  "height": 800,
   "cardSize": [
    46,
    66
   ],
-  "tokenSize": 34
+  "tokenSize": 36
  },
  "players": [
   {
@@ -86,10 +86,10 @@
     "en": "Island of Catan"
    },
    "rect": [
-    15,
-    15,
-    475,
-    610
+    8,
+    8,
+    600,
+    582
    ],
    "hex": {
     "rows": [
@@ -99,12 +99,71 @@
      4,
      3
     ],
-    "radius": 52,
+    "radius": 66,
     "rules": [
      "distance",
      "connected"
     ]
    }
+  },
+  {
+   "id": "common",
+   "kind": "group",
+   "label": {
+    "fr": "Réserve",
+    "en": "Bank"
+   },
+   "rect": [
+    8,
+    598,
+    600,
+    152
+   ]
+  },
+  {
+   "id": "bank",
+   "kind": "row",
+   "group": "common",
+   "label": {
+    "fr": "Cartes Ressource",
+    "en": "Resource cards"
+   },
+   "rect": [
+    18,
+    624,
+    312,
+    112
+   ]
+  },
+  {
+   "id": "devdeck",
+   "kind": "deck",
+   "group": "common",
+   "label": {
+    "fr": "Développement",
+    "en": "Development"
+   },
+   "rect": [
+    340,
+    624,
+    110,
+    112
+   ]
+  },
+  {
+   "id": "specials",
+   "kind": "row",
+   "group": "common",
+   "label": {
+    "fr": "Cartes spéciales",
+    "en": "Special cards"
+   },
+   "rect": [
+    460,
+    624,
+    138,
+    112
+   ]
   },
   {
    "id": "dice",
@@ -114,38 +173,59 @@
     "en": "Dice"
    },
    "rect": [
-    505,
-    15,
-    110,
-    100
+    620,
+    8,
+    120,
+    140
    ]
   },
   {
-   "id": "bank",
-   "kind": "row",
+   "id": "aid",
+   "kind": "info",
    "label": {
-    "fr": "Réserve",
-    "en": "Bank"
+    "fr": "Fiche",
+    "en": "Player aid"
    },
    "rect": [
-    630,
-    15,
-    355,
-    100
+    750,
+    8,
+    422,
+    140
+   ],
+   "text": {
+    "fr": "🏠 Colonie : 1 point\n⛪ Ville : 2 points\n🏅 Carte spéciale : 2 points\n🏆 Pour gagner : 10 points pendant ton tour",
+    "en": "🏠 Settlement: 1 point\n⛪ City: 2 points\n🏅 Special card: 2 points\n🏆 To win: 10 points on your turn"
+   }
+  },
+  {
+   "id": "dom-p1",
+   "kind": "group",
+   "owner": "p1",
+   "label": {
+    "fr": "Domaine de Alice",
+    "en": "Alice's domain"
+   },
+   "rect": [
+    620,
+    156,
+    552,
+    208
    ]
   },
   {
    "id": "hand-p1",
    "kind": "hand",
    "owner": "p1",
+   "group": "dom-p1",
+   "layout": "row",
    "label": {
-    "fr": "Main de Alice",
-    "en": "Alice's hand"
+    "fr": "Main",
+    "en": "Hand"
    },
    "rect": [
-    505,
-    128,
-    320,
+    630,
+    180,
+    250,
     104
    ]
   },
@@ -153,29 +233,111 @@
    "id": "dev-p1",
    "kind": "row",
    "owner": "p1",
+   "group": "dom-p1",
    "label": {
-    "fr": "Développement",
-    "en": "Development"
+    "fr": "Cartes Développement",
+    "en": "Development cards"
    },
    "rect": [
-    840,
-    128,
-    145,
+    888,
+    180,
+    274,
     104
+   ]
+  },
+  {
+   "id": "set-p1",
+   "kind": "row",
+   "owner": "p1",
+   "group": "dom-p1",
+   "label": {
+    "fr": "Colonies",
+    "en": "Settlements"
+   },
+   "rect": [
+    630,
+    290,
+    196,
+    68
+   ],
+   "slots": true,
+   "places": {
+    "count": 5,
+    "size": [
+     28,
+     28
+    ]
+   }
+  },
+  {
+   "id": "city-p1",
+   "kind": "row",
+   "owner": "p1",
+   "group": "dom-p1",
+   "label": {
+    "fr": "Villes",
+    "en": "Cities"
+   },
+   "rect": [
+    834,
+    290,
+    214,
+    68
+   ],
+   "slots": true,
+   "places": {
+    "count": 4,
+    "size": [
+     42,
+     38
+    ]
+   }
+  },
+  {
+   "id": "road-p1",
+   "kind": "pile",
+   "owner": "p1",
+   "group": "dom-p1",
+   "label": {
+    "fr": "Routes",
+    "en": "Roads"
+   },
+   "rect": [
+    1056,
+    290,
+    106,
+    68
+   ]
+  },
+  {
+   "id": "dom-p2",
+   "kind": "group",
+   "owner": "p2",
+   "label": {
+    "fr": "Domaine de Bruno",
+    "en": "Bruno's domain"
+   },
+   "rect": [
+    620,
+    370,
+    552,
+    208
    ]
   },
   {
    "id": "hand-p2",
    "kind": "hand",
    "owner": "p2",
+   "group": "dom-p2",
+   "layout": "row",
    "label": {
-    "fr": "Main de Bruno",
-    "en": "Bruno's hand"
+    "fr": "Main",
+    "en": "Hand"
    },
    "rect": [
-    505,
-    245,
-    320,
+    630,
+    394,
+    250,
     104
    ]
   },
@@ -183,29 +345,111 @@
    "id": "dev-p2",
    "kind": "row",
    "owner": "p2",
+   "group": "dom-p2",
    "label": {
-    "fr": "Développement",
-    "en": "Development"
+    "fr": "Cartes Développement",
+    "en": "Development cards"
    },
    "rect": [
-    840,
-    245,
-    145,
+    888,
+    394,
+    274,
     104
+   ]
+  },
+  {
+   "id": "set-p2",
+   "kind": "row",
+   "owner": "p2",
+   "group": "dom-p2",
+   "label": {
+    "fr": "Colonies",
+    "en": "Settlements"
+   },
+   "rect": [
+    630,
+    504,
+    196,
+    68
+   ],
+   "slots": true,
+   "places": {
+    "count": 5,
+    "size": [
+     28,
+     28
+    ]
+   }
+  },
+  {
+   "id": "city-p2",
+   "kind": "row",
+   "owner": "p2",
+   "group": "dom-p2",
+   "label": {
+    "fr": "Villes",
+    "en": "Cities"
+   },
+   "rect": [
+    834,
+    504,
+    214,
+    68
+   ],
+   "slots": true,
+   "places": {
+    "count": 4,
+    "size": [
+     42,
+     38
+    ]
+   }
+  },
+  {
+   "id": "road-p2",
+   "kind": "pile",
+   "owner": "p2",
+   "group": "dom-p2",
+   "label": {
+    "fr": "Routes",
+    "en": "Roads"
+   },
+   "rect": [
+    1056,
+    504,
+    106,
+    68
+   ]
+  },
+  {
+   "id": "dom-p3",
+   "kind": "group",
+   "owner": "p3",
+   "label": {
+    "fr": "Domaine de Chloé",
+    "en": "Chloé's domain"
+   },
+   "rect": [
+    620,
+    584,
+    552,
+    208
    ]
   },
   {
    "id": "hand-p3",
    "kind": "hand",
    "owner": "p3",
+   "group": "dom-p3",
+   "layout": "row",
    "label": {
-    "fr": "Main de Chloé",
-    "en": "Chloé's hand"
+    "fr": "Main",
+    "en": "Hand"
    },
    "rect": [
-    505,
-    362,
-    320,
+    630,
+    608,
+    250,
     104
    ]
   },
@@ -213,73 +457,80 @@
    "id": "dev-p3",
    "kind": "row",
    "owner": "p3",
+   "group": "dom-p3",
    "label": {
-    "fr": "Développement",
-    "en": "Development"
+    "fr": "Cartes Développement",
+    "en": "Development cards"
    },
    "rect": [
-    840,
-    362,
-    145,
+    888,
+    608,
+    274,
     104
    ]
   },
   {
-   "id": "pieces-show",
-   "kind": "area",
-   "layout": "free",
-   "hidden": true,
-   "rect": [
-    505,
-    128,
-    320,
-    104
-   ]
-  },
-  {
-   "id": "aid",
-   "kind": "info",
+   "id": "set-p3",
+   "kind": "row",
+   "owner": "p3",
+   "group": "dom-p3",
    "label": {
-    "fr": "Aide de jeu",
-    "en": "Player aid"
+    "fr": "Colonies",
+    "en": "Settlements"
    },
    "rect": [
-    505,
-    480,
-    260,
-    145
+    630,
+    718,
+    196,
+    68
    ],
-   "text": {
-    "fr": "🏠 Colonie : 1 point\n⛪ Ville : 2 points\n🏅 Carte spéciale : 2 points\n🏆 Pour gagner : 10 points",
-    "en": "🏠 Settlement: 1 point\n⛪ City: 2 points\n🏅 Special card: 2 points\n🏆 To win: 10 points"
+   "slots": true,
+   "places": {
+    "count": 5,
+    "size": [
+     28,
+     28
+    ]
    }
   },
   {
-   "id": "devdeck",
-   "kind": "deck",
+   "id": "city-p3",
+   "kind": "row",
+   "owner": "p3",
+   "group": "dom-p3",
    "label": {
-    "fr": "Cartes Dév.",
-    "en": "Dev cards"
+    "fr": "Villes",
+    "en": "Cities"
    },
    "rect": [
-    780,
-    480,
-    90,
-    145
-   ]
+    834,
+    718,
+    214,
+    68
+   ],
+   "slots": true,
+   "places": {
+    "count": 4,
+    "size": [
+     42,
+     38
+    ]
+   }
   },
   {
-   "id": "specials",
-   "kind": "row",
+   "id": "road-p3",
+   "kind": "pile",
+   "owner": "p3",
+   "group": "dom-p3",
    "label": {
-    "fr": "Spéciales",
-    "en": "Special"
+    "fr": "Routes",
+    "en": "Roads"
    },
    "rect": [
-    885,
-    480,
-    100,
-    145
+    1056,
+    718,
+    106,
+    68
    ]
   }
  ],
@@ -289,8 +540,8 @@
    "kind": "tile",
    "shape": "hex",
    "size": [
-    104,
-    104
+    132,
+    132
    ],
    "color": "#2f7d3a",
    "value": "🌲",
@@ -301,8 +552,8 @@
    "kind": "tile",
    "shape": "hex",
    "size": [
-    104,
-    104
+    132,
+    132
    ],
    "color": "#e3bd3c",
    "value": "🌾",
@@ -313,8 +564,8 @@
    "kind": "tile",
    "shape": "hex",
    "size": [
-    104,
-    104
+    132,
+    132
    ],
    "color": "#93c35a",
    "value": "🐑",
@@ -325,8 +576,8 @@
    "kind": "tile",
    "shape": "hex",
    "size": [
-    104,
-    104
+    132,
+    132
    ],
    "color": "#c4643a",
    "value": "🧱",
@@ -337,8 +588,8 @@
    "kind": "tile",
    "shape": "hex",
    "size": [
-    104,
-    104
+    132,
+    132
    ],
    "color": "#8b909c",
    "value": "⛰️",
@@ -349,8 +600,8 @@
    "kind": "tile",
    "shape": "hex",
    "size": [
-    104,
-    104
+    132,
+    132
    ],
    "color": "#2f7d3a",
    "value": "🌲",
@@ -361,8 +612,8 @@
    "kind": "tile",
    "shape": "hex",
    "size": [
-    104,
-    104
+    132,
+    132
    ],
    "color": "#e3bd3c",
    "value": "🌾",
@@ -373,8 +624,8 @@
    "kind": "tile",
    "shape": "hex",
    "size": [
-    104,
-    104
+    132,
+    132
    ],
    "color": "#93c35a",
    "value": "🐑",
@@ -385,8 +636,8 @@
    "kind": "tile",
    "shape": "hex",
    "size": [
-    104,
-    104
+    132,
+    132
    ],
    "color": "#2f7d3a",
    "value": "🌲",
@@ -397,8 +648,8 @@
    "kind": "tile",
    "shape": "hex",
    "size": [
-    104,
-    104
+    132,
+    132
    ],
    "color": "#e2cf9e",
    "value": "🏜️",
@@ -409,8 +660,8 @@
    "kind": "tile",
    "shape": "hex",
    "size": [
-    104,
-    104
+    132,
+    132
    ],
    "color": "#c4643a",
    "value": "🧱",
@@ -421,8 +672,8 @@
    "kind": "tile",
    "shape": "hex",
    "size": [
-    104,
-    104
+    132,
+    132
    ],
    "color": "#8b909c",
    "value": "⛰️",
@@ -433,8 +684,8 @@
    "kind": "tile",
    "shape": "hex",
    "size": [
-    104,
-    104
+    132,
+    132
    ],
    "color": "#e3bd3c",
    "value": "🌾",
@@ -445,8 +696,8 @@
    "kind": "tile",
    "shape": "hex",
    "size": [
-    104,
-    104
+    132,
+    132
    ],
    "color": "#93c35a",
    "value": "🐑",
@@ -457,8 +708,8 @@
    "kind": "tile",
    "shape": "hex",
    "size": [
-    104,
-    104
+    132,
+    132
    ],
    "color": "#8b909c",
    "value": "⛰️",
@@ -469,8 +720,8 @@
    "kind": "tile",
    "shape": "hex",
    "size": [
-    104,
-    104
+    132,
+    132
    ],
    "color": "#2f7d3a",
    "value": "🌲",
@@ -481,8 +732,8 @@
    "kind": "tile",
    "shape": "hex",
    "size": [
-    104,
-    104
+    132,
+    132
    ],
    "color": "#c4643a",
    "value": "🧱",
@@ -493,8 +744,8 @@
    "kind": "tile",
    "shape": "hex",
    "size": [
-    104,
-    104
+    132,
+    132
    ],
    "color": "#e3bd3c",
    "value": "🌾",
@@ -505,8 +756,8 @@
    "kind": "tile",
    "shape": "hex",
    "size": [
-    104,
-    104
+    132,
+    132
    ],
    "color": "#93c35a",
    "value": "🐑",
@@ -516,8 +767,8 @@
    "id": "num-a0",
    "kind": "token",
    "size": [
-    34,
-    34
+    38,
+    38
    ],
    "color": "#f3e6c4",
    "value": 11,
@@ -528,8 +779,8 @@
    "id": "num-a1",
    "kind": "token",
    "size": [
-    34,
-    34
+    38,
+    38
    ],
    "color": "#f3e6c4",
    "value": 6,
@@ -540,8 +791,8 @@
    "id": "num-a2",
    "kind": "token",
    "size": [
-    34,
-    34
+    38,
+    38
    ],
    "color": "#f3e6c4",
    "value": 4,
@@ -552,8 +803,8 @@
    "id": "num-b0",
    "kind": "token",
    "size": [
-    34,
-    34
+    38,
+    38
    ],
    "color": "#f3e6c4",
    "value": 3,
@@ -564,8 +815,8 @@
    "id": "num-b1",
    "kind": "token",
    "size": [
-    34,
-    34
+    38,
+    38
    ],
    "color": "#f3e6c4",
    "value": 9,
@@ -576,8 +827,8 @@
    "id": "num-b2",
    "kind": "token",
    "size": [
-    34,
-    34
+    38,
+    38
    ],
    "color": "#f3e6c4",
    "value": 5,
@@ -588,8 +839,8 @@
    "id": "num-b3",
    "kind": "token",
    "size": [
-    34,
-    34
+    38,
+    38
    ],
    "color": "#f3e6c4",
    "value": 8,
@@ -600,8 +851,8 @@
    "id": "num-c0",
    "kind": "token",
    "size": [
-    34,
-    34
+    38,
+    38
    ],
    "color": "#f3e6c4",
    "value": 8,
@@ -612,8 +863,8 @@
    "id": "num-c1",
    "kind": "token",
    "size": [
-    34,
-    34
+    38,
+    38
    ],
    "color": "#f3e6c4",
    "value": 4,
@@ -624,8 +875,8 @@
    "id": "num-c3",
    "kind": "token",
    "size": [
-    34,
-    34
+    38,
+    38
    ],
    "color": "#f3e6c4",
    "value": 11,
@@ -636,8 +887,8 @@
    "id": "num-c4",
    "kind": "token",
    "size": [
-    34,
-    34
+    38,
+    38
    ],
    "color": "#f3e6c4",
    "value": 3,
@@ -648,8 +899,8 @@
    "id": "num-d0",
    "kind": "token",
    "size": [
-    34,
-    34
+    38,
+    38
    ],
    "color": "#f3e6c4",
    "value": 5,
@@ -660,8 +911,8 @@
    "id": "num-d1",
    "kind": "token",
    "size": [
-    34,
-    34
+    38,
+    38
    ],
    "color": "#f3e6c4",
    "value": 10,
@@ -672,8 +923,8 @@
    "id": "num-d2",
    "kind": "token",
    "size": [
-    34,
-    34
+    38,
+    38
    ],
    "color": "#f3e6c4",
    "value": 6,
@@ -684,8 +935,8 @@
    "id": "num-d3",
    "kind": "token",
    "size": [
-    34,
-    34
+    38,
+    38
    ],
    "color": "#f3e6c4",
    "value": 9,
@@ -696,8 +947,8 @@
    "id": "num-e0",
    "kind": "token",
    "size": [
-    34,
-    34
+    38,
+    38
    ],
    "color": "#f3e6c4",
    "value": 2,
@@ -708,8 +959,8 @@
    "id": "num-e1",
    "kind": "token",
    "size": [
-    34,
-    34
+    38,
+    38
    ],
    "color": "#f3e6c4",
    "value": 12,
@@ -720,8 +971,8 @@
    "id": "num-e2",
    "kind": "token",
    "size": [
-    34,
-    34
+    38,
+    38
    ],
    "color": "#f3e6c4",
    "value": 10,
@@ -732,8 +983,8 @@
    "id": "robber",
    "kind": "pawn",
    "size": [
-    30,
-    30
+    32,
+    32
    ],
    "color": "#2e2e33",
    "value": "👤",
@@ -748,8 +999,8 @@
    "kind": "token",
    "shape": "circle",
    "size": [
-    38,
-    38
+    42,
+    42
    ],
    "color": "#2b6f9e",
    "value": "3:1",
@@ -795,6 +1046,7 @@
    "kind": "card",
    "value": "⚔️",
    "color": "#7b3fa0",
+   "back": "🃏",
    "image": null
   },
   {
@@ -802,6 +1054,7 @@
    "kind": "card",
    "value": "⚔️",
    "color": "#7b3fa0",
+   "back": "🃏",
    "image": null
   },
   {
@@ -809,13 +1062,7 @@
    "kind": "card",
    "value": "⚔️",
    "color": "#7b3fa0",
-   "image": null
-  },
-  {
-   "id": "dev-k3",
-   "kind": "card",
-   "value": "⚔️",
-   "color": "#7b3fa0",
+   "back": "🃏",
    "image": null
   },
   {
@@ -823,6 +1070,8 @@
    "kind": "card",
    "value": "⚔️",
    "color": "#7b3fa0",
+   "badge": "⚔️",
+   "back": "🃏",
    "image": null
   },
   {
@@ -830,6 +1079,17 @@
    "kind": "card",
    "value": "⚔️",
    "color": "#7b3fa0",
+   "badge": "⚔️",
+   "back": "🃏",
+   "image": null
+  },
+  {
+   "id": "dev-k3",
+   "kind": "card",
+   "value": "⚔️",
+   "color": "#7b3fa0",
+   "badge": "⚔️",
+   "back": "🃏",
    "image": null
   },
   {
@@ -837,22 +1097,25 @@
    "kind": "card",
    "value": "🛤️",
    "color": "#2e8b57",
+   "back": "🃏",
    "image": null
   },
   {
    "id": "dev-vp1",
    "kind": "card",
    "value": "⭐",
-   "badge": "★",
+   "badge": "1 ★",
    "color": "#e08a1e",
+   "back": "🃏",
    "image": null
   },
   {
    "id": "dev-vp2",
    "kind": "card",
    "value": "⭐",
-   "badge": "★",
+   "badge": "1 ★",
    "color": "#e08a1e",
+   "back": "🃏",
    "image": null
   },
   {
@@ -872,168 +1135,14 @@
    "image": null
   },
   {
-   "id": "die-y2",
-   "kind": "die",
-   "value": 2,
-   "size": [
-    38,
-    38
-   ],
-   "color": "#d9a300",
-   "image": null
-  },
-  {
-   "id": "die-r5",
-   "kind": "die",
-   "value": 5,
-   "size": [
-    38,
-    38
-   ],
-   "color": "#c62828",
-   "image": null
-  },
-  {
-   "id": "demo-s",
-   "kind": "pawn",
-   "shape": "house",
-   "size": [
-    24,
-    24
-   ],
-   "owner": "p1",
-   "image": null
-  },
-  {
-   "id": "demo-c",
-   "kind": "pawn",
-   "shape": "city",
-   "size": [
-    38,
-    34
-   ],
-   "owner": "p1",
-   "image": null
-  },
-  {
-   "id": "demo-r",
-   "kind": "pawn",
-   "shape": "rect",
-   "size": [
-    34,
-    9
-   ],
-   "owner": "p1",
-   "image": null
-  },
-  {
    "id": "s-p1-1",
    "kind": "pawn",
    "shape": "house",
    "size": [
-    24,
-    24
+    28,
+    28
    ],
    "owner": "p1",
-   "image": null
-  },
-  {
-   "id": "r-p1-1",
-   "kind": "pawn",
-   "shape": "rect",
-   "size": [
-    34,
-    9
-   ],
-   "owner": "p1",
-   "image": null
-  },
-  {
-   "id": "s-p2-1",
-   "kind": "pawn",
-   "shape": "house",
-   "size": [
-    24,
-    24
-   ],
-   "owner": "p2",
-   "image": null
-  },
-  {
-   "id": "r-p2-1",
-   "kind": "pawn",
-   "shape": "rect",
-   "size": [
-    34,
-    9
-   ],
-   "owner": "p2",
-   "image": null
-  },
-  {
-   "id": "s-p3-1",
-   "kind": "pawn",
-   "shape": "house",
-   "size": [
-    24,
-    24
-   ],
-   "owner": "p3",
-   "image": null
-  },
-  {
-   "id": "r-p3-1",
-   "kind": "pawn",
-   "shape": "rect",
-   "size": [
-    34,
-    9
-   ],
-   "owner": "p3",
-   "image": null
-  },
-  {
-   "id": "s-p3-2",
-   "kind": "pawn",
-   "shape": "house",
-   "size": [
-    24,
-    24
-   ],
-   "owner": "p3",
-   "image": null
-  },
-  {
-   "id": "r-p3-2",
-   "kind": "pawn",
-   "shape": "rect",
-   "size": [
-    34,
-    9
-   ],
-   "owner": "p3",
-   "image": null
-  },
-  {
-   "id": "s-p2-2",
-   "kind": "pawn",
-   "shape": "house",
-   "size": [
-    24,
-    24
-   ],
-   "owner": "p2",
-   "image": null
-  },
-  {
-   "id": "r-p2-2",
-   "kind": "pawn",
-   "shape": "rect",
-   "size": [
-    34,
-    9
-   ],
-   "owner": "p2",
    "image": null
   },
   {
@@ -1041,217 +1150,10 @@
    "kind": "pawn",
    "shape": "house",
    "size": [
-    24,
-    24
+    28,
+    28
    ],
    "owner": "p1",
-   "image": null
-  },
-  {
-   "id": "r-p1-2",
-   "kind": "pawn",
-   "shape": "rect",
-   "size": [
-    34,
-    9
-   ],
-   "owner": "p1",
-   "image": null
-  },
-  {
-   "id": "c-grain-1",
-   "kind": "card",
-   "value": "🌾",
-   "color": "#d9a91c",
-   "image": null,
-   "source": "bank-grain"
-  },
-  {
-   "id": "c-wood-1",
-   "kind": "card",
-   "value": "🪵",
-   "color": "#2f7d3a",
-   "image": null,
-   "source": "bank-wood"
-  },
-  {
-   "id": "c-wool-1",
-   "kind": "card",
-   "value": "🐑",
-   "color": "#7fb24a",
-   "image": null,
-   "source": "bank-wool"
-  },
-  {
-   "id": "c-brick-1",
-   "kind": "card",
-   "value": "🧱",
-   "color": "#c4643a",
-   "image": null,
-   "source": "bank-brick"
-  },
-  {
-   "id": "c-wood-2",
-   "kind": "card",
-   "value": "🪵",
-   "color": "#2f7d3a",
-   "image": null,
-   "source": "bank-wood"
-  },
-  {
-   "id": "c-wool-2",
-   "kind": "card",
-   "value": "🐑",
-   "color": "#7fb24a",
-   "image": null,
-   "source": "bank-wool"
-  },
-  {
-   "id": "c-brick-2",
-   "kind": "card",
-   "value": "🧱",
-   "color": "#c4643a",
-   "image": null,
-   "source": "bank-brick"
-  },
-  {
-   "id": "c-grain-2",
-   "kind": "card",
-   "value": "🌾",
-   "color": "#d9a91c",
-   "image": null,
-   "source": "bank-grain"
-  },
-  {
-   "id": "c-ore-1",
-   "kind": "card",
-   "value": "🪨",
-   "color": "#6f7686",
-   "image": null,
-   "source": "bank-ore"
-  },
-  {
-   "id": "die-r3",
-   "kind": "die",
-   "value": 3,
-   "size": [
-    38,
-    38
-   ],
-   "color": "#c62828",
-   "image": null
-  },
-  {
-   "id": "c-wood-3",
-   "kind": "card",
-   "value": "🪵",
-   "color": "#2f7d3a",
-   "image": null,
-   "source": "bank-wood"
-  },
-  {
-   "id": "c-wood-4",
-   "kind": "card",
-   "value": "🪵",
-   "color": "#2f7d3a",
-   "image": null,
-   "source": "bank-wood"
-  },
-  {
-   "id": "c-grain-3",
-   "kind": "card",
-   "value": "🌾",
-   "color": "#d9a91c",
-   "image": null,
-   "source": "bank-grain"
-  },
-  {
-   "id": "r-p1-3",
-   "kind": "pawn",
-   "shape": "rect",
-   "size": [
-    34,
-    9
-   ],
-   "owner": "p1",
-   "image": null
-  },
-  {
-   "id": "c-brick-3",
-   "kind": "card",
-   "value": "🧱",
-   "color": "#c4643a",
-   "image": null,
-   "source": "bank-brick"
-  },
-  {
-   "id": "c-wood-5",
-   "kind": "card",
-   "value": "🪵",
-   "color": "#2f7d3a",
-   "image": null,
-   "source": "bank-wood"
-  },
-  {
-   "id": "c-ore-2",
-   "kind": "card",
-   "value": "🪨",
-   "color": "#6f7686",
-   "image": null,
-   "source": "bank-ore"
-  },
-  {
-   "id": "c-ore-3",
-   "kind": "card",
-   "value": "🪨",
-   "color": "#6f7686",
-   "image": null,
-   "source": "bank-ore"
-  },
-  {
-   "id": "c-ore-4",
-   "kind": "card",
-   "value": "🪨",
-   "color": "#6f7686",
-   "image": null,
-   "source": "bank-ore"
-  },
-  {
-   "id": "c-grain-4",
-   "kind": "card",
-   "value": "🌾",
-   "color": "#d9a91c",
-   "image": null,
-   "source": "bank-grain"
-  },
-  {
-   "id": "c-grain-5",
-   "kind": "card",
-   "value": "🌾",
-   "color": "#d9a91c",
-   "image": null,
-   "source": "bank-grain"
-  },
-  {
-   "id": "die-y6",
-   "kind": "die",
-   "value": 6,
-   "size": [
-    38,
-    38
-   ],
-   "color": "#d9a300",
-   "image": null
-  },
-  {
-   "id": "die-r4",
-   "kind": "die",
-   "value": 4,
-   "size": [
-    38,
-    38
-   ],
-   "color": "#c62828",
    "image": null
   },
   {
@@ -1259,65 +1161,8 @@
    "kind": "pawn",
    "shape": "house",
    "size": [
-    24,
-    24
-   ],
-   "owner": "p1",
-   "image": null
-  },
-  {
-   "id": "v-p1-1",
-   "kind": "pawn",
-   "shape": "city",
-   "size": [
-    38,
-    34
-   ],
-   "owner": "p1",
-   "image": null
-  },
-  {
-   "id": "die-y4",
-   "kind": "die",
-   "value": 4,
-   "size": [
-    38,
-    38
-   ],
-   "color": "#d9a300",
-   "image": null
-  },
-  {
-   "id": "c-ore-5",
-   "kind": "card",
-   "value": "🪨",
-   "color": "#6f7686",
-   "image": null,
-   "source": "bank-ore"
-  },
-  {
-   "id": "c-ore-6",
-   "kind": "card",
-   "value": "🪨",
-   "color": "#6f7686",
-   "image": null,
-   "source": "bank-ore"
-  },
-  {
-   "id": "c-wood-6",
-   "kind": "card",
-   "value": "🪵",
-   "color": "#2f7d3a",
-   "image": null,
-   "source": "bank-wood"
-  },
-  {
-   "id": "r-p1-4",
-   "kind": "pawn",
-   "shape": "rect",
-   "size": [
-    34,
-    9
+    28,
+    28
    ],
    "owner": "p1",
    "image": null
@@ -1327,223 +1172,250 @@
    "kind": "pawn",
    "shape": "house",
    "size": [
-    24,
-    24
+    28,
+    28
    ],
    "owner": "p1",
    "image": null
   },
   {
-   "id": "r-p3-3",
+   "id": "s-p1-5",
    "kind": "pawn",
-   "shape": "rect",
+   "shape": "house",
    "size": [
-    34,
-    9
+    28,
+    28
    ],
-   "owner": "p3",
+   "owner": "p1",
    "image": null
   },
   {
-   "id": "c-wool-3",
-   "kind": "card",
-   "value": "🐑",
-   "color": "#7fb24a",
-   "image": null,
-   "source": "bank-wool"
-  },
-  {
-   "id": "c-wool-4",
-   "kind": "card",
-   "value": "🐑",
-   "color": "#7fb24a",
-   "image": null,
-   "source": "bank-wool"
-  },
-  {
-   "id": "c-wool-5",
-   "kind": "card",
-   "value": "🐑",
-   "color": "#7fb24a",
-   "image": null,
-   "source": "bank-wool"
-  },
-  {
-   "id": "c-grain-6",
-   "kind": "card",
-   "value": "🌾",
-   "color": "#d9a91c",
-   "image": null,
-   "source": "bank-grain"
-  },
-  {
-   "id": "c-brick-4",
-   "kind": "card",
-   "value": "🧱",
-   "color": "#c4643a",
-   "image": null,
-   "source": "bank-brick"
-  },
-  {
-   "id": "c-wood-7",
-   "kind": "card",
-   "value": "🪵",
-   "color": "#2f7d3a",
-   "image": null,
-   "source": "bank-wood"
-  },
-  {
-   "id": "c-ore-7",
-   "kind": "card",
-   "value": "🪨",
-   "color": "#6f7686",
-   "image": null,
-   "source": "bank-ore"
-  },
-  {
-   "id": "c-ore-8",
-   "kind": "card",
-   "value": "🪨",
-   "color": "#6f7686",
-   "image": null,
-   "source": "bank-ore"
-  },
-  {
-   "id": "c-wool-6",
-   "kind": "card",
-   "value": "🐑",
-   "color": "#7fb24a",
-   "image": null,
-   "source": "bank-wool"
-  },
-  {
-   "id": "c-grain-7",
-   "kind": "card",
-   "value": "🌾",
-   "color": "#d9a91c",
-   "image": null,
-   "source": "bank-grain"
-  },
-  {
-   "id": "c-grain-8",
-   "kind": "card",
-   "value": "🌾",
-   "color": "#d9a91c",
-   "image": null,
-   "source": "bank-grain"
-  },
-  {
-   "id": "c-grain-9",
-   "kind": "card",
-   "value": "🌾",
-   "color": "#d9a91c",
-   "image": null,
-   "source": "bank-grain"
-  },
-  {
-   "id": "c-brick-5",
-   "kind": "card",
-   "value": "🧱",
-   "color": "#c4643a",
-   "image": null,
-   "source": "bank-brick"
-  },
-  {
-   "id": "c-brick-6",
-   "kind": "card",
-   "value": "🧱",
-   "color": "#c4643a",
-   "image": null,
-   "source": "bank-brick"
-  },
-  {
-   "id": "c-wood-8",
-   "kind": "card",
-   "value": "🪵",
-   "color": "#2f7d3a",
-   "image": null,
-   "source": "bank-wood"
-  },
-  {
-   "id": "c-ore-9",
-   "kind": "card",
-   "value": "🪨",
-   "color": "#6f7686",
-   "image": null,
-   "source": "bank-ore"
-  },
-  {
-   "id": "c-ore-10",
-   "kind": "card",
-   "value": "🪨",
-   "color": "#6f7686",
-   "image": null,
-   "source": "bank-ore"
-  },
-  {
-   "id": "c-wool-7",
-   "kind": "card",
-   "value": "🐑",
-   "color": "#7fb24a",
-   "image": null,
-   "source": "bank-wool"
-  },
-  {
-   "id": "c-wool-8",
-   "kind": "card",
-   "value": "🐑",
-   "color": "#7fb24a",
-   "image": null,
-   "source": "bank-wool"
-  },
-  {
-   "id": "die-y3",
-   "kind": "die",
-   "value": 3,
+   "id": "v-p1-1",
+   "kind": "pawn",
+   "shape": "city",
    "size": [
-    38,
+    42,
     38
    ],
-   "color": "#d9a300",
+   "owner": "p1",
    "image": null
   },
   {
-   "id": "r-p3-4",
+   "id": "v-p1-2",
    "kind": "pawn",
-   "shape": "rect",
+   "shape": "city",
    "size": [
-    34,
-    9
+    42,
+    38
    ],
-   "owner": "p3",
+   "owner": "p1",
    "image": null
   },
   {
-   "id": "r-p3-5",
+   "id": "v-p1-3",
    "kind": "pawn",
-   "shape": "rect",
+   "shape": "city",
    "size": [
-    34,
-    9
+    42,
+    38
    ],
-   "owner": "p3",
+   "owner": "p1",
    "image": null
   },
   {
-   "id": "c-ore-11",
-   "kind": "card",
-   "value": "🪨",
-   "color": "#6f7686",
-   "image": null,
-   "source": "bank-ore"
+   "id": "v-p1-4",
+   "kind": "pawn",
+   "shape": "city",
+   "size": [
+    42,
+    38
+   ],
+   "owner": "p1",
+   "image": null
   },
   {
-   "id": "r-p2-3",
+   "id": "r-p1-1",
    "kind": "pawn",
    "shape": "rect",
    "size": [
-    34,
-    9
+    42,
+    11
+   ],
+   "owner": "p1",
+   "image": null
+  },
+  {
+   "id": "r-p1-2",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p1",
+   "image": null
+  },
+  {
+   "id": "r-p1-3",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p1",
+   "image": null
+  },
+  {
+   "id": "r-p1-4",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p1",
+   "image": null
+  },
+  {
+   "id": "r-p1-5",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p1",
+   "image": null
+  },
+  {
+   "id": "r-p1-6",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p1",
+   "image": null
+  },
+  {
+   "id": "r-p1-7",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p1",
+   "image": null
+  },
+  {
+   "id": "r-p1-8",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p1",
+   "image": null
+  },
+  {
+   "id": "r-p1-9",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p1",
+   "image": null
+  },
+  {
+   "id": "r-p1-10",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p1",
+   "image": null
+  },
+  {
+   "id": "r-p1-11",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p1",
+   "image": null
+  },
+  {
+   "id": "r-p1-12",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p1",
+   "image": null
+  },
+  {
+   "id": "r-p1-13",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p1",
+   "image": null
+  },
+  {
+   "id": "r-p1-14",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p1",
+   "image": null
+  },
+  {
+   "id": "r-p1-15",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p1",
+   "image": null
+  },
+  {
+   "id": "s-p2-1",
+   "kind": "pawn",
+   "shape": "house",
+   "size": [
+    28,
+    28
+   ],
+   "owner": "p2",
+   "image": null
+  },
+  {
+   "id": "s-p2-2",
+   "kind": "pawn",
+   "shape": "house",
+   "size": [
+    28,
+    28
    ],
    "owner": "p2",
    "image": null
@@ -1553,19 +1425,8 @@
    "kind": "pawn",
    "shape": "house",
    "size": [
-    24,
-    24
-   ],
-   "owner": "p2",
-   "image": null
-  },
-  {
-   "id": "r-p2-4",
-   "kind": "pawn",
-   "shape": "rect",
-   "size": [
-    34,
-    9
+    28,
+    28
    ],
    "owner": "p2",
    "image": null
@@ -1575,8 +1436,19 @@
    "kind": "pawn",
    "shape": "house",
    "size": [
-    24,
-    24
+    28,
+    28
+   ],
+   "owner": "p2",
+   "image": null
+  },
+  {
+   "id": "s-p2-5",
+   "kind": "pawn",
+   "shape": "house",
+   "size": [
+    28,
+    28
    ],
    "owner": "p2",
    "image": null
@@ -1586,8 +1458,8 @@
    "kind": "pawn",
    "shape": "city",
    "size": [
-    38,
-    34
+    42,
+    38
    ],
    "owner": "p2",
    "image": null
@@ -1597,21 +1469,252 @@
    "kind": "pawn",
    "shape": "city",
    "size": [
-    38,
-    34
+    42,
+    38
    ],
    "owner": "p2",
    "image": null
   },
   {
-   "id": "v-p1-2",
+   "id": "v-p2-3",
    "kind": "pawn",
    "shape": "city",
    "size": [
-    38,
-    34
+    42,
+    38
    ],
-   "owner": "p1",
+   "owner": "p2",
+   "image": null
+  },
+  {
+   "id": "v-p2-4",
+   "kind": "pawn",
+   "shape": "city",
+   "size": [
+    42,
+    38
+   ],
+   "owner": "p2",
+   "image": null
+  },
+  {
+   "id": "r-p2-1",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p2",
+   "image": null
+  },
+  {
+   "id": "r-p2-2",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p2",
+   "image": null
+  },
+  {
+   "id": "r-p2-3",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p2",
+   "image": null
+  },
+  {
+   "id": "r-p2-4",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p2",
+   "image": null
+  },
+  {
+   "id": "r-p2-5",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p2",
+   "image": null
+  },
+  {
+   "id": "r-p2-6",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p2",
+   "image": null
+  },
+  {
+   "id": "r-p2-7",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p2",
+   "image": null
+  },
+  {
+   "id": "r-p2-8",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p2",
+   "image": null
+  },
+  {
+   "id": "r-p2-9",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p2",
+   "image": null
+  },
+  {
+   "id": "r-p2-10",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p2",
+   "image": null
+  },
+  {
+   "id": "r-p2-11",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p2",
+   "image": null
+  },
+  {
+   "id": "r-p2-12",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p2",
+   "image": null
+  },
+  {
+   "id": "r-p2-13",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p2",
+   "image": null
+  },
+  {
+   "id": "r-p2-14",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p2",
+   "image": null
+  },
+  {
+   "id": "r-p2-15",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p2",
+   "image": null
+  },
+  {
+   "id": "s-p3-1",
+   "kind": "pawn",
+   "shape": "house",
+   "size": [
+    28,
+    28
+   ],
+   "owner": "p3",
+   "image": null
+  },
+  {
+   "id": "s-p3-2",
+   "kind": "pawn",
+   "shape": "house",
+   "size": [
+    28,
+    28
+   ],
+   "owner": "p3",
+   "image": null
+  },
+  {
+   "id": "s-p3-3",
+   "kind": "pawn",
+   "shape": "house",
+   "size": [
+    28,
+    28
+   ],
+   "owner": "p3",
+   "image": null
+  },
+  {
+   "id": "s-p3-4",
+   "kind": "pawn",
+   "shape": "house",
+   "size": [
+    28,
+    28
+   ],
+   "owner": "p3",
+   "image": null
+  },
+  {
+   "id": "s-p3-5",
+   "kind": "pawn",
+   "shape": "house",
+   "size": [
+    28,
+    28
+   ],
+   "owner": "p3",
    "image": null
   },
   {
@@ -1619,10 +1722,621 @@
    "kind": "pawn",
    "shape": "city",
    "size": [
-    38,
-    34
+    42,
+    38
    ],
    "owner": "p3",
+   "image": null
+  },
+  {
+   "id": "v-p3-2",
+   "kind": "pawn",
+   "shape": "city",
+   "size": [
+    42,
+    38
+   ],
+   "owner": "p3",
+   "image": null
+  },
+  {
+   "id": "v-p3-3",
+   "kind": "pawn",
+   "shape": "city",
+   "size": [
+    42,
+    38
+   ],
+   "owner": "p3",
+   "image": null
+  },
+  {
+   "id": "v-p3-4",
+   "kind": "pawn",
+   "shape": "city",
+   "size": [
+    42,
+    38
+   ],
+   "owner": "p3",
+   "image": null
+  },
+  {
+   "id": "r-p3-1",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p3",
+   "image": null
+  },
+  {
+   "id": "r-p3-2",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p3",
+   "image": null
+  },
+  {
+   "id": "r-p3-3",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p3",
+   "image": null
+  },
+  {
+   "id": "r-p3-4",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p3",
+   "image": null
+  },
+  {
+   "id": "r-p3-5",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p3",
+   "image": null
+  },
+  {
+   "id": "r-p3-6",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p3",
+   "image": null
+  },
+  {
+   "id": "r-p3-7",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p3",
+   "image": null
+  },
+  {
+   "id": "r-p3-8",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p3",
+   "image": null
+  },
+  {
+   "id": "r-p3-9",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p3",
+   "image": null
+  },
+  {
+   "id": "r-p3-10",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p3",
+   "image": null
+  },
+  {
+   "id": "r-p3-11",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p3",
+   "image": null
+  },
+  {
+   "id": "r-p3-12",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p3",
+   "image": null
+  },
+  {
+   "id": "r-p3-13",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p3",
+   "image": null
+  },
+  {
+   "id": "r-p3-14",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p3",
+   "image": null
+  },
+  {
+   "id": "r-p3-15",
+   "kind": "pawn",
+   "shape": "rect",
+   "size": [
+    42,
+    11
+   ],
+   "owner": "p3",
+   "image": null
+  },
+  {
+   "id": "die-y2",
+   "kind": "die",
+   "value": 2,
+   "size": [
+    40,
+    40
+   ],
+   "color": "#d9a300",
+   "image": null
+  },
+  {
+   "id": "die-r5",
+   "kind": "die",
+   "value": 5,
+   "size": [
+    40,
+    40
+   ],
+   "color": "#c62828",
+   "image": null
+  },
+  {
+   "id": "c-grain-1",
+   "kind": "card",
+   "value": "🌾",
+   "color": "#d9a91c",
+   "source": "bank-grain",
+   "image": null
+  },
+  {
+   "id": "c-wood-1",
+   "kind": "card",
+   "value": "🪵",
+   "color": "#2f7d3a",
+   "source": "bank-wood",
+   "image": null
+  },
+  {
+   "id": "c-wool-1",
+   "kind": "card",
+   "value": "🐑",
+   "color": "#7fb24a",
+   "source": "bank-wool",
+   "image": null
+  },
+  {
+   "id": "c-brick-1",
+   "kind": "card",
+   "value": "🧱",
+   "color": "#c4643a",
+   "source": "bank-brick",
+   "image": null
+  },
+  {
+   "id": "c-wood-2",
+   "kind": "card",
+   "value": "🪵",
+   "color": "#2f7d3a",
+   "source": "bank-wood",
+   "image": null
+  },
+  {
+   "id": "c-wool-2",
+   "kind": "card",
+   "value": "🐑",
+   "color": "#7fb24a",
+   "source": "bank-wool",
+   "image": null
+  },
+  {
+   "id": "c-brick-2",
+   "kind": "card",
+   "value": "🧱",
+   "color": "#c4643a",
+   "source": "bank-brick",
+   "image": null
+  },
+  {
+   "id": "c-grain-2",
+   "kind": "card",
+   "value": "🌾",
+   "color": "#d9a91c",
+   "source": "bank-grain",
+   "image": null
+  },
+  {
+   "id": "c-ore-1",
+   "kind": "card",
+   "value": "🪨",
+   "color": "#6f7686",
+   "source": "bank-ore",
+   "image": null
+  },
+  {
+   "id": "die-r3",
+   "kind": "die",
+   "value": 3,
+   "size": [
+    40,
+    40
+   ],
+   "color": "#c62828",
+   "image": null
+  },
+  {
+   "id": "c-wood-3",
+   "kind": "card",
+   "value": "🪵",
+   "color": "#2f7d3a",
+   "source": "bank-wood",
+   "image": null
+  },
+  {
+   "id": "c-wood-4",
+   "kind": "card",
+   "value": "🪵",
+   "color": "#2f7d3a",
+   "source": "bank-wood",
+   "image": null
+  },
+  {
+   "id": "c-grain-3",
+   "kind": "card",
+   "value": "🌾",
+   "color": "#d9a91c",
+   "source": "bank-grain",
+   "image": null
+  },
+  {
+   "id": "c-brick-3",
+   "kind": "card",
+   "value": "🧱",
+   "color": "#c4643a",
+   "source": "bank-brick",
+   "image": null
+  },
+  {
+   "id": "c-wood-5",
+   "kind": "card",
+   "value": "🪵",
+   "color": "#2f7d3a",
+   "source": "bank-wood",
+   "image": null
+  },
+  {
+   "id": "c-ore-2",
+   "kind": "card",
+   "value": "🪨",
+   "color": "#6f7686",
+   "source": "bank-ore",
+   "image": null
+  },
+  {
+   "id": "c-ore-3",
+   "kind": "card",
+   "value": "🪨",
+   "color": "#6f7686",
+   "source": "bank-ore",
+   "image": null
+  },
+  {
+   "id": "c-ore-4",
+   "kind": "card",
+   "value": "🪨",
+   "color": "#6f7686",
+   "source": "bank-ore",
+   "image": null
+  },
+  {
+   "id": "c-grain-4",
+   "kind": "card",
+   "value": "🌾",
+   "color": "#d9a91c",
+   "source": "bank-grain",
+   "image": null
+  },
+  {
+   "id": "c-grain-5",
+   "kind": "card",
+   "value": "🌾",
+   "color": "#d9a91c",
+   "source": "bank-grain",
+   "image": null
+  },
+  {
+   "id": "die-y6",
+   "kind": "die",
+   "value": 6,
+   "size": [
+    40,
+    40
+   ],
+   "color": "#d9a300",
+   "image": null
+  },
+  {
+   "id": "die-r4",
+   "kind": "die",
+   "value": 4,
+   "size": [
+    40,
+    40
+   ],
+   "color": "#c62828",
+   "image": null
+  },
+  {
+   "id": "die-y4",
+   "kind": "die",
+   "value": 4,
+   "size": [
+    40,
+    40
+   ],
+   "color": "#d9a300",
+   "image": null
+  },
+  {
+   "id": "c-ore-5",
+   "kind": "card",
+   "value": "🪨",
+   "color": "#6f7686",
+   "source": "bank-ore",
+   "image": null
+  },
+  {
+   "id": "c-ore-6",
+   "kind": "card",
+   "value": "🪨",
+   "color": "#6f7686",
+   "source": "bank-ore",
+   "image": null
+  },
+  {
+   "id": "c-wood-6",
+   "kind": "card",
+   "value": "🪵",
+   "color": "#2f7d3a",
+   "source": "bank-wood",
+   "image": null
+  },
+  {
+   "id": "c-wool-3",
+   "kind": "card",
+   "value": "🐑",
+   "color": "#7fb24a",
+   "source": "bank-wool",
+   "image": null
+  },
+  {
+   "id": "c-wool-4",
+   "kind": "card",
+   "value": "🐑",
+   "color": "#7fb24a",
+   "source": "bank-wool",
+   "image": null
+  },
+  {
+   "id": "c-wool-5",
+   "kind": "card",
+   "value": "🐑",
+   "color": "#7fb24a",
+   "source": "bank-wool",
+   "image": null
+  },
+  {
+   "id": "c-grain-6",
+   "kind": "card",
+   "value": "🌾",
+   "color": "#d9a91c",
+   "source": "bank-grain",
+   "image": null
+  },
+  {
+   "id": "c-brick-4",
+   "kind": "card",
+   "value": "🧱",
+   "color": "#c4643a",
+   "source": "bank-brick",
+   "image": null
+  },
+  {
+   "id": "c-wood-7",
+   "kind": "card",
+   "value": "🪵",
+   "color": "#2f7d3a",
+   "source": "bank-wood",
+   "image": null
+  },
+  {
+   "id": "c-ore-7",
+   "kind": "card",
+   "value": "🪨",
+   "color": "#6f7686",
+   "source": "bank-ore",
+   "image": null
+  },
+  {
+   "id": "c-ore-8",
+   "kind": "card",
+   "value": "🪨",
+   "color": "#6f7686",
+   "source": "bank-ore",
+   "image": null
+  },
+  {
+   "id": "c-wool-6",
+   "kind": "card",
+   "value": "🐑",
+   "color": "#7fb24a",
+   "source": "bank-wool",
+   "image": null
+  },
+  {
+   "id": "c-grain-7",
+   "kind": "card",
+   "value": "🌾",
+   "color": "#d9a91c",
+   "source": "bank-grain",
+   "image": null
+  },
+  {
+   "id": "c-grain-8",
+   "kind": "card",
+   "value": "🌾",
+   "color": "#d9a91c",
+   "source": "bank-grain",
+   "image": null
+  },
+  {
+   "id": "c-grain-9",
+   "kind": "card",
+   "value": "🌾",
+   "color": "#d9a91c",
+   "source": "bank-grain",
+   "image": null
+  },
+  {
+   "id": "c-brick-5",
+   "kind": "card",
+   "value": "🧱",
+   "color": "#c4643a",
+   "source": "bank-brick",
+   "image": null
+  },
+  {
+   "id": "c-brick-6",
+   "kind": "card",
+   "value": "🧱",
+   "color": "#c4643a",
+   "source": "bank-brick",
+   "image": null
+  },
+  {
+   "id": "c-wood-8",
+   "kind": "card",
+   "value": "🪵",
+   "color": "#2f7d3a",
+   "source": "bank-wood",
+   "image": null
+  },
+  {
+   "id": "c-ore-9",
+   "kind": "card",
+   "value": "🪨",
+   "color": "#6f7686",
+   "source": "bank-ore",
+   "image": null
+  },
+  {
+   "id": "c-ore-10",
+   "kind": "card",
+   "value": "🪨",
+   "color": "#6f7686",
+   "source": "bank-ore",
+   "image": null
+  },
+  {
+   "id": "c-wool-7",
+   "kind": "card",
+   "value": "🐑",
+   "color": "#7fb24a",
+   "source": "bank-wool",
+   "image": null
+  },
+  {
+   "id": "c-wool-8",
+   "kind": "card",
+   "value": "🐑",
+   "color": "#7fb24a",
+   "source": "bank-wool",
+   "image": null
+  },
+  {
+   "id": "die-y3",
+   "kind": "die",
+   "value": 3,
+   "size": [
+    40,
+    40
+   ],
+   "color": "#d9a300",
+   "image": null
+  },
+  {
+   "id": "c-ore-11",
+   "kind": "card",
+   "value": "🪨",
+   "color": "#6f7686",
+   "source": "bank-ore",
    "image": null
   },
   {
@@ -1630,83 +2344,72 @@
    "kind": "card",
    "value": "🌾",
    "color": "#d9a91c",
-   "image": null,
-   "source": "bank-grain"
+   "source": "bank-grain",
+   "image": null
   },
   {
    "id": "c-ore-12",
    "kind": "card",
    "value": "🪨",
    "color": "#6f7686",
-   "image": null,
-   "source": "bank-ore"
+   "source": "bank-ore",
+   "image": null
   },
   {
    "id": "c-wool-9",
    "kind": "card",
    "value": "🐑",
    "color": "#7fb24a",
-   "image": null,
-   "source": "bank-wool"
+   "source": "bank-wool",
+   "image": null
   },
   {
    "id": "c-brick-7",
    "kind": "card",
    "value": "🧱",
    "color": "#c4643a",
-   "image": null,
-   "source": "bank-brick"
+   "source": "bank-brick",
+   "image": null
   },
   {
    "id": "c-wood-9",
    "kind": "card",
    "value": "🪵",
    "color": "#2f7d3a",
-   "image": null,
-   "source": "bank-wood"
+   "source": "bank-wood",
+   "image": null
   },
   {
    "id": "c-wood-10",
    "kind": "card",
    "value": "🪵",
    "color": "#2f7d3a",
-   "image": null,
-   "source": "bank-wood"
+   "source": "bank-wood",
+   "image": null
   },
   {
    "id": "c-wood-11",
    "kind": "card",
    "value": "🪵",
    "color": "#2f7d3a",
-   "image": null,
-   "source": "bank-wood"
+   "source": "bank-wood",
+   "image": null
   },
   {
    "id": "c-grain-11",
    "kind": "card",
    "value": "🌾",
    "color": "#d9a91c",
-   "image": null,
-   "source": "bank-grain"
-  },
-  {
-   "id": "die-y1",
-   "kind": "die",
-   "value": 1,
-   "size": [
-    38,
-    38
-   ],
-   "color": "#d9a300",
+   "source": "bank-grain",
    "image": null
   },
   {
-   "id": "die-r1",
+   "id": "die-r2",
    "kind": "die",
-   "value": 1,
+   "value": 2,
    "size": [
-    38,
-    38
+    40,
+    40
    ],
    "color": "#c62828",
    "image": null
@@ -1739,14 +2442,81 @@
    "title": {
     "fr": "Tour de jeu",
     "en": "Your turn"
-   }
+   },
+   "sections": [
+    {
+     "id": "round",
+     "title": {
+      "fr": "Un tour",
+      "en": "A turn"
+     }
+    },
+    {
+     "id": "production",
+     "title": {
+      "fr": "Production",
+      "en": "Production"
+     }
+    },
+    {
+     "id": "trade",
+     "title": {
+      "fr": "Commerce",
+      "en": "Trade"
+     }
+    },
+    {
+     "id": "build",
+     "title": {
+      "fr": "Construction",
+      "en": "Building"
+     }
+    },
+    {
+     "id": "end-turn",
+     "title": {
+      "fr": "Fin du tour",
+      "en": "End of turn"
+     }
+    },
+    {
+     "id": "grow",
+     "title": {
+      "fr": "Colonies et villes",
+      "en": "Settlements and cities"
+     }
+    }
+   ]
   },
   {
    "id": "special",
    "title": {
     "fr": "Cas particuliers",
     "en": "Special cases"
-   }
+   },
+   "sections": [
+    {
+     "id": "seven",
+     "title": {
+      "fr": "Le sept",
+      "en": "Rolling a seven"
+     }
+    },
+    {
+     "id": "dev",
+     "title": {
+      "fr": "Cartes Développement",
+      "en": "Development cards"
+     }
+    },
+    {
+     "id": "maritime",
+     "title": {
+      "fr": "Commerce maritime",
+      "en": "Maritime trade"
+     }
+    }
+   ]
   },
   {
    "id": "end",
@@ -1904,7 +2674,7 @@
       0,
       0
      ],
-     "y": 22
+     "y": 28
     },
     "num-a1": {
      "zone": "island",
@@ -1912,7 +2682,7 @@
       1,
       0
      ],
-     "y": 22
+     "y": 28
     },
     "num-a2": {
      "zone": "island",
@@ -1920,7 +2690,7 @@
       2,
       0
      ],
-     "y": 22
+     "y": 28
     },
     "num-b0": {
      "zone": "island",
@@ -1928,7 +2698,7 @@
       0,
       1
      ],
-     "y": 22
+     "y": 28
     },
     "num-b1": {
      "zone": "island",
@@ -1936,7 +2706,7 @@
       1,
       1
      ],
-     "y": 22
+     "y": 28
     },
     "num-b2": {
      "zone": "island",
@@ -1944,7 +2714,7 @@
       2,
       1
      ],
-     "y": 22
+     "y": 28
     },
     "num-b3": {
      "zone": "island",
@@ -1952,7 +2722,7 @@
       3,
       1
      ],
-     "y": 22
+     "y": 28
     },
     "num-c0": {
      "zone": "island",
@@ -1960,7 +2730,7 @@
       0,
       2
      ],
-     "y": 22
+     "y": 28
     },
     "num-c1": {
      "zone": "island",
@@ -1968,7 +2738,7 @@
       1,
       2
      ],
-     "y": 22
+     "y": 28
     },
     "num-c3": {
      "zone": "island",
@@ -1976,7 +2746,7 @@
       3,
       2
      ],
-     "y": 22
+     "y": 28
     },
     "num-c4": {
      "zone": "island",
@@ -1984,7 +2754,7 @@
       4,
       2
      ],
-     "y": 22
+     "y": 28
     },
     "num-d0": {
      "zone": "island",
@@ -1992,7 +2762,7 @@
       0,
       3
      ],
-     "y": 22
+     "y": 28
     },
     "num-d1": {
      "zone": "island",
@@ -2000,7 +2770,7 @@
       1,
       3
      ],
-     "y": 22
+     "y": 28
     },
     "num-d2": {
      "zone": "island",
@@ -2008,7 +2778,7 @@
       2,
       3
      ],
-     "y": 22
+     "y": 28
     },
     "num-d3": {
      "zone": "island",
@@ -2016,7 +2786,7 @@
       3,
       3
      ],
-     "y": 22
+     "y": 28
     },
     "num-e0": {
      "zone": "island",
@@ -2024,7 +2794,7 @@
       0,
       4
      ],
-     "y": 22
+     "y": 28
     },
     "num-e1": {
      "zone": "island",
@@ -2032,7 +2802,7 @@
       1,
       4
      ],
-     "y": 22
+     "y": 28
     },
     "num-e2": {
      "zone": "island",
@@ -2040,7 +2810,7 @@
       2,
       4
      ],
-     "y": 22
+     "y": 28
     },
     "robber": {
      "zone": "island",
@@ -2048,7 +2818,7 @@
       2,
       2
      ],
-     "y": 22
+     "y": 28
     },
     "bank-wood": {
      "zone": "bank"
@@ -2067,21 +2837,323 @@
     },
     "dev-x1": {
      "zone": "devdeck",
+     "index": 0,
      "faceUp": false
     },
     "dev-x2": {
      "zone": "devdeck",
+     "index": 1,
      "faceUp": false
     },
     "dev-x3": {
      "zone": "devdeck",
+     "index": 2,
      "faceUp": false
     },
     "sp-road": {
-     "zone": "specials"
+     "zone": "specials",
+     "index": 0
     },
     "sp-army": {
-     "zone": "specials"
+     "zone": "specials",
+     "index": 1
+    },
+    "harbor": {
+     "zone": "island",
+     "cell": [
+      2,
+      0
+     ],
+     "x": 98,
+     "y": 8
+    },
+    "s-p1-1": {
+     "zone": "set-p1",
+     "index": 0
+    },
+    "s-p1-2": {
+     "zone": "set-p1",
+     "index": 1
+    },
+    "s-p1-3": {
+     "zone": "set-p1",
+     "index": 2
+    },
+    "s-p1-4": {
+     "zone": "set-p1",
+     "index": 3
+    },
+    "s-p1-5": {
+     "zone": "set-p1",
+     "index": 4
+    },
+    "v-p1-1": {
+     "zone": "city-p1",
+     "index": 0
+    },
+    "v-p1-2": {
+     "zone": "city-p1",
+     "index": 1
+    },
+    "v-p1-3": {
+     "zone": "city-p1",
+     "index": 2
+    },
+    "v-p1-4": {
+     "zone": "city-p1",
+     "index": 3
+    },
+    "r-p1-1": {
+     "zone": "road-p1",
+     "index": 0
+    },
+    "r-p1-2": {
+     "zone": "road-p1",
+     "index": 1
+    },
+    "r-p1-3": {
+     "zone": "road-p1",
+     "index": 2
+    },
+    "r-p1-4": {
+     "zone": "road-p1",
+     "index": 3
+    },
+    "r-p1-5": {
+     "zone": "road-p1",
+     "index": 4
+    },
+    "r-p1-6": {
+     "zone": "road-p1",
+     "index": 5
+    },
+    "r-p1-7": {
+     "zone": "road-p1",
+     "index": 6
+    },
+    "r-p1-8": {
+     "zone": "road-p1",
+     "index": 7
+    },
+    "r-p1-9": {
+     "zone": "road-p1",
+     "index": 8
+    },
+    "r-p1-10": {
+     "zone": "road-p1",
+     "index": 9
+    },
+    "r-p1-11": {
+     "zone": "road-p1",
+     "index": 10
+    },
+    "r-p1-12": {
+     "zone": "road-p1",
+     "index": 11
+    },
+    "r-p1-13": {
+     "zone": "road-p1",
+     "index": 12
+    },
+    "r-p1-14": {
+     "zone": "road-p1",
+     "index": 13
+    },
+    "r-p1-15": {
+     "zone": "road-p1",
+     "index": 14
+    },
+    "s-p2-1": {
+     "zone": "set-p2",
+     "index": 0
+    },
+    "s-p2-2": {
+     "zone": "set-p2",
+     "index": 1
+    },
+    "s-p2-3": {
+     "zone": "set-p2",
+     "index": 2
+    },
+    "s-p2-4": {
+     "zone": "set-p2",
+     "index": 3
+    },
+    "s-p2-5": {
+     "zone": "set-p2",
+     "index": 4
+    },
+    "v-p2-1": {
+     "zone": "city-p2",
+     "index": 0
+    },
+    "v-p2-2": {
+     "zone": "city-p2",
+     "index": 1
+    },
+    "v-p2-3": {
+     "zone": "city-p2",
+     "index": 2
+    },
+    "v-p2-4": {
+     "zone": "city-p2",
+     "index": 3
+    },
+    "r-p2-1": {
+     "zone": "road-p2",
+     "index": 0
+    },
+    "r-p2-2": {
+     "zone": "road-p2",
+     "index": 1
+    },
+    "r-p2-3": {
+     "zone": "road-p2",
+     "index": 2
+    },
+    "r-p2-4": {
+     "zone": "road-p2",
+     "index": 3
+    },
+    "r-p2-5": {
+     "zone": "road-p2",
+     "index": 4
+    },
+    "r-p2-6": {
+     "zone": "road-p2",
+     "index": 5
+    },
+    "r-p2-7": {
+     "zone": "road-p2",
+     "index": 6
+    },
+    "r-p2-8": {
+     "zone": "road-p2",
+     "index": 7
+    },
+    "r-p2-9": {
+     "zone": "road-p2",
+     "index": 8
+    },
+    "r-p2-10": {
+     "zone": "road-p2",
+     "index": 9
+    },
+    "r-p2-11": {
+     "zone": "road-p2",
+     "index": 10
+    },
+    "r-p2-12": {
+     "zone": "road-p2",
+     "index": 11
+    },
+    "r-p2-13": {
+     "zone": "road-p2",
+     "index": 12
+    },
+    "r-p2-14": {
+     "zone": "road-p2",
+     "index": 13
+    },
+    "r-p2-15": {
+     "zone": "road-p2",
+     "index": 14
+    },
+    "s-p3-1": {
+     "zone": "set-p3",
+     "index": 0
+    },
+    "s-p3-2": {
+     "zone": "set-p3",
+     "index": 1
+    },
+    "s-p3-3": {
+     "zone": "set-p3",
+     "index": 2
+    },
+    "s-p3-4": {
+     "zone": "set-p3",
+     "index": 3
+    },
+    "s-p3-5": {
+     "zone": "set-p3",
+     "index": 4
+    },
+    "v-p3-1": {
+     "zone": "city-p3",
+     "index": 0
+    },
+    "v-p3-2": {
+     "zone": "city-p3",
+     "index": 1
+    },
+    "v-p3-3": {
+     "zone": "city-p3",
+     "index": 2
+    },
+    "v-p3-4": {
+     "zone": "city-p3",
+     "index": 3
+    },
+    "r-p3-1": {
+     "zone": "road-p3",
+     "index": 0
+    },
+    "r-p3-2": {
+     "zone": "road-p3",
+     "index": 1
+    },
+    "r-p3-3": {
+     "zone": "road-p3",
+     "index": 2
+    },
+    "r-p3-4": {
+     "zone": "road-p3",
+     "index": 3
+    },
+    "r-p3-5": {
+     "zone": "road-p3",
+     "index": 4
+    },
+    "r-p3-6": {
+     "zone": "road-p3",
+     "index": 5
+    },
+    "r-p3-7": {
+     "zone": "road-p3",
+     "index": 6
+    },
+    "r-p3-8": {
+     "zone": "road-p3",
+     "index": 7
+    },
+    "r-p3-9": {
+     "zone": "road-p3",
+     "index": 8
+    },
+    "r-p3-10": {
+     "zone": "road-p3",
+     "index": 9
+    },
+    "r-p3-11": {
+     "zone": "road-p3",
+     "index": 10
+    },
+    "r-p3-12": {
+     "zone": "road-p3",
+     "index": 11
+    },
+    "r-p3-13": {
+     "zone": "road-p3",
+     "index": 12
+    },
+    "r-p3-14": {
+     "zone": "road-p3",
+     "index": 13
+    },
+    "r-p3-15": {
+     "zone": "road-p3",
+     "index": 14
     },
     "die-y2": {
      "zone": "dice",
@@ -2098,8 +3170,8 @@
     }
    ],
    "narration": {
-    "fr": "Bienvenue sur l'île de Catan ! Chaque joueur y fonde des colonies, les relie par des routes et les agrandit en villes.",
-    "en": "Welcome to the island of Catan! Each player founds settlements, links them with roads and grows them into cities."
+    "fr": "Bienvenue sur l'île de Catan. Chaque joueur y fonde des colonies, les relie par des routes et les agrandit en villes.",
+    "en": "Welcome to the island of Catan. Each player founds settlements there, links them with roads and grows them into cities."
    }
   },
   {
@@ -2115,8 +3187,8 @@
     }
    ],
    "narration": {
-    "fr": "Chaque construction rapporte des points de victoire. Le premier joueur qui atteint dix points pendant son tour gagne la partie.",
-    "en": "Every building earns victory points. The first player to reach ten points during their own turn wins the game."
+    "fr": "Chaque colonie et chaque ville rapporte des points de victoire. Le premier joueur qui atteint dix points pendant son tour gagne la partie.",
+    "en": "Every settlement and every city earns victory points. The first player to reach ten points during their own turn wins the game."
    }
   },
   {
@@ -2128,29 +3200,49 @@
    },
    "highlight": [
     {
-     "target": "hx-a0"
-    },
-    {
-     "target": "hx-a2"
-    },
-    {
-     "target": "hx-a1"
-    },
-    {
-     "target": "hx-b0"
-    },
-    {
-     "target": "hx-b1"
-    },
-    {
-     "target": "hx-c2",
-     "style": "outline"
+     "target": "island"
     }
    ],
    "narration": {
-    "fr": "L'île est faite de dix-neuf tuiles Terrain. Il y a cinq paysages : forêt, pré, champs, colline et montagne. Le désert, au centre, ne produit rien.",
-    "en": "The island is made of nineteen terrain hexes. There are five landscapes: forest, pasture, fields, hills and mountains. The desert, in the middle, produces nothing."
+    "fr": "L'île est faite de dix-neuf tuiles Terrain. Il y a cinq paysages, la forêt, le pré, les champs, la colline et la montagne. Le désert, au centre, ne produit rien.",
+    "en": "The island is made of nineteen terrain hexes. There are five landscapes, forest, pasture, fields, hills and mountains. The desert, in the middle, produces nothing."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Il y a cinq paysages",
+      "en": "There are five landscapes"
+     },
+     "highlight": [
+      {
+       "target": "hx-a0"
+      },
+      {
+       "target": "hx-a2"
+      },
+      {
+       "target": "hx-a1"
+      },
+      {
+       "target": "hx-b0"
+      },
+      {
+       "target": "hx-b1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Le désert",
+      "en": "The desert"
+     },
+     "highlight": [
+      {
+       "target": "hx-c2"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p2",
     "s2#Matériel"
@@ -2165,9 +3257,6 @@
    },
    "highlight": [
     {
-     "target": "bank"
-    },
-    {
      "target": "hx-a0"
     },
     {
@@ -2183,16 +3272,38 @@
      "target": "hx-b1"
     }
    ],
-   "arrows": [
+   "narration": {
+    "fr": "Chaque terrain produit sa ressource. La forêt donne du bois, le pré de la laine, les champs du blé, la colline de l'argile et la montagne du minerai. Les cartes Ressource attendent dans la réserve.",
+    "en": "Each terrain yields its resource. Forest gives lumber, pasture wool, fields grain, hills brick and mountains ore. The resource cards wait in the bank."
+   },
+   "beats": [
     {
-     "from": "hx-a2",
-     "to": "bank"
+     "at": {
+      "fr": "Les cartes Ressource",
+      "en": "The resource cards"
+     },
+     "highlight": [
+      {
+       "target": "bank"
+      },
+      {
+       "target": "hx-a0"
+      },
+      {
+       "target": "hx-a2"
+      },
+      {
+       "target": "hx-a1"
+      },
+      {
+       "target": "hx-b0"
+      },
+      {
+       "target": "hx-b1"
+      }
+     ]
     }
    ],
-   "narration": {
-    "fr": "Chaque terrain produit sa ressource : la forêt du bois, le pré de la laine, les champs du blé, la colline de l'argile, la montagne du minerai. Les cartes Ressource attendent dans la réserve.",
-    "en": "Each terrain yields its resource: forest gives lumber, pasture wool, fields grain, hills brick and mountains ore. Resource cards wait in the bank."
-   },
    "sourceRefs": [
     "s1#p3",
     "s2#Matériel"
@@ -2207,27 +3318,107 @@
    },
    "highlight": [
     {
-     "target": "dice"
+     "target": "num-a0"
     },
     {
-     "target": "num-a1"
+     "target": "num-a2"
     },
     {
-     "target": "num-d2"
+     "target": "num-c1"
     },
     {
-     "target": "num-b3"
-    },
-    {
-     "target": "num-c0"
+     "target": "num-d3"
     }
    ],
    "narration": {
-    "fr": "Sur chaque terrain, un jeton porte un nombre de deux à douze. À chaque tour, on lance deux dés : les 6 et les 8, écrits en rouge, sortent le plus souvent.",
-    "en": "Each terrain carries a token numbered from two to twelve. Every turn, you roll two dice: the 6s and 8s, printed in red, come up most often."
+    "fr": "Sur chaque terrain, un jeton porte un nombre de deux à douze. À chaque tour, on lance les deux dés. Les 6 et les 8, écrits en rouge, sortent le plus souvent.",
+    "en": "Each terrain carries a token numbered from two to twelve. Every turn, you roll the two dice. The 6s and 8s, printed in red, come up most often."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "À chaque tour",
+      "en": "Every turn"
+     },
+     "highlight": [
+      {
+       "target": "dice"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Les 6 et les 8",
+      "en": "The 6s and 8s"
+     },
+     "highlight": [
+      {
+       "target": "num-a1"
+      },
+      {
+       "target": "num-b3"
+      },
+      {
+       "target": "num-c0"
+      },
+      {
+       "target": "num-d2"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p3"
+   ]
+  },
+  {
+   "id": "components-blocks",
+   "chapter": "components",
+   "title": {
+    "fr": "Réserve et domaines",
+    "en": "Bank and domains"
+   },
+   "highlight": [
+    {
+     "target": "common"
+    }
+   ],
+   "narration": {
+    "fr": "Autour de l'île, la réserve garde les cartes Ressource, la pioche des cartes Développement et les deux cartes spéciales. La fiche rappelle ce qui rapporte des points. Chaque joueur a aussi son domaine, avec sa main, ses cartes Développement et ses pièces.",
+    "en": "Around the island, the bank holds the resource cards, the development card deck and the two special cards. The player aid reminds you what scores points. Each player also has a domain, with their hand, development cards and pieces."
+   },
+   "beats": [
+    {
+     "at": {
+      "fr": "La fiche",
+      "en": "The player aid"
+     },
+     "highlight": [
+      {
+       "target": "aid"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Chaque joueur",
+      "en": "Each player"
+     },
+     "highlight": [
+      {
+       "target": "dom-p1"
+      },
+      {
+       "target": "dom-p2"
+      },
+      {
+       "target": "dom-p3"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p2"
    ]
   },
   {
@@ -2237,50 +3428,76 @@
     "fr": "Colonies, villes, routes",
     "en": "Settlements, cities, roads"
    },
-   "delta": {
-    "demo-s": {
-     "zone": "pieces-show",
-     "x": 55,
-     "y": 45
-    },
-    "demo-c": {
-     "zone": "pieces-show",
-     "x": 141,
-     "y": 40
-    },
-    "demo-r": {
-     "zone": "pieces-show",
-     "x": 236,
-     "y": 52
-    }
-   },
    "highlight": [
     {
-     "target": "demo-s"
-    },
-    {
-     "target": "demo-c"
-    },
-    {
-     "target": "demo-r"
-    }
-   ],
-   "callouts": [
-    {
-     "target": "demo-c",
-     "text": {
-      "fr": "Colonie, ville, route",
-      "en": "Settlement, city, road"
-     },
-     "position": "bottom"
+     "target": "dom-p1"
     }
    ],
    "narration": {
-    "fr": "Chaque joueur a des pièces à sa couleur : des colonies en forme de petites maisons, des villes en forme d'églises, plus grandes, et des routes, de fines barres.",
-    "en": "Each player has pieces in their color: settlements look like small houses, cities like bigger churches, and roads are thin bars."
+    "fr": "Les pièces d'un joueur sont à sa couleur. Les colonies sont de petites maisons, les villes des églises, plus grandes, et les routes de fines barres. Alice en a cinq, quatre et quinze.",
+    "en": "Each player's pieces are in their color. Settlements are small houses, cities are bigger churches, and roads are thin bars. Alice has five, four and fifteen of them."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Les colonies",
+      "en": "Settlements"
+     },
+     "highlight": [
+      {
+       "target": "set-p1"
+      },
+      {
+       "target": "city-p1"
+      },
+      {
+       "target": "road-p1"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p2"
+   ]
+  },
+  {
+   "id": "components-harbor",
+   "chapter": "components",
+   "title": {
+    "fr": "Les ports",
+    "en": "Harbors"
+   },
+   "highlight": [
+    {
+     "target": "harbor"
+    }
+   ],
+   "narration": {
+    "fr": "Au bord de l'île, des ports permettent d'échanger moins cher avec la réserve. Ici, un seul est dessiné, un port trois contre un. Il touche deux intersections de la côte.",
+    "en": "Along the coast, harbors let you trade with the bank at a better rate. Only one is drawn here, a three-for-one harbor. It touches two intersections on the coast."
+   },
+   "beats": [
+    {
+     "at": {
+      "fr": "Il touche",
+      "en": "It touches"
+     },
+     "highlight": [
+      {
+       "target": "harbor"
+      },
+      {
+       "target": "island@v2,0,ne"
+      },
+      {
+       "target": "island@v2,0,se"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p2",
+    "s1#Harbors"
    ]
   },
   {
@@ -2290,26 +3507,34 @@
     "fr": "Préparer l'île",
     "en": "Prepare the island"
    },
-   "delta": {
-    "demo-s": null,
-    "demo-c": null,
-    "demo-r": null
-   },
    "highlight": [
     {
      "target": "robber"
     },
     {
-     "target": "devdeck"
-    },
-    {
-     "target": "specials"
+     "target": "hx-c2"
     }
    ],
    "narration": {
-    "fr": "Pour préparer la partie, pose le voleur sur le désert. Mélange les cartes Développement face cachée, et garde les deux cartes spéciales à portée de main.",
-    "en": "To set up, put the robber on the desert. Shuffle the development cards face down and keep the two special cards within reach."
+    "fr": "Pour préparer la partie, on pose le voleur, ce pion noir, sur le désert. Il bloque le terrain où il se trouve, on y reviendra. Les cartes Développement sont mélangées face cachée, et les deux cartes spéciales restent à portée de main.",
+    "en": "To set up, the robber, this black pawn, goes on the desert. It blocks the terrain it stands on, more on that later. The development cards are shuffled face down, and the two special cards stay within reach."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Les cartes Développement",
+      "en": "The development cards"
+     },
+     "highlight": [
+      {
+       "target": "devdeck"
+      },
+      {
+       "target": "specials"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p3",
     "s2#Phase de placement"
@@ -2322,48 +3547,113 @@
     "fr": "Premier tour de placement",
     "en": "First placement round"
    },
-   "delta": {
-    "s-p1-1": {
-     "zone": "island",
-     "vertex": [
-      1,
-      0,
-      "s"
-     ]
-    },
-    "r-p1-1": {
-     "zone": "island",
-     "edge": [
-      1,
-      1,
-      "e"
-     ]
-    }
-   },
    "highlight": [
     {
-     "target": "s-p1-1"
-    },
-    {
-     "target": "r-p1-1"
-    },
-    {
-     "target": "hx-a1",
-     "style": "outline"
-    },
-    {
-     "target": "hx-b1",
-     "style": "outline"
-    },
-    {
-     "target": "hx-b2",
-     "style": "outline"
+     "target": "island"
     }
    ],
    "narration": {
-    "fr": "Chacun pose ensuite ses premières pièces, en deux tours. Au premier, on pose une colonie sur une intersection, là où des tuiles se touchent, puis une route sur un côté qui la touche. Alice commence.",
-    "en": "Then everyone places their first pieces, over two rounds. In the first, you place a settlement on an intersection, where hexes meet, then a road on an edge touching it. Alice goes first."
+    "fr": "Chacun pose ensuite ses premières pièces, en deux tours. Au premier tour, c'est Alice qui commence. Elle pose une colonie sur une intersection, là où trois tuiles se touchent, puis une route sur un chemin, le côté d'une tuile, qui touche sa colonie.",
+    "en": "Then everyone places their first pieces, over two rounds. In the first round, Alice goes first. She places a settlement on an intersection, where three hexes meet, then a road on a path, the side of a hex, touching her settlement."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Au premier tour",
+      "en": "In the first round"
+     },
+     "highlight": [
+      {
+       "target": "dom-p1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Elle pose une colonie",
+      "en": "She places a settlement"
+     },
+     "highlight": [
+      {
+       "target": "s-p1-1"
+      },
+      {
+       "target": "r-p1-15"
+      },
+      {
+       "target": "island@h1,0"
+      },
+      {
+       "target": "island@h1,1"
+      },
+      {
+       "target": "island@h2,1"
+      },
+      {
+       "target": "set-p1"
+      },
+      {
+       "target": "road-p1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Elle pose une colonie",
+      "en": "She places a settlement"
+     },
+     "end": true,
+     "delta": {
+      "s-p1-1": {
+       "zone": "island",
+       "vertex": [
+        1,
+        0,
+        "s"
+       ]
+      },
+      "r-p1-15": {
+       "zone": "island",
+       "edge": [
+        1,
+        1,
+        "e"
+       ]
+      }
+     },
+     "sequence": [
+      [
+       "s-p1-1"
+      ],
+      [
+       "r-p1-15"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "s-p1-1"
+      },
+      {
+       "target": "r-p1-15"
+      },
+      {
+       "target": "island@h1,0"
+      },
+      {
+       "target": "island@h1,1"
+      },
+      {
+       "target": "island@h2,1"
+      },
+      {
+       "target": "set-p1"
+      },
+      {
+       "target": "road-p1"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s2#Phase de placement",
     "s1#p3"
@@ -2372,58 +3662,118 @@
   {
    "id": "setup-first-others",
    "chapter": "setup",
-   "delta": {
-    "s-p2-1": {
-     "zone": "island",
-     "vertex": [
-      1,
-      2,
-      "s"
-     ]
-    },
-    "r-p2-1": {
-     "zone": "island",
-     "edge": [
-      0,
-      3,
-      "e"
-     ]
-    },
-    "s-p3-1": {
-     "zone": "island",
-     "vertex": [
-      3,
-      2,
-      "s"
-     ]
-    },
-    "r-p3-1": {
-     "zone": "island",
-     "edge": [
-      2,
-      3,
-      "e"
-     ]
-    }
+   "title": {
+    "fr": "Bruno, puis Chloé",
+    "en": "Bruno, then Chloé"
    },
    "highlight": [
     {
-     "target": "s-p2-1"
-    },
-    {
-     "target": "r-p2-1"
-    },
-    {
-     "target": "s-p3-1"
-    },
-    {
-     "target": "r-p3-1"
+     "target": "dom-p2"
     }
    ],
    "narration": {
-    "fr": "Bruno, puis Chloé, dans le sens des aiguilles d'une montre, posent à leur tour une colonie et une route.",
-    "en": "Bruno, then Chloé, going clockwise, each place a settlement and a road in turn."
+    "fr": "Bruno pose à son tour une colonie et une route. Puis Chloé fait de même, dans le sens des aiguilles d'une montre.",
+    "en": "Bruno then places a settlement and a road. Then Chloé does the same, going clockwise."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Bruno pose",
+      "en": "Bruno then places"
+     },
+     "end": true,
+     "delta": {
+      "s-p2-1": {
+       "zone": "island",
+       "vertex": [
+        1,
+        2,
+        "s"
+       ]
+      },
+      "r-p2-15": {
+       "zone": "island",
+       "edge": [
+        0,
+        3,
+        "e"
+       ]
+      }
+     },
+     "sequence": [
+      [
+       "s-p2-1"
+      ],
+      [
+       "r-p2-15"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "dom-p2"
+      },
+      {
+       "target": "s-p2-1"
+      },
+      {
+       "target": "r-p2-15"
+      },
+      {
+       "target": "dom-p3"
+      },
+      {
+       "target": "s-p3-1"
+      },
+      {
+       "target": "r-p3-15"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Puis Chloé",
+      "en": "Then Chloé"
+     },
+     "end": true,
+     "delta": {
+      "s-p3-1": {
+       "zone": "island",
+       "vertex": [
+        3,
+        2,
+        "s"
+       ]
+      },
+      "r-p3-15": {
+       "zone": "island",
+       "edge": [
+        2,
+        3,
+        "e"
+       ]
+      }
+     },
+     "sequence": [
+      [
+       "s-p3-1"
+      ],
+      [
+       "r-p3-15"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "dom-p3"
+      },
+      {
+       "target": "s-p3-1"
+      },
+      {
+       "target": "r-p3-15"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s2#Phase de placement"
    ]
@@ -2438,34 +3788,47 @@
    "highlight": [
     {
      "target": "s-p1-1"
-    },
-    {
-     "target": "island@v1,0,se",
-     "style": "danger"
-    },
-    {
-     "target": "island@v1,0,sw",
-     "style": "danger"
-    },
-    {
-     "target": "island@v1,1,se",
-     "style": "danger"
-    }
-   ],
-   "callouts": [
-    {
-     "target": "island@v1,1,se",
-     "text": {
-      "fr": "Interdit : trop près",
-      "en": "Not allowed: too close"
-     },
-     "position": "bottom"
     }
    ],
    "narration": {
-    "fr": "Attention à la règle de distance : une colonie ne touche jamais une autre colonie. Les trois intersections voisines doivent rester vides, quelle que soit la couleur.",
-    "en": "Mind the distance rule: a settlement never touches another one. All three neighboring intersections must stay empty, whatever their color."
+    "fr": "Une colonie ne touche jamais une autre colonie, c'est la règle de distance. Les trois intersections voisines doivent rester vides, quelle que soit la couleur.",
+    "en": "A settlement never touches another settlement, that's the distance rule. All three neighboring intersections must stay empty, whatever the color."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Les trois intersections",
+      "en": "All three neighboring"
+     },
+     "highlight": [
+      {
+       "target": "s-p1-1"
+      },
+      {
+       "target": "island@v1,0,se",
+       "style": "danger"
+      },
+      {
+       "target": "island@v1,0,sw",
+       "style": "danger"
+      },
+      {
+       "target": "island@v1,1,se",
+       "style": "danger"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "island@v1,1,se",
+       "text": {
+        "fr": "Interdit : trop près",
+        "en": "Not allowed: too close"
+       },
+       "position": "bottom"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p4",
     "s2#Colonie"
@@ -2478,36 +3841,78 @@
     "fr": "Second tour, à l'envers",
     "en": "Second round, reversed"
    },
-   "delta": {
-    "s-p3-2": {
-     "zone": "island",
-     "vertex": [
-      3,
-      1,
-      "s"
-     ]
-    },
-    "r-p3-2": {
-     "zone": "island",
-     "edge": [
-      3,
-      2,
-      "e"
-     ]
-    }
-   },
    "highlight": [
     {
-     "target": "s-p3-2"
-    },
-    {
-     "target": "r-p3-2"
+     "target": "dom-p3"
     }
    ],
    "narration": {
-    "fr": "Le second tour se joue dans l'autre sens. Chloé, qui a posé en dernier, enchaîne donc directement avec sa deuxième colonie et sa route.",
-    "en": "The second round goes the other way. So Chloé, who placed last, goes straight on with her second settlement and road."
+    "fr": "Le second tour se joue dans l'autre sens. Chloé, qui a posé en dernier, pose donc tout de suite sa deuxième colonie et sa route.",
+    "en": "The second round goes the other way. So Chloé, who placed last, immediately places her second settlement and road."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Chloé, qui a posé",
+      "en": "So Chloé"
+     },
+     "highlight": [
+      {
+       "target": "dom-p3"
+      },
+      {
+       "target": "s-p3-2"
+      },
+      {
+       "target": "r-p3-14"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Chloé, qui a posé",
+      "en": "So Chloé"
+     },
+     "end": true,
+     "delta": {
+      "s-p3-2": {
+       "zone": "island",
+       "vertex": [
+        3,
+        1,
+        "s"
+       ]
+      },
+      "r-p3-14": {
+       "zone": "island",
+       "edge": [
+        3,
+        2,
+        "e"
+       ]
+      }
+     },
+     "sequence": [
+      [
+       "s-p3-2"
+      ],
+      [
+       "r-p3-14"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "dom-p3"
+      },
+      {
+       "target": "s-p3-2"
+      },
+      {
+       "target": "r-p3-14"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s2#Phase de placement"
    ]
@@ -2515,58 +3920,118 @@
   {
    "id": "setup-second-others",
    "chapter": "setup",
-   "delta": {
-    "s-p2-2": {
-     "zone": "island",
-     "vertex": [
-      0,
-      1,
-      "s"
-     ]
-    },
-    "r-p2-2": {
-     "zone": "island",
-     "edge": [
-      0,
-      1,
-      "sw"
-     ]
-    },
-    "s-p1-2": {
-     "zone": "island",
-     "vertex": [
-      2,
-      0,
-      "s"
-     ]
-    },
-    "r-p1-2": {
-     "zone": "island",
-     "edge": [
-      2,
-      0,
-      "se"
-     ]
-    }
+   "title": {
+    "fr": "Bruno, puis Alice",
+    "en": "Bruno, then Alice"
    },
    "highlight": [
     {
-     "target": "s-p2-2"
-    },
-    {
-     "target": "r-p2-2"
-    },
-    {
-     "target": "s-p1-2"
-    },
-    {
-     "target": "r-p1-2"
+     "target": "dom-p2"
     }
    ],
    "narration": {
-    "fr": "Viennent ensuite Bruno, puis Alice, qui pose ainsi la toute dernière colonie.",
-    "en": "Then come Bruno and finally Alice, who places the very last settlement."
+    "fr": "Puis vient Bruno. Alice pose enfin la toute dernière colonie, avec sa route.",
+    "en": "Then comes Bruno. Finally, Alice places the very last settlement, with its road."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Puis vient Bruno",
+      "en": "Then comes Bruno"
+     },
+     "end": true,
+     "delta": {
+      "s-p2-2": {
+       "zone": "island",
+       "vertex": [
+        0,
+        1,
+        "s"
+       ]
+      },
+      "r-p2-14": {
+       "zone": "island",
+       "edge": [
+        0,
+        1,
+        "sw"
+       ]
+      }
+     },
+     "sequence": [
+      [
+       "s-p2-2"
+      ],
+      [
+       "r-p2-14"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "dom-p2"
+      },
+      {
+       "target": "s-p2-2"
+      },
+      {
+       "target": "r-p2-14"
+      },
+      {
+       "target": "dom-p1"
+      },
+      {
+       "target": "s-p1-2"
+      },
+      {
+       "target": "r-p1-14"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Alice pose enfin",
+      "en": "Finally, Alice"
+     },
+     "end": true,
+     "delta": {
+      "s-p1-2": {
+       "zone": "island",
+       "vertex": [
+        2,
+        0,
+        "s"
+       ]
+      },
+      "r-p1-14": {
+       "zone": "island",
+       "edge": [
+        2,
+        0,
+        "se"
+       ]
+      }
+     },
+     "sequence": [
+      [
+       "s-p1-2"
+      ],
+      [
+       "r-p1-14"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "dom-p1"
+      },
+      {
+       "target": "s-p1-2"
+      },
+      {
+       "target": "r-p1-14"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s2#Phase de placement"
    ]
@@ -2578,98 +4043,152 @@
     "fr": "Ressources de départ",
     "en": "Starting resources"
    },
-   "delta": {
-    "c-grain-1": {
-     "zone": "hand-p1",
-     "index": 2
-    },
-    "c-wood-1": {
-     "zone": "hand-p1",
-     "index": 0
-    },
-    "c-wool-1": {
-     "zone": "hand-p1",
-     "index": 1
-    },
-    "c-brick-1": {
-     "zone": "hand-p2",
-     "index": 2
-    },
-    "c-wood-2": {
-     "zone": "hand-p2",
-     "index": 0
-    },
-    "c-wool-2": {
-     "zone": "hand-p2",
-     "index": 1
-    },
-    "c-brick-2": {
-     "zone": "hand-p3",
-     "index": 1
-    },
-    "c-grain-2": {
-     "zone": "hand-p3",
-     "index": 0
-    },
-    "c-ore-1": {
-     "zone": "hand-p3",
-     "index": 2
-    }
-   },
    "highlight": [
     {
      "target": "s-p1-2"
     },
     {
-     "target": "c-grain-1"
+     "target": "island@h2,0"
     },
     {
-     "target": "c-wood-1"
+     "target": "island@h2,1"
     },
     {
-     "target": "c-wool-1"
-    },
-    {
-     "target": "c-brick-1"
-    },
-    {
-     "target": "c-wood-2"
-    },
-    {
-     "target": "c-wool-2"
-    },
-    {
-     "target": "c-brick-2"
-    },
-    {
-     "target": "c-grain-2"
-    },
-    {
-     "target": "c-ore-1"
-    },
-    {
-     "target": "hx-a2",
-     "style": "outline"
-    },
-    {
-     "target": "hx-b2",
-     "style": "outline"
-    },
-    {
-     "target": "hx-b3",
-     "style": "outline"
-    }
-   ],
-   "arrows": [
-    {
-     "from": "hx-a2",
-     "to": "hand-p1"
+     "target": "island@h3,1"
     }
    ],
    "narration": {
-    "fr": "Chacun récolte alors ses premières ressources : une carte par terrain qui touche sa deuxième colonie. Alice prend ainsi une laine, un bois et un blé.",
-    "en": "Everyone now collects their first resources: one card per terrain touching their second settlement. So Alice takes wool, lumber and grain."
+    "fr": "Chacun reçoit alors une carte Ressource par terrain qui touche sa deuxième colonie. Alice prend ainsi une laine, un bois et un blé. Bruno et Chloé reçoivent eux aussi trois cartes.",
+    "en": "Everyone now takes one resource card for each terrain touching their second settlement. So Alice takes wool, lumber and grain. Bruno and Chloé also get three cards each."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Alice prend",
+      "en": "So Alice takes"
+     },
+     "highlight": [
+      {
+       "target": "s-p1-2"
+      },
+      {
+       "target": "island@h2,0"
+      },
+      {
+       "target": "island@h2,1"
+      },
+      {
+       "target": "island@h3,1"
+      },
+      {
+       "target": "hand-p1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Alice prend",
+      "en": "So Alice takes"
+     },
+     "end": true,
+     "delta": {
+      "c-grain-1": {
+       "zone": "hand-p1",
+       "index": 2
+      },
+      "c-wood-1": {
+       "zone": "hand-p1",
+       "index": 0
+      },
+      "c-wool-1": {
+       "zone": "hand-p1",
+       "index": 1
+      }
+     },
+     "highlight": [
+      {
+       "target": "s-p1-2"
+      },
+      {
+       "target": "island@h2,0"
+      },
+      {
+       "target": "island@h2,1"
+      },
+      {
+       "target": "island@h3,1"
+      },
+      {
+       "target": "hand-p1"
+      },
+      {
+       "target": "hand-p2"
+      },
+      {
+       "target": "hand-p3"
+      },
+      {
+       "target": "bank"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Bruno et Chloé",
+      "en": "Bruno and Chloé"
+     },
+     "end": true,
+     "delta": {
+      "c-brick-1": {
+       "zone": "hand-p2",
+       "index": 2
+      },
+      "c-wood-2": {
+       "zone": "hand-p2",
+       "index": 0
+      },
+      "c-wool-2": {
+       "zone": "hand-p2",
+       "index": 1
+      },
+      "c-brick-2": {
+       "zone": "hand-p3",
+       "index": 1
+      },
+      "c-grain-2": {
+       "zone": "hand-p3",
+       "index": 0
+      },
+      "c-ore-1": {
+       "zone": "hand-p3",
+       "index": 2
+      }
+     },
+     "sequence": [
+      [
+       "c-brick-1",
+       "c-wood-2",
+       "c-wool-2"
+      ],
+      [
+       "c-brick-2",
+       "c-grain-2",
+       "c-ore-1"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "hand-p2"
+      },
+      {
+       "target": "hand-p3"
+      },
+      {
+       "target": "bank"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s2#Phase de placement"
    ]
@@ -2677,31 +4196,39 @@
   {
    "id": "turn-phases",
    "chapter": "turn",
+   "section": "round",
    "title": {
     "fr": "Les trois phases",
     "en": "The three phases"
    },
    "zoneText": {
     "aid": {
-     "fr": "🎲 1. Production\n🤝 2. Commerce\n🔨 3. Construction\n🃏 Jouer 1 carte Dév.",
-     "en": "🎲 1. Production\n🤝 2. Trade\n🔨 3. Build\n🃏 Play 1 dev card"
+     "fr": "🎲 1. Production : lancer les dés\n🤝 2. Commerce\n🔨 3. Construction\n🃏 1 carte Développement à tout moment",
+     "en": "🎲 1. Production: roll the dice\n🤝 2. Trade\n🔨 3. Build\n🃏 1 development card at any time"
     }
    },
    "highlight": [
     {
-     "target": "aid"
-    },
-    {
-     "target": "dice"
-    },
-    {
-     "target": "hand-p1"
+     "target": "dom-p1"
     }
    ],
    "narration": {
-    "fr": "La partie commence, et Alice joue la première. À ton tour, tu lances d'abord les dés pour la production. Ensuite, tu peux échanger des cartes, puis construire routes, colonies et villes ou acheter des cartes Développement. Tu peux aussi jouer une carte Développement à tout moment de ton tour.",
-    "en": "The game begins, and Alice goes first. On your turn, you first roll the dice for production. Then you may trade cards, and build roads, settlements and cities or buy development cards. You may also play one development card at any time during your turn."
+    "fr": "La partie commence. Alice, qui a ouvert la mise en place et posé la toute dernière colonie, joue la première. Ton tour se joue en trois phases, dans l'ordre. D'abord la production, puis le commerce, enfin la construction. Tu peux aussi jouer une carte Développement à tout moment de ton tour.",
+    "en": "The game begins. Alice, who opened the setup and placed the very last settlement, goes first. Your turn has three phases, in order. First production, then trade, and finally building. You may also play one development card at any time during your turn."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Ton tour se joue",
+      "en": "Your turn has"
+     },
+     "highlight": [
+      {
+       "target": "aid"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p3",
     "s2#Phase de placement"
@@ -2710,32 +4237,58 @@
   {
    "id": "turn-roll",
    "chapter": "turn",
+   "section": "production",
    "title": {
     "fr": "Lancer les dés",
     "en": "Roll the dice"
    },
-   "delta": {
-    "die-r3": {
-     "zone": "dice",
-     "index": 1
-    },
-    "die-r5": null
-   },
    "highlight": [
     {
      "target": "dice"
-    },
-    {
-     "target": "hx-b2"
-    },
-    {
-     "target": "hx-d0"
     }
    ],
    "narration": {
-    "fr": "Alice commence donc par lancer les dés : deux plus trois, cinq. Les deux terrains marqués 5 produisent, la forêt et les champs.",
-    "en": "So Alice starts by rolling the dice: two plus three, five. The two terrains marked 5 produce: the forest and the fields."
+    "fr": "Alice lance les deux dés. Deux plus trois, cela fait cinq. Les deux terrains marqués 5 produisent, la forêt et les champs.",
+    "en": "Alice rolls the two dice. Two plus three makes five. The two terrains marked 5 produce, the forest and the fields."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Alice lance",
+      "en": "Alice rolls"
+     },
+     "end": true,
+     "delta": {
+      "die-r3": {
+       "zone": "dice",
+       "index": 1
+      },
+      "die-r5": null
+     },
+     "highlight": [
+      {
+       "target": "dice"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Les deux terrains",
+      "en": "The two terrains"
+     },
+     "highlight": [
+      {
+       "target": "dice"
+      },
+      {
+       "target": "hx-b2"
+      },
+      {
+       "target": "hx-d0"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p3"
    ]
@@ -2743,37 +4296,18 @@
   {
    "id": "turn-produce",
    "chapter": "turn",
+   "section": "production",
    "title": {
     "fr": "Production",
     "en": "Production"
    },
-   "delta": {
-    "c-grain-1": {
-     "zone": "hand-p1",
-     "index": 4
-    },
-    "c-wool-1": {
-     "zone": "hand-p1",
-     "index": 3
-    },
-    "c-brick-1": {
-     "zone": "hand-p2",
-     "index": 3
-    },
-    "c-wood-3": {
-     "zone": "hand-p1",
-     "index": 1
-    },
-    "c-wood-4": {
-     "zone": "hand-p1",
-     "index": 2
-    },
-    "c-grain-3": {
-     "zone": "hand-p2",
-     "index": 2
-    }
-   },
    "highlight": [
+    {
+     "target": "hx-b2"
+    },
+    {
+     "target": "hx-d0"
+    },
     {
      "target": "s-p1-1"
     },
@@ -2782,141 +4316,244 @@
     },
     {
      "target": "s-p2-1"
-    },
-    {
-     "target": "c-wood-3",
-     "style": "glow"
-    },
-    {
-     "target": "c-wood-4",
-     "style": "glow"
-    },
-    {
-     "target": "c-grain-3",
-     "style": "glow"
-    },
-    {
-     "target": "hx-b2",
-     "style": "outline"
-    },
-    {
-     "target": "hx-d0",
-     "style": "outline"
-    }
-   ],
-   "arrows": [
-    {
-     "from": "hx-b2",
-     "to": "hand-p1"
-    },
-    {
-     "from": "hx-d0",
-     "to": "hand-p2"
     }
    ],
    "narration": {
-    "fr": "Chaque colonie au bord de ces terrains rapporte une carte. Alice en a deux près de la forêt : deux bois. Bruno touche les champs : un blé, même si ce n'est pas son tour.",
-    "en": "Each settlement next to these terrains earns one card. Alice has two by the forest: two lumber. Bruno touches the fields: one grain, even though it is not his turn."
+    "fr": "Chaque colonie au bord d'un de ces terrains reçoit une carte. Alice a deux colonies près de la forêt, elle prend donc deux bois, et en a maintenant trois. Bruno touche les champs et reçoit un blé, même si ce n'est pas son tour.",
+    "en": "Every settlement next to one of these terrains earns a card. Alice has two settlements by the forest, so she takes two lumber, and now has three. Bruno touches the fields and gets one grain, even though it is not his turn."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Alice a deux colonies",
+      "en": "Alice has two"
+     },
+     "highlight": [
+      {
+       "target": "hx-b2"
+      },
+      {
+       "target": "s-p1-1"
+      },
+      {
+       "target": "s-p1-2"
+      },
+      {
+       "target": "hand-p1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Alice a deux colonies",
+      "en": "Alice has two"
+     },
+     "end": true,
+     "delta": {
+      "c-grain-1": {
+       "zone": "hand-p1",
+       "index": 4
+      },
+      "c-wool-1": {
+       "zone": "hand-p1",
+       "index": 3
+      },
+      "c-wood-3": {
+       "zone": "hand-p1",
+       "index": 1
+      },
+      "c-wood-4": {
+       "zone": "hand-p1",
+       "index": 2
+      }
+     },
+     "highlight": [
+      {
+       "target": "hx-b2"
+      },
+      {
+       "target": "s-p1-1"
+      },
+      {
+       "target": "s-p1-2"
+      },
+      {
+       "target": "hand-p1"
+      },
+      {
+       "target": "hx-d0"
+      },
+      {
+       "target": "s-p2-1"
+      },
+      {
+       "target": "hand-p2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Bruno touche",
+      "en": "Bruno touches"
+     },
+     "end": true,
+     "delta": {
+      "c-brick-1": {
+       "zone": "hand-p2",
+       "index": 3
+      },
+      "c-grain-3": {
+       "zone": "hand-p2",
+       "index": 2
+      }
+     },
+     "highlight": [
+      {
+       "target": "hx-d0"
+      },
+      {
+       "target": "s-p2-1"
+      },
+      {
+       "target": "hand-p2"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p3",
     "s1#p4"
    ]
   },
   {
-   "id": "turn-trade-offer",
+   "id": "turn-trade",
    "chapter": "turn",
+   "section": "trade",
    "title": {
     "fr": "Commerce entre joueurs",
     "en": "Trading with players"
    },
    "highlight": [
     {
-     "target": "c-wood-1"
-    },
-    {
-     "target": "c-wood-3"
-    },
-    {
-     "target": "c-brick-2"
-    }
-   ],
-   "arrows": [
-    {
-     "from": "c-wood-3",
-     "to": "c-brick-2",
-     "bend": 2.5
-    },
-    {
-     "from": "c-brick-2",
-     "to": "c-wood-3",
-     "bend": 2.5
+     "target": "hand-p1"
     }
    ],
    "narration": {
-    "fr": "Alice passe ensuite au commerce. Il lui manque de l'argile : elle propose à Chloé deux bois contre une argile.",
-    "en": "Next, Alice trades. She needs brick, so she offers Chloé two lumber for one brick."
+    "fr": "Vient le commerce. Il manque de l'argile à Alice, elle propose donc deux bois à Chloé contre une argile. Chloé accepte, et les cartes changent de main. Seul le joueur dont c'est le tour peut échanger, avec n'importe quel autre joueur.",
+    "en": "Next comes trade. Alice needs brick, so she offers Chloé two lumber for one brick. Chloé accepts, and the cards change hands. Only the player whose turn it is may trade, with any other player."
    },
-   "sourceRefs": [
-    "s1#p4"
-   ]
-  },
-  {
-   "id": "turn-trade",
-   "chapter": "turn",
-   "title": {
-    "fr": "L'échange",
-    "en": "The trade"
-   },
-   "delta": {
-    "c-grain-1": {
-     "zone": "hand-p1",
-     "index": 2
-    },
-    "c-wood-1": {
-     "zone": "hand-p3",
-     "index": 0
-    },
-    "c-wool-1": {
-     "zone": "hand-p1",
-     "index": 1
-    },
-    "c-brick-2": {
-     "zone": "hand-p1",
-     "index": 3
-    },
-    "c-grain-2": {
-     "zone": "hand-p3",
-     "index": 2
-    },
-    "c-ore-1": {
-     "zone": "hand-p3",
-     "index": 3
-    },
-    "c-wood-3": {
-     "zone": "hand-p3",
-     "index": 1
-    },
-    "c-wood-4": {
-     "zone": "hand-p1",
-     "index": 0
-    }
-   },
-   "highlight": [
+   "beats": [
     {
-     "target": "c-wood-1"
+     "at": {
+      "fr": "Il manque",
+      "en": "Alice needs"
+     },
+     "highlight": [
+      {
+       "target": "c-wood-1"
+      },
+      {
+       "target": "c-wood-3"
+      },
+      {
+       "target": "c-brick-2"
+      }
+     ],
+     "arrows": [
+      {
+       "from": "c-wood-3",
+       "to": "c-brick-2",
+       "bend": 2.5
+      },
+      {
+       "from": "c-brick-2",
+       "to": "c-wood-3",
+       "bend": 2.5
+      }
+     ]
     },
     {
-     "target": "c-wood-3"
+     "at": {
+      "fr": "Chloé accepte",
+      "en": "Chloé accepts"
+     },
+     "highlight": [
+      {
+       "target": "c-wood-1"
+      },
+      {
+       "target": "c-wood-3"
+      },
+      {
+       "target": "c-brick-2"
+      }
+     ]
     },
     {
-     "target": "c-brick-2"
+     "at": {
+      "fr": "Chloé accepte",
+      "en": "Chloé accepts"
+     },
+     "end": true,
+     "delta": {
+      "c-grain-1": {
+       "zone": "hand-p1",
+       "index": 2
+      },
+      "c-wood-1": {
+       "zone": "hand-p3",
+       "index": 0
+      },
+      "c-wool-1": {
+       "zone": "hand-p1",
+       "index": 1
+      },
+      "c-brick-2": {
+       "zone": "hand-p1",
+       "index": 3
+      },
+      "c-grain-2": {
+       "zone": "hand-p3",
+       "index": 2
+      },
+      "c-ore-1": {
+       "zone": "hand-p3",
+       "index": 3
+      },
+      "c-wood-3": {
+       "zone": "hand-p3",
+       "index": 1
+      },
+      "c-wood-4": {
+       "zone": "hand-p1",
+       "index": 0
+      }
+     },
+     "sequence": [
+      [
+       "c-wood-1",
+       "c-wood-3"
+      ],
+      [
+       "c-brick-2"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "c-wood-1"
+      },
+      {
+       "target": "c-wood-3"
+      },
+      {
+       "target": "c-brick-2"
+      },
+      {
+       "target": "dom-p1"
+      }
+     ]
     }
    ],
-   "narration": {
-    "fr": "Chloé accepte : les cartes changent de main. Seul le joueur dont c'est le tour peut échanger, avec n'importe quel autre joueur.",
-    "en": "Chloé agrees, and the cards change hands. Only the player whose turn it is may trade, with any other player."
-   },
    "sourceRefs": [
     "s1#p4"
    ]
@@ -2924,14 +4561,15 @@
   {
    "id": "turn-costs",
    "chapter": "turn",
+   "section": "build",
    "title": {
     "fr": "Coûts de construction",
     "en": "Building costs"
    },
    "zoneText": {
     "aid": {
-     "fr": "🛣️ Route : 🧱🪵\n🏠 Colonie : 🧱🪵🐑🌾\n⛪ Ville : 🪨🪨🪨🌾🌾\n🃏 Carte Dév. : 🪨🐑🌾",
-     "en": "🛣️ Road: 🧱🪵\n🏠 Settlement: 🧱🪵🐑🌾\n⛪ City: 🪨🪨🪨🌾🌾\n🃏 Dev card: 🪨🐑🌾"
+     "fr": "🛣️ Route : 🧱🪵\n🏠 Colonie : 🧱🪵🐑🌾\n⛪ Ville : 🪨🪨🪨🌾🌾\n🃏 Carte Développement : 🪨🐑🌾",
+     "en": "🛣️ Road: 🧱🪵\n🏠 Settlement: 🧱🪵🐑🌾\n⛪ City: 🪨🪨🪨🌾🌾\n🃏 Development card: 🪨🐑🌾"
     }
    },
    "highlight": [
@@ -2940,8 +4578,8 @@
     }
    ],
    "narration": {
-    "fr": "Vient enfin la construction, et chaque construction a son prix. Une route coûte une argile et un bois, une colonie une argile, un bois, une laine et un blé. Une ville coûte trois minerais et deux blés, une carte Développement un minerai, une laine et un blé.",
-    "en": "Last comes building, and everything has a price. A road costs brick and lumber, a settlement brick, lumber, wool and grain. A city costs three ore and two grain, a development card ore, wool and grain."
+    "fr": "Vient enfin la construction, et chaque construction a son prix, rappelé sur la fiche. Une route coûte une argile et un bois, une colonie une argile, un bois, une laine et un blé. Une ville coûte trois minerais et deux blés, une carte Développement un minerai, une laine et un blé.",
+    "en": "Last comes building, and everything has a price, shown on the player aid. A road costs brick and lumber, a settlement brick, lumber, wool and grain. A city costs three ore and two grain, a development card ore, wool and grain."
    },
    "sourceRefs": [
     "s1#p4",
@@ -2951,51 +4589,86 @@
   {
    "id": "turn-road",
    "chapter": "turn",
+   "section": "build",
    "title": {
     "fr": "Construire une route",
     "en": "Build a road"
    },
-   "delta": {
-    "c-grain-1": {
-     "zone": "hand-p1",
-     "index": 1
-    },
-    "c-wool-1": {
-     "zone": "hand-p1",
-     "index": 0
-    },
-    "r-p1-3": {
-     "zone": "island",
-     "edge": [
-      2,
-      1,
-      "sw"
-     ]
-    },
-    "c-brick-2": null,
-    "c-wood-4": null
-   },
    "highlight": [
     {
-     "target": "r-p1-3"
-    },
-    {
-     "target": "r-p1-1"
-    },
-    {
-     "target": "s-p1-1"
-    }
-   ],
-   "arrows": [
-    {
-     "from": "hand-p1",
-     "to": "bank"
+     "target": "hand-p1"
     }
    ],
    "narration": {
-    "fr": "Alice paie une argile et un bois, et prolonge sa route. Une nouvelle route doit toujours toucher une de tes routes, colonies ou villes.",
-    "en": "Alice pays one brick and one lumber and extends her road. A new road must always touch one of your roads, settlements or cities."
+    "fr": "Alice paie une argile et un bois à la réserve. Elle prend une route dans ses pièces et prolonge sa route. Une nouvelle route doit toujours toucher une de tes routes, colonies ou villes.",
+    "en": "Alice pays one brick and one lumber to the bank. She takes a road from her pieces and extends her road. A new road must always touch one of your roads, settlements or cities."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Alice paie",
+      "en": "Alice pays"
+     },
+     "end": true,
+     "delta": {
+      "c-grain-1": {
+       "zone": "hand-p1",
+       "index": 1
+      },
+      "c-wool-1": {
+       "zone": "hand-p1",
+       "index": 0
+      },
+      "c-brick-2": null,
+      "c-wood-4": null
+     },
+     "highlight": [
+      {
+       "target": "hand-p1"
+      },
+      {
+       "target": "bank"
+      },
+      {
+       "target": "r-p1-13"
+      },
+      {
+       "target": "road-p1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Elle prend une route",
+      "en": "She takes a road"
+     },
+     "end": true,
+     "delta": {
+      "r-p1-13": {
+       "zone": "island",
+       "edge": [
+        2,
+        1,
+        "sw"
+       ]
+      }
+     },
+     "highlight": [
+      {
+       "target": "r-p1-13"
+      },
+      {
+       "target": "road-p1"
+      },
+      {
+       "target": "r-p1-15"
+      },
+      {
+       "target": "s-p1-1"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p4"
    ]
@@ -3003,24 +4676,45 @@
   {
    "id": "turn-pass",
    "chapter": "turn",
+   "section": "end-turn",
+   "title": {
+    "fr": "Passer les dés",
+    "en": "Pass the dice"
+   },
+   "zoneText": {
+    "aid": {
+     "fr": "🎲 1. Production : lancer les dés\n🤝 2. Commerce\n🔨 3. Construction\n🃏 1 carte Développement à tout moment",
+     "en": "🎲 1. Production: roll the dice\n🤝 2. Trade\n🔨 3. Build\n🃏 1 development card at any time"
+    }
+   },
    "highlight": [
     {
      "target": "dice"
     },
     {
-     "target": "hand-p2"
-    }
-   ],
-   "arrows": [
-    {
-     "from": "hand-p1",
-     "to": "hand-p2"
+     "target": "dom-p1"
     }
    ],
    "narration": {
-    "fr": "Son tour est fini : Alice passe les dés à son voisin de gauche, Bruno, qui commence à son tour par la production.",
-    "en": "Her turn is over: Alice passes the dice to the player on her left, Bruno, who starts his turn with production."
+    "fr": "Son tour est fini, Alice passe les dés à son voisin de gauche, Bruno. Il commence son tour par la production.",
+    "en": "Her turn is over, and Alice passes the dice to the player on her left, Bruno. He starts his turn with production."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Il commence",
+      "en": "He starts"
+     },
+     "highlight": [
+      {
+       "target": "dice"
+      },
+      {
+       "target": "dom-p2"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p3"
    ]
@@ -3028,6 +4722,7 @@
   {
    "id": "turn-settlement",
    "chapter": "turn",
+   "section": "grow",
    "title": {
     "fr": "Construire une colonie",
     "en": "Build a settlement"
@@ -3172,7 +4867,7 @@
       0,
       0
      ],
-     "y": 22
+     "y": 28
     },
     "num-a1": {
      "zone": "island",
@@ -3180,7 +4875,7 @@
       1,
       0
      ],
-     "y": 22
+     "y": 28
     },
     "num-a2": {
      "zone": "island",
@@ -3188,7 +4883,7 @@
       2,
       0
      ],
-     "y": 22
+     "y": 28
     },
     "num-b0": {
      "zone": "island",
@@ -3196,7 +4891,7 @@
       0,
       1
      ],
-     "y": 22
+     "y": 28
     },
     "num-b1": {
      "zone": "island",
@@ -3204,7 +4899,7 @@
       1,
       1
      ],
-     "y": 22
+     "y": 28
     },
     "num-b2": {
      "zone": "island",
@@ -3212,7 +4907,7 @@
       2,
       1
      ],
-     "y": 22
+     "y": 28
     },
     "num-b3": {
      "zone": "island",
@@ -3220,7 +4915,7 @@
       3,
       1
      ],
-     "y": 22
+     "y": 28
     },
     "num-c0": {
      "zone": "island",
@@ -3228,7 +4923,7 @@
       0,
       2
      ],
-     "y": 22
+     "y": 28
     },
     "num-c1": {
      "zone": "island",
@@ -3236,7 +4931,7 @@
       1,
       2
      ],
-     "y": 22
+     "y": 28
     },
     "num-c3": {
      "zone": "island",
@@ -3244,7 +4939,7 @@
       3,
       2
      ],
-     "y": 22
+     "y": 28
     },
     "num-c4": {
      "zone": "island",
@@ -3252,7 +4947,7 @@
       4,
       2
      ],
-     "y": 22
+     "y": 28
     },
     "num-d0": {
      "zone": "island",
@@ -3260,7 +4955,7 @@
       0,
       3
      ],
-     "y": 22
+     "y": 28
     },
     "num-d1": {
      "zone": "island",
@@ -3268,7 +4963,7 @@
       1,
       3
      ],
-     "y": 22
+     "y": 28
     },
     "num-d2": {
      "zone": "island",
@@ -3276,7 +4971,7 @@
       2,
       3
      ],
-     "y": 22
+     "y": 28
     },
     "num-d3": {
      "zone": "island",
@@ -3284,7 +4979,7 @@
       3,
       3
      ],
-     "y": 22
+     "y": 28
     },
     "num-e0": {
      "zone": "island",
@@ -3292,7 +4987,7 @@
       0,
       4
      ],
-     "y": 22
+     "y": 28
     },
     "num-e1": {
      "zone": "island",
@@ -3300,7 +4995,7 @@
       1,
       4
      ],
-     "y": 22
+     "y": 28
     },
     "num-e2": {
      "zone": "island",
@@ -3308,7 +5003,7 @@
       2,
       4
      ],
-     "y": 22
+     "y": 28
     },
     "robber": {
      "zone": "island",
@@ -3316,7 +5011,7 @@
       2,
       2
      ],
-     "y": 22
+     "y": 28
     },
     "bank-wood": {
      "zone": "bank"
@@ -3335,21 +5030,35 @@
     },
     "dev-x1": {
      "zone": "devdeck",
+     "index": 0,
      "faceUp": false
     },
     "dev-x2": {
      "zone": "devdeck",
+     "index": 1,
      "faceUp": false
     },
     "dev-x3": {
      "zone": "devdeck",
+     "index": 2,
      "faceUp": false
     },
     "sp-road": {
-     "zone": "specials"
+     "zone": "specials",
+     "index": 0
     },
     "sp-army": {
-     "zone": "specials"
+     "zone": "specials",
+     "index": 1
+    },
+    "harbor": {
+     "zone": "island",
+     "cell": [
+      2,
+      0
+     ],
+     "x": 98,
+     "y": 8
     },
     "s-p1-1": {
      "zone": "island",
@@ -3359,7 +5068,107 @@
       "s"
      ]
     },
+    "s-p1-2": {
+     "zone": "island",
+     "vertex": [
+      2,
+      0,
+      "s"
+     ]
+    },
+    "s-p1-3": {
+     "zone": "set-p1",
+     "index": 2
+    },
+    "s-p1-4": {
+     "zone": "set-p1",
+     "index": 3
+    },
+    "s-p1-5": {
+     "zone": "set-p1",
+     "index": 4
+    },
+    "v-p1-1": {
+     "zone": "city-p1",
+     "index": 0
+    },
+    "v-p1-2": {
+     "zone": "city-p1",
+     "index": 1
+    },
+    "v-p1-3": {
+     "zone": "city-p1",
+     "index": 2
+    },
+    "v-p1-4": {
+     "zone": "city-p1",
+     "index": 3
+    },
     "r-p1-1": {
+     "zone": "road-p1",
+     "index": 0
+    },
+    "r-p1-2": {
+     "zone": "road-p1",
+     "index": 1
+    },
+    "r-p1-3": {
+     "zone": "road-p1",
+     "index": 2
+    },
+    "r-p1-4": {
+     "zone": "road-p1",
+     "index": 3
+    },
+    "r-p1-5": {
+     "zone": "road-p1",
+     "index": 4
+    },
+    "r-p1-6": {
+     "zone": "road-p1",
+     "index": 5
+    },
+    "r-p1-7": {
+     "zone": "road-p1",
+     "index": 6
+    },
+    "r-p1-8": {
+     "zone": "road-p1",
+     "index": 7
+    },
+    "r-p1-9": {
+     "zone": "road-p1",
+     "index": 8
+    },
+    "r-p1-10": {
+     "zone": "road-p1",
+     "index": 9
+    },
+    "r-p1-11": {
+     "zone": "road-p1",
+     "index": 10
+    },
+    "r-p1-12": {
+     "zone": "road-p1",
+     "index": 11
+    },
+    "r-p1-13": {
+     "zone": "island",
+     "edge": [
+      2,
+      1,
+      "sw"
+     ]
+    },
+    "r-p1-14": {
+     "zone": "island",
+     "edge": [
+      2,
+      0,
+      "se"
+     ]
+    },
+    "r-p1-15": {
      "zone": "island",
      "edge": [
       1,
@@ -3375,7 +5184,103 @@
       "s"
      ]
     },
+    "s-p2-2": {
+     "zone": "island",
+     "vertex": [
+      0,
+      1,
+      "s"
+     ]
+    },
+    "s-p2-3": {
+     "zone": "set-p2",
+     "index": 2
+    },
+    "s-p2-4": {
+     "zone": "set-p2",
+     "index": 3
+    },
+    "s-p2-5": {
+     "zone": "set-p2",
+     "index": 4
+    },
+    "v-p2-1": {
+     "zone": "city-p2",
+     "index": 0
+    },
+    "v-p2-2": {
+     "zone": "city-p2",
+     "index": 1
+    },
+    "v-p2-3": {
+     "zone": "city-p2",
+     "index": 2
+    },
+    "v-p2-4": {
+     "zone": "city-p2",
+     "index": 3
+    },
     "r-p2-1": {
+     "zone": "road-p2",
+     "index": 0
+    },
+    "r-p2-2": {
+     "zone": "road-p2",
+     "index": 1
+    },
+    "r-p2-3": {
+     "zone": "road-p2",
+     "index": 2
+    },
+    "r-p2-4": {
+     "zone": "road-p2",
+     "index": 3
+    },
+    "r-p2-5": {
+     "zone": "road-p2",
+     "index": 4
+    },
+    "r-p2-6": {
+     "zone": "road-p2",
+     "index": 5
+    },
+    "r-p2-7": {
+     "zone": "road-p2",
+     "index": 6
+    },
+    "r-p2-8": {
+     "zone": "road-p2",
+     "index": 7
+    },
+    "r-p2-9": {
+     "zone": "road-p2",
+     "index": 8
+    },
+    "r-p2-10": {
+     "zone": "road-p2",
+     "index": 9
+    },
+    "r-p2-11": {
+     "zone": "road-p2",
+     "index": 10
+    },
+    "r-p2-12": {
+     "zone": "road-p2",
+     "index": 11
+    },
+    "r-p2-13": {
+     "zone": "road-p2",
+     "index": 12
+    },
+    "r-p2-14": {
+     "zone": "island",
+     "edge": [
+      0,
+      1,
+      "sw"
+     ]
+    },
+    "r-p2-15": {
      "zone": "island",
      "edge": [
       0,
@@ -3391,14 +5296,6 @@
       "s"
      ]
     },
-    "r-p3-1": {
-     "zone": "island",
-     "edge": [
-      2,
-      3,
-      "e"
-     ]
-    },
     "s-p3-2": {
      "zone": "island",
      "vertex": [
@@ -3407,7 +5304,87 @@
       "s"
      ]
     },
+    "s-p3-3": {
+     "zone": "set-p3",
+     "index": 2
+    },
+    "s-p3-4": {
+     "zone": "set-p3",
+     "index": 3
+    },
+    "s-p3-5": {
+     "zone": "set-p3",
+     "index": 4
+    },
+    "v-p3-1": {
+     "zone": "city-p3",
+     "index": 0
+    },
+    "v-p3-2": {
+     "zone": "city-p3",
+     "index": 1
+    },
+    "v-p3-3": {
+     "zone": "city-p3",
+     "index": 2
+    },
+    "v-p3-4": {
+     "zone": "city-p3",
+     "index": 3
+    },
+    "r-p3-1": {
+     "zone": "road-p3",
+     "index": 0
+    },
     "r-p3-2": {
+     "zone": "road-p3",
+     "index": 1
+    },
+    "r-p3-3": {
+     "zone": "road-p3",
+     "index": 2
+    },
+    "r-p3-4": {
+     "zone": "road-p3",
+     "index": 3
+    },
+    "r-p3-5": {
+     "zone": "road-p3",
+     "index": 4
+    },
+    "r-p3-6": {
+     "zone": "road-p3",
+     "index": 5
+    },
+    "r-p3-7": {
+     "zone": "road-p3",
+     "index": 6
+    },
+    "r-p3-8": {
+     "zone": "road-p3",
+     "index": 7
+    },
+    "r-p3-9": {
+     "zone": "road-p3",
+     "index": 8
+    },
+    "r-p3-10": {
+     "zone": "road-p3",
+     "index": 9
+    },
+    "r-p3-11": {
+     "zone": "road-p3",
+     "index": 10
+    },
+    "r-p3-12": {
+     "zone": "road-p3",
+     "index": 11
+    },
+    "r-p3-13": {
+     "zone": "road-p3",
+     "index": 12
+    },
+    "r-p3-14": {
      "zone": "island",
      "edge": [
       3,
@@ -3415,41 +5392,25 @@
       "e"
      ]
     },
-    "s-p2-2": {
-     "zone": "island",
-     "vertex": [
-      0,
-      1,
-      "s"
-     ]
-    },
-    "r-p2-2": {
-     "zone": "island",
-     "edge": [
-      0,
-      1,
-      "sw"
-     ]
-    },
-    "s-p1-2": {
-     "zone": "island",
-     "vertex": [
-      2,
-      0,
-      "s"
-     ]
-    },
-    "r-p1-2": {
+    "r-p3-15": {
      "zone": "island",
      "edge": [
       2,
-      0,
-      "se"
+      3,
+      "e"
      ]
+    },
+    "c-grain-1": {
+     "zone": "hand-p1",
+     "index": 2
     },
     "c-wood-1": {
      "zone": "hand-p3",
      "index": 0
+    },
+    "c-wool-1": {
+     "zone": "hand-p1",
+     "index": 1
     },
     "c-brick-1": {
      "zone": "hand-p2",
@@ -3479,33 +5440,33 @@
      "zone": "hand-p2",
      "index": 2
     },
-    "r-p1-3": {
-     "zone": "island",
-     "edge": [
-      2,
-      1,
-      "sw"
-     ]
-    },
-    "c-ore-2": {
+    "c-brick-3": {
      "zone": "hand-p1",
-     "index": 2
+     "index": 5
     },
-    "c-ore-3": {
-     "zone": "hand-p1",
-     "index": 3
-    },
-    "c-ore-4": {
-     "zone": "hand-p1",
-     "index": 4
-    },
-    "c-grain-4": {
+    "c-wood-5": {
      "zone": "hand-p1",
      "index": 0
     },
+    "c-ore-2": {
+     "zone": "hand-p1",
+     "index": 6
+    },
+    "c-ore-3": {
+     "zone": "hand-p1",
+     "index": 7
+    },
+    "c-ore-4": {
+     "zone": "hand-p1",
+     "index": 8
+    },
+    "c-grain-4": {
+     "zone": "hand-p1",
+     "index": 3
+    },
     "c-grain-5": {
      "zone": "hand-p1",
-     "index": 1
+     "index": 4
     },
     "die-y6": {
      "zone": "dice",
@@ -3514,34 +5475,117 @@
     "die-r4": {
      "zone": "dice",
      "index": 1
-    },
-    "s-p1-3": {
-     "zone": "island",
-     "vertex": [
-      2,
-      1,
-      "s"
-     ]
+    }
+   },
+   "zoneText": {
+    "aid": {
+     "fr": "🛣️ Route : 🧱🪵\n🏠 Colonie : 🧱🪵🐑🌾\n⛪ Ville : 🪨🪨🪨🌾🌾\n🃏 Carte Développement : 🪨🐑🌾",
+     "en": "🛣️ Road: 🧱🪵\n🏠 Settlement: 🧱🪵🐑🌾\n⛪ City: 🪨🪨🪨🌾🌾\n🃏 Development card: 🪨🐑🌾"
     }
    },
    "highlight": [
     {
-     "target": "s-p1-3"
-    },
-    {
-     "target": "r-p1-3"
-    }
-   ],
-   "arrows": [
-    {
-     "from": "hand-p1",
-     "to": "bank"
+     "target": "hand-p1"
     }
    ],
    "narration": {
-    "fr": "Quelques tours plus tard, Alice a économisé. Elle construit une colonie au bout de sa route, en respectant la règle de distance, pour une argile, un bois, une laine et un blé.",
-    "en": "A few turns later, Alice has saved up. She builds a settlement at the end of her road, following the distance rule, for one brick, one lumber, one wool and one grain."
+    "fr": "Quelques tours plus tard, Alice a économisé. Elle paie une argile, un bois, une laine et un blé. Puis elle pose une colonie au bout de sa route, en respectant la règle de distance.",
+    "en": "A few turns later, Alice has saved up. She pays one brick, one lumber, one wool and one grain. Then she places a settlement at the end of her road, following the distance rule."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Elle paie",
+      "en": "She pays"
+     },
+     "highlight": [
+      {
+       "target": "hand-p1"
+      },
+      {
+       "target": "bank"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Elle paie",
+      "en": "She pays"
+     },
+     "end": true,
+     "delta": {
+      "c-ore-2": {
+       "zone": "hand-p1",
+       "index": 2
+      },
+      "c-ore-3": {
+       "zone": "hand-p1",
+       "index": 3
+      },
+      "c-ore-4": {
+       "zone": "hand-p1",
+       "index": 4
+      },
+      "c-grain-4": {
+       "zone": "hand-p1",
+       "index": 0
+      },
+      "c-grain-5": {
+       "zone": "hand-p1",
+       "index": 1
+      },
+      "c-grain-1": null,
+      "c-wool-1": null,
+      "c-brick-3": null,
+      "c-wood-5": null
+     },
+     "highlight": [
+      {
+       "target": "hand-p1"
+      },
+      {
+       "target": "bank"
+      },
+      {
+       "target": "s-p1-3"
+      },
+      {
+       "target": "r-p1-13"
+      },
+      {
+       "target": "set-p1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Puis elle pose",
+      "en": "Then she places"
+     },
+     "end": true,
+     "delta": {
+      "s-p1-3": {
+       "zone": "island",
+       "vertex": [
+        2,
+        1,
+        "s"
+       ]
+      }
+     },
+     "highlight": [
+      {
+       "target": "s-p1-3"
+      },
+      {
+       "target": "r-p1-13"
+      },
+      {
+       "target": "set-p1"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p4",
     "s2#Colonie"
@@ -3550,41 +5594,99 @@
   {
    "id": "turn-city",
    "chapter": "turn",
+   "section": "grow",
    "title": {
     "fr": "Construire une ville",
     "en": "Build a city"
    },
-   "delta": {
-    "v-p1-1": {
-     "zone": "island",
-     "vertex": [
-      1,
-      0,
-      "s"
-     ]
-    },
-    "s-p1-1": null,
-    "c-ore-2": null,
-    "c-ore-3": null,
-    "c-ore-4": null,
-    "c-grain-4": null,
-    "c-grain-5": null
-   },
    "highlight": [
     {
-     "target": "v-p1-1"
-    }
-   ],
-   "arrows": [
-    {
-     "from": "hand-p1",
-     "to": "bank"
+     "target": "hand-p1"
     }
    ],
    "narration": {
-    "fr": "Dans la foulée, elle transforme une de ses colonies en ville, pour trois minerais et deux blés. La colonie revient dans sa réserve, et la ville vaut deux points.",
-    "en": "Right after, she upgrades one of her settlements to a city, for three ore and two grain. The settlement goes back to her supply, and the city is worth two points."
+    "fr": "Dans la foulée, Alice paie trois minerais et deux blés. Elle remplace une de ses colonies par une ville. La colonie revient dans ses pièces, et la ville vaut deux points.",
+    "en": "Right after, Alice pays three ore and two grain. She replaces one of her settlements with a city. The settlement goes back to her pieces, and the city is worth two points."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Dans la foulée",
+      "en": "Right after"
+     },
+     "end": true,
+     "delta": {
+      "c-ore-2": null,
+      "c-ore-3": null,
+      "c-ore-4": null,
+      "c-grain-4": null,
+      "c-grain-5": null
+     },
+     "highlight": [
+      {
+       "target": "hand-p1"
+      },
+      {
+       "target": "bank"
+      },
+      {
+       "target": "v-p1-1"
+      },
+      {
+       "target": "s-p1-1"
+      },
+      {
+       "target": "set-p1"
+      },
+      {
+       "target": "city-p1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Elle remplace",
+      "en": "She replaces"
+     },
+     "end": true,
+     "delta": {
+      "s-p1-1": {
+       "zone": "set-p1",
+       "index": 0
+      },
+      "v-p1-1": {
+       "zone": "island",
+       "vertex": [
+        1,
+        0,
+        "s"
+       ]
+      }
+     },
+     "sequence": [
+      [
+       "s-p1-1"
+      ],
+      [
+       "v-p1-1"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "v-p1-1"
+      },
+      {
+       "target": "s-p1-1"
+      },
+      {
+       "target": "set-p1"
+      },
+      {
+       "target": "city-p1"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p4",
     "s1#Cities"
@@ -3593,88 +5695,135 @@
   {
    "id": "turn-city-produce",
    "chapter": "turn",
+   "section": "grow",
    "title": {
     "fr": "Une ville produit double",
     "en": "A city produces double"
    },
-   "delta": {
-    "c-grain-2": {
-     "zone": "hand-p3",
-     "index": 3
-    },
-    "c-ore-1": {
-     "zone": "hand-p3",
-     "index": 4
-    },
-    "die-y4": {
-     "zone": "dice",
-     "index": 0
-    },
-    "die-r5": {
-     "zone": "dice",
-     "index": 1
-    },
-    "c-ore-5": {
-     "zone": "hand-p1",
-     "index": 0
-    },
-    "c-ore-6": {
-     "zone": "hand-p1",
-     "index": 1
-    },
-    "c-wood-6": {
-     "zone": "hand-p3",
-     "index": 2
-    },
-    "die-y6": null,
-    "die-r4": null
-   },
    "highlight": [
     {
      "target": "v-p1-1"
-    },
-    {
-     "target": "s-p3-1"
-    },
-    {
-     "target": "c-ore-5",
-     "style": "glow"
-    },
-    {
-     "target": "c-ore-6",
-     "style": "glow"
-    },
-    {
-     "target": "c-wood-6",
-     "style": "glow"
-    },
-    {
-     "target": "hx-b1",
-     "style": "outline"
-    },
-    {
-     "target": "hx-d3",
-     "style": "outline"
-    }
-   ],
-   "arrows": [
-    {
-     "from": "hx-b1",
-     "to": "hand-p1",
-     "label": {
-      "fr": "×2",
-      "en": "×2"
-     }
-    },
-    {
-     "from": "hx-d3",
-     "to": "hand-p3"
     }
    ],
    "narration": {
-    "fr": "Une ville produit deux fois plus. Au tour de Bruno, les dés font neuf : la montagne 9 donne deux minerais à la ville d'Alice, et la forêt 9 un seul bois à la colonie de Chloé.",
-    "en": "A city produces twice as much. On Bruno's turn, the dice show nine: mountain 9 gives two ore to Alice's city, and forest 9 just one lumber to Chloé's settlement."
+    "fr": "Une ville produit deux fois plus. Au tour suivant, Bruno lance les dés et fait neuf. La montagne 9 donne deux minerais à la ville d'Alice. La forêt 9 ne donne qu'un bois à la colonie de Chloé.",
+    "en": "A city produces twice as much. On the next turn, Bruno rolls nine. Mountain 9 gives two ore to Alice's city. Forest 9 gives only one lumber to Chloé's settlement."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Au tour suivant",
+      "en": "On the next turn"
+     },
+     "highlight": [
+      {
+       "target": "dice"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Au tour suivant",
+      "en": "On the next turn"
+     },
+     "end": true,
+     "delta": {
+      "die-y4": {
+       "zone": "dice",
+       "index": 0
+      },
+      "die-r5": {
+       "zone": "dice",
+       "index": 1
+      },
+      "die-y6": null,
+      "die-r4": null
+     },
+     "highlight": [
+      {
+       "target": "dice"
+      },
+      {
+       "target": "hx-b1"
+      },
+      {
+       "target": "v-p1-1"
+      },
+      {
+       "target": "hand-p1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "La montagne 9",
+      "en": "Mountain 9"
+     },
+     "end": true,
+     "delta": {
+      "c-ore-5": {
+       "zone": "hand-p1",
+       "index": 0
+      },
+      "c-ore-6": {
+       "zone": "hand-p1",
+       "index": 1
+      }
+     },
+     "highlight": [
+      {
+       "target": "hx-b1"
+      },
+      {
+       "target": "v-p1-1"
+      },
+      {
+       "target": "hand-p1"
+      },
+      {
+       "target": "hx-d3"
+      },
+      {
+       "target": "s-p3-1"
+      },
+      {
+       "target": "hand-p3"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "La forêt 9",
+      "en": "Forest 9"
+     },
+     "end": true,
+     "delta": {
+      "c-grain-2": {
+       "zone": "hand-p3",
+       "index": 3
+      },
+      "c-ore-1": {
+       "zone": "hand-p3",
+       "index": 4
+      },
+      "c-wood-6": {
+       "zone": "hand-p3",
+       "index": 2
+      }
+     },
+     "highlight": [
+      {
+       "target": "hx-d3"
+      },
+      {
+       "target": "s-p3-1"
+      },
+      {
+       "target": "hand-p3"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p4"
    ]
@@ -3682,6 +5831,7 @@
   {
    "id": "special-seven",
    "chapter": "special",
+   "section": "seven",
    "title": {
     "fr": "Un sept aux dés",
     "en": "Rolling a seven"
@@ -3826,7 +5976,7 @@
       0,
       0
      ],
-     "y": 22
+     "y": 28
     },
     "num-a1": {
      "zone": "island",
@@ -3834,7 +5984,7 @@
       1,
       0
      ],
-     "y": 22
+     "y": 28
     },
     "num-a2": {
      "zone": "island",
@@ -3842,7 +5992,7 @@
       2,
       0
      ],
-     "y": 22
+     "y": 28
     },
     "num-b0": {
      "zone": "island",
@@ -3850,7 +6000,7 @@
       0,
       1
      ],
-     "y": 22
+     "y": 28
     },
     "num-b1": {
      "zone": "island",
@@ -3858,7 +6008,7 @@
       1,
       1
      ],
-     "y": 22
+     "y": 28
     },
     "num-b2": {
      "zone": "island",
@@ -3866,7 +6016,7 @@
       2,
       1
      ],
-     "y": 22
+     "y": 28
     },
     "num-b3": {
      "zone": "island",
@@ -3874,7 +6024,7 @@
       3,
       1
      ],
-     "y": 22
+     "y": 28
     },
     "num-c0": {
      "zone": "island",
@@ -3882,7 +6032,7 @@
       0,
       2
      ],
-     "y": 22
+     "y": 28
     },
     "num-c1": {
      "zone": "island",
@@ -3890,7 +6040,7 @@
       1,
       2
      ],
-     "y": 22
+     "y": 28
     },
     "num-c3": {
      "zone": "island",
@@ -3898,7 +6048,7 @@
       3,
       2
      ],
-     "y": 22
+     "y": 28
     },
     "num-c4": {
      "zone": "island",
@@ -3906,7 +6056,7 @@
       4,
       2
      ],
-     "y": 22
+     "y": 28
     },
     "num-d0": {
      "zone": "island",
@@ -3914,7 +6064,7 @@
       0,
       3
      ],
-     "y": 22
+     "y": 28
     },
     "num-d1": {
      "zone": "island",
@@ -3922,7 +6072,7 @@
       1,
       3
      ],
-     "y": 22
+     "y": 28
     },
     "num-d2": {
      "zone": "island",
@@ -3930,7 +6080,7 @@
       2,
       3
      ],
-     "y": 22
+     "y": 28
     },
     "num-d3": {
      "zone": "island",
@@ -3938,7 +6088,7 @@
       3,
       3
      ],
-     "y": 22
+     "y": 28
     },
     "num-e0": {
      "zone": "island",
@@ -3946,7 +6096,7 @@
       0,
       4
      ],
-     "y": 22
+     "y": 28
     },
     "num-e1": {
      "zone": "island",
@@ -3954,7 +6104,7 @@
       1,
       4
      ],
-     "y": 22
+     "y": 28
     },
     "num-e2": {
      "zone": "island",
@@ -3962,7 +6112,7 @@
       2,
       4
      ],
-     "y": 22
+     "y": 28
     },
     "robber": {
      "zone": "island",
@@ -3970,7 +6120,7 @@
       2,
       2
      ],
-     "y": 22
+     "y": 28
     },
     "bank-wood": {
      "zone": "bank"
@@ -3987,25 +6137,149 @@
     "bank-ore": {
      "zone": "bank"
     },
-    "dev-x1": {
-     "zone": "devdeck",
-     "faceUp": false
-    },
-    "dev-x2": {
-     "zone": "devdeck",
-     "faceUp": false
-    },
     "dev-x3": {
      "zone": "devdeck",
+     "index": 2,
      "faceUp": false
     },
     "sp-road": {
-     "zone": "specials"
+     "zone": "specials",
+     "index": 0
     },
     "sp-army": {
-     "zone": "specials"
+     "zone": "specials",
+     "index": 1
+    },
+    "harbor": {
+     "zone": "island",
+     "cell": [
+      2,
+      0
+     ],
+     "x": 98,
+     "y": 8
+    },
+    "s-p1-1": {
+     "zone": "island",
+     "vertex": [
+      2,
+      0,
+      "ne"
+     ]
+    },
+    "s-p1-2": {
+     "zone": "island",
+     "vertex": [
+      2,
+      0,
+      "s"
+     ]
+    },
+    "s-p1-3": {
+     "zone": "island",
+     "vertex": [
+      2,
+      1,
+      "s"
+     ]
+    },
+    "s-p1-4": {
+     "zone": "set-p1",
+     "index": 3
+    },
+    "s-p1-5": {
+     "zone": "set-p1",
+     "index": 4
+    },
+    "v-p1-1": {
+     "zone": "island",
+     "vertex": [
+      1,
+      0,
+      "s"
+     ]
+    },
+    "v-p1-2": {
+     "zone": "city-p1",
+     "index": 1
+    },
+    "v-p1-3": {
+     "zone": "city-p1",
+     "index": 2
+    },
+    "v-p1-4": {
+     "zone": "city-p1",
+     "index": 3
     },
     "r-p1-1": {
+     "zone": "road-p1",
+     "index": 0
+    },
+    "r-p1-2": {
+     "zone": "road-p1",
+     "index": 1
+    },
+    "r-p1-3": {
+     "zone": "road-p1",
+     "index": 2
+    },
+    "r-p1-4": {
+     "zone": "road-p1",
+     "index": 3
+    },
+    "r-p1-5": {
+     "zone": "road-p1",
+     "index": 4
+    },
+    "r-p1-6": {
+     "zone": "road-p1",
+     "index": 5
+    },
+    "r-p1-7": {
+     "zone": "road-p1",
+     "index": 6
+    },
+    "r-p1-8": {
+     "zone": "road-p1",
+     "index": 7
+    },
+    "r-p1-9": {
+     "zone": "road-p1",
+     "index": 8
+    },
+    "r-p1-10": {
+     "zone": "road-p1",
+     "index": 9
+    },
+    "r-p1-11": {
+     "zone": "road-p1",
+     "index": 10
+    },
+    "r-p1-12": {
+     "zone": "island",
+     "edge": [
+      2,
+      0,
+      "e"
+     ]
+    },
+    "r-p1-13": {
+     "zone": "island",
+     "edge": [
+      2,
+      1,
+      "sw"
+     ]
+    },
+    "r-p1-14": {
+     "zone": "island",
+     "edge": [
+      2,
+      0,
+      "se"
+     ]
+    },
+    "r-p1-15": {
      "zone": "island",
      "edge": [
       1,
@@ -4021,7 +6295,103 @@
       "s"
      ]
     },
+    "s-p2-2": {
+     "zone": "island",
+     "vertex": [
+      0,
+      1,
+      "s"
+     ]
+    },
+    "s-p2-3": {
+     "zone": "set-p2",
+     "index": 2
+    },
+    "s-p2-4": {
+     "zone": "set-p2",
+     "index": 3
+    },
+    "s-p2-5": {
+     "zone": "set-p2",
+     "index": 4
+    },
+    "v-p2-1": {
+     "zone": "city-p2",
+     "index": 0
+    },
+    "v-p2-2": {
+     "zone": "city-p2",
+     "index": 1
+    },
+    "v-p2-3": {
+     "zone": "city-p2",
+     "index": 2
+    },
+    "v-p2-4": {
+     "zone": "city-p2",
+     "index": 3
+    },
     "r-p2-1": {
+     "zone": "road-p2",
+     "index": 0
+    },
+    "r-p2-2": {
+     "zone": "road-p2",
+     "index": 1
+    },
+    "r-p2-3": {
+     "zone": "road-p2",
+     "index": 2
+    },
+    "r-p2-4": {
+     "zone": "road-p2",
+     "index": 3
+    },
+    "r-p2-5": {
+     "zone": "road-p2",
+     "index": 4
+    },
+    "r-p2-6": {
+     "zone": "road-p2",
+     "index": 5
+    },
+    "r-p2-7": {
+     "zone": "road-p2",
+     "index": 6
+    },
+    "r-p2-8": {
+     "zone": "road-p2",
+     "index": 7
+    },
+    "r-p2-9": {
+     "zone": "road-p2",
+     "index": 8
+    },
+    "r-p2-10": {
+     "zone": "road-p2",
+     "index": 9
+    },
+    "r-p2-11": {
+     "zone": "road-p2",
+     "index": 10
+    },
+    "r-p2-12": {
+     "zone": "road-p2",
+     "index": 11
+    },
+    "r-p2-13": {
+     "zone": "road-p2",
+     "index": 12
+    },
+    "r-p2-14": {
+     "zone": "island",
+     "edge": [
+      0,
+      1,
+      "sw"
+     ]
+    },
+    "r-p2-15": {
      "zone": "island",
      "edge": [
       0,
@@ -4037,14 +6407,6 @@
       "s"
      ]
     },
-    "r-p3-1": {
-     "zone": "island",
-     "edge": [
-      2,
-      3,
-      "e"
-     ]
-    },
     "s-p3-2": {
      "zone": "island",
      "vertex": [
@@ -4053,87 +6415,83 @@
       "s"
      ]
     },
+    "s-p3-3": {
+     "zone": "set-p3",
+     "index": 2
+    },
+    "s-p3-4": {
+     "zone": "set-p3",
+     "index": 3
+    },
+    "s-p3-5": {
+     "zone": "set-p3",
+     "index": 4
+    },
+    "v-p3-1": {
+     "zone": "city-p3",
+     "index": 0
+    },
+    "v-p3-2": {
+     "zone": "city-p3",
+     "index": 1
+    },
+    "v-p3-3": {
+     "zone": "city-p3",
+     "index": 2
+    },
+    "v-p3-4": {
+     "zone": "city-p3",
+     "index": 3
+    },
+    "r-p3-1": {
+     "zone": "road-p3",
+     "index": 0
+    },
     "r-p3-2": {
-     "zone": "island",
-     "edge": [
-      3,
-      2,
-      "e"
-     ]
-    },
-    "s-p2-2": {
-     "zone": "island",
-     "vertex": [
-      0,
-      1,
-      "s"
-     ]
-    },
-    "r-p2-2": {
-     "zone": "island",
-     "edge": [
-      0,
-      1,
-      "sw"
-     ]
-    },
-    "s-p1-2": {
-     "zone": "island",
-     "vertex": [
-      2,
-      0,
-      "s"
-     ]
-    },
-    "r-p1-2": {
-     "zone": "island",
-     "edge": [
-      2,
-      0,
-      "se"
-     ]
-    },
-    "r-p1-3": {
-     "zone": "island",
-     "edge": [
-      2,
-      1,
-      "sw"
-     ]
-    },
-    "s-p1-3": {
-     "zone": "island",
-     "vertex": [
-      2,
-      1,
-      "s"
-     ]
-    },
-    "v-p1-1": {
-     "zone": "island",
-     "vertex": [
-      1,
-      0,
-      "s"
-     ]
-    },
-    "r-p1-4": {
-     "zone": "island",
-     "edge": [
-      2,
-      0,
-      "e"
-     ]
-    },
-    "s-p1-4": {
-     "zone": "island",
-     "vertex": [
-      2,
-      0,
-      "ne"
-     ]
+     "zone": "road-p3",
+     "index": 1
     },
     "r-p3-3": {
+     "zone": "road-p3",
+     "index": 2
+    },
+    "r-p3-4": {
+     "zone": "road-p3",
+     "index": 3
+    },
+    "r-p3-5": {
+     "zone": "road-p3",
+     "index": 4
+    },
+    "r-p3-6": {
+     "zone": "road-p3",
+     "index": 5
+    },
+    "r-p3-7": {
+     "zone": "road-p3",
+     "index": 6
+    },
+    "r-p3-8": {
+     "zone": "road-p3",
+     "index": 7
+    },
+    "r-p3-9": {
+     "zone": "road-p3",
+     "index": 8
+    },
+    "r-p3-10": {
+     "zone": "road-p3",
+     "index": 9
+    },
+    "r-p3-11": {
+     "zone": "road-p3",
+     "index": 10
+    },
+    "r-p3-12": {
+     "zone": "road-p3",
+     "index": 11
+    },
+    "r-p3-13": {
      "zone": "island",
      "edge": [
       3,
@@ -4141,13 +6499,29 @@
       "se"
      ]
     },
-    "harbor": {
+    "r-p3-14": {
      "zone": "island",
-     "cell": [
+     "edge": [
+      3,
       2,
-      0
-     ],
-     "x": 69.0333209967908
+      "e"
+     ]
+    },
+    "r-p3-15": {
+     "zone": "island",
+     "edge": [
+      2,
+      3,
+      "e"
+     ]
+    },
+    "die-y4": {
+     "zone": "dice",
+     "index": 0
+    },
+    "die-r5": {
+     "zone": "dice",
+     "index": 1
     },
     "c-wool-3": {
      "zone": "hand-p1",
@@ -4235,37 +6609,70 @@
     },
     "dev-roads": {
      "zone": "dev-p3",
+     "index": 0,
      "faceUp": false
     },
     "dev-k3": {
      "zone": "devdeck",
-     "faceUp": false,
-     "index": 9
-    },
-    "die-y3": {
-     "zone": "dice",
-     "index": 0
-    },
-    "die-r4": {
-     "zone": "dice",
-     "index": 1
+     "index": 9,
+     "faceUp": false
+    }
+   },
+   "zoneText": {
+    "aid": {
+     "fr": "🎲 1. Production : lancer les dés\n🤝 2. Commerce\n🔨 3. Construction\n🃏 1 carte Développement à tout moment",
+     "en": "🎲 1. Production: roll the dice\n🤝 2. Trade\n🔨 3. Build\n🃏 1 development card at any time"
     }
    },
    "highlight": [
     {
      "target": "dice"
-    },
-    {
-     "target": "hand-p1"
-    },
-    {
-     "target": "hand-p3"
     }
    ],
    "narration": {
-    "fr": "Un sept aux dés change tout. Plus tard, Bruno fait sept : personne ne produit, et chaque joueur qui a plus de sept cartes Ressource en défausse la moitié, arrondie à l'inférieur.",
-    "en": "Rolling a seven changes everything. Later, Bruno rolls seven: nobody produces, and every player holding more than seven resource cards discards half of them, rounded down."
+    "fr": "Plus tard, Bruno fait sept. Personne ne produit. Chaque joueur qui a plus de sept cartes Ressource en défausse la moitié, arrondie à l'inférieur.",
+    "en": "Later, Bruno rolls seven. Nobody produces. Every player holding more than seven resource cards discards half of them, rounded down."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Plus tard",
+      "en": "Later"
+     },
+     "end": true,
+     "delta": {
+      "die-y3": {
+       "zone": "dice",
+       "index": 0
+      },
+      "die-r4": {
+       "zone": "dice",
+       "index": 1
+      },
+      "die-y4": null,
+      "die-r5": null
+     },
+     "highlight": [
+      {
+       "target": "dice"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Chaque joueur",
+      "en": "Every player"
+     },
+     "highlight": [
+      {
+       "target": "hand-p1"
+      },
+      {
+       "target": "hand-p3"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p5",
     "s2#7 aux dés"
@@ -4274,54 +6681,66 @@
   {
    "id": "special-discard",
    "chapter": "special",
-   "delta": {
-    "c-grain-8": {
-     "zone": "hand-p3",
-     "index": 1
-    },
-    "c-grain-9": {
-     "zone": "hand-p3",
-     "index": 2
-    },
-    "c-brick-5": {
-     "zone": "hand-p3",
-     "index": 3
-    },
-    "c-brick-6": {
-     "zone": "hand-p3",
-     "index": 4
-    },
-    "c-wool-8": {
-     "zone": "hand-p3",
-     "index": 0
-    },
-    "c-wood-8": null,
-    "c-ore-9": null,
-    "c-ore-10": null,
-    "c-wool-7": null
+   "section": "seven",
+   "title": {
+    "fr": "Défausser la moitié",
+    "en": "Discard half"
    },
    "highlight": [
     {
      "target": "hand-p3"
-    },
-    {
-     "target": "hand-p1"
-    }
-   ],
-   "arrows": [
-    {
-     "from": "hand-p3",
-     "to": "bank",
-     "label": {
-      "fr": "−4",
-      "en": "−4"
-     }
     }
    ],
    "narration": {
-    "fr": "Chloé a neuf cartes : elle en rend donc quatre, de son choix, à la réserve. Alice en a sept, pas plus : elle garde tout.",
-    "en": "Chloé has nine cards, so she returns four of her choice to the bank. Alice has seven, not more: she keeps them all."
+    "fr": "Chloé a neuf cartes, elle en rend donc quatre de son choix à la réserve. Alice en a sept, pas plus, elle garde donc tout.",
+    "en": "Chloé has nine cards, so she returns four of her choice to the bank. Alice has seven, not more, so she keeps them all."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Chloé a neuf",
+      "en": "Chloé has nine"
+     },
+     "end": true,
+     "delta": {
+      "c-grain-8": {
+       "zone": "hand-p3",
+       "index": 1
+      },
+      "c-grain-9": {
+       "zone": "hand-p3",
+       "index": 2
+      },
+      "c-brick-5": {
+       "zone": "hand-p3",
+       "index": 3
+      },
+      "c-brick-6": {
+       "zone": "hand-p3",
+       "index": 4
+      },
+      "c-wool-8": {
+       "zone": "hand-p3",
+       "index": 0
+      },
+      "c-wood-8": null,
+      "c-ore-9": null,
+      "c-ore-10": null,
+      "c-wool-7": null
+     },
+     "highlight": [
+      {
+       "target": "hand-p3"
+      },
+      {
+       "target": "bank"
+      },
+      {
+       "target": "hand-p1"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p5",
     "s2#7 aux dés"
@@ -4330,41 +6749,67 @@
   {
    "id": "special-robber",
    "chapter": "special",
+   "section": "seven",
    "title": {
     "fr": "Le voleur",
     "en": "The robber"
    },
-   "delta": {
-    "robber": {
-     "zone": "island",
-     "cell": [
-      1,
-      1
-     ],
-     "y": 22
-    }
-   },
    "highlight": [
     {
      "target": "robber"
-    },
-    {
-     "target": "hx-b1"
-    },
-    {
-     "target": "v-p1-1"
-    }
-   ],
-   "arrows": [
-    {
-     "from": "hx-c2",
-     "to": "robber"
     }
    ],
    "narration": {
-    "fr": "Ensuite, Bruno doit déplacer le voleur sur un autre terrain. Il le pose sur la montagne 9, à côté de la ville d'Alice : tant qu'il y reste, ce terrain ne produit rien.",
-    "en": "Then Bruno must move the robber to another terrain. He puts it on mountain 9, next to Alice's city: as long as it stays there, that terrain produces nothing."
+    "fr": "Ensuite, Bruno doit déplacer le voleur sur un autre terrain. Il choisit la montagne 9, à côté de la ville d'Alice. Tant que le voleur y reste, ce terrain ne produit rien.",
+    "en": "Then Bruno must move the robber to another terrain. He picks mountain 9, next to Alice's city. As long as the robber stays there, that terrain produces nothing."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Il choisit",
+      "en": "He picks"
+     },
+     "highlight": [
+      {
+       "target": "robber"
+      },
+      {
+       "target": "hx-b1"
+      },
+      {
+       "target": "v-p1-1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Il choisit",
+      "en": "He picks"
+     },
+     "end": true,
+     "delta": {
+      "robber": {
+       "zone": "island",
+       "cell": [
+        1,
+        1
+       ],
+       "y": 28
+      }
+     },
+     "highlight": [
+      {
+       "target": "robber"
+      },
+      {
+       "target": "hx-b1"
+      },
+      {
+       "target": "v-p1-1"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p5",
     "s2#Pion Voleurs"
@@ -4373,34 +6818,70 @@
   {
    "id": "special-steal",
    "chapter": "special",
-   "delta": {
-    "c-ore-7": {
-     "zone": "hand-p2",
-     "index": 2
-    },
-    "c-ore-8": {
-     "zone": "hand-p2",
-     "index": 3
-    }
+   "section": "seven",
+   "title": {
+    "fr": "Voler une carte",
+    "en": "Steal a card"
    },
    "highlight": [
     {
-     "target": "c-ore-7"
+     "target": "hx-b1"
     },
     {
      "target": "v-p1-1"
     }
    ],
-   "arrows": [
+   "narration": {
+    "fr": "Pour finir, Bruno vole une carte au hasard à un joueur qui a une colonie ou une ville au bord de ce terrain. Seule Alice en a une, et Bruno lui prend un minerai.",
+    "en": "Finally, Bruno steals one random card from a player with a settlement or city next to that terrain. Only Alice has one, and Bruno takes an ore from her."
+   },
+   "beats": [
     {
-     "from": "hand-p1",
-     "to": "hand-p2"
+     "at": {
+      "fr": "Seule Alice",
+      "en": "Only Alice"
+     },
+     "highlight": [
+      {
+       "target": "c-ore-7"
+      },
+      {
+       "target": "hand-p1"
+      },
+      {
+       "target": "hand-p2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Seule Alice",
+      "en": "Only Alice"
+     },
+     "end": true,
+     "delta": {
+      "c-ore-7": {
+       "zone": "hand-p2",
+       "index": 2
+      },
+      "c-ore-8": {
+       "zone": "hand-p2",
+       "index": 3
+      }
+     },
+     "highlight": [
+      {
+       "target": "c-ore-7"
+      },
+      {
+       "target": "hand-p1"
+      },
+      {
+       "target": "hand-p2"
+      }
+     ]
     }
    ],
-   "narration": {
-    "fr": "Pour finir, il vole une carte au hasard à un joueur qui a une colonie ou une ville sur ce terrain : ici, Alice.",
-    "en": "Finally, he steals one random card from a player with a settlement or city on that terrain: here, Alice."
-   },
    "sourceRefs": [
     "s1#p5"
    ]
@@ -4408,43 +6889,74 @@
   {
    "id": "special-buy-dev",
    "chapter": "special",
+   "section": "dev",
    "title": {
-    "fr": "Cartes Développement",
-    "en": "Development cards"
-   },
-   "delta": {
-    "c-ore-7": {
-     "zone": "hand-p2",
-     "index": 0
-    },
-    "dev-k3": {
-     "zone": "dev-p2",
-     "faceUp": false,
-     "index": 2
-    },
-    "c-ore-8": null,
-    "c-wool-6": null,
-    "c-grain-7": null
+    "fr": "Acheter une carte",
+    "en": "Buy a card"
    },
    "highlight": [
     {
-     "target": "dev-k3"
-    }
-   ],
-   "arrows": [
-    {
-     "from": "devdeck",
-     "to": "dev-k3"
-    },
-    {
-     "from": "hand-p2",
-     "to": "bank"
+     "target": "hand-p2"
     }
    ],
    "narration": {
-    "fr": "Toujours pendant son tour, Bruno achète une carte Développement pour un minerai, une laine et un blé. Il la garde cachée, et ne peut pas la jouer pendant le tour où il l'achète.",
-    "en": "Still on his turn, Bruno buys a development card for one ore, one wool and one grain. He keeps it hidden, and cannot play it on the turn he bought it."
+    "fr": "Toujours pendant son tour, Bruno paie un minerai, une laine et un blé. Il pioche une carte Développement et la garde cachée. Il ne peut pas la jouer pendant le tour où il l'achète.",
+    "en": "Still on his turn, Bruno pays one ore, one wool and one grain. He draws a development card and keeps it hidden. He cannot play it on the turn he bought it."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Toujours pendant",
+      "en": "Still on his turn"
+     },
+     "end": true,
+     "delta": {
+      "c-ore-7": {
+       "zone": "hand-p2",
+       "index": 0
+      },
+      "c-ore-8": null,
+      "c-wool-6": null,
+      "c-grain-7": null
+     },
+     "highlight": [
+      {
+       "target": "hand-p2"
+      },
+      {
+       "target": "bank"
+      },
+      {
+       "target": "dev-k3"
+      },
+      {
+       "target": "devdeck"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Il pioche",
+      "en": "He draws"
+     },
+     "end": true,
+     "delta": {
+      "dev-k3": {
+       "zone": "dev-p2",
+       "index": 2,
+       "faceUp": false
+      }
+     },
+     "highlight": [
+      {
+       "target": "dev-k3"
+      },
+      {
+       "target": "devdeck"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p4",
     "s1#p5"
@@ -4453,61 +6965,115 @@
   {
    "id": "special-knight",
    "chapter": "special",
+   "section": "dev",
    "title": {
     "fr": "Le Chevalier",
     "en": "The knight"
    },
-   "delta": {
-    "robber": {
-     "zone": "island",
-     "cell": [
-      3,
-      2
-     ],
-     "y": 22
-    },
-    "c-ore-7": {
-     "zone": "hand-p2",
-     "index": 1
-    },
-    "c-brick-5": {
-     "zone": "hand-p2",
-     "index": 0
-    },
-    "c-brick-6": {
-     "zone": "hand-p3",
-     "index": 3
-    },
-    "dev-k3": {
-     "zone": "dev-p2",
-     "index": 2
-    }
-   },
    "highlight": [
     {
      "target": "dev-k3"
-    },
-    {
-     "target": "robber"
-    },
-    {
-     "target": "hx-c3"
-    }
-   ],
-   "arrows": [
-    {
-     "from": "hx-b1",
-     "to": "robber"
-    },
-    {
-     "from": "hand-p3",
-     "to": "hand-p2"
     }
    ],
    "narration": {
-    "fr": "Au tour suivant, Bruno joue ce Chevalier. Comme sur un sept, il déplace le voleur, ici sur la colline 11, et vole une carte à Chloé. Le Chevalier reste ensuite face visible devant lui.",
-    "en": "On his next turn, Bruno plays this knight. Just like on a seven, he moves the robber, here onto hills 11, and steals a card from Chloé. The knight then stays face up in front of him."
+    "fr": "Au tour suivant, Bruno joue cette carte, un Chevalier, et la retourne devant lui. Comme sur un sept, il déplace le voleur sur la colline 11. Alice et Chloé touchent cette colline, Bruno choisit de voler Chloé.",
+    "en": "On his next turn, Bruno plays this card, a knight, and turns it face up in front of him. Just like on a seven, he moves the robber onto hills 11. Alice and Chloé both touch these hills, and Bruno chooses to rob Chloé."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Au tour suivant",
+      "en": "On his next turn"
+     },
+     "end": true,
+     "delta": {
+      "dev-k3": {
+       "zone": "dev-p2",
+       "index": 2
+      }
+     },
+     "highlight": [
+      {
+       "target": "dev-k3"
+      },
+      {
+       "target": "robber"
+      },
+      {
+       "target": "hx-c3"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Comme sur un sept",
+      "en": "Just like"
+     },
+     "end": true,
+     "delta": {
+      "robber": {
+       "zone": "island",
+       "cell": [
+        3,
+        2
+       ],
+       "y": 28
+      }
+     },
+     "highlight": [
+      {
+       "target": "robber"
+      },
+      {
+       "target": "hx-c3"
+      },
+      {
+       "target": "c-brick-5"
+      },
+      {
+       "target": "hand-p3"
+      },
+      {
+       "target": "hand-p2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Alice et Chloé",
+      "en": "Alice and Chloé"
+     },
+     "end": true,
+     "delta": {
+      "c-ore-7": {
+       "zone": "hand-p2",
+       "index": 1
+      },
+      "c-brick-5": {
+       "zone": "hand-p2",
+       "index": 0
+      },
+      "c-brick-6": {
+       "zone": "hand-p3",
+       "index": 3
+      }
+     },
+     "highlight": [
+      {
+       "target": "hx-c3"
+      },
+      {
+       "target": "c-brick-5"
+      },
+      {
+       "target": "hand-p3"
+      },
+      {
+       "target": "hand-p2"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p5",
     "s2#Cartes Chevalier"
@@ -4516,31 +7082,69 @@
   {
    "id": "special-army",
    "chapter": "special",
+   "section": "dev",
    "title": {
     "fr": "Armée la plus puissante",
     "en": "Largest Army"
    },
-   "delta": {
-    "sp-army": {
-     "zone": "dev-p2",
-     "index": 3
-    }
-   },
    "highlight": [
     {
-     "target": "dev-p2"
-    }
-   ],
-   "arrows": [
+     "target": "dev-k1"
+    },
     {
-     "from": "specials",
-     "to": "sp-army"
+     "target": "dev-k2"
+    },
+    {
+     "target": "dev-k3"
     }
    ],
    "narration": {
-    "fr": "Avec ce troisième Chevalier, Bruno est le premier à en avoir trois : il prend la carte Armée la plus puissante, qui vaut deux points. Un joueur qui en aura plus la lui reprendra.",
-    "en": "With this third knight, Bruno is the first to have three: he takes the Largest Army card, worth two points. A player with more knights will take it from him."
+    "fr": "Avec ce Chevalier, Bruno en a joué trois, le minimum pour la carte Armée la plus puissante. Il est le premier, il la prend donc, et elle vaut deux points. Un joueur qui jouera plus de Chevaliers la lui reprendra.",
+    "en": "With this knight, Bruno has played three, the minimum for the Largest Army card. He is the first, so he takes it, and it is worth two points. A player who plays more knights will take it from him."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Il est le premier",
+      "en": "He is the first"
+     },
+     "highlight": [
+      {
+       "target": "sp-army"
+      },
+      {
+       "target": "specials"
+      },
+      {
+       "target": "dev-p2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Il est le premier",
+      "en": "He is the first"
+     },
+     "end": true,
+     "delta": {
+      "sp-army": {
+       "zone": "dev-p2",
+       "index": 3
+      }
+     },
+     "highlight": [
+      {
+       "target": "sp-army"
+      },
+      {
+       "target": "specials"
+      },
+      {
+       "target": "dev-p2"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p5",
     "s2#Armée la plus puissante"
@@ -4549,52 +7153,125 @@
   {
    "id": "special-road-building",
    "chapter": "special",
+   "section": "dev",
    "title": {
-    "fr": "Cartes Progrès",
-    "en": "Progress cards"
-   },
-   "delta": {
-    "dev-roads": {
-     "zone": "dev-p3"
-    },
-    "r-p3-4": {
-     "zone": "island",
-     "edge": [
-      3,
-      3,
-      "sw"
-     ]
-    },
-    "r-p3-5": {
-     "zone": "island",
-     "edge": [
-      3,
-      1,
-      "se"
-     ]
-    }
+    "fr": "Construction de routes",
+    "en": "Road Building"
    },
    "highlight": [
     {
-     "target": "dev-roads"
-    },
-    {
-     "target": "r-p3-4"
-    },
-    {
-     "target": "r-p3-5"
-    }
-   ],
-   "arrows": [
-    {
-     "from": "dev-roads",
-     "to": "r-p3-5"
+     "target": "dom-p3"
     }
    ],
    "narration": {
-    "fr": "Vient le tour de Chloé. Elle joue une carte Progrès, Construction de routes, et pose deux routes sans rien payer.",
-    "en": "Now it is Chloé's turn. She plays a progress card, Road Building, and places two roads without paying anything."
+    "fr": "Vient le tour de Chloé. Elle joue une carte Progrès, Construction de routes. Elle pose alors deux routes sans rien payer. Une carte Progrès est retirée du jeu une fois jouée.",
+    "en": "Now it is Chloé's turn. She plays a progress card, Road Building. She then places two roads without paying anything. A progress card is removed from the game once played."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Elle joue",
+      "en": "She plays"
+     },
+     "highlight": [
+      {
+       "target": "dev-roads"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Elle joue",
+      "en": "She plays"
+     },
+     "end": true,
+     "delta": {
+      "dev-roads": {
+       "zone": "dev-p3",
+       "index": 0
+      }
+     },
+     "highlight": [
+      {
+       "target": "dev-roads"
+      },
+      {
+       "target": "r-p3-12"
+      },
+      {
+       "target": "r-p3-11"
+      },
+      {
+       "target": "road-p3"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Elle pose alors",
+      "en": "She then places"
+     },
+     "end": true,
+     "delta": {
+      "r-p3-11": {
+       "zone": "island",
+       "edge": [
+        3,
+        1,
+        "se"
+       ]
+      },
+      "r-p3-12": {
+       "zone": "island",
+       "edge": [
+        3,
+        3,
+        "sw"
+       ]
+      }
+     },
+     "sequence": [
+      [
+       "r-p3-12"
+      ],
+      [
+       "r-p3-11"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "dev-roads"
+      },
+      {
+       "target": "r-p3-12"
+      },
+      {
+       "target": "r-p3-11"
+      },
+      {
+       "target": "road-p3"
+      },
+      {
+       "target": "dev-p3"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Une carte Progrès",
+      "en": "A progress card"
+     },
+     "end": true,
+     "delta": {
+      "dev-roads": null
+     },
+     "highlight": [
+      {
+       "target": "dev-p3"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p5",
     "s1#Progress Cards"
@@ -4603,46 +7280,99 @@
   {
    "id": "special-longest-road",
    "chapter": "special",
+   "section": "dev",
    "title": {
     "fr": "Route la plus longue",
     "en": "Longest Road"
    },
-   "delta": {
-    "sp-road": {
-     "zone": "dev-p3"
-    },
-    "dev-roads": null
-   },
    "highlight": [
     {
-     "target": "r-p3-5"
+     "target": "r-p3-11"
     },
     {
-     "target": "r-p3-2"
+     "target": "r-p3-12"
     },
     {
-     "target": "r-p3-3"
+     "target": "r-p3-13"
     },
     {
-     "target": "r-p3-1"
+     "target": "r-p3-14"
     },
     {
-     "target": "r-p3-4"
-    },
-    {
-     "target": "sp-road"
-    }
-   ],
-   "arrows": [
-    {
-     "from": "specials",
-     "to": "sp-road"
+     "target": "r-p3-15"
     }
    ],
    "narration": {
-    "fr": "Sa route compte maintenant cinq tronçons d'affilée, sans compter les embranchements. Chloé prend donc la carte Route la plus longue, qui vaut deux points.",
-    "en": "Her road is now five segments long in a row, not counting branches. So Chloé takes the Longest Road card, worth two points."
+    "fr": "La route de Chloé compte maintenant cinq tronçons d'affilée, sans compter les embranchements. Chloé prend donc la carte Route la plus longue, qui vaut deux points.",
+    "en": "Chloé's road is now five segments long in a row, not counting branches. So Chloé takes the Longest Road card, worth two points."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Chloé prend",
+      "en": "So Chloé takes"
+     },
+     "highlight": [
+      {
+       "target": "r-p3-11"
+      },
+      {
+       "target": "r-p3-12"
+      },
+      {
+       "target": "r-p3-13"
+      },
+      {
+       "target": "r-p3-14"
+      },
+      {
+       "target": "r-p3-15"
+      },
+      {
+       "target": "sp-road"
+      },
+      {
+       "target": "specials"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Chloé prend",
+      "en": "So Chloé takes"
+     },
+     "end": true,
+     "delta": {
+      "sp-road": {
+       "zone": "dev-p3",
+       "index": 0
+      }
+     },
+     "highlight": [
+      {
+       "target": "r-p3-11"
+      },
+      {
+       "target": "r-p3-12"
+      },
+      {
+       "target": "r-p3-13"
+      },
+      {
+       "target": "r-p3-14"
+      },
+      {
+       "target": "r-p3-15"
+      },
+      {
+       "target": "sp-road"
+      },
+      {
+       "target": "specials"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p4",
     "s2#Route commerciale la plus longue"
@@ -4651,10 +7381,15 @@
   {
    "id": "special-dev-cards",
    "chapter": "special",
+   "section": "dev",
+   "title": {
+    "fr": "Les autres cartes",
+    "en": "The other cards"
+   },
    "zoneText": {
     "aid": {
-     "fr": "⚔️ Chevalier : voleur\n🛤️ Deux routes gratuites\n🎁 Invention  💰 Monopole\n⭐ Point de victoire : 1",
-     "en": "⚔️ Knight: robber\n🛤️ Two free roads\n🎁 Plenty  💰 Monopoly\n⭐ Victory point: 1"
+     "fr": "⚔️ Chevalier : déplace le voleur\n🛤️ Construction de routes : 2 routes\n🎁 Invention : 2 ressources\n💰 Monopole · ⭐ Point de victoire : 1",
+     "en": "⚔️ Knight: move the robber\n🛤️ Road Building: 2 roads\n🎁 Year of Plenty: 2 resources\n💰 Monopoly · ⭐ Victory point: 1"
     }
    },
    "highlight": [
@@ -4666,8 +7401,8 @@
     }
    ],
    "narration": {
-    "fr": "Il existe d'autres cartes Progrès. Invention donne deux ressources au choix, et Monopole oblige les autres à te donner toutes leurs cartes d'une ressource. Quant aux cartes Point de victoire, elles restent cachées.",
-    "en": "There are other progress cards. Year of Plenty gives you two resources of your choice, and Monopoly makes everyone else hand you all their cards of one resource. Victory point cards, for their part, stay hidden."
+    "fr": "Il existe d'autres cartes Progrès. Invention donne deux ressources au choix, et Monopole oblige les autres à te donner toutes leurs cartes d'une ressource. Quant aux cartes Point de victoire, elles restent cachées jusqu'à la victoire.",
+    "en": "There are other progress cards. Year of Plenty gives you two resources of your choice, and Monopoly makes everyone else hand you all their cards of one resource. Victory point cards stay hidden until you win."
    },
    "sourceRefs": [
     "s1#p5",
@@ -4677,62 +7412,106 @@
   {
    "id": "special-harbor",
    "chapter": "special",
+   "section": "maritime",
    "title": {
     "fr": "Commerce maritime et ports",
     "en": "Maritime trade and harbors"
    },
-   "delta": {
-    "c-grain-6": {
-     "zone": "hand-p1",
-     "index": 1
-    },
-    "c-brick-4": {
-     "zone": "hand-p1",
-     "index": 2
-    },
-    "c-ore-11": {
-     "zone": "hand-p1",
-     "index": 3
-    },
-    "c-wool-3": null,
-    "c-wool-4": null,
-    "c-wool-5": null
-   },
    "highlight": [
     {
-     "target": "harbor"
-    },
-    {
-     "target": "s-p1-4"
-    },
-    {
-     "target": "c-ore-11"
-    }
-   ],
-   "arrows": [
-    {
-     "from": "hand-p1",
-     "to": "bank-wool",
-     "label": {
-      "fr": "3 🐑",
-      "en": "3 🐑"
-     },
-     "bend": -1,
-     "labelOffset": [
-      38,
-      -4
-     ]
-    },
-    {
-     "from": "bank-ore",
-     "to": "c-ore-11",
-     "bend": -1
+     "target": "bank"
     }
    ],
    "narration": {
-    "fr": "On peut aussi commercer avec la réserve : elle échange toujours quatre cartes identiques contre une au choix. Avec sa colonie sur un port trois contre un, Alice donne seulement trois laines pour un minerai.",
-    "en": "You can also trade with the bank: it always swaps four identical cards for one of your choice. With her settlement on a three-for-one harbor, Alice gives only three wool for one ore."
+    "fr": "On peut aussi commercer avec la réserve, qui échange toujours quatre cartes identiques contre une au choix. Alice a une colonie sur un port trois contre un. Elle ne donne donc que trois laines, et prend un minerai.",
+    "en": "You can also trade with the bank, which always swaps four identical cards for one of your choice. Alice has a settlement on a three-for-one harbor. So she gives only three wool, and takes one ore."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Alice a une colonie",
+      "en": "Alice has a settlement"
+     },
+     "highlight": [
+      {
+       "target": "harbor"
+      },
+      {
+       "target": "s-p1-1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Elle ne donne donc",
+      "en": "So she gives"
+     },
+     "highlight": [
+      {
+       "target": "harbor"
+      },
+      {
+       "target": "s-p1-1"
+      },
+      {
+       "target": "hand-p1"
+      },
+      {
+       "target": "bank"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Elle ne donne donc",
+      "en": "So she gives"
+     },
+     "end": true,
+     "delta": {
+      "c-grain-6": {
+       "zone": "hand-p1",
+       "index": 1
+      },
+      "c-brick-4": {
+       "zone": "hand-p1",
+       "index": 2
+      },
+      "c-ore-11": {
+       "zone": "hand-p1",
+       "index": 3
+      },
+      "c-wool-3": null,
+      "c-wool-4": null,
+      "c-wool-5": null
+     },
+     "sequence": [
+      [
+       "c-wool-3",
+       "c-wool-4",
+       "c-wool-5"
+      ],
+      [
+       "c-grain-6",
+       "c-brick-4",
+       "c-ore-11"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "harbor"
+      },
+      {
+       "target": "s-p1-1"
+      },
+      {
+       "target": "hand-p1"
+      },
+      {
+       "target": "bank"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p4",
     "s1#Maritime Trade"
@@ -4885,7 +7664,7 @@
       0,
       0
      ],
-     "y": 22
+     "y": 28
     },
     "num-a1": {
      "zone": "island",
@@ -4893,7 +7672,7 @@
       1,
       0
      ],
-     "y": 22
+     "y": 28
     },
     "num-a2": {
      "zone": "island",
@@ -4901,7 +7680,7 @@
       2,
       0
      ],
-     "y": 22
+     "y": 28
     },
     "num-b0": {
      "zone": "island",
@@ -4909,7 +7688,7 @@
       0,
       1
      ],
-     "y": 22
+     "y": 28
     },
     "num-b1": {
      "zone": "island",
@@ -4917,7 +7696,7 @@
       1,
       1
      ],
-     "y": 22
+     "y": 28
     },
     "num-b2": {
      "zone": "island",
@@ -4925,7 +7704,7 @@
       2,
       1
      ],
-     "y": 22
+     "y": 28
     },
     "num-b3": {
      "zone": "island",
@@ -4933,7 +7712,7 @@
       3,
       1
      ],
-     "y": 22
+     "y": 28
     },
     "num-c0": {
      "zone": "island",
@@ -4941,7 +7720,7 @@
       0,
       2
      ],
-     "y": 22
+     "y": 28
     },
     "num-c1": {
      "zone": "island",
@@ -4949,7 +7728,7 @@
       1,
       2
      ],
-     "y": 22
+     "y": 28
     },
     "num-c3": {
      "zone": "island",
@@ -4957,7 +7736,7 @@
       3,
       2
      ],
-     "y": 22
+     "y": 28
     },
     "num-c4": {
      "zone": "island",
@@ -4965,7 +7744,7 @@
       4,
       2
      ],
-     "y": 22
+     "y": 28
     },
     "num-d0": {
      "zone": "island",
@@ -4973,7 +7752,7 @@
       0,
       3
      ],
-     "y": 22
+     "y": 28
     },
     "num-d1": {
      "zone": "island",
@@ -4981,7 +7760,7 @@
       1,
       3
      ],
-     "y": 22
+     "y": 28
     },
     "num-d2": {
      "zone": "island",
@@ -4989,7 +7768,7 @@
       2,
       3
      ],
-     "y": 22
+     "y": 28
     },
     "num-d3": {
      "zone": "island",
@@ -4997,7 +7776,7 @@
       3,
       3
      ],
-     "y": 22
+     "y": 28
     },
     "num-e0": {
      "zone": "island",
@@ -5005,7 +7784,7 @@
       0,
       4
      ],
-     "y": 22
+     "y": 28
     },
     "num-e1": {
      "zone": "island",
@@ -5013,7 +7792,7 @@
       1,
       4
      ],
-     "y": 22
+     "y": 28
     },
     "num-e2": {
      "zone": "island",
@@ -5021,7 +7800,7 @@
       2,
       4
      ],
-     "y": 22
+     "y": 28
     },
     "robber": {
      "zone": "island",
@@ -5029,7 +7808,7 @@
       3,
       2
      ],
-     "y": 22
+     "y": 28
     },
     "bank-wood": {
      "zone": "bank"
@@ -5046,88 +7825,39 @@
     "bank-ore": {
      "zone": "bank"
     },
-    "dev-x1": {
-     "zone": "devdeck",
-     "faceUp": false
-    },
-    "dev-x2": {
-     "zone": "devdeck",
-     "faceUp": false
-    },
     "dev-x3": {
      "zone": "devdeck",
+     "index": 2,
      "faceUp": false
     },
     "sp-road": {
-     "zone": "dev-p3"
+     "zone": "dev-p3",
+     "index": 0
     },
     "sp-army": {
      "zone": "dev-p2",
      "index": 3
     },
-    "r-p1-1": {
+    "harbor": {
      "zone": "island",
-     "edge": [
-      1,
-      1,
-      "e"
-     ]
-    },
-    "r-p2-1": {
-     "zone": "island",
-     "edge": [
-      0,
-      3,
-      "e"
-     ]
-    },
-    "r-p3-1": {
-     "zone": "island",
-     "edge": [
+     "cell": [
       2,
-      3,
-      "e"
-     ]
+      0
+     ],
+     "x": 98,
+     "y": 8
     },
-    "s-p3-2": {
+    "s-p1-1": {
      "zone": "island",
      "vertex": [
-      3,
-      1,
-      "s"
-     ]
-    },
-    "r-p3-2": {
-     "zone": "island",
-     "edge": [
-      3,
-      2,
-      "e"
-     ]
-    },
-    "r-p2-2": {
-     "zone": "island",
-     "edge": [
-      0,
-      1,
-      "sw"
-     ]
-    },
-    "r-p1-2": {
-     "zone": "island",
-     "edge": [
       2,
       0,
-      "se"
+      "ne"
      ]
     },
-    "r-p1-3": {
-     "zone": "island",
-     "edge": [
-      2,
-      1,
-      "sw"
-     ]
+    "s-p1-2": {
+     "zone": "set-p1",
+     "index": 1
     },
     "s-p1-3": {
      "zone": "island",
@@ -5137,6 +7867,14 @@
       "s"
      ]
     },
+    "s-p1-4": {
+     "zone": "set-p1",
+     "index": 3
+    },
+    "s-p1-5": {
+     "zone": "set-p1",
+     "index": 4
+    },
     "v-p1-1": {
      "zone": "island",
      "vertex": [
@@ -5145,7 +7883,67 @@
       "s"
      ]
     },
+    "v-p1-2": {
+     "zone": "island",
+     "vertex": [
+      2,
+      0,
+      "s"
+     ]
+    },
+    "v-p1-3": {
+     "zone": "city-p1",
+     "index": 2
+    },
+    "v-p1-4": {
+     "zone": "city-p1",
+     "index": 3
+    },
+    "r-p1-1": {
+     "zone": "road-p1",
+     "index": 0
+    },
+    "r-p1-2": {
+     "zone": "road-p1",
+     "index": 1
+    },
+    "r-p1-3": {
+     "zone": "road-p1",
+     "index": 2
+    },
     "r-p1-4": {
+     "zone": "road-p1",
+     "index": 3
+    },
+    "r-p1-5": {
+     "zone": "road-p1",
+     "index": 4
+    },
+    "r-p1-6": {
+     "zone": "road-p1",
+     "index": 5
+    },
+    "r-p1-7": {
+     "zone": "road-p1",
+     "index": 6
+    },
+    "r-p1-8": {
+     "zone": "road-p1",
+     "index": 7
+    },
+    "r-p1-9": {
+     "zone": "road-p1",
+     "index": 8
+    },
+    "r-p1-10": {
+     "zone": "road-p1",
+     "index": 9
+    },
+    "r-p1-11": {
+     "zone": "road-p1",
+     "index": 10
+    },
+    "r-p1-12": {
      "zone": "island",
      "edge": [
       2,
@@ -5153,65 +7951,37 @@
       "e"
      ]
     },
-    "s-p1-4": {
-     "zone": "island",
-     "vertex": [
-      2,
-      0,
-      "ne"
-     ]
-    },
-    "r-p3-3": {
+    "r-p1-13": {
      "zone": "island",
      "edge": [
-      3,
       2,
-      "se"
-     ]
-    },
-    "harbor": {
-     "zone": "island",
-     "cell": [
-      2,
-      0
-     ],
-     "x": 69.0333209967908
-    },
-    "dev-k1": {
-     "zone": "dev-p2",
-     "index": 0
-    },
-    "dev-k2": {
-     "zone": "dev-p2",
-     "index": 1
-    },
-    "dev-k3": {
-     "zone": "dev-p2",
-     "index": 2
-    },
-    "r-p3-4": {
-     "zone": "island",
-     "edge": [
-      3,
-      3,
+      1,
       "sw"
      ]
     },
-    "r-p3-5": {
+    "r-p1-14": {
      "zone": "island",
      "edge": [
-      3,
-      1,
+      2,
+      0,
       "se"
      ]
     },
-    "r-p2-3": {
+    "r-p1-15": {
      "zone": "island",
      "edge": [
-      0,
-      2,
-      "nw"
+      1,
+      1,
+      "e"
      ]
+    },
+    "s-p2-1": {
+     "zone": "set-p2",
+     "index": 0
+    },
+    "s-p2-2": {
+     "zone": "set-p2",
+     "index": 1
     },
     "s-p2-3": {
      "zone": "island",
@@ -5221,14 +7991,6 @@
       "nw"
      ]
     },
-    "r-p2-4": {
-     "zone": "island",
-     "edge": [
-      0,
-      3,
-      "se"
-     ]
-    },
     "s-p2-4": {
      "zone": "island",
      "vertex": [
@@ -5236,6 +7998,10 @@
       3,
       "s"
      ]
+    },
+    "s-p2-5": {
+     "zone": "set-p2",
+     "index": 4
     },
     "v-p2-1": {
      "zone": "island",
@@ -5253,13 +8019,113 @@
       "s"
      ]
     },
-    "v-p1-2": {
+    "v-p2-3": {
+     "zone": "city-p2",
+     "index": 2
+    },
+    "v-p2-4": {
+     "zone": "city-p2",
+     "index": 3
+    },
+    "r-p2-1": {
+     "zone": "road-p2",
+     "index": 0
+    },
+    "r-p2-2": {
+     "zone": "road-p2",
+     "index": 1
+    },
+    "r-p2-3": {
+     "zone": "road-p2",
+     "index": 2
+    },
+    "r-p2-4": {
+     "zone": "road-p2",
+     "index": 3
+    },
+    "r-p2-5": {
+     "zone": "road-p2",
+     "index": 4
+    },
+    "r-p2-6": {
+     "zone": "road-p2",
+     "index": 5
+    },
+    "r-p2-7": {
+     "zone": "road-p2",
+     "index": 6
+    },
+    "r-p2-8": {
+     "zone": "road-p2",
+     "index": 7
+    },
+    "r-p2-9": {
+     "zone": "road-p2",
+     "index": 8
+    },
+    "r-p2-10": {
+     "zone": "road-p2",
+     "index": 9
+    },
+    "r-p2-11": {
+     "zone": "road-p2",
+     "index": 10
+    },
+    "r-p2-12": {
+     "zone": "island",
+     "edge": [
+      0,
+      3,
+      "se"
+     ]
+    },
+    "r-p2-13": {
+     "zone": "island",
+     "edge": [
+      0,
+      2,
+      "nw"
+     ]
+    },
+    "r-p2-14": {
+     "zone": "island",
+     "edge": [
+      0,
+      1,
+      "sw"
+     ]
+    },
+    "r-p2-15": {
+     "zone": "island",
+     "edge": [
+      0,
+      3,
+      "e"
+     ]
+    },
+    "s-p3-1": {
+     "zone": "set-p3",
+     "index": 0
+    },
+    "s-p3-2": {
      "zone": "island",
      "vertex": [
-      2,
-      0,
+      3,
+      1,
       "s"
      ]
+    },
+    "s-p3-3": {
+     "zone": "set-p3",
+     "index": 2
+    },
+    "s-p3-4": {
+     "zone": "set-p3",
+     "index": 3
+    },
+    "s-p3-5": {
+     "zone": "set-p3",
+     "index": 4
     },
     "v-p3-1": {
      "zone": "island",
@@ -5269,15 +8135,119 @@
       "s"
      ]
     },
+    "v-p3-2": {
+     "zone": "city-p3",
+     "index": 1
+    },
+    "v-p3-3": {
+     "zone": "city-p3",
+     "index": 2
+    },
+    "v-p3-4": {
+     "zone": "city-p3",
+     "index": 3
+    },
+    "r-p3-1": {
+     "zone": "road-p3",
+     "index": 0
+    },
+    "r-p3-2": {
+     "zone": "road-p3",
+     "index": 1
+    },
+    "r-p3-3": {
+     "zone": "road-p3",
+     "index": 2
+    },
+    "r-p3-4": {
+     "zone": "road-p3",
+     "index": 3
+    },
+    "r-p3-5": {
+     "zone": "road-p3",
+     "index": 4
+    },
+    "r-p3-6": {
+     "zone": "road-p3",
+     "index": 5
+    },
+    "r-p3-7": {
+     "zone": "road-p3",
+     "index": 6
+    },
+    "r-p3-8": {
+     "zone": "road-p3",
+     "index": 7
+    },
+    "r-p3-9": {
+     "zone": "road-p3",
+     "index": 8
+    },
+    "r-p3-10": {
+     "zone": "road-p3",
+     "index": 9
+    },
+    "r-p3-11": {
+     "zone": "island",
+     "edge": [
+      3,
+      1,
+      "se"
+     ]
+    },
+    "r-p3-12": {
+     "zone": "island",
+     "edge": [
+      3,
+      3,
+      "sw"
+     ]
+    },
+    "r-p3-13": {
+     "zone": "island",
+     "edge": [
+      3,
+      2,
+      "se"
+     ]
+    },
+    "r-p3-14": {
+     "zone": "island",
+     "edge": [
+      3,
+      2,
+      "e"
+     ]
+    },
+    "r-p3-15": {
+     "zone": "island",
+     "edge": [
+      2,
+      3,
+      "e"
+     ]
+    },
+    "dev-k1": {
+     "zone": "dev-p2",
+     "index": 0
+    },
+    "dev-k2": {
+     "zone": "dev-p2",
+     "index": 1
+    },
+    "dev-k3": {
+     "zone": "dev-p2",
+     "index": 2
+    },
     "dev-vp1": {
      "zone": "dev-p2",
-     "faceUp": false,
-     "index": 4
+     "index": 4,
+     "faceUp": false
     },
     "dev-vp2": {
      "zone": "dev-p2",
-     "faceUp": false,
-     "index": 5
+     "index": 5,
+     "faceUp": false
     },
     "c-grain-10": {
      "zone": "hand-p1",
@@ -5311,11 +8281,11 @@
      "zone": "hand-p3",
      "index": 2
     },
-    "die-y1": {
+    "die-y6": {
      "zone": "dice",
      "index": 0
     },
-    "die-r1": {
+    "die-r2": {
      "zone": "dice",
      "index": 1
     }
@@ -5328,28 +8298,49 @@
    },
    "highlight": [
     {
-     "target": "v-p2-1"
-    },
-    {
-     "target": "v-p2-2"
-    },
-    {
-     "target": "s-p2-3"
-    },
-    {
-     "target": "s-p2-4"
-    },
-    {
-     "target": "sp-army"
-    },
-    {
-     "target": "aid"
+     "target": "island"
     }
    ],
    "narration": {
-    "fr": "La partie touche à sa fin, au tour de Bruno. On compte les points : une colonie vaut un, une ville deux, une carte spéciale deux. Alice en a six, Bruno huit et Chloé cinq.",
-    "en": "The game is nearly over, and it is Bruno's turn. Let's count: a settlement is worth one point, a city two, a special card two. Alice has six, Bruno eight and Chloé five."
+    "fr": "La partie touche à sa fin, au tour de Bruno. Une colonie vaut un point, une ville deux, une carte spéciale deux. Alice a six points, Bruno huit et Chloé cinq.",
+    "en": "The game is nearly over, and it is Bruno's turn. A settlement is worth one point, a city two, a special card two. Alice has six points, Bruno eight and Chloé five."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Une colonie vaut",
+      "en": "A settlement is"
+     },
+     "highlight": [
+      {
+       "target": "s-p2-3"
+      },
+      {
+       "target": "s-p2-4"
+      },
+      {
+       "target": "v-p2-1"
+      },
+      {
+       "target": "v-p2-2"
+      },
+      {
+       "target": "sp-army"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Alice a",
+      "en": "Alice has"
+     },
+     "highlight": [
+      {
+       "target": "aid"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p4",
     "s1#p5"
@@ -5359,18 +8350,8 @@
    "id": "end-win",
    "chapter": "end",
    "title": {
-    "fr": "Victoire !",
-    "en": "Victory!"
-   },
-   "delta": {
-    "dev-vp1": {
-     "zone": "dev-p2",
-     "index": 4
-    },
-    "dev-vp2": {
-     "zone": "dev-p2",
-     "index": 5
-    }
+    "fr": "Victoire",
+    "en": "Victory"
    },
    "zoneText": {
     "aid": {
@@ -5384,15 +8365,45 @@
     },
     {
      "target": "dev-vp2"
-    },
-    {
-     "target": "aid"
     }
    ],
    "narration": {
-    "fr": "Bruno révèle alors deux cartes Point de victoire : il a dix points pendant son tour, il gagne ! Un joueur qui atteint dix points hors de son tour doit attendre son propre tour.",
-    "en": "Bruno then reveals two victory point cards: ten points on his turn, he wins! A player who reaches ten points outside their turn must wait for their own turn."
+    "fr": "Bruno révèle alors ses deux cartes Point de victoire. Il a dix points pendant son tour, il gagne la partie. Un joueur qui atteint dix points hors de son tour doit attendre son propre tour pour gagner.",
+    "en": "Bruno then reveals his two victory point cards. He has ten points on his own turn, so he wins the game. A player who reaches ten points outside their turn must wait for their own turn to win."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Bruno révèle",
+      "en": "Bruno then reveals"
+     },
+     "end": true,
+     "delta": {
+      "dev-vp1": {
+       "zone": "dev-p2",
+       "index": 4
+      },
+      "dev-vp2": {
+       "zone": "dev-p2",
+       "index": 5
+      }
+     },
+     "highlight": [
+      {
+       "target": "dev-vp1"
+      },
+      {
+       "target": "dev-vp2"
+      },
+      {
+       "target": "aid"
+      },
+      {
+       "target": "dom-p2"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p5"
    ]

@@ -33,6 +33,7 @@ Représentation abstraite choisie : hexagones colorés (emoji de paysage), jeton
 - Règle de distance dès la mise en place. [s2 Phase de placement]
 
 ## Tour de jeu
+- **Niveaux** : la partie est une suite de tours, chacun son tour dans le sens des aiguilles d'une montre ; un tour = le tour d'un joueur, en trois phases (production, commerce, construction). Pas de manche ni de changement de premier joueur. [s1 p3]
 1. **Production** : lancer les 2 dés. Chaque terrain portant le résultat produit, pour **tous** les joueurs : 1 carte par colonie adjacente, 2 par ville adjacente. Si la réserve n'en a pas assez, personne ne la reçoit (sauf si un seul joueur est concerné). [s1 p3-4]
 2. **Commerce** : échanges libres avec les autres joueurs, mais **seulement avec le joueur actif**. Commerce maritime : 4 cartes identiques → 1 au choix, toujours possible ; 3:1 avec un port générique, 2:1 avec un port spécialisé. [s1 p4]
 3. **Construction** (autant qu'on peut payer, dans la limite des pièces) : [s1 p4-5]
@@ -54,6 +55,24 @@ Représentation abstraite choisie : hexagones colorés (emoji de paysage), jeton
 ## Fin de partie et score
 - Colonie 1, ville 2, carte spéciale 2, carte Point de victoire 1. [s1 p4-5]
 - Dès qu'un joueur a 10 points ou plus **pendant son tour**, il gagne. S'il les atteint hors de son tour, la partie continue jusqu'à ce qu'un joueur ait 10 points pendant son propre tour. [s1 p5]
+
+## Vocabulaire
+
+| FR | EN | Remarque |
+|----|----|----------|
+| tuile Terrain | terrain hex | forêt, pré, champs, colline, montagne, désert / forest, pasture, fields, hills, mountains, desert |
+| jeton numéroté | number token | 6 et 8 en rouge |
+| intersection | intersection | colonies et villes |
+| chemin | path | routes |
+| colonie, ville, route | settlement, city, road | |
+| carte Ressource | resource card | bois, laine, blé, argile, minerai / lumber, wool, grain, brick, ore |
+| réserve | bank | |
+| carte Développement | development card | Chevalier / Knight ; Progrès / Progress (Construction de routes / Road Building, Invention / Year of Plenty, Monopole / Monopoly) ; Point de victoire / Victory Point |
+| Armée la plus puissante | Largest Army | carte spéciale, 2 points |
+| Route la plus longue | Longest Road | carte spéciale, 2 points (« Route commerciale la plus longue » dans s2) |
+| voleur | robber | |
+| port | harbor | 3:1 ou 2:1 |
+| domaine | — | mot du tutoriel pour l'espace d'un joueur (main, cartes, pièces) |
 
 ## Points incertains
 - Nom du voleur en français : « pion Voleurs » (almanach Kosmos 2022) contre « voleur » ou « brigand » dans l'usage courant. Choix retenu : « le voleur », plus parlant à l'oral.
