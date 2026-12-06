@@ -2,7 +2,7 @@
 import {
   type Scenario, type Component, type Zone, type ResolvedStep, type Step, type Lang, type Tone,
   type Terrain, type Pos,
-  layoutPositions, componentSize, t, LABEL_BAND, parseTarget, quarterPolygon, toBoard,
+  layoutPositions, componentSize, t, LABEL_BAND, parseTarget, quarterPolygon, linkPolygon, HUB_RADIUS, gridRects, toBoard,
   parseHexTarget, hexTargetPolygon, componentOutline, fieldPolygon, type CardField,
   type View, zoneMap, zoneRect, defaultViews, placeRects,
   trackGeometry, trackWaypoints, parseTrackTarget, trackTargetPolygon,
@@ -117,6 +117,8 @@ export class BoardView {
         }
       });
     }
+    // Quadrillage : cases vides dessinées (les cartes posées les recouvrent).
+    for (const [px, py, pw, ph] of gridRects(z)) svgEl('rect', { class: 'zone-place', x: px + 1, y: py + 1, width: pw - 2, height: ph - 2, rx: 5 }, g);
     // Emplacements vides : là où une pièce peut venir (les pièces posées les recouvrent).
     for (const [px, py, pw, ph] of placeRects(this.sc, z)) {
       if (z.places?.shape === 'circle') svgEl('circle', { class: 'zone-place', cx: px + pw / 2, cy: py + ph / 2, r: Math.min(pw, ph) / 2 - 1 }, g);
@@ -324,6 +326,8 @@ export class BoardView {
     const field = fieldPolygon(c, side, w, h);
     if (field) return { points: field.map((pt) => toBoard(pt, p, w, h)) };
     if (!c.design) return null;
+    // Tuile à connecteurs : la partie d'un côté est son connecteur.
+    if (c.design.links) return { points: linkPolygon(side, w, h, c.design.hub ? HUB_RADIUS : 0).map((pt) => toBoard(pt, p, w, h)) };
     return { points: quarterPolygon(side, w, h).map((pt) => toBoard(pt, p, w, h)) };
   }
 

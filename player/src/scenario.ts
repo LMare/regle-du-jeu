@@ -60,6 +60,8 @@ export interface Zone {
   slots?: boolean;
   /** Avec slots : emplacements vides dessinés (contour), pour count pièces de taille size. */
   places?: { count: number; size: [number, number]; shape?: 'rect' | 'circle' };
+  /** Layout cells : cases vides dessinées (cols × rows cases de taille size). */
+  grid?: { cols: number; rows: number; size: [number, number] };
   hidden?: boolean;
   text?: Text;
   match?: 'edges' | 'parts';
@@ -104,6 +106,11 @@ export interface Design {
   fill?: Part;
   quarters?: Record<Side, Part>;
   open?: HalfDiagonal[];
+  /** Connecteurs : barre du centre au milieu de chacun de ces côtés (carte non tournée). */
+  links?: Side[];
+  /** Disque central cerclé, par-dessus les connecteurs. */
+  hub?: { color?: string; icon?: string };
+  linkColor?: string;
 }
 
 export type Tone = 'neutral' | 'info' | 'success' | 'warning' | 'danger' | 'accent';
@@ -609,6 +616,32 @@ export function quarterPolygon(side: Side, w: number, h: number): [number, numbe
     case 's': return [[w, h], [0, h], c];
     case 'w': return [[0, h], [0, 0], c];
   }
+}
+
+/** Connecteur d'un côté (repère de la carte, w×h) : rectangle du centre au milieu du bord. */
+export function linkPolygon(side: Side, w: number, h: number, inner = 0): [number, number][] {
+  const m = Math.min(w, h), t = m * LINK_WIDTH / 2, cx = w / 2, cy = h / 2, r = inner * m;
+  switch (side) {
+    case 'n': return [[cx - t, 0], [cx + t, 0], [cx + t, cy - r], [cx - t, cy - r]];
+    case 's': return [[cx - t, cy + r], [cx + t, cy + r], [cx + t, h], [cx - t, h]];
+    case 'e': return [[cx + r, cy - t], [w, cy - t], [w, cy + t], [cx + r, cy + t]];
+    case 'w': return [[0, cy - t], [cx - r, cy - t], [cx - r, cy + t], [0, cy + t]];
+  }
+}
+/** Rayon du disque central (hub), cercle compris, en fraction du petit côté : le connecteur visible commence là. */
+export const HUB_RADIUS = 0.345;
+/** Épaisseur d'un connecteur, en fraction du petit côté de la carte. */
+export const LINK_WIDTH = 0.14;
+
+/** Cases dessinées d'une zone cells à grid : [x, y, w, h] dans le repère d'origine de la zone, ligne par ligne. */
+export function gridRects(zone: Zone): [number, number, number, number][] {
+  if (!zone.grid || zone.layout !== 'cells') return [];
+  const { cols, rows, size: [w, h] } = zone.grid;
+  const top = zone.label && !zone.hidden ? LABEL_BAND : 0;
+  const pad = 10, g = zone.gap ?? 0, [zx, zy] = zone.rect;
+  const out: [number, number, number, number][] = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) out.push([zx + pad + c * (w + g), zy + top + pad + r * (h + g), w, h]);
+  return out;
 }
 
 /** Point d'un quart où poser son symbole (un peu vers le bord, là où le triangle est large). */

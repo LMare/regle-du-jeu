@@ -117,6 +117,12 @@ Quand la carte porte **plusieurs informations utiles au jeu** (coût, points, ty
 - Séparations : entre deux terrains à `fence: true` (défaut), le lecteur dessine une **clôture** ; avec un terrain à `fence: false` (forêt…), une simple lisière ; entre deux quarts d'un même terrain sans clôture, rien.
 - `pattern` : `grass`, `trees`, `houses`, `water`, `stones`, `none`.
 - Cartes carrées conseillées (`board.cardSize: [100, 100]` pour un plateau de tuiles lisible).
+- **Connecteurs** (tuiles à chemins : tuyaux, routes, circuits, ingrédients reliés) : `"links": ["n", "e"]` dessine une barre du centre au milieu de chacun de ces côtés, et `"hub": { "color": "#2bb3b1", "icon": "👁️" }` un disque central cerclé avec son symbole (`linkColor` change la couleur des barres). Les côtés sont ceux de la tuile non tournée : ils tournent avec `rotate`. La cible `"<tuile>:<côté>"` vise le **connecteur** de ce côté (et n'existe que s'il y en a un) ; pour montrer que deux tuiles sont reliées, mets en valeur les deux connecteurs qui se touchent (côté de la tuile non tournée : convertis le côté affiché avec la rotation).
+  ```json
+  { "id": "a-o1", "kind": "tile", "image": null,
+    "design": { "split": "none", "fill": { "terrain": "bois" }, "hub": { "color": "#2bb3b1", "icon": "👁️" }, "links": ["n", "e", "w"] } }
+  ```
+  Le validateur ne contrôle pas les liaisons (un connecteur face à un bord nu est souvent un état normal du jeu) : c'est le travail du script de la partie.
 - Si le jeu a besoin d'un découpage absent (bandes, grille 3×3…), **ne bricole pas** : signale-le, il faut étendre `player/src/render/design.ts`. Pour un plateau d'hexagones, utilise `layout: "hex"` (ci-dessous).
 
 ### Quadrillage (`layout: "cells"`)
@@ -127,6 +133,7 @@ Pour les jeux où l'on pose des tuiles côte à côte : zone `{ "kind": "area", 
 - `cover: true` : carte posée **par-dessus** celle de la case (ex. chasseur sur loup). Dessinée penchée ; c'est elle qui compte pour les raccords.
 - Une vitrine de matériel peut réutiliser le quadrillage : laisse une case vide entre deux cartes pour éviter les raccords.
 - Taille : `w ≥ 20 + cols × cw`, `h ≥ 22 + 20 + lignes × ch`.
+- **Cases vides** : `"grid": { "cols": 6, "rows": 3, "size": [72, 72] }` dessine en pointillé les cases du quadrillage (taille des cartes posées). Utile quand le plateau a plus de cases qu'on n'en occupe (grille de 6×3 dont un niveau n'utilise que 4 colonnes). Le validateur signale une carte hors des cases dessinées ou d'une autre taille.
 
 ### Plateau d'hexagones (`layout: "hex"`)
 
@@ -253,6 +260,7 @@ Ces recettes ne valent **que si le jeu s'y prête** : choisis celles qui servent
 | se joue **en simultané** | une étape pour la révélation commune, puis la résolution dans l'ordre de la règle | 6 qui prend |
 | a des **cartes riches** (plusieurs informations utiles) | cartes `fields` ; une carte présentée de près (`scale`), une étape par notion, puis comparaison de variantes côte à côte | Wingspan |
 | a des **cartes ou tuiles dont le dessin compte** | `design` + `cells` + `match` | La guerre des moutons |
+| a des **tuiles à chemins** qu'on tourne, échange ou décale pour relier des connecteurs | `design` à `links` + `hub` dans un quadrillage `cells` (`grid` pour les cases vides) ; `rotate` cumulé pour que la tuile tourne dans le bon sens ; liaisons montrées en ciblant les connecteurs `"<tuile>:<côté>"` | Pepper&Carrot: The Potion Contest |
 | a un **plateau commun d'hexagones** | `layout: "hex"`, intersections et côtés | Catan |
 | a une **réserve commune** dont les pièces vont et viennent | `source` sur les pièces, zone `discard` pour ce qui est défaussé | Catan, Wingspan |
 | a un **décompte final à plusieurs sources** | carnet de score : une tuile `fields` (une ligne par source, une colonne par joueur) dans une zone `hidden` au-dessus du matériel commun ; les valeurs apparaissent ligne par ligne, en mettant en valeur la ligne (`"<carnet>:<ligne>"`) et l'endroit du plateau d'où viennent les points | Wingspan |

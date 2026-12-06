@@ -161,6 +161,17 @@
               "shape": { "enum": ["rect", "circle"], "description": "Forme du contour (défaut rect)." }
             }
           },
+          "grid": {
+            "type": "object",
+            "description": "Layout cells : dessine les cases vides du quadrillage (contour pointillé), cols × rows cases de taille size (taille des cartes posées). Montre la capacité d'un plateau dont une partie seulement est occupée.",
+            "required": ["cols", "rows", "size"],
+            "additionalProperties": false,
+            "properties": {
+              "cols": { "type": "integer", "minimum": 1 },
+              "rows": { "type": "integer", "minimum": 1 },
+              "size": { "type": "array", "items": { "type": "number", "exclusiveMinimum": 0 }, "minItems": 2, "maxItems": 2, "description": "Taille d'une case [largeur, hauteur] : celle des cartes posées." }
+            }
+          },
           "hidden": { "type": "boolean", "description": "Zone invisible (sert juste d'emplacement)." },
           "text": { "$ref": "#/$defs/text", "description": "Contenu d'une zone 'info'." }
         }
@@ -392,7 +403,22 @@
           "type": "array", "uniqueItems": true,
           "items": { "enum": ["ne", "se", "sw", "nw"] },
           "description": "Demi-diagonales absentes : les deux quarts voisins (même terrain) forment une seule région."
-        }
+        },
+        "links": {
+          "type": "array", "uniqueItems": true,
+          "items": { "enum": ["n", "e", "s", "w"] },
+          "description": "Connecteurs : une barre va du centre au milieu de chacun de ces côtés (côtés de la carte non tournée ; ils tournent avec elle). Tuiles à chemins (tuyaux, routes, circuits). Cible '<carte>:<côté>' : le connecteur de ce côté."
+        },
+        "hub": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Disque central (par-dessus les connecteurs), cerclé, avec un symbole.",
+          "properties": {
+            "color": { "$ref": "#/$defs/color" },
+            "icon": { "type": "string", "description": "Emoji ou texte court au centre du disque." }
+          }
+        },
+        "linkColor": { "$ref": "#/$defs/color", "description": "Couleur des connecteurs et du cercle du disque (défaut beige doré)." }
       }
     },
     "lang": { "type": "string", "pattern": "^[a-z]{2}$" },

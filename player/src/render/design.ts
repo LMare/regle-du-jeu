@@ -2,7 +2,7 @@
 // terrains (couleur + motif), demi-diagonales (clôtures ou simples bords), icônes dessinées ou emoji.
 import {
   type Component, type Design, type Mark, type Part, type Side, type Terrain,
-  DIVIDERS, SIDES, quarterPolygon, quarterAnchor,
+  DIVIDERS, SIDES, quarterPolygon, quarterAnchor, linkPolygon, HUB_RADIUS,
 } from '../scenario.ts';
 import { svgEl } from './svg.ts';
 
@@ -68,7 +68,30 @@ export function drawDesign(g: SVGGElement, c: Component, w: number, h: number, t
     drawDividers(body, d, w, h, terrains);
     for (const s of SIDES) drawIcons(body, d.quarters[s], w, h, s);
   }
+  if (d.links?.length || d.hub) drawLinks(body, d, w, h);
   svgEl('rect', { class: 'tile-outline', width: w, height: h, rx: 3 }, g);
+}
+
+const LINK = '#e8d39a';
+
+/** Connecteurs (barres du centre au milieu des bords) puis disque central cerclé avec son symbole. */
+function drawLinks(g: SVGGElement, d: Design, w: number, h: number) {
+  const m = Math.min(w, h), ink = d.linkColor ?? LINK;
+  for (const s of d.links ?? []) {
+    svgEl('polygon', {
+      class: 'design-link', points: linkPolygon(s, w, h).map((pt) => pt.join(',')).join(' '),
+      fill: ink, stroke: 'rgba(0,0,0,.45)', 'stroke-width': 1, 'stroke-linejoin': 'round',
+    }, g);
+  }
+  if (!d.hub) return;
+  const r = m * (HUB_RADIUS - 0.045);
+  svgEl('circle', { cx: w / 2, cy: h / 2, r: r + m * 0.045, fill: ink, stroke: 'rgba(0,0,0,.45)', 'stroke-width': 1 }, g);
+  svgEl('circle', { cx: w / 2, cy: h / 2, r, fill: d.hub.color ?? '#888' }, g);
+  if (d.hub.icon) {
+    const t = svgEl('text', { class: 'design-icon', x: w / 2, y: h / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, g);
+    t.style.fontSize = `${r * 1.15}px`;
+    t.textContent = d.hub.icon;
+  }
 }
 
 function drawDividers(g: SVGGElement, d: Design, w: number, h: number, terrains: Map<string, Terrain>) {

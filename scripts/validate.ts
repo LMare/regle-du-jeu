@@ -9,7 +9,7 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import {
   type Scenario, type Text, type Side, type Part, type Placement, resolveSteps, layoutPositions, componentSize, placedSize, zoneRect, defaultViews,
-  DIVIDERS, SIDES, beatOffsets, beatView, parseTarget, partAt, partsMatch, unrotateSide, parseHexTarget, hexGeometry,
+  DIVIDERS, SIDES, gridRects, beatOffsets, beatView, parseTarget, partAt, partsMatch, unrotateSide, parseHexTarget, hexGeometry,
   parseTrackTarget, trackGeometry,
 } from '../player/src/scenario.ts';
 
@@ -98,6 +98,8 @@ function check(file: string): Report {
       if (!side) return zoneIds.has(id) || compIds.has(id);
       const c = comps.get(id);
       // Une partie n'existe que sur une carte dessinée (quart) ou détaillée (champ).
+      // Tuile à connecteurs : seuls les côtés qui portent un connecteur sont des parties.
+      if (c?.design?.links) return c.design.links.includes(side);
       return (!!c?.design && SIDES.includes(side)) || !!c?.fields?.some((f) => f.id === side);
     },
   };
@@ -131,6 +133,7 @@ function check(file: string): Report {
         }
       }
     }
+    if (d.hub && !d.links?.length) warn(`${where} : "hub" sans "links"`);
     const [w, h] = componentSize(c, sc.board);
     if (Math.abs(w - h) > 0.5 && d.split === 'diagonals') warn(`${where} : carte non carrée (${w}×${h}), les diagonales seront obliques`);
   }
@@ -240,6 +243,12 @@ function check(file: string): Report {
       if (p && zl === 'track' && (p.value === undefined || !Number.isInteger(p.value))) err(`${where} : ${cid} posé sur la piste « ${p.zone} » sans "value" entière`);
       if (p?.value !== undefined && zones.get(p.zone) && zl !== 'track') warn(`${where} : "value" ignoré pour ${cid} (zone « ${p.zone} » n'est pas une piste)`);
       if (p?.cell && zones.get(p.zone) && zl !== 'cells' && zl !== 'hex') warn(`${where} : "cell" ignoré pour ${cid} (zone « ${p.zone} » n'est pas en layout cells)`);
+      const gz = p && zones.get(p.zone)?.layout === 'cells' ? zones.get(p.zone)!.grid : undefined;
+      if (gz && p?.cell && (p.cell[0] < 0 || p.cell[1] < 0 || p.cell[0] >= gz.cols || p.cell[1] >= gz.rows)) warn(`${where} : ${cid} sur la case [${p.cell}], hors des ${gz.cols}×${gz.rows} cases dessinées de « ${p.zone} »`);
+      if (gz && p) {
+        const [cw, ch] = componentSize(comps.get(cid)!, sc.board);
+        if (Math.abs(cw - gz.size[0]) > 0.5 || Math.abs(ch - gz.size[1]) > 0.5) warn(`${where} : ${cid} (${cw}×${ch}) n'a pas la taille des cases de « ${p.zone} » (${gz.size.join('×')})`);
+      }
       if (p?.rotate !== undefined && p.rotate % 90 !== 0 && zones.get(p.zone)?.layout === 'cells') warn(`${where} : ${cid} tourné de ${p.rotate}° dans un quadrillage`);
     }
     for (const t of s.camera ?? []) if (!targetIds.has(t)) err(`${where} : camera cible inconnue « ${t} »`);
@@ -348,6 +357,11 @@ function check(file: string): Report {
   }
 
   for (const z of sc.zones) {
+    if (z.grid && z.layout !== 'cells') warn(`zone ${z.id} : "grid" ne sert qu'au layout cells`);
+    if (z.grid && z.layout === 'cells') {
+      const last = gridRects(z).at(-1)!, [x, y, w, h] = z.rect;
+      if (last[0] + last[2] > x + w + 0.5 || last[1] + last[3] > y + h + 0.5) err(`zone ${z.id} : les ${z.grid.cols}×${z.grid.rows} cases de "grid" débordent de la zone`);
+    }
     if (z.places && !z.slots) err(`zone ${z.id} : "places" demande "slots": true (les emplacements sont des places fixes)`);
   }
   // Débordements : composant hors de sa zone après mise en page.
