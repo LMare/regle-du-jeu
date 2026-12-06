@@ -23,6 +23,7 @@
 3. Garder jusqu'à 5 cartes Oiseau : 1 jeton Nourriture défaussé par oiseau gardé. Garder 1 carte Bonus sur 2. Premier joueur au hasard. [s1 p.2]
 
 ## Tour de jeu
+- **Niveaux** : la partie = 4 **manches** ; une manche = des **tours** dans le sens horaire jusqu'à ce que chacun ait posé tous ses cubes Action ; un tour = **une action** (1 cube). Remises en place : **fin du tour** → remplir les places vides du plateau Oiseaux ; **fin de manche** → retirer les cubes, marquer l'objectif, défausser les 3 cartes du plateau Oiseaux et en retourner 3, passer le jeton Premier joueur à gauche. [s1 p.4, p.5, p.9, p.11]
 - 4 manches ; tours dans le sens horaire jusqu'à ce que chacun ait posé tous ses cubes ; 1 cube = 1 action. [s1 p.4]
 - **Jouer un oiseau** : cube sur la ligne du haut au-dessus de la colonne ; payer les œufs de la colonne (pris sur n'importe quels oiseaux) et la nourriture (jetons devant soi, pas ceux stockés) ; carte sur la place libre la plus à gauche de son habitat (au choix si plusieurs) ; seul le pouvoir POSE s'applique. 5 oiseaux max par habitat. [s1 p.4, p.6]
 - **2 nourritures = 1 nourriture au choix**, seulement pour jouer un oiseau. [s1 p.6]
@@ -40,7 +41,27 @@
 - Côté vert : classement sur l'objectif (au moins 1 réussite pour marquer). Manche 1 : 4/1/0 ; manche 2 : 5/2/1 ; manche 3 : 6/3/2 ; manche 4 : 7/4/3. Égalité : on additionne la place et la suivante, divisé, arrondi à l'inférieur. [s1 p.11]
 - Fin après la manche 4 : points des oiseaux + cartes Bonus + objectifs + 1 par œuf, nourriture stockée, carte glissée. Égalité : le plus de nourriture inutilisée. [s1 p.5]
 
+## Vocabulaire
+| FR | EN | Sens |
+|----|----|------|
+| plateau Joueur | player mat | plateau personnel à 3 habitats |
+| forêt / prairie / marais | forest / grassland / wetland | les 3 habitats (lignes) |
+| case | space / slot | emplacement d'oiseau d'un habitat, qui porte le gain de l'action |
+| cube Action | action cube | 8 par joueur, 1 par tour |
+| Jouer un oiseau | play a bird | action de la ligne du haut |
+| Gagner de la nourriture / Pondre des œufs / Piocher des cartes | gain food / lay eggs / draw cards | actions des 3 habitats |
+| mangeoire | birdfeeder | tour à dés |
+| plateau Oiseaux | bird tray | 3 cartes visibles |
+| plateau Objectifs, tuile Objectif | goal board, goal tile | classement de fin de manche |
+| carte Bonus | bonus card | objectif personnel secret |
+| jeton Premier joueur | first-player token | passe à gauche chaque manche |
+| invertébré, graine, poisson, fruit, rongeur | invertebrate, seed, fish, fruit, rodent | nourritures |
+| stocker / glisser | cache / tuck | nourriture ou carte posée sur / sous un oiseau |
+| pouvoir marron / blanc / rose | brown / white / pink power | « activation » / « pose » / « une fois entre deux tours » |
+
 ## Points incertains
+
+- **À faire une prochaine fois** : faire lire par `lecteur-regles` l'appendice de la règle (détail des cartes Bonus et des tuiles Objectif). Wingspan a au moins trois documents (livret de règles, appendice, livret de l'Automa), sans compter les extensions. Le tutoriel n'illustre aujourd'hui les cartes Bonus que par leur principe (grande envergure, couleur dans le nom ; souvent un pourcentage ou un palier d'oiseaux qui remplissent la condition, parfois une condition sur le type de nid), sans chiffres.
 - Tuile Objectif de la manche 1 (« oiseaux en forêt ») : choisie pour l'exemple ; le libellé exact des tuiles est dans l'Appendice, non consulté. Choix : formulation générique.
 - Limites d'œufs lues sur les illustrations agrandies de [s1 p.7, p.10] : Gobemoucheron 3 (nid en coupe), Merlebleu 5 (nid en cavité). Lecture visuelle, probable mais pas certaine.
 - Cartes anonymes (b-t2, b-x1…) : caractéristiques plausibles inventées pour l'exemple, pas des oiseaux réels.
