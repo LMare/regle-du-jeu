@@ -176,6 +176,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .zone-bg { fill: rgb(255 255 255 / .06); stroke: rgb(255 255 255 / .22); stroke-width: 1.5; }
 .zone[data-kind="slot"] .zone-bg, .zone[data-kind="discard"] .zone-bg { stroke-dasharray: 6 5; }
 .zone[data-kind="info"] .zone-bg { fill: rgb(255 253 248 / .92); stroke: none; }
+.track-cell { fill: rgb(255 255 255 / .06); stroke: rgb(255 255 255 / .22); stroke-width: 1; }
+.track-cell-num { fill: rgb(255 255 255 / .14); }
+.track-num { fill: rgb(255 255 255 / .75); font-weight: 700; pointer-events: none; }
 .zone-place { fill: rgb(0 0 0 / .12); stroke: rgb(255 255 255 / .38); stroke-width: 1.5; stroke-dasharray: 4 3; }
 .zone-label { fill: rgb(255 255 255 / .75); font-size: 13px; font-weight: 700; letter-spacing: .04em; }
 .zone[data-kind="info"] .zone-label { fill: var(--ink-soft); }
@@ -194,6 +197,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .comp[data-face="down"] .face-up-only { opacity: 0; }
 .face-up-only, .face-down-only { transition: opacity .25s; }
 .token-shape { stroke: rgb(0 0 0 / .25); stroke-width: 1.5; }
+.wagon-body { stroke: rgb(255 255 255 / .9); stroke-width: 1.4; }
+.wagon-wheel { fill: #1d1d20; }
+.wagon-windows { fill: rgb(255 255 255 / .42); }
 .hex-tile { stroke: rgb(255 255 255 / .55); stroke-width: 2.5; stroke-linejoin: round; }
 .token-value { font-weight: 800; fill: #fff; font-size: 14px; }
 

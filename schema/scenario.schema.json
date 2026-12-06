@@ -113,8 +113,8 @@
             "description": "[x, y, largeur, hauteur] dans le repère du plateau."
           },
           "layout": {
-            "enum": ["row", "column", "stack", "fan", "grid", "free", "cells", "hex"],
-            "description": "Disposition des composants. Défaut selon kind : row/hand/slot/track→row, pile/deck/discard→stack, area→grid, info→free. 'cells' : quadrillage où chaque placement donne sa case 'cell' (jeux de tuiles posées côte à côte). 'hex' : plateau d'hexagones (voir 'hex') ; chaque placement donne sa case 'cell', son intersection 'vertex' ou son côté 'edge'."
+            "enum": ["row", "column", "stack", "fan", "grid", "free", "cells", "hex", "track"],
+            "description": "Disposition des composants. Défaut selon kind : row/hand/slot/track→row, pile/deck/discard→stack, area→grid, info→free. 'cells' : quadrillage où chaque placement donne sa case 'cell' (jeux de tuiles posées côte à côte). 'hex' : plateau d'hexagones (voir 'hex') ; chaque placement donne sa case 'cell', son intersection 'vertex' ou son côté 'edge'. 'track' : piste numérotée (voir 'track') ; chaque placement donne sa case par 'value'."
           },
           "match": { "enum": ["edges", "parts"], "description": "Zone 'cells' : règles de pose vérifiées à chaque étape. Toute nouvelle carte doit toucher une carte déjà posée. edges : les côtés qui se touchent ont le même terrain. parts : même terrain ET même couleur de symbole (une icône sans couleur ne compte pas)." },
           "group": { "$ref": "#/$defs/id", "description": "Zone groupe qui contient cette zone (ex. plateau d'un joueur) : la zone suit la vue du groupe." },
@@ -132,6 +132,20 @@
                 "type": "array", "uniqueItems": true, "items": { "enum": ["distance", "connected"] },
                 "description": "Règles de pose vérifiées à chaque étape. distance : deux pièces d'intersection ne sont jamais sur des intersections voisines. connected : chaque pièce de côté d'un joueur est reliée, par ses pièces de côté, à une de ses pièces d'intersection sans traverser celle d'un autre joueur ; chaque pièce d'intersection touche une de ses pièces de côté."
               }
+            }
+          },
+          "track": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to"],
+            "description": "Zone 'track' : piste de cases numérotées (piste de score, compteur). Chaque pièce posée dessus donne sa case par 'value' ; plusieurs pièces sur une même case se décalent. Une pièce qui avance suit la piste.",
+            "properties": {
+              "from": { "type": "integer", "description": "Valeur de la première case (souvent 0)." },
+              "to": { "type": "integer", "description": "Valeur de la dernière case. Une valeur au-delà refait le tour (modulo le nombre de cases)." },
+              "path": { "enum": ["loop", "rows", "row"], "description": "loop (défaut) : cases le long du bord de la zone, sens horaire, l'intérieur reste libre (on y met d'autres zones, ex. la carte). rows : quadrillage en serpentin. row : une seule ligne." },
+              "start": { "enum": ["nw", "ne", "se", "sw"], "description": "loop : coin de la première case (défaut nw, en haut à gauche). La piste tourne toujours dans le sens horaire." },
+              "cols": { "type": "integer", "minimum": 1, "description": "rows : nombre de colonnes (défaut : calculé pour des cases à peu près carrées)." },
+              "every": { "type": "integer", "minimum": 1, "description": "Écrit le numéro d'une case sur 'every' (défaut 5) ; la première case est toujours numérotée." }
             }
           },
           "gap": { "type": "number", "description": "Espacement entre composants (row/column/grid)." },
@@ -169,7 +183,7 @@
           "choice": { "type": "array", "items": { "type": "string" }, "minItems": 2, "maxItems": 2, "description": "Jeton ou dé : face à deux symboles au choix, séparés par une diagonale (remplace value)." },
           "color": { "$ref": "#/$defs/color", "description": "Couleur explicite (prioritaire sur tone)." },
           "owner": { "$ref": "#/$defs/id" },
-          "shape": { "enum": ["rect", "circle", "hex", "diamond", "house", "city", "none"], "description": "Forme des jetons et pions. house : maison à toit pointu ; city : bâtiment à clocher (plus grand) ; none : pas de forme ni de contour, seulement le symbole de value en grand (pièce en volume représentée par un émoji, ex. 🥚). Une tuile 'hex' est dessinée en hexagone." },
+          "shape": { "enum": ["rect", "circle", "hex", "diamond", "house", "city", "wagon", "none"], "description": "Forme des jetons et pions. house : maison à toit pointu ; city : bâtiment à clocher (plus grand) ; wagon : wagon vu de côté (caisse à liseré clair, fenêtres, deux roues), dans le sens de la longueur ; none : pas de forme ni de contour, seulement le symbole de value en grand (pièce en volume représentée par un émoji, ex. 🥚). Une tuile 'hex' est dessinée en hexagone." },
           "size": { "$ref": "#/$defs/size" },
           "image": { "type": ["string", "null"], "description": "Réservé : visuel officiel (accord éditeur). Ignoré tant que null." },
           "back": { "type": "string", "description": "Texte affiché au dos (face cachée)." },
@@ -341,8 +355,8 @@
     "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
     "target": {
       "type": "string",
-      "pattern": "^[a-z0-9][a-z0-9-]*(:[a-z0-9][a-z0-9-]*|@(h[0-9]+,[0-9]+|v[0-9]+,[0-9]+,(n|ne|se|s|sw|nw)|e[0-9]+,[0-9]+,(ne|e|se|sw|w|nw)))?$",
-      "description": "Id de zone ou de composant ; partie de carte '<carte>:<n|e|s|w>' (carte dessinée) ou '<carte>:<champ>' (carte détaillée) ; ou, sur une zone 'hex', case '<zone>@h<col>,<ligne>', intersection '<zone>@v<col>,<ligne>,<coin>', côté '<zone>@e<col>,<ligne>,<côté>'."
+      "pattern": "^[a-z0-9][a-z0-9-]*(:[a-z0-9][a-z0-9-]*|@(h[0-9]+,[0-9]+|v[0-9]+,[0-9]+,(n|ne|se|s|sw|nw)|e[0-9]+,[0-9]+,(ne|e|se|sw|w|nw)|t-?[0-9]+))?$",
+      "description": "Id de zone ou de composant ; partie de carte '<carte>:<n|e|s|w>' (carte dessinée) ou '<carte>:<champ>' (carte détaillée) ; ou, sur une zone 'hex', case '<zone>@h<col>,<ligne>', intersection '<zone>@v<col>,<ligne>,<coin>', côté '<zone>@e<col>,<ligne>,<côté>' ; sur une zone 'track', case de piste '<zone>@t<valeur>'."
     },
     "part": {
       "type": "object",
@@ -406,6 +420,7 @@
           "description": "[colonne, ligne] dans une zone de layout 'cells' ou 'hex' (en 'hex', x et y décalent le composant depuis le centre de la case)."
         },
         "cover": { "type": "boolean", "description": "Zone 'cells' : carte posée par-dessus celle qui occupe déjà la case (ex. une carte qui en annule une autre). Dessinée légèrement décalée ; c'est elle qui compte pour les raccords." },
+        "value": { "type": "integer", "description": "Zone 'track' : valeur de la case où se pose la pièce (ex. le score du joueur)." },
         "rotate": { "type": "number" },
         "scale": { "type": "number", "exclusiveMinimum": 0, "maximum": 8, "description": "Agrandissement (ex. 3 pour présenter une carte de près). Le passage d'une échelle à l'autre est animé." },
         "vertex": {

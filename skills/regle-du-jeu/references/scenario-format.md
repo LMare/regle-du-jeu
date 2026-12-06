@@ -56,7 +56,7 @@ Une zone `hidden: true` n'est pas dessinée (emplacement invisible, ex. « carte
 - `value` : gros texte central (numéro, symbole court). Sinon `label` traduit (petit texte).
 - `badge` : info secondaire courte dans le bandeau de la carte (`🐮×5`, `+2`, `★`).
 - `tone` : `neutral`, `info`, `success`, `warning`, `danger`, `accent` — colore le bandeau. `color` (hex) est prioritaire. Sinon couleur du `owner`.
-- `shape` : `rect`, `circle`, `hex`, `diamond`, `house` (maison à toit pointu), `city` (bâtiment à clocher) pour les jetons et pions, `none` (pas de forme ni de contour : seulement le symbole de `value`, en grand). `none` convient aux pièces en volume qu'un jeton rond trahirait : œufs, figurines, cubes de bois (`{ "kind": "token", "shape": "none", "value": "🥚", "size": [20, 20] }`).
+- `shape` : `rect`, `circle`, `hex`, `diamond`, `house` (maison à toit pointu), `city` (bâtiment à clocher), `wagon` (wagon vu de côté, liseré clair et roues, dans le sens de la longueur : pièce posée sur une case de route) pour les jetons et pions, `none` (pas de forme ni de contour : seulement le symbole de `value`, en grand). `none` convient aux pièces en volume qu'un jeton rond trahirait : œufs, figurines, cubes de bois (`{ "kind": "token", "shape": "none", "value": "🥚", "size": [20, 20] }`).
 - `back` : texte au dos (face cachée).
 - `design` : dessin de la carte découpée en parties (voir ci-dessous). Remplace bandeau, `value` et `badge`.
 - `fields` : **carte détaillée** (voir ci-dessous). Remplace aussi bandeau, `value` et `badge`.
@@ -147,6 +147,22 @@ Pour les jeux à plateau d'hexagones où l'on pose des pièces **aux intersectio
 - Ce qui est posé sur une case (jeton, voleur) partage la mise en valeur de la tuile.
 - `rules` (validateur, à chaque étape) : une seule pièce par intersection et par côté, toujours vérifié. `distance` : deux pièces d'intersection jamais voisines. `connected` : chaque pièce de côté d'un joueur (`owner`) est reliée à une de ses pièces d'intersection par ses pièces de côté, sans traverser la pièce d'un autre joueur ; chaque pièce d'intersection touche une de ses pièces de côté. La production, les cartes et les scores restent à vérifier par ton script (générateur `gen.py` ou script jetable).
 - Ordre d'affichage : cases, puis côtés, puis intersections.
+
+### Piste numérotée (`layout: "track"`)
+
+Pour une **piste de score** (ou tout compteur à cases) : les marqueurs des joueurs avancent case par case.
+
+```json
+{ "id": "track", "kind": "track", "layout": "track", "rect": [8, 8, 800, 844], "label": { "fr": "Piste de score", "en": "Scoring track" },
+  "track": { "from": 0, "to": 99, "path": "loop", "start": "sw", "every": 5 } }
+```
+
+- `path` : `loop` (défaut) fait le tour du bord de la zone, sens horaire depuis le coin `start` ; l'intérieur reste libre pour d'autres zones (la carte, le plateau), sans avertissement de chevauchement. `rows` : serpentin (`cols` facultatif). `row` : une ligne.
+- `every` : numéro écrit toutes les N cases (défaut 5) ; la première case est toujours numérotée.
+- Marqueur : `{ "zone": "track", "value": 42 }` (pion rond de la couleur du joueur, `size` ≈ 60 % de la case). Plusieurs marqueurs sur la même case se décalent. Une valeur au-delà de `to` refait le tour.
+- Le marqueur **suit la piste** en passant par les coins. Mets le changement de score dans un **temps** (`beats`, `"end": true`) : il avance quand la voix annonce les points, contrairement à `zoneText` qui change au début de l'étape.
+- Cible : `"<zone>@t<valeur>"` met en valeur une case (« Alice arrive à 10 »).
+- Vérifie que les cases font au moins une dizaine d'unités (le validateur avertit en dessous).
 
 ### Placement
 
@@ -241,6 +257,7 @@ Ces recettes ne valent **que si le jeu s'y prête** : choisis celles qui servent
 | a une **réserve commune** dont les pièces vont et viennent | `source` sur les pièces, zone `discard` pour ce qui est défaussé | Catan, Wingspan |
 | a un **décompte final à plusieurs sources** | carnet de score : une tuile `fields` (une ligne par source, une colonne par joueur) dans une zone `hidden` au-dessus du matériel commun ; les valeurs apparaissent ligne par ligne, en mettant en valeur la ligne (`"<carnet>:<ligne>"`) et l'endroit du plateau d'où viennent les points | Wingspan |
 | a un score simple | une zone `info` suffit | 6 qui prend |
+| a une **piste de score** sur le plateau | zone `layout: "track"` (boucle autour du plateau commun), un marqueur par joueur, points ajoutés dans un temps | Les Aventuriers du Rail |
 | a **beaucoup de types de composants** à présenter (bâtiments, pouvoirs) | **catalogue plein plateau** : zone `hidden` `free` déclarée **en dernier** (elle passe devant), une tuile de fond opaque à la taille du plateau, des en-têtes en tuiles `fields` (les étiquettes de zones restent dessous), puis une tuile grand format par type avec son descriptif complet. On l'affiche le temps de quelques étapes (vue d'ensemble, puis une famille mise en valeur par étape) et on la retire ensuite | Puerto Rico |
 | fait **choisir des rôles / actions** communs | une zone unique « rôles disponibles » ; le rôle pris va dans un emplacement du joueur (près de son domaine), avec le marqueur de premier joueur ; les bonus posés sur les rôles non choisis sont des pièces placées sur la carte | Puerto Rico |
 | a des **phases avec remise en place** | une étape « Fin de phase : … » par phase concernée, puis « Fin du tour » et « Nouveau premier joueur » | Puerto Rico |

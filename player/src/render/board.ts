@@ -5,6 +5,7 @@ import {
   layoutPositions, componentSize, t, LABEL_BAND, parseTarget, quarterPolygon, toBoard,
   parseHexTarget, hexTargetPolygon, componentOutline, fieldPolygon, type CardField,
   type View, zoneMap, zoneRect, defaultViews, placeRects,
+  trackGeometry, trackWaypoints, parseTrackTarget, trackTargetPolygon,
 } from '../scenario.ts';
 import { drawDesign, terrainPatterns } from './design.ts';
 import { renderOverlay, type BBox, type Shape } from './highlight.ts';
@@ -103,6 +104,19 @@ export class BoardView {
       if (owner) lbl.style.fill = owner === '#fff' ? '' : lighten(owner);
     }
     if (z.kind === 'info') svgEl('text', { class: 'zone-text', x: x + 14, y: y + (z.label ? LABEL_BAND : 0) + 28 }, g);
+    // Piste numérotée : une case par valeur, numéro toutes les « every » cases.
+    if (z.layout === 'track' && z.track) {
+      const tg = trackGeometry(z), every = z.track.every ?? 5;
+      tg.cells.forEach(([cx, cy, cw, ch], k) => {
+        const v = tg.from + k, num = k === 0 || v % every === 0;
+        svgEl('rect', { class: `track-cell${num ? ' track-cell-num' : ''}`, x: cx + 0.75, y: cy + 0.75, width: cw - 1.5, height: ch - 1.5, rx: 2 }, g);
+        if (num) {
+          const tx = svgEl('text', { class: 'track-num', x: cx + cw / 2, y: cy + ch / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, g);
+          tx.textContent = String(v);
+          tx.style.fontSize = `${Math.min(cw * 0.5, ch * 0.62)}px`;
+        }
+      });
+    }
     // Emplacements vides : là où une pièce peut venir (les pièces posées les recouvrent).
     for (const [px, py, pw, ph] of placeRects(this.sc, z)) {
       if (z.places?.shape === 'circle') svgEl('circle', { class: 'zone-place', cx: px + pw / 2, cy: py + ph / 2, r: Math.min(pw, ph) / 2 - 1 }, g);
@@ -179,6 +193,16 @@ export class BoardView {
         }, g);
         v.style.fontSize = `${Math.min(w, h) * (c.value !== undefined ? 0.9 : 0.4)}px`;
         if (c.textColor) v.style.fill = c.textColor;
+        this.compEls.set(c.id, g);
+        return;
+      }
+      if (shape === 'wagon') {
+        // Wagon vu de côté : roues, caisse à liseré clair (se détache de ce qui est dessous), bande de fenêtres.
+        const r = h * 0.17, body = h - r;
+        for (const fx of [0.24, 0.76]) svgEl('circle', { class: 'wagon-wheel', cx: w * fx, cy: h - r, r }, g);
+        const b = svgEl('rect', { class: 'token-shape wagon-body', width: w, height: body, rx: Math.min(w, body) * 0.22 }, g);
+        b.setAttribute('fill', fill);
+        svgEl('rect', { class: 'wagon-windows', x: w * 0.12, y: body * 0.22, width: w * 0.76, height: body * 0.28, rx: 1 }, g);
         this.compEls.set(c.id, g);
         return;
       }
@@ -305,7 +329,7 @@ export class BoardView {
 
   /** Contour de l'anneau de mise en valeur : forme du composant (hexagone, rectangle tourné) ou cible de plateau hexagonal. */
   ringOf(target: string, pos: Map<string, Pos>): Shape | null {
-    const hex = hexTargetPolygon(this.sc, target);
+    const hex = hexTargetPolygon(this.sc, target) ?? trackTargetPolygon(this.sc, target);
     if (hex) return { points: hex };
     const c = this.comps.get(target);
     const p = pos.get(target);
@@ -370,7 +394,7 @@ export class BoardView {
     // Focus : tout ce qui est mis en valeur, pointé par une flèche ou une bulle.
     const focus = new Set<string>();
     // Une intersection / un côté / une case de plateau hexagonal ne met pas toute la zone au premier plan.
-    const base = (target: string) => (parseHexTarget(target) ? '' : parseTarget(target)[0]);
+    const base = (target: string) => (parseHexTarget(target) || parseTrackTarget(target) ? '' : parseTarget(target)[0]);
     for (const h of step.highlight ?? []) focus.add(base(h.target));
     for (const a of step.arrows ?? []) { focus.add(base(a.from)); focus.add(base(a.to)); }
     for (const c of step.callouts ?? []) focus.add(base(c.target));
@@ -456,7 +480,15 @@ export class BoardView {
         el.animate([{ transform: before, easing: EASE }, { transform: mid, offset: VIEW_MS / T }, { transform: mid, offset: PH / T, easing: EASE }, { transform: tf }],
           { duration: T, delay: beat(id), fill: 'backwards' });
       } else if (animate && before && before !== tf) {
-        el.animate([{ transform: before }, { transform: tf }], { duration: MOVE_MS, easing: EASE, delay: PH + beat(id), fill: 'backwards' });
+        // Sur une piste, la pièce suit les cases (passe par les coins) au lieu de couper au travers.
+        const pz = prev?.placements[id], nz = state.placements[id];
+        const tz = pz && pz.zone === nz.zone ? this.zones.get(nz.zone) : undefined;
+        const way = tz?.layout === 'track' && !tz.group && pz!.value !== undefined && nz.value !== undefined
+          ? trackWaypoints(tz, pz!.value!, nz.value!) : [];
+        const [cw0, ch0] = componentSize(c, this.sc.board);
+        const mids = way.map(([wx, wy]) => ({ transform: tfOf(c, { ...p, x: wx - (cw0 * (p.scale ?? 1)) / 2, y: wy - (ch0 * (p.scale ?? 1)) / 2 }) }));
+        el.animate([{ transform: before }, ...mids, { transform: tf }],
+          { duration: MOVE_MS * (1 + Math.min(1, way.length * 0.25)), easing: EASE, delay: PH + beat(id), fill: 'backwards' });
       } else if (from) {
         el.animate([{ transform: from }, { transform: tf }],
           { duration: MOVE_MS, easing: EASE, delay: PH + beat(id) + flowDelay(id), fill: 'backwards' });

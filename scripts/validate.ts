@@ -10,6 +10,7 @@ import addFormats from 'ajv-formats';
 import {
   type Scenario, type Text, type Side, type Part, type Placement, resolveSteps, layoutPositions, componentSize, placedSize, zoneRect, defaultViews,
   DIVIDERS, SIDES, beatOffsets, beatView, parseTarget, partAt, partsMatch, unrotateSide, parseHexTarget, hexGeometry,
+  parseTrackTarget, trackGeometry,
 } from '../player/src/scenario.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -87,6 +88,8 @@ function check(file: string): Report {
   const targetIds = {
     has(target: string) {
       if (target.includes('@')) {
+        const tt = parseTrackTarget(target);
+        if (tt) return zones.get(tt.zone)?.layout === 'track';
         const ht = parseHexTarget(target);
         const z = ht && zones.get(ht.zone);
         return !!z && z.layout === 'hex' && hexGeometry(z).has(ht!.col, ht!.row);
@@ -174,6 +177,14 @@ function check(file: string): Report {
         if (zx < gx || zy < gy || zx + zw > gx + gw || zy + zh > gy + gh) err(`zone ${z.id} : sort de son groupe « ${z.group} »`);
       }
     }
+    if (z.layout === 'track') {
+      if (!z.track) err(`zone ${z.id} : layout "track" sans "track"`);
+      else {
+        if (z.track.to < z.track.from) err(`zone ${z.id} : track.to (${z.track.to}) < track.from (${z.track.from})`);
+        const g = trackGeometry(z), small = Math.min(...g.cells.map(([, , w, h]) => Math.min(w, h)));
+        if (small < 10) warn(`zone ${z.id} : cases de piste trop petites (${small.toFixed(1)}), agrandis la zone ou réduis la piste`);
+      }
+    } else if (z.track) warn(`zone ${z.id} : "track" ignoré (layout n'est pas "track")`);
     if (z.view && z.kind !== 'group') err(`zone ${z.id} : "view" réservé aux zones groupe`);
     const [x, y, w, h] = shown.get(z.id)!;
     if (x < 0 || y < 0 || x + w > W || y + h > H) err(`zone ${z.id} : rect [${z.rect}] sort du plateau ${W}×${H}`);
@@ -188,6 +199,12 @@ function check(file: string): Report {
     // Un groupe entoure ses zones : seul un chevauchement partiel est suspect.
     if (vis[i].kind === 'group' && inside(rb, ra)) continue;
     if (vis[j].kind === 'group' && inside(ra, rb)) continue;
+    // Une piste en boucle entoure un intérieur libre : une zone posée dedans, sans toucher les cases, est normale.
+    const ringFree = (t: typeof vis[number], r: number[], o: number[]) => {
+      if (t.layout !== 'track' || (t.track?.path ?? 'loop') !== 'loop' || !inside(o, r)) return false;
+      return !trackGeometry(t).cells.some(([cx, cy, cw, ch]) => cx < o[0] + o[2] && o[0] < cx + cw && cy < o[1] + o[3] && o[1] < cy + ch);
+    };
+    if (ringFree(vis[i], ra, rb) || ringFree(vis[j], rb, ra)) continue;
     if (ax < bx + bw && bx < ax + aw && ay < by + bh && by < ay + ah) {
       warn(`zones ${vis[i].id} et ${vis[j].id} se chevauchent`);
     }
@@ -220,6 +237,8 @@ function check(file: string): Report {
         const at = p.cell ?? p.vertex ?? p.edge;
         if (at && !hexGeometry(zones.get(p.zone)!).has(at[0] as number, at[1] as number)) err(`${where} : ${cid} sur une case [${at[0]},${at[1]}] absente du plateau « ${p.zone} »`);
       } else if (p && (p.vertex || p.edge)) warn(`${where} : "vertex"/"edge" ignoré pour ${cid} (zone « ${p.zone} » n'est pas en layout hex)`);
+      if (p && zl === 'track' && (p.value === undefined || !Number.isInteger(p.value))) err(`${where} : ${cid} posé sur la piste « ${p.zone} » sans "value" entière`);
+      if (p?.value !== undefined && zones.get(p.zone) && zl !== 'track') warn(`${where} : "value" ignoré pour ${cid} (zone « ${p.zone} » n'est pas une piste)`);
       if (p?.cell && zones.get(p.zone) && zl !== 'cells' && zl !== 'hex') warn(`${where} : "cell" ignoré pour ${cid} (zone « ${p.zone} » n'est pas en layout cells)`);
       if (p?.rotate !== undefined && p.rotate % 90 !== 0 && zones.get(p.zone)?.layout === 'cells') warn(`${where} : ${cid} tourné de ${p.rotate}° dans un quadrillage`);
     }

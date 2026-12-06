@@ -24,7 +24,7 @@ Vite + TypeScript, sans framework. Le lecteur charge `games/<slug>/scenario.json
 ## Repères
 
 - Plateau : repère logique `board.width × board.height` (1000×640 par défaut), l'unité de toute la géométrie. Bande d'étiquette des zones : `LABEL_BAND` = 22.
-- Une **cible** est un id de zone ou de composant, une partie `"<carte>:<partie>"` (quart `n|e|s|w` d'un `design`, ou `id` d'un `field`), ou une cible de plateau hexagonal `"<zone>@h…|@v…|@e…"`. Toute nouvelle forme de cible doit être reconnue par : `parseTarget`/`parseHexTarget` (ou équivalent), `shapeOf`/`ringOf`/`bboxOf` dans `board.ts`, et le contrôle `targetExists` de `validate.ts`.
+- Une **cible** est un id de zone ou de composant, une partie `"<carte>:<partie>"` (quart `n|e|s|w` d'un `design`, ou `id` d'un `field`), ou une cible de plateau hexagonal `"<zone>@h…|@v…|@e…"`, ou une case de piste `"<zone>@t<valeur>"` (`parseTrackTarget`, `trackTargetPolygon`). Toute nouvelle forme de cible doit être reconnue par : `parseTarget`/`parseHexTarget` (ou équivalent), `shapeOf`/`ringOf`/`bboxOf` dans `board.ts`, et le contrôle `targetExists` de `validate.ts`.
 - Mise en valeur : les composants ciblés passent dans `focusLayer` avec leur anneau juste dessous ; le reste est atténué. Ce qui est posé sur une cible (même zone, au-dessus) la suit.
 - Animation : `render` compare `prev` et `state`. Une capacité qui change la position ou la forme doit s'animer depuis l'état précédent sans étape supplémentaire.
 
@@ -48,4 +48,5 @@ Exemple : un découpage de carte en bandes horizontales (`design.split: "bands"`
 - `e4c0629` (La guerre des moutons) : cartes `design`, terrains, `cells` et `match`.
 - (Puerto Rico) : `step.sequence` (mouvements d'une étape les uns après les autres, `beat` dans `render`) et `zone.slots` (places fixes en row/column/grid, dans `layoutRaw`) ; validation des deux. `zone.places` (emplacements vides dessinés par `buildZone`, positions calculées par `placeRects` qui réutilise `layoutRaw` avec des pièces fictives ; le validateur contrôle la capacité).
 - (Puerto Rico) : `chapters[].sections` + `step.section` (menu à trois niveaux, `<details>` dans `stepper.ts`) et `step.beats` (temps : sous-états dans `resolveSteps`, `beatView`/`beatOffsets` dans `scenario.ts`, `playBeat`/`autoBeats` dans `main.ts`, rappel `onBeat` dans `Narrator.speak`, morceaux recollés et `marks` dans `tts.ts`, `--beats` dans `snapshot.ts`).
+- (Les Aventuriers du Rail) : `layout: "track"` (piste numérotée : `trackGeometry`/`trackWaypoints`/`parseTrackTarget` dans `scenario.ts`, cases dessinées par `buildZone`, trajet le long de la piste dans `render`, cibles `@t<valeur>`, contrôles dans `validate.ts`) et `shape: "wagon"` (branche dans `buildComponent`).
 - (Wingspan) : `shape: "none"` (symbole seul, sans forme ni contour, branche dans `buildComponent` de `board.ts`).

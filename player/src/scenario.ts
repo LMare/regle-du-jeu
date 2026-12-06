@@ -25,7 +25,17 @@ export interface Player { id: string; name: Text; color: string }
 
 /** group : cadre qui entoure d'autres zones (le plateau complet d'un joueur), dessiné dessous, sans composant. */
 export type ZoneKind = 'row' | 'hand' | 'pile' | 'deck' | 'discard' | 'area' | 'slot' | 'track' | 'info' | 'group';
-export type ZoneLayout = 'row' | 'column' | 'stack' | 'fan' | 'grid' | 'free' | 'cells' | 'hex';
+export type ZoneLayout = 'row' | 'column' | 'stack' | 'fan' | 'grid' | 'free' | 'cells' | 'hex' | 'track';
+
+/** Piste numérotée (score…) : cases from..to le long du bord (loop), en serpentin (rows) ou en ligne (row). */
+export interface Track {
+  from: number;
+  to: number;
+  path?: 'loop' | 'rows' | 'row';
+  start?: 'nw' | 'ne' | 'se' | 'sw';
+  cols?: number;
+  every?: number;
+}
 
 /** Plateau d'hexagones (pointe en haut) : longueur de chaque rangée, rayon, décalage des rangées. */
 export interface HexGrid {
@@ -54,6 +64,7 @@ export interface Zone {
   text?: Text;
   match?: 'edges' | 'parts';
   hex?: HexGrid;
+  track?: Track;
   /** Zone groupe qui contient cette zone : elle suit sa vue (déplacement, réduction). */
   group?: string;
   /** Zone groupe : vue par défaut (où se place son coin haut-gauche, et à quelle échelle). Défaut : sur place, échelle 1. */
@@ -124,7 +135,7 @@ export interface Component {
   tone?: Tone;
   color?: string;
   owner?: string;
-  shape?: 'rect' | 'circle' | 'hex' | 'diamond' | 'house' | 'city' | 'none';
+  shape?: 'rect' | 'circle' | 'hex' | 'diamond' | 'house' | 'city' | 'wagon' | 'none';
   size?: [number, number];
   image?: string | null;
   back?: string;
@@ -147,6 +158,8 @@ export interface Placement {
   /** Zone 'hex' : intersection [col, ligne, coin] ou côté [col, ligne, côté] d'une case. */
   vertex?: [number, number, HexCorner];
   edge?: [number, number, HexSide];
+  /** Zone 'track' : valeur de la case (score). */
+  value?: number;
 }
 export type StateMap = Record<string, Placement>;
 
@@ -449,6 +462,13 @@ function layoutRaw(sc: Scenario, placements: StateMap): Map<string, Pos> {
     const gap = zone.gap ?? 8;
     const n = items.length;
     const hg = layout === 'hex' ? hexGeometry(zone) : null;
+    const tg = layout === 'track' ? trackGeometry(zone) : null;
+    // Piste : pièces d'une même case, pour les décaler.
+    const sameCell = new Map<number, string[]>();
+    if (tg) for (const it of items) {
+      const k = tg.indexOf(it.p.value ?? tg.from);
+      sameCell.set(k, [...(sameCell.get(k) ?? []), it.id]);
+    }
     // Plateau d'hexagones : tuiles, puis côtés (routes), puis intersections (pièces) au-dessus.
     const rank = (p: Placement) => (p.vertex ? 2 : p.edge ? 1 : 0);
 
@@ -540,6 +560,16 @@ function layoutRaw(sc: Scenario, placements: StateMap): Map<string, Pos> {
           y = c[1] - h / 2 + (p.y ?? 0);
           res.set(it.id, { x, y, rotate: rot, z: rank(p) * 1000 + i, scale: it.p.scale ?? 1 });
           return;
+        }
+        case 'track': {
+          // Centrée sur sa case ; plusieurs pièces sur la même case se décalent en diagonale.
+          const k = tg!.indexOf(it.p.value ?? tg!.from);
+          const [cx, cy, cw, ch] = tg!.cells[k];
+          const mates = sameCell.get(k)!, j = mates.indexOf(it.id), m = mates.length;
+          const d = m > 1 ? Math.min(5, (Math.min(cw, ch) * 0.6) / (m - 1)) : 0;
+          x = cx + cw / 2 - w / 2 + (j - (m - 1) / 2) * d;
+          y = cy + ch / 2 - h / 2 + (j - (m - 1) / 2) * d;
+          break;
         }
       }
       res.set(it.id, { x, y, rotate: rot, z: i, scale: it.p.scale ?? 1 });
@@ -723,6 +753,97 @@ export function hexTargetPolygon(sc: Scenario, target: string): [number, number]
   const hw = Math.max(5, g.radius * 0.1), inset = g.radius * 0.18;
   const p = (t: number, s: number): [number, number] => [a[0] + ux * t - uy * s, a[1] + uy * t + ux * s];
   return [p(inset, -hw), p(len - inset, -hw), p(len - inset, hw), p(inset, hw)];
+}
+
+// ------------------------------------------------------------------ Piste numérotée (layout 'track')
+
+export interface TrackGeometry {
+  from: number;
+  /** Nombre de valeurs (to − from + 1). */
+  n: number;
+  /** Rectangle [x, y, w, h] (plateau, sans vue) de la case de chaque valeur, dans l'ordre. */
+  cells: [number, number, number, number][];
+  /** Rang de la case d'une valeur (une valeur au-delà de 'to' refait le tour). */
+  indexOf(value: number): number;
+  /** Rangs où la piste tourne (coins), pour qu'une pièce qui avance suive la piste. */
+  turns: number[];
+}
+
+export function trackGeometry(zone: Zone): TrackGeometry {
+  const t = zone.track ?? { from: 0, to: 0 };
+  const n = Math.max(1, t.to - t.from + 1);
+  const top = zone.label && !zone.hidden ? LABEL_BAND : 0;
+  const [zx, zy0, zw, zh0] = zone.rect;
+  const pad = 4, X = zx + pad, Y = zy0 + top + pad, W = zw - 2 * pad, H = zh0 - top - 2 * pad;
+  const cells: [number, number, number, number][] = [];
+  const turns: number[] = [];
+  const path = t.path ?? 'loop';
+  if (path === 'row') {
+    const cw = W / n;
+    for (let k = 0; k < n; k++) cells.push([X + k * cw, Y, cw, H]);
+  } else if (path === 'rows') {
+    const cols = t.cols ?? Math.max(1, Math.round(Math.sqrt((n * W) / H)));
+    const rows = Math.ceil(n / cols), cw = W / cols, ch = H / rows;
+    for (let k = 0; k < n; k++) {
+      const r = Math.floor(k / cols), c = r % 2 ? cols - 1 - (k % cols) : k % cols;
+      cells.push([X + c * cw, Y + r * ch, cw, ch]);
+      if (k % cols === cols - 1 && k < n - 1) turns.push(k);
+    }
+  } else {
+    // Tour du rectangle : a cases en haut et en bas, b sur les côtés (coins compris), 2a + 2b − 4 ≥ n.
+    const P = n + (n % 2);
+    const a = Math.max(2, Math.min(P / 2, Math.round(((P + 4) / 2) * (W / (W + H)))));
+    const b = (P + 4) / 2 - a;
+    const cw = W / a, ch = H / Math.max(2, b);
+    const ring: [number, number, number, number][] = [];
+    for (let c = 0; c < a; c++) ring.push([X + c * cw, Y, cw, ch]);
+    for (let r = 1; r < b; r++) ring.push([X + W - cw, Y + r * ch, cw, ch]);
+    for (let c = a - 2; c >= 0; c--) ring.push([X + c * cw, Y + H - ch, cw, ch]);
+    for (let r = b - 2; r >= 1; r--) ring.push([X, Y + r * ch, cw, ch]);
+    const corners = [0, a - 1, a - 1 + b - 1, 2 * (a - 1) + b - 1];
+    const s0 = corners[['nw', 'ne', 'se', 'sw'].indexOf(t.start ?? 'nw')];
+    for (let k = 0; k < n; k++) cells.push(ring[(s0 + k) % ring.length]);
+    for (const c of corners) {
+      const k = (c - s0 + ring.length) % ring.length;
+      if (k > 0 && k < n) turns.push(k);
+    }
+    turns.sort((p, q) => p - q);
+  }
+  const indexOf = (v: number) => ((((v - t.from) % n) + n) % n);
+  return { from: t.from, n, cells, indexOf, turns };
+}
+
+/** Coins traversés (centres de cases, plateau sans vue) par une pièce qui avance de la valeur v0 à v1 sur la piste. */
+export function trackWaypoints(zone: Zone, v0: number, v1: number): [number, number][] {
+  const g = trackGeometry(zone);
+  const i0 = g.indexOf(v0), steps = v1 - v0;
+  if (steps === 0 || Math.abs(steps) >= g.n * 3) return [];
+  const out: [number, number][] = [];
+  const dir = Math.sign(steps);
+  for (let s = 1; s < Math.abs(steps); s++) {
+    const k = (((i0 + dir * s) % g.n) + g.n) % g.n;
+    // Coin de la piste, ou bouclage (dernière case → première).
+    if (g.turns.includes(k) || (dir > 0 && k === 0) || (dir < 0 && k === g.n - 1)) {
+      const [x, y, w, h] = g.cells[k];
+      out.push([x + w / 2, y + h / 2]);
+    }
+  }
+  return out;
+}
+
+/** Cible de piste : '<zone>@t<valeur>'. */
+export function parseTrackTarget(target: string): { zone: string; value: number } | null {
+  const m = /^([a-z0-9][a-z0-9-]*)@t(-?\d+)$/.exec(target);
+  return m ? { zone: m[1], value: Number(m[2]) } : null;
+}
+
+/** Polygone d'une case de piste visée par '<zone>@t<valeur>'. */
+export function trackTargetPolygon(sc: Scenario, target: string): [number, number][] | null {
+  const tt = parseTrackTarget(target);
+  const zone = tt && sc.zones.find((z) => z.id === tt.zone);
+  if (!tt || !zone || zone.layout !== 'track') return null;
+  const [x, y, w, h] = trackGeometry(zone).cells[trackGeometry(zone).indexOf(tt.value)];
+  return [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
 }
 
 /** Contour (coordonnées plateau) d'un composant placé : hexagone, ou rectangle tourné. Null = rectangle droit. */
