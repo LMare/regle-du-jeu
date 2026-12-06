@@ -169,7 +169,7 @@
           "choice": { "type": "array", "items": { "type": "string" }, "minItems": 2, "maxItems": 2, "description": "Jeton ou dé : face à deux symboles au choix, séparés par une diagonale (remplace value)." },
           "color": { "$ref": "#/$defs/color", "description": "Couleur explicite (prioritaire sur tone)." },
           "owner": { "$ref": "#/$defs/id" },
-          "shape": { "enum": ["rect", "circle", "hex", "diamond", "house", "city"], "description": "Forme des jetons et pions. house : maison à toit pointu ; city : bâtiment à clocher (plus grand). Une tuile 'hex' est dessinée en hexagone." },
+          "shape": { "enum": ["rect", "circle", "hex", "diamond", "house", "city", "none"], "description": "Forme des jetons et pions. house : maison à toit pointu ; city : bâtiment à clocher (plus grand) ; none : pas de forme ni de contour, seulement le symbole de value en grand (pièce en volume représentée par un émoji, ex. 🥚). Une tuile 'hex' est dessinée en hexagone." },
           "size": { "$ref": "#/$defs/size" },
           "image": { "type": ["string", "null"], "description": "Réservé : visuel officiel (accord éditeur). Ignoré tant que null." },
           "back": { "type": "string", "description": "Texte affiché au dos (face cachée)." },

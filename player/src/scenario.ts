@@ -124,7 +124,7 @@ export interface Component {
   tone?: Tone;
   color?: string;
   owner?: string;
-  shape?: 'rect' | 'circle' | 'hex' | 'diamond' | 'house' | 'city';
+  shape?: 'rect' | 'circle' | 'hex' | 'diamond' | 'house' | 'city' | 'none';
   size?: [number, number];
   image?: string | null;
   back?: string;

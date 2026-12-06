@@ -171,6 +171,17 @@ export class BoardView {
     } else {
       const fill = color ?? TONES.neutral;
       const shape = c.shape ?? (c.kind === 'die' ? 'rect' : 'circle');
+      if (shape === 'none') {
+        // Symbole seul, sans forme ni contour (pièce en volume représentée par un émoji).
+        const v = svgEl('text', {
+          class: 'token-symbol card-value', x: w / 2, y: h / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central',
+          'data-label': c.value === undefined ? '1' : '0',
+        }, g);
+        v.style.fontSize = `${Math.min(w, h) * (c.value !== undefined ? 0.9 : 0.4)}px`;
+        if (c.textColor) v.style.fill = c.textColor;
+        this.compEls.set(c.id, g);
+        return;
+      }
       let s: SVGElement;
       if (shape === 'circle') s = svgEl('ellipse', { cx: w / 2, cy: h / 2, rx: w / 2, ry: h / 2 }, g);
       else if (shape === 'rect') s = svgEl('rect', { width: w, height: h, rx: Math.min(w, h) * 0.2 }, g);
