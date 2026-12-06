@@ -5,11 +5,11 @@
   "slug": "la-guerre-des-moutons",
   "title": {
    "fr": "La Guerre des Moutons",
-   "en": "Wooly Bully (La Guerre des Moutons)"
+   "en": "Wooly Bully"
   },
   "tagline": {
    "fr": "Pose tes cartes pour enfermer le plus de moutons de ta couleur… loin des loups !",
-   "en": "Place tiles to fence in the most sheep of your color… far from the wolves!"
+   "en": "Lay tiles to fence in the most sheep of your color… far from the wolves!"
   },
   "languages": [
    "fr",
@@ -29,15 +29,15 @@
   "sources": [
    {
     "id": "s1",
-    "label": "Règle officielle Asmodée",
+    "label": "Règle officielle Asmodée (2002)",
     "url": "https://cdn.1j1ju.com/medias/2f/58/25-la-guerre-des-moutons-regle.pdf",
     "accessed": "2026-12-04"
    },
    {
     "id": "s2",
-    "label": "Wooly Bully Rulebook",
+    "label": "Wooly Bully Rulebook (English edition, with FAQ)",
     "url": "https://cdn.1j1ju.com/medias/16/a7/06-wooly-bully-rulebook.pdf",
-    "accessed": "2026-12-04"
+    "accessed": "2026-12-06"
    },
    {
     "id": "s3",
@@ -47,33 +47,6 @@
    }
   ]
  },
- "board": {
-  "width": 1000,
-  "height": 640,
-  "cardSize": [
-   100,
-   100
-  ],
-  "tokenSize": 34
- },
- "players": [
-  {
-   "id": "p1",
-   "name": {
-    "fr": "Alice",
-    "en": "Alice"
-   },
-   "color": "#8e5bd6"
-  },
-  {
-   "id": "p2",
-   "name": {
-    "fr": "Bruno",
-    "en": "Bruno"
-   },
-   "color": "#e07a5f"
-  }
- ],
  "terrains": [
   {
    "id": "pre",
@@ -106,6 +79,33 @@
    "fence": true
   }
  ],
+ "board": {
+  "width": 1165,
+  "height": 672,
+  "cardSize": [
+   100,
+   100
+  ],
+  "tokenSize": 40
+ },
+ "players": [
+  {
+   "id": "p1",
+   "name": {
+    "fr": "Alice",
+    "en": "Alice"
+   },
+   "color": "#8e5bd6"
+  },
+  {
+   "id": "p2",
+   "name": {
+    "fr": "Bruno",
+    "en": "Bruno"
+   },
+   "color": "#2a9d8f"
+  }
+ ],
  "zones": [
   {
    "id": "table",
@@ -117,118 +117,160 @@
     "en": "Table"
    },
    "rect": [
-    20,
-    20,
-    620,
-    350
+    15,
+    15,
+    720,
+    642
+   ]
+  },
+  {
+   "id": "reserve",
+   "kind": "group",
+   "label": {
+    "fr": "Réserve",
+    "en": "Supply"
+   },
+   "rect": [
+    750,
+    15,
+    400,
+    150
    ]
   },
   {
    "id": "bag",
    "kind": "deck",
+   "group": "reserve",
    "label": {
     "fr": "Sac",
     "en": "Bag"
    },
    "rect": [
-    655,
-    20,
-    150,
-    150
+    760,
+    41,
+    130,
+    114
    ]
   },
   {
    "id": "markers",
-   "kind": "area",
+   "kind": "row",
+   "group": "reserve",
    "label": {
-    "fr": "Marqueurs",
-    "en": "Markers"
+    "fr": "Marqueurs de berger",
+    "en": "Shepherd markers"
    },
    "rect": [
-    820,
-    20,
-    160,
-    150
-   ]
+    900,
+    41,
+    240,
+    114
+   ],
+   "slots": true,
+   "places": {
+    "count": 4,
+    "size": [
+     44,
+     44
+    ],
+    "shape": "circle"
+   },
+   "gap": 12
   },
   {
-   "id": "memo",
-   "kind": "info",
+   "id": "dom-p1",
+   "kind": "group",
+   "owner": "p1",
    "label": {
-    "fr": "À retenir",
-    "en": "Remember"
+    "fr": "Domaine de Alice",
+    "en": "Alice's area"
    },
    "rect": [
-    655,
-    185,
-    325,
-    185
-   ],
-   "text": {
-    "fr": "Construis le plus grand\nenclos fermé avec des\nmoutons de ta couleur.",
-    "en": "Build the largest closed\nfield with sheep of\nyour color."
-   }
+    750,
+    180,
+    400,
+    170
+   ]
   },
   {
    "id": "secret-p1",
    "kind": "slot",
    "owner": "p1",
+   "group": "dom-p1",
    "label": {
     "fr": "Couleur",
     "en": "Color"
    },
    "rect": [
-    20,
-    385,
-    125,
-    150
+    760,
+    206,
+    110,
+    134
    ]
   },
   {
    "id": "hand-p1",
    "kind": "hand",
    "owner": "p1",
+   "group": "dom-p1",
    "layout": "fan",
    "label": {
-    "fr": "Main d'Alice",
-    "en": "Alice's hand"
+    "fr": "Main",
+    "en": "Hand"
    },
    "rect": [
-    155,
-    385,
-    335,
-    150
+    880,
+    206,
+    260,
+    134
+   ]
+  },
+  {
+   "id": "dom-p2",
+   "kind": "group",
+   "owner": "p2",
+   "label": {
+    "fr": "Domaine de Bruno",
+    "en": "Bruno's area"
+   },
+   "rect": [
+    750,
+    365,
+    400,
+    170
    ]
   },
   {
    "id": "secret-p2",
    "kind": "slot",
    "owner": "p2",
+   "group": "dom-p2",
    "label": {
     "fr": "Couleur",
     "en": "Color"
    },
    "rect": [
-    510,
-    385,
-    125,
-    150
+    760,
+    391,
+    110,
+    134
    ]
   },
   {
    "id": "hand-p2",
    "kind": "hand",
    "owner": "p2",
+   "group": "dom-p2",
    "layout": "fan",
    "label": {
-    "fr": "Main de Bruno",
-    "en": "Bruno's hand"
+    "fr": "Main",
+    "en": "Hand"
    },
    "rect": [
-    645,
-    385,
-    335,
-    150
+    880,
+    391,
+    260,
+    134
    ]
   },
   {
@@ -239,10 +281,26 @@
     "en": "Score"
    },
    "rect": [
-    20,
+    750,
     550,
-    960,
-    75
+    400,
+    107
+   ],
+   "text": {
+    "fr": "Le plus grand enclos fermé\nde ta couleur : 1 point par mouton.",
+    "en": "Your largest closed field\nof your color: 1 point per sheep."
+   }
+  },
+  {
+   "id": "showcase",
+   "kind": "area",
+   "layout": "free",
+   "hidden": true,
+   "rect": [
+    15,
+    15,
+    720,
+    642
    ]
   }
  ],
@@ -250,319 +308,54 @@
   {
    "id": "vil",
    "kind": "tile",
-   "image": null,
    "design": {
     "split": "none",
     "fill": {
      "terrain": "village",
      "icon": "⛲"
     }
-   }
-  },
-  {
-   "id": "a1",
-   "kind": "tile",
-   "image": null,
-   "design": {
-    "split": "diagonals",
-    "quarters": {
-     "n": {
-      "terrain": "pre",
-      "icon": "sheep",
-      "color": "#d64545",
-      "mark": "spots"
-     },
-     "e": {
-      "terrain": "pre",
-      "icon": "sheep",
-      "color": "#d64545",
-      "mark": "spots"
-     },
-     "s": {
-      "terrain": "pre",
-      "icon": "sheep",
-      "color": "#2d2d2d",
-      "mark": "zigzag"
-     },
-     "w": {
-      "terrain": "village"
-     }
-    },
-    "open": [
-     "ne"
-    ]
-   }
-  },
-  {
-   "id": "b1",
-   "kind": "tile",
-   "image": null,
-   "design": {
-    "split": "diagonals",
-    "quarters": {
-     "n": {
-      "terrain": "village"
-     },
-     "e": {
-      "terrain": "pre",
-      "icon": "sheep",
-      "color": "#3d85c6",
-      "mark": "stripes"
-     },
-     "s": {
-      "terrain": "pre",
-      "icon": "sheep",
-      "color": "#d64545",
-      "mark": "spots"
-     },
-     "w": {
-      "terrain": "pre",
-      "icon": "sheep",
-      "color": "#e8c21e",
-      "mark": "checks"
-     }
-    }
-   }
-  },
-  {
-   "id": "a2",
-   "kind": "tile",
-   "image": null,
-   "design": {
-    "split": "diagonals",
-    "quarters": {
-     "n": {
-      "terrain": "foret"
-     },
-     "e": {
-      "terrain": "pre",
-      "icon": "sheep",
-      "color": "#e8c21e",
-      "mark": "checks"
-     },
-     "s": {
-      "terrain": "village"
-     },
-     "w": {
-      "terrain": "foret"
-     }
-    }
-   }
-  },
-  {
-   "id": "c1",
-   "kind": "tile",
-   "image": null,
-   "design": {
-    "split": "diagonals",
-    "quarters": {
-     "n": {
-      "terrain": "pre",
-      "icon": "sheep",
-      "color": "#d64545",
-      "mark": "spots"
-     },
-     "e": {
-      "terrain": "pre",
-      "icon": "sheep",
-      "color": "#e8c21e",
-      "mark": "checks"
-     },
-     "s": {
-      "terrain": "village"
-     },
-     "w": {
-      "terrain": "pre",
-      "icon": "sheep",
-      "color": "#d64545",
-      "mark": "spots"
-     }
-    },
-    "open": [
-     "nw"
-    ]
-   }
-  },
-  {
-   "id": "d1",
-   "kind": "tile",
-   "image": null,
-   "design": {
-    "split": "diagonals",
-    "quarters": {
-     "n": {
-      "terrain": "foret"
-     },
-     "e": {
-      "terrain": "pre",
-      "icon": "sheep",
-      "color": "#3d85c6",
-      "mark": "stripes"
-     },
-     "s": {
-      "terrain": "pre",
-      "icon": "sheep",
-      "color": "#d64545",
-      "mark": "spots"
-     },
-     "w": {
-      "terrain": "pre",
-      "icon": "sheep",
-      "color": "#3d85c6",
-      "mark": "stripes"
-     }
-    }
-   }
-  },
-  {
-   "id": "e1",
-   "kind": "tile",
-   "image": null,
-   "design": {
-    "split": "diagonals",
-    "quarters": {
-     "n": {
-      "terrain": "pre",
-      "icon": "sheep",
-      "color": "#3d85c6",
-      "mark": "stripes"
-     },
-     "e": {
-      "terrain": "village"
-     },
-     "s": {
-      "terrain": "foret"
-     },
-     "w": {
-      "terrain": "pre",
-      "icon": "sheep",
-      "color": "#3d85c6",
-      "mark": "stripes"
-     }
-    },
-    "open": [
-     "nw"
-    ]
-   }
-  },
-  {
-   "id": "f1",
-   "kind": "tile",
-   "image": null,
-   "design": {
-    "split": "diagonals",
-    "quarters": {
-     "n": {
-      "terrain": "foret"
-     },
-     "e": {
-      "terrain": "foret"
-     },
-     "s": {
-      "terrain": "pre",
-      "icon": "sheep",
-      "color": "#3d85c6",
-      "mark": "stripes"
-     },
-     "w": {
-      "terrain": "foret"
-     }
-    }
-   }
-  },
-  {
-   "id": "g1",
-   "kind": "tile",
-   "image": null,
-   "design": {
-    "split": "diagonals",
-    "quarters": {
-     "n": {
-      "terrain": "foret"
-     },
-     "e": {
-      "terrain": "pre",
-      "icon": "sheep",
-      "color": "#3d85c6",
-      "mark": "stripes"
-     },
-     "s": {
-      "terrain": "foret"
-     },
-     "w": {
-      "terrain": "foret"
-     }
-    }
-   }
-  },
-  {
-   "id": "k1",
-   "kind": "tile",
-   "image": null,
-   "design": {
-    "split": "diagonals",
-    "quarters": {
-     "n": {
-      "terrain": "pre",
-      "icon": "sheep",
-      "color": "#3d85c6",
-      "mark": "stripes"
-     },
-     "e": {
-      "terrain": "foret"
-     },
-     "s": {
-      "terrain": "foret"
-     },
-     "w": {
-      "terrain": "pre",
-      "icon": "sheep",
-      "color": "#e8c21e",
-      "mark": "checks"
-     }
-    }
-   }
+   },
+   "image": null
   },
   {
    "id": "wolf",
    "kind": "tile",
-   "image": null,
    "design": {
     "split": "none",
     "fill": {
      "terrain": "foret",
      "icon": "🐺"
     }
-   }
+   },
+   "image": null
   },
   {
    "id": "hunter",
    "kind": "tile",
-   "image": null,
    "design": {
     "split": "none",
     "fill": {
      "terrain": "foret",
      "icon": "🏹"
     }
-   }
+   },
+   "image": null
   },
   {
    "id": "hunter2",
    "kind": "tile",
-   "image": null,
    "design": {
     "split": "none",
     "fill": {
      "terrain": "foret",
      "icon": "🏹"
     }
-   }
+   },
+   "image": null
   },
   {
-   "id": "qa",
+   "id": "q-p1",
    "kind": "tile",
-   "image": null,
    "design": {
     "split": "none",
     "fill": {
@@ -573,12 +366,12 @@
      "count": 4
     }
    },
-   "back": "?"
+   "back": "?",
+   "image": null
   },
   {
-   "id": "qb",
+   "id": "q-p2",
    "kind": "tile",
-   "image": null,
    "design": {
     "split": "none",
     "fill": {
@@ -589,43 +382,170 @@
      "count": 4
     }
    },
-   "back": "?"
+   "back": "?",
+   "image": null
   },
   {
-   "id": "x1",
+   "id": "t-32",
    "kind": "tile",
-   "image": null,
    "design": {
     "split": "diagonals",
     "quarters": {
      "n": {
       "terrain": "pre",
       "icon": "sheep",
-      "color": "#e8c21e",
-      "mark": "checks"
+      "color": "#d64545",
+      "mark": "spots"
      },
      "e": {
       "terrain": "pre",
       "icon": "sheep",
-      "color": "#e8c21e",
-      "mark": "checks"
+      "color": "#d64545",
+      "mark": "spots"
      },
      "s": {
-      "terrain": "foret"
+      "terrain": "village"
      },
      "w": {
-      "terrain": "foret"
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#e8c21e",
+      "mark": "checks"
      }
     },
     "open": [
      "ne"
     ]
-   }
+   },
+   "image": null
   },
   {
-   "id": "x2",
+   "id": "t-42",
    "kind": "tile",
-   "image": null,
+   "design": {
+    "split": "diagonals",
+    "quarters": {
+     "n": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#2d2d2d",
+      "mark": "zigzag"
+     },
+     "e": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#3d85c6",
+      "mark": "stripes"
+     },
+     "s": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#e8c21e",
+      "mark": "checks"
+     },
+     "w": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#d64545",
+      "mark": "spots"
+     }
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "t-43",
+   "kind": "tile",
+   "design": {
+    "split": "diagonals",
+    "quarters": {
+     "n": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#e8c21e",
+      "mark": "checks"
+     },
+     "e": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#e8c21e",
+      "mark": "checks"
+     },
+     "s": {
+      "terrain": "village"
+     },
+     "w": {
+      "terrain": "village"
+     }
+    },
+    "open": [
+     "ne"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "t-22",
+   "kind": "tile",
+   "design": {
+    "split": "diagonals",
+    "quarters": {
+     "n": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#e8c21e",
+      "mark": "checks"
+     },
+     "e": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#e8c21e",
+      "mark": "checks"
+     },
+     "s": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#3d85c6",
+      "mark": "stripes"
+     },
+     "w": {
+      "terrain": "foret"
+     }
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "t-52",
+   "kind": "tile",
+   "design": {
+    "split": "diagonals",
+    "quarters": {
+     "n": {
+      "terrain": "foret"
+     },
+     "e": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#3d85c6",
+      "mark": "stripes"
+     },
+     "s": {
+      "terrain": "foret"
+     },
+     "w": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#3d85c6",
+      "mark": "stripes"
+     }
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "t-34",
+   "kind": "tile",
    "design": {
     "split": "diagonals",
     "quarters": {
@@ -635,8 +555,8 @@
      "e": {
       "terrain": "pre",
       "icon": "sheep",
-      "color": "#2d2d2d",
-      "mark": "zigzag"
+      "color": "#e8c21e",
+      "mark": "checks"
      },
      "s": {
       "terrain": "pre",
@@ -645,18 +565,49 @@
       "mark": "zigzag"
      },
      "w": {
-      "terrain": "village"
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#e8c21e",
+      "mark": "checks"
      }
-    },
-    "open": [
-     "se"
-    ]
-   }
+    }
+   },
+   "image": null
   },
   {
-   "id": "x3",
+   "id": "t-21",
    "kind": "tile",
-   "image": null,
+   "design": {
+    "split": "diagonals",
+    "quarters": {
+     "n": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#e8c21e",
+      "mark": "checks"
+     },
+     "e": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#d64545",
+      "mark": "spots"
+     },
+     "s": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#e8c21e",
+      "mark": "checks"
+     },
+     "w": {
+      "terrain": "foret"
+     }
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "t-23",
+   "kind": "tile",
    "design": {
     "split": "diagonals",
     "quarters": {
@@ -667,35 +618,38 @@
       "mark": "stripes"
      },
      "e": {
-      "terrain": "foret"
+      "terrain": "village"
      },
      "s": {
-      "terrain": "pre",
-      "icon": "sheep",
-      "color": "#d64545",
-      "mark": "spots"
+      "terrain": "village"
      },
      "w": {
-      "terrain": "village"
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#3d85c6",
+      "mark": "stripes"
      }
-    }
-   }
+    },
+    "open": [
+     "nw"
+    ]
+   },
+   "image": null
   },
   {
-   "id": "x4",
+   "id": "t-31",
    "kind": "tile",
-   "image": null,
    "design": {
     "split": "diagonals",
     "quarters": {
      "n": {
-      "terrain": "foret"
+      "terrain": "village"
      },
      "e": {
       "terrain": "pre",
       "icon": "sheep",
-      "color": "#d64545",
-      "mark": "spots"
+      "color": "#e8c21e",
+      "mark": "checks"
      },
      "s": {
       "terrain": "pre",
@@ -711,15 +665,306 @@
      }
     },
     "open": [
-     "se",
      "sw"
     ]
-   }
+   },
+   "image": null
   },
   {
-   "id": "x5",
+   "id": "t-13",
    "kind": "tile",
-   "image": null,
+   "design": {
+    "split": "diagonals",
+    "quarters": {
+     "n": {
+      "terrain": "foret"
+     },
+     "e": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#3d85c6",
+      "mark": "stripes"
+     },
+     "s": {
+      "terrain": "foret"
+     },
+     "w": {
+      "terrain": "foret"
+     }
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "t-53",
+   "kind": "tile",
+   "design": {
+    "split": "diagonals",
+    "quarters": {
+     "n": {
+      "terrain": "foret"
+     },
+     "e": {
+      "terrain": "foret"
+     },
+     "s": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#e8c21e",
+      "mark": "checks"
+     },
+     "w": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#e8c21e",
+      "mark": "checks"
+     }
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "t-41",
+   "kind": "tile",
+   "design": {
+    "split": "diagonals",
+    "quarters": {
+     "n": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#3d85c6",
+      "mark": "stripes"
+     },
+     "e": {
+      "terrain": "foret"
+     },
+     "s": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#2d2d2d",
+      "mark": "zigzag"
+     },
+     "w": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#e8c21e",
+      "mark": "checks"
+     }
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "t-11",
+   "kind": "tile",
+   "design": {
+    "split": "diagonals",
+    "quarters": {
+     "n": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#2d2d2d",
+      "mark": "zigzag"
+     },
+     "e": {
+      "terrain": "foret"
+     },
+     "s": {
+      "terrain": "foret"
+     },
+     "w": {
+      "terrain": "foret"
+     }
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "t-24",
+   "kind": "tile",
+   "design": {
+    "split": "diagonals",
+    "quarters": {
+     "n": {
+      "terrain": "village"
+     },
+     "e": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#e8c21e",
+      "mark": "checks"
+     },
+     "s": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#d64545",
+      "mark": "spots"
+     },
+     "w": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#d64545",
+      "mark": "spots"
+     }
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "t-44",
+   "kind": "tile",
+   "design": {
+    "split": "diagonals",
+    "quarters": {
+     "n": {
+      "terrain": "village"
+     },
+     "e": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#d64545",
+      "mark": "spots"
+     },
+     "s": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#e8c21e",
+      "mark": "checks"
+     },
+     "w": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#e8c21e",
+      "mark": "checks"
+     }
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "t-30",
+   "kind": "tile",
+   "design": {
+    "split": "diagonals",
+    "quarters": {
+     "n": {
+      "terrain": "village"
+     },
+     "e": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#3d85c6",
+      "mark": "stripes"
+     },
+     "s": {
+      "terrain": "village"
+     },
+     "w": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#d64545",
+      "mark": "spots"
+     }
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "t-14",
+   "kind": "tile",
+   "design": {
+    "split": "diagonals",
+    "quarters": {
+     "n": {
+      "terrain": "foret"
+     },
+     "e": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#d64545",
+      "mark": "spots"
+     },
+     "s": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#d64545",
+      "mark": "spots"
+     },
+     "w": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#2d2d2d",
+      "mark": "zigzag"
+     }
+    },
+    "open": [
+     "se"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "t-03",
+   "kind": "tile",
+   "design": {
+    "split": "diagonals",
+    "quarters": {
+     "n": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#3d85c6",
+      "mark": "stripes"
+     },
+     "e": {
+      "terrain": "foret"
+     },
+     "s": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#d64545",
+      "mark": "spots"
+     },
+     "w": {
+      "terrain": "foret"
+     }
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "t-20",
+   "kind": "tile",
+   "design": {
+    "split": "diagonals",
+    "quarters": {
+     "n": {
+      "terrain": "village"
+     },
+     "e": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#d64545",
+      "mark": "spots"
+     },
+     "s": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#e8c21e",
+      "mark": "checks"
+     },
+     "w": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#d64545",
+      "mark": "spots"
+     }
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "t-35",
+   "kind": "tile",
    "design": {
     "split": "diagonals",
     "quarters": {
@@ -732,50 +977,59 @@
      "e": {
       "terrain": "pre",
       "icon": "sheep",
-      "color": "#e8c21e",
-      "mark": "checks"
+      "color": "#3d85c6",
+      "mark": "stripes"
      },
      "s": {
-      "terrain": "village"
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#2d2d2d",
+      "mark": "zigzag"
      },
      "w": {
-      "terrain": "foret"
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#d64545",
+      "mark": "spots"
      }
     }
-   }
+   },
+   "image": null
   },
   {
-   "id": "x6",
+   "id": "t-54",
    "kind": "tile",
-   "image": null,
    "design": {
     "split": "diagonals",
     "quarters": {
      "n": {
-      "terrain": "village"
-     },
-     "e": {
-      "terrain": "foret"
-     },
-     "s": {
-      "terrain": "pre",
-      "icon": "sheep",
-      "color": "#3d85c6",
-      "mark": "stripes"
-     },
-     "w": {
       "terrain": "pre",
       "icon": "sheep",
       "color": "#e8c21e",
       "mark": "checks"
+     },
+     "e": {
+      "terrain": "village"
+     },
+     "s": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#d64545",
+      "mark": "spots"
+     },
+     "w": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#d64545",
+      "mark": "spots"
      }
     }
-   }
+   },
+   "image": null
   },
   {
-   "id": "x7",
+   "id": "t-25",
    "kind": "tile",
-   "image": null,
    "design": {
     "split": "diagonals",
     "quarters": {
@@ -786,98 +1040,76 @@
       "mark": "spots"
      },
      "e": {
-      "terrain": "village"
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#d64545",
+      "mark": "spots"
      },
      "s": {
       "terrain": "pre",
       "icon": "sheep",
-      "color": "#2d2d2d",
-      "mark": "zigzag"
+      "color": "#d64545",
+      "mark": "spots"
      },
      "w": {
-      "terrain": "foret"
-     }
-    }
-   }
-  },
-  {
-   "id": "x8",
-   "kind": "tile",
-   "image": null,
-   "design": {
-    "split": "diagonals",
-    "quarters": {
-     "n": {
-      "terrain": "foret"
-     },
-     "e": {
       "terrain": "pre",
       "icon": "sheep",
       "color": "#e8c21e",
       "mark": "checks"
-     },
-     "s": {
-      "terrain": "pre",
-      "icon": "sheep",
-      "color": "#e8c21e",
-      "mark": "checks"
-     },
-     "w": {
-      "terrain": "village"
-     }
-    },
-    "open": [
-     "se"
-    ]
-   }
-  },
-  {
-   "id": "x9",
-   "kind": "tile",
-   "image": null,
-   "design": {
-    "split": "diagonals",
-    "quarters": {
-     "n": {
-      "terrain": "pre",
-      "icon": "sheep",
-      "color": "#2d2d2d",
-      "mark": "zigzag"
-     },
-     "e": {
-      "terrain": "pre",
-      "icon": "sheep",
-      "color": "#2d2d2d",
-      "mark": "zigzag"
-     },
-     "s": {
-      "terrain": "pre",
-      "icon": "sheep",
-      "color": "#2d2d2d",
-      "mark": "zigzag"
-     },
-     "w": {
-      "terrain": "pre",
-      "icon": "sheep",
-      "color": "#3d85c6",
-      "mark": "stripes"
      }
     },
     "open": [
      "ne",
      "se"
     ]
-   }
+   },
+   "image": null
   },
   {
-   "id": "x10",
+   "id": "x1",
    "kind": "tile",
-   "image": null,
    "design": {
     "split": "diagonals",
     "quarters": {
      "n": {
-      "terrain": "village"
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#3d85c6",
+      "mark": "stripes"
+     },
+     "e": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#e8c21e",
+      "mark": "checks"
+     },
+     "s": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#2d2d2d",
+      "mark": "zigzag"
+     },
+     "w": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#3d85c6",
+      "mark": "stripes"
+     }
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "x2",
+   "kind": "tile",
+   "design": {
+    "split": "diagonals",
+    "quarters": {
+     "n": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#3d85c6",
+      "mark": "stripes"
      },
      "e": {
       "terrain": "pre",
@@ -886,7 +1118,205 @@
       "mark": "spots"
      },
      "s": {
-      "terrain": "foret"
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#d64545",
+      "mark": "spots"
+     },
+     "w": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#3d85c6",
+      "mark": "stripes"
+     }
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "x3",
+   "kind": "tile",
+   "design": {
+    "split": "diagonals",
+    "quarters": {
+     "n": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#3d85c6",
+      "mark": "stripes"
+     },
+     "e": {
+      "terrain": "village"
+     },
+     "s": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#3d85c6",
+      "mark": "stripes"
+     },
+     "w": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#2d2d2d",
+      "mark": "zigzag"
+     }
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "x4",
+   "kind": "tile",
+   "design": {
+    "split": "diagonals",
+    "quarters": {
+     "n": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#d64545",
+      "mark": "spots"
+     },
+     "e": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#2d2d2d",
+      "mark": "zigzag"
+     },
+     "s": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#2d2d2d",
+      "mark": "zigzag"
+     },
+     "w": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#2d2d2d",
+      "mark": "zigzag"
+     }
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "x5",
+   "kind": "tile",
+   "design": {
+    "split": "diagonals",
+    "quarters": {
+     "n": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#2d2d2d",
+      "mark": "zigzag"
+     },
+     "e": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#2d2d2d",
+      "mark": "zigzag"
+     },
+     "s": {
+      "terrain": "village"
+     },
+     "w": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#3d85c6",
+      "mark": "stripes"
+     }
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "x6",
+   "kind": "tile",
+   "design": {
+    "split": "diagonals",
+    "quarters": {
+     "n": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#2d2d2d",
+      "mark": "zigzag"
+     },
+     "e": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#d64545",
+      "mark": "spots"
+     },
+     "s": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#2d2d2d",
+      "mark": "zigzag"
+     },
+     "w": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#3d85c6",
+      "mark": "stripes"
+     }
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "x7",
+   "kind": "tile",
+   "design": {
+    "split": "diagonals",
+    "quarters": {
+     "n": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#d64545",
+      "mark": "spots"
+     },
+     "e": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#e8c21e",
+      "mark": "checks"
+     },
+     "s": {
+      "terrain": "village"
+     },
+     "w": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#2d2d2d",
+      "mark": "zigzag"
+     }
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "x8",
+   "kind": "tile",
+   "design": {
+    "split": "diagonals",
+    "quarters": {
+     "n": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#2d2d2d",
+      "mark": "zigzag"
+     },
+     "e": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#2d2d2d",
+      "mark": "zigzag"
+     },
+     "s": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#d64545",
+      "mark": "spots"
      },
      "w": {
       "terrain": "pre",
@@ -895,43 +1325,99 @@
       "mark": "checks"
      }
     }
-   }
+   },
+   "image": null
   },
   {
-   "id": "m-red",
+   "id": "x9",
+   "kind": "tile",
+   "design": {
+    "split": "diagonals",
+    "quarters": {
+     "n": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#d64545",
+      "mark": "spots"
+     },
+     "e": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#d64545",
+      "mark": "spots"
+     },
+     "s": {
+      "terrain": "pre",
+      "icon": "sheep",
+      "color": "#2d2d2d",
+      "mark": "zigzag"
+     },
+     "w": {
+      "terrain": "village"
+     }
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "m-r",
    "kind": "token",
+   "size": [
+    44,
+    44
+   ],
    "color": "#d64545",
+   "value": "🧑‍🌾",
    "label": {
-    "fr": "R",
-    "en": "R"
-   }
+    "fr": "rouge",
+    "en": "red"
+   },
+   "image": null
   },
   {
-   "id": "m-blue",
+   "id": "m-b",
    "kind": "token",
+   "size": [
+    44,
+    44
+   ],
    "color": "#3d85c6",
+   "value": "🧑‍🌾",
    "label": {
-    "fr": "B",
-    "en": "B"
-   }
+    "fr": "bleu",
+    "en": "blue"
+   },
+   "image": null
   },
   {
-   "id": "m-black",
+   "id": "m-j",
    "kind": "token",
-   "color": "#2d2d2d",
-   "label": {
-    "fr": "N",
-    "en": "K"
-   }
-  },
-  {
-   "id": "m-yellow",
-   "kind": "token",
+   "size": [
+    44,
+    44
+   ],
    "color": "#e8c21e",
+   "value": "🧑‍🌾",
    "label": {
-    "fr": "J",
-    "en": "Y"
-   }
+    "fr": "jaune",
+    "en": "yellow"
+   },
+   "image": null
+  },
+  {
+   "id": "m-n",
+   "kind": "token",
+   "size": [
+    44,
+    44
+   ],
+   "color": "#2d2d2d",
+   "value": "🧑‍🌾",
+   "label": {
+    "fr": "noir",
+    "en": "black"
+   },
+   "image": null
   }
  ],
  "chapters": [
@@ -961,14 +1447,60 @@
    "title": {
     "fr": "Tour de jeu",
     "en": "Playing a turn"
-   }
+   },
+   "sections": [
+    {
+     "id": "lay",
+     "title": {
+      "fr": "Poser une carte",
+      "en": "Laying a tile"
+     }
+    },
+    {
+     "id": "multi",
+     "title": {
+      "fr": "Piocher",
+      "en": "Drawing"
+     }
+    },
+    {
+     "id": "fields",
+     "title": {
+      "fr": "Les enclos",
+      "en": "Fields"
+     }
+    }
+   ]
   },
   {
    "id": "special",
    "title": {
     "fr": "Cas particuliers",
     "en": "Special cases"
-   }
+   },
+   "sections": [
+    {
+     "id": "wolf",
+     "title": {
+      "fr": "Le loup",
+      "en": "The wolf"
+     }
+    },
+    {
+     "id": "hunter",
+     "title": {
+      "fr": "Le chasseur",
+      "en": "The hunter"
+     }
+    },
+    {
+     "id": "reveal",
+     "title": {
+      "fr": "Dévoiler sa couleur",
+      "en": "Revealing your color"
+     }
+    }
+   ]
   },
   {
    "id": "end",
@@ -982,96 +1514,245 @@
   {
    "id": "goal-intro",
    "chapter": "goal",
-   "title": {
-    "fr": "Le but",
-    "en": "The goal"
-   },
    "state": {
+    "m-r": {
+     "zone": "markers",
+     "index": 0
+    },
+    "m-b": {
+     "zone": "secret-p2"
+    },
+    "m-j": {
+     "zone": "markers",
+     "index": 2
+    },
+    "m-n": {
+     "zone": "markers",
+     "index": 3
+    },
+    "hunter2": {
+     "zone": "table",
+     "cell": [
+      5,
+      1
+     ]
+    },
+    "t-43": {
+     "zone": "table",
+     "cell": [
+      4,
+      3
+     ]
+    },
+    "t-52": {
+     "zone": "table",
+     "cell": [
+      5,
+      2
+     ]
+    },
+    "t-34": {
+     "zone": "table",
+     "cell": [
+      3,
+      4
+     ]
+    },
+    "t-21": {
+     "zone": "table",
+     "cell": [
+      2,
+      1
+     ]
+    },
+    "t-23": {
+     "zone": "table",
+     "cell": [
+      2,
+      3
+     ]
+    },
+    "t-13": {
+     "zone": "table",
+     "cell": [
+      1,
+      3
+     ]
+    },
+    "t-53": {
+     "zone": "table",
+     "cell": [
+      5,
+      3
+     ]
+    },
+    "t-41": {
+     "zone": "table",
+     "cell": [
+      4,
+      1
+     ]
+    },
+    "t-11": {
+     "zone": "table",
+     "cell": [
+      1,
+      1
+     ]
+    },
+    "t-24": {
+     "zone": "table",
+     "cell": [
+      2,
+      4
+     ]
+    },
+    "t-44": {
+     "zone": "table",
+     "cell": [
+      4,
+      4
+     ]
+    },
+    "t-30": {
+     "zone": "table",
+     "cell": [
+      3,
+      0
+     ]
+    },
+    "t-14": {
+     "zone": "table",
+     "cell": [
+      1,
+      4
+     ]
+    },
+    "t-03": {
+     "zone": "table",
+     "cell": [
+      0,
+      3
+     ]
+    },
+    "t-20": {
+     "zone": "table",
+     "cell": [
+      2,
+      0
+     ]
+    },
+    "t-35": {
+     "zone": "table",
+     "cell": [
+      3,
+      5
+     ]
+    },
+    "t-54": {
+     "zone": "table",
+     "cell": [
+      5,
+      4
+     ]
+    },
+    "t-25": {
+     "zone": "table",
+     "cell": [
+      2,
+      5
+     ]
+    },
+    "x1": {
+     "zone": "hand-p2",
+     "index": 0,
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "x2": {
+     "zone": "hand-p2",
+     "index": 1,
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "x3": {
+     "zone": "hand-p2",
+     "index": 2,
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "x4": {
+     "zone": "hand-p2",
+     "index": 3,
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "x5": {
+     "zone": "hand-p2",
+     "index": 4,
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "x6": {
+     "zone": "hand-p2",
+     "index": 5,
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "x7": {
+     "zone": "hand-p2",
+     "index": 6,
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "x8": {
+     "zone": "hand-p2",
+     "index": 7,
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "x9": {
+     "zone": "hand-p2",
+     "index": 8,
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "t-22": {
+     "zone": "table",
+     "cell": [
+      2,
+      2
+     ]
+    },
+    "t-31": {
+     "zone": "table",
+     "cell": [
+      3,
+      1
+     ]
+    },
+    "t-42": {
+     "zone": "table",
+     "cell": [
+      4,
+      2
+     ]
+    },
+    "t-32": {
+     "zone": "table",
+     "cell": [
+      3,
+      2
+     ]
+    },
     "vil": {
      "zone": "table",
      "cell": [
-      2,
-      1
-     ]
-    },
-    "a1": {
-     "zone": "table",
-     "cell": [
       3,
-      1
-     ]
-    },
-    "b1": {
-     "zone": "table",
-     "cell": [
-      3,
-      0
-     ]
-    },
-    "a2": {
-     "zone": "table",
-     "cell": [
-      2,
-      0
-     ]
-    },
-    "c1": {
-     "zone": "table",
-     "cell": [
-      4,
-      1
-     ]
-    },
-    "d1": {
-     "zone": "table",
-     "cell": [
-      4,
-      0
-     ]
-    },
-    "e1": {
-     "zone": "table",
-     "cell": [
-      1,
-      1
-     ]
-    },
-    "f1": {
-     "zone": "table",
-     "cell": [
-      1,
-      0
-     ]
-    },
-    "g1": {
-     "zone": "table",
-     "cell": [
-      0,
-      1
-     ]
-    },
-    "qb": {
-     "zone": "table",
-     "cell": [
-      5,
-      0
-     ]
-    },
-    "k1": {
-     "zone": "table",
-     "cell": [
-      5,
-      1
+      3
      ]
     },
     "wolf": {
-     "zone": "table",
-     "cell": [
-      0,
-      0
-     ]
-    },
-    "hunter2": {
      "zone": "table",
      "cell": [
       1,
@@ -1081,772 +1762,20 @@
     "hunter": {
      "zone": "table",
      "cell": [
-      0,
-      0
+      1,
+      2
      ],
      "cover": true
     },
-    "qa": {
+    "q-p1": {
      "zone": "secret-p1",
-     "faceUp": false
+     "scale": 0.8
     },
-    "m-black": {
-     "zone": "markers"
-    },
-    "m-yellow": {
-     "zone": "markers"
-    },
-    "m-red": {
-     "zone": "markers"
-    },
-    "m-blue": {
-     "zone": "secret-p2"
-    }
-   },
-   "highlight": [
-    {
-     "target": "a1:e"
-    },
-    {
-     "target": "a1:n"
-    },
-    {
-     "target": "b1:s"
-    },
-    {
-     "target": "c1:n"
-    },
-    {
-     "target": "c1:w"
-    },
-    {
-     "target": "d1:s"
-    }
-   ],
-   "callouts": [
-    {
-     "target": "c1:n",
-     "text": {
-      "fr": "Un enclos fermé, sur 4 cartes",
-      "en": "A closed field, over 4 tiles"
-     },
-     "position": "right"
-    }
-   ],
-   "narration": {
-    "fr": "Dans La Guerre des Moutons, tu es berger. Ton but : construire le plus grand enclos fermé rempli de moutons de ta couleur.",
-    "en": "In Wooly Bully, you are a shepherd. Your goal: build the largest closed field filled with sheep of your color."
-   }
-  },
-  {
-   "id": "goal-secret",
-   "chapter": "goal",
-   "highlight": [
-    {
-     "target": "qa"
-    },
-    {
-     "target": "wolf"
-    }
-   ],
-   "callouts": [
-    {
-     "target": "qa",
-     "text": {
-      "fr": "Ta couleur, cachée",
-      "en": "Your color, hidden"
-     },
-     "position": "top"
-    }
-   ],
-   "narration": {
-    "fr": "Chaque joueur a une couleur de moutons : noir, jaune, rouge ou bleu. Elle reste secrète. Et il faut protéger son enclos des loups affamés.",
-    "en": "Each player has a sheep color: black, yellow, red or blue. It stays secret. You must also keep your field safe from hungry wolves."
-   }
-  },
-  {
-   "id": "components-tiles",
-   "chapter": "components",
-   "title": {
-    "fr": "Les cartes terrain",
-    "en": "Land tiles"
-   },
-   "state": {
-    "a1": {
+    "q-p2": {
      "zone": "table",
      "cell": [
-      0,
-      0
-     ]
-    },
-    "g1": {
-     "zone": "table",
-     "cell": [
-      2,
-      0
-     ]
-    },
-    "e1": {
-     "zone": "table",
-     "cell": [
-      4,
-      0
-     ]
-    },
-    "vil": {
-     "zone": "table",
-     "cell": [
-      0,
+      6,
       2
-     ]
-    },
-    "wolf": {
-     "zone": "table",
-     "cell": [
-      2,
-      2
-     ]
-    },
-    "hunter": {
-     "zone": "table",
-     "cell": [
-      3,
-      2
-     ]
-    },
-    "qb": {
-     "zone": "table",
-     "cell": [
-      5,
-      2
-     ]
-    },
-    "m-red": {
-     "zone": "markers"
-    },
-    "m-blue": {
-     "zone": "markers"
-    },
-    "m-black": {
-     "zone": "markers"
-    },
-    "m-yellow": {
-     "zone": "markers"
-    }
-   },
-   "highlight": [
-    {
-     "target": "g1:n"
-    },
-    {
-     "target": "g1:e"
-    },
-    {
-     "target": "g1:s"
-    },
-    {
-     "target": "g1:w"
-    }
-   ],
-   "callouts": [
-    {
-     "target": "g1",
-     "text": {
-      "fr": "4 quarts : 3 de forêt, 1 de pré",
-      "en": "4 quarters: 3 forest, 1 meadow"
-     },
-     "position": "bottom"
-    }
-   ],
-   "narration": {
-    "fr": "Le jeu contient 77 cartes terrain carrées. Leurs diagonales les découpent en quatre quarts, un par côté. Chaque quart est du pré, de la forêt ou du village.",
-    "en": "The game has 77 square land tiles. Their diagonals cut each one into four quarters, one per side. Each quarter is meadow, forest or village."
-   },
-   "sourceRefs": [
-    "s1#p2",
-    "s3"
-   ]
-  },
-  {
-   "id": "components-sheep",
-   "chapter": "components",
-   "zoneText": {
-    "memo": {
-     "fr": "Moutons :\nrouge = pois · bleu = rayures\njaune = carreaux\nnoir = zigzag",
-     "en": "Sheep:\nred = spots · blue = stripes\nyellow = checks\nblack = zigzag"
-    }
-   },
-   "highlight": [
-    {
-     "target": "a1:s"
-    },
-    {
-     "target": "g1:e"
-    },
-    {
-     "target": "memo"
-    }
-   ],
-   "callouts": [
-    {
-     "target": "a1:s",
-     "text": {
-      "fr": "Clôtures autour du mouton noir",
-      "en": "Fences around the black sheep"
-     },
-     "position": "bottom"
-    },
-    {
-     "target": "g1:e",
-     "text": {
-      "fr": "Lisière de forêt",
-      "en": "Forest edge"
-     },
-     "position": "bottom"
-    }
-   ],
-   "narration": {
-    "fr": "Dans un pré, chaque quart porte un mouton, d'une des quatre couleurs. Chaque couleur a son motif. Les diagonales sont des clôtures, ou des lisières au bord de la forêt.",
-    "en": "In a meadow, each quarter holds one sheep, in one of the four colors. Each color has its own pattern. The diagonals are fences, or forest edges next to a forest."
-   },
-   "sourceRefs": [
-    "s1#p2",
-    "s1#p4"
-   ]
-  },
-  {
-   "id": "components-merge",
-   "chapter": "components",
-   "highlight": [
-    {
-     "target": "a1:n"
-    },
-    {
-     "target": "a1:e"
-    }
-   ],
-   "callouts": [
-    {
-     "target": "a1:e",
-     "text": {
-      "fr": "Pas de clôture entre eux",
-      "en": "No fence between them"
-     },
-     "position": "right"
-    }
-   ],
-   "narration": {
-    "fr": "Parfois, une demi-diagonale manque : les quarts forment alors un seul pré, avec des moutons de la même couleur. Ici, deux moutons rouges.",
-    "en": "Sometimes half a diagonal is missing: the quarters then form a single meadow, with sheep of the same color. Here, two red sheep."
-   },
-   "sourceRefs": [
-    "s1#p3"
-   ]
-  },
-  {
-   "id": "components-special",
-   "chapter": "components",
-   "highlight": [
-    {
-     "target": "vil"
-    },
-    {
-     "target": "wolf"
-    },
-    {
-     "target": "hunter"
-    },
-    {
-     "target": "qb"
-    }
-   ],
-   "callouts": [
-    {
-     "target": "wolf",
-     "text": {
-      "fr": "Loup et chasseur : forêt entière",
-      "en": "Wolf and hunter: all forest"
-     },
-     "position": "top"
-    },
-    {
-     "target": "qb",
-     "text": {
-      "fr": "Verso d’une carte « ? »",
-      "en": "Back of a \"?\" tile"
-     },
-     "position": "top"
-    }
-   ],
-   "narration": {
-    "fr": "Il y a aussi la place du village, 4 loups, 4 chasseurs, et 4 cartes « ? ». Au dos de chaque « ? », un pré de 4 moutons d'une même couleur.",
-    "en": "There is also the village square, 4 wolves, 4 hunters, and 4 \"?\" tiles. On the back of each \"?\", a meadow with 4 sheep of one color."
-   },
-   "sourceRefs": [
-    "s1#p2",
-    "s1#p4"
-   ]
-  },
-  {
-   "id": "components-markers",
-   "chapter": "components",
-   "highlight": [
-    {
-     "target": "markers"
-    }
-   ],
-   "narration": {
-    "fr": "Les 4 marqueurs, un berger de chaque couleur, sont mis de côté. Toutes les autres cartes vont dans le sac.",
-    "en": "The 4 markers, one shepherd per color, are set aside. All the other tiles go into the bag."
-   },
-   "sourceRefs": [
-    "s1#p2",
-    "s1#p3"
-   ]
-  },
-  {
-   "id": "setup-village",
-   "chapter": "setup",
-   "title": {
-    "fr": "Mise en place",
-    "en": "Setup"
-   },
-   "state": {
-    "m-red": {
-     "zone": "markers"
-    },
-    "m-blue": {
-     "zone": "markers"
-    },
-    "m-black": {
-     "zone": "markers"
-    },
-    "m-yellow": {
-     "zone": "markers"
-    },
-    "a1": {
-     "zone": "bag",
-     "faceUp": false
-    },
-    "a2": {
-     "zone": "bag",
-     "faceUp": false
-    },
-    "c1": {
-     "zone": "bag",
-     "faceUp": false
-    },
-    "wolf": {
-     "zone": "bag",
-     "faceUp": false
-    },
-    "b1": {
-     "zone": "bag",
-     "faceUp": false
-    },
-    "e1": {
-     "zone": "bag",
-     "faceUp": false
-    },
-    "f1": {
-     "zone": "bag",
-     "faceUp": false
-    },
-    "hunter": {
-     "zone": "bag",
-     "faceUp": false
-    },
-    "d1": {
-     "zone": "bag",
-     "faceUp": false
-    },
-    "k1": {
-     "zone": "bag",
-     "faceUp": false
-    },
-    "g1": {
-     "zone": "bag",
-     "faceUp": false
-    },
-    "hunter2": {
-     "zone": "bag",
-     "faceUp": false
-    },
-    "x1": {
-     "zone": "bag",
-     "faceUp": false
-    },
-    "x2": {
-     "zone": "bag",
-     "faceUp": false
-    },
-    "x3": {
-     "zone": "bag",
-     "faceUp": false
-    },
-    "x4": {
-     "zone": "bag",
-     "faceUp": false
-    },
-    "x5": {
-     "zone": "bag",
-     "faceUp": false
-    },
-    "x6": {
-     "zone": "bag",
-     "faceUp": false
-    },
-    "x7": {
-     "zone": "bag",
-     "faceUp": false
-    },
-    "x8": {
-     "zone": "bag",
-     "faceUp": false
-    },
-    "x9": {
-     "zone": "bag",
-     "faceUp": false
-    },
-    "x10": {
-     "zone": "bag",
-     "faceUp": false
-    },
-    "vil": {
-     "zone": "table",
-     "cell": [
-      2,
-      1
-     ]
-    }
-   },
-   "highlight": [
-    {
-     "target": "vil"
-    }
-   ],
-   "narration": {
-    "fr": "Pose la place du village au centre de la table. Toute la partie se construira autour d'elle.",
-    "en": "Place the village square in the middle of the table. The whole game will grow around it."
-   },
-   "sourceRefs": [
-    "s1#p2"
-   ]
-  },
-  {
-   "id": "setup-color",
-   "chapter": "setup",
-   "delta": {
-    "qa": {
-     "zone": "secret-p1",
-     "faceUp": false
-    },
-    "qb": {
-     "zone": "secret-p2",
-     "faceUp": false
-    }
-   },
-   "highlight": [
-    {
-     "target": "secret-p1"
-    },
-    {
-     "target": "secret-p2"
-    }
-   ],
-   "narration": {
-    "fr": "Chaque joueur reçoit au hasard une carte « ? » et la pose devant lui, face « ? » visible. Seul lui regarde son dos : Alice est rouge, Bruno est bleu.",
-    "en": "Each player gets a random \"?\" tile and keeps it in front of them, \"?\" side up. Only they look at the back: Alice is red, Bruno is blue."
-   },
-   "sourceRefs": [
-    "s1#p2"
-   ]
-  },
-  {
-   "id": "setup-hand",
-   "chapter": "setup",
-   "delta": {
-    "c1": {
-     "zone": "hand-p1"
-    },
-    "f1": {
-     "zone": "hand-p2",
-     "faceUp": false
-    },
-    "b1": {
-     "zone": "hand-p2",
-     "faceUp": false
-    },
-    "a1": {
-     "zone": "hand-p1"
-    },
-    "wolf": {
-     "zone": "hand-p1"
-    },
-    "hunter": {
-     "zone": "hand-p2",
-     "faceUp": false
-    },
-    "e1": {
-     "zone": "hand-p2",
-     "faceUp": false
-    },
-    "a2": {
-     "zone": "hand-p1"
-    }
-   },
-   "highlight": [
-    {
-     "target": "hand-p1"
-    },
-    {
-     "target": "hand-p2"
-    }
-   ],
-   "arrows": [
-    {
-     "from": "bag",
-     "to": "hand-p2",
-     "label": {
-      "fr": "4",
-      "en": "4"
-     }
-    }
-   ],
-   "narration": {
-    "fr": "Puis chacun pioche 4 cartes dans le sac et les garde en main, cachées des autres joueurs.",
-    "en": "Then everyone draws 4 tiles from the bag and keeps them in hand, hidden from the other players."
-   },
-   "sourceRefs": [
-    "s1#p3"
-   ]
-  },
-  {
-   "id": "turn-first",
-   "chapter": "turn",
-   "title": {
-    "fr": "Premier tour",
-    "en": "First turn"
-   },
-   "delta": {
-    "a1": {
-     "zone": "table",
-     "cell": [
-      3,
-      1
-     ]
-    }
-   },
-   "highlight": [
-    {
-     "target": "a1:w"
-    },
-    {
-     "target": "vil"
-    }
-   ],
-   "callouts": [
-    {
-     "target": "a1:w",
-     "text": {
-      "fr": "Village contre village",
-      "en": "Village against village"
-     },
-     "position": "bottom"
-    }
-   ],
-   "narration": {
-    "fr": "Alice commence. Elle pose une carte contre la place du village, avec un côté village qui la touche. Sans côté village, elle passerait son tour.",
-    "en": "Alice starts. She places a tile against the village square, with a village side touching it. With no village side, she would skip her turn."
-   },
-   "sourceRefs": [
-    "s1#p3",
-    "s2#p1"
-   ]
-  },
-  {
-   "id": "turn-draw",
-   "chapter": "turn",
-   "delta": {
-    "d1": {
-     "zone": "hand-p1"
-    }
-   },
-   "highlight": [
-    {
-     "target": "d1"
-    }
-   ],
-   "arrows": [
-    {
-     "from": "bag",
-     "to": "d1",
-     "label": {
-      "fr": "+1",
-      "en": "+1"
-     }
-    }
-   ],
-   "narration": {
-    "fr": "Elle a touché une carte : elle en pioche une dans le sac. Son tour est fini.",
-    "en": "Her tile touches one tile, so she draws one from the bag. Her turn is over."
-   },
-   "sourceRefs": [
-    "s1#p3"
-   ]
-  },
-  {
-   "id": "turn-match",
-   "chapter": "turn",
-   "title": {
-    "fr": "Raccorder les côtés",
-    "en": "Matching sides"
-   },
-   "delta": {
-    "b1": {
-     "zone": "table",
-     "cell": [
-      3,
-      0
-     ]
-    },
-    "k1": {
-     "zone": "hand-p2",
-     "faceUp": false
-    }
-   },
-   "highlight": [
-    {
-     "target": "a1:n"
-    },
-    {
-     "target": "b1:s"
-    }
-   ],
-   "callouts": [
-    {
-     "target": "b1:s",
-     "text": {
-      "fr": "Rouge contre rouge",
-      "en": "Red against red"
-     },
-     "position": "right"
-    }
-   ],
-   "narration": {
-    "fr": "Au tour de Bruno. Il pose une carte contre une carte déjà posée : les dessins doivent correspondre. Un pré touche un pré de la même couleur : ici, rouge contre rouge. Puis il pioche.",
-    "en": "Bruno's turn. He places a tile next to one already played: the pictures must match. A meadow touches a meadow of the same color: here, red against red. Then he draws."
-   },
-   "sourceRefs": [
-    "s1#p3",
-    "s2#p1"
-   ]
-  },
-  {
-   "id": "turn-multi",
-   "chapter": "turn",
-   "title": {
-    "fr": "Multipioche",
-    "en": "Multi-Draw"
-   },
-   "delta": {
-    "g1": {
-     "zone": "hand-p1"
-    },
-    "a2": {
-     "zone": "table",
-     "cell": [
-      2,
-      0
-     ]
-    },
-    "x1": {
-     "zone": "hand-p1"
-    }
-   },
-   "highlight": [
-    {
-     "target": "a2"
-    },
-    {
-     "target": "vil"
-    },
-    {
-     "target": "b1:w"
-    }
-   ],
-   "arrows": [
-    {
-     "from": "bag",
-     "to": "hand-p1",
-     "label": {
-      "fr": "+2",
-      "en": "+2"
-     }
-    }
-   ],
-   "narration": {
-    "fr": "Alice pose sa carte dans le coin : village contre village, jaune contre jaune. Elle touche deux cartes : c'est la multipioche, elle pioche deux cartes. On peut en piocher jusqu'à quatre.",
-    "en": "Alice places her tile in the corner: village against village, yellow against yellow. It touches two tiles: that's a Multi-Draw, so she draws two. You can draw up to four."
-   },
-   "sourceRefs": [
-    "s1#p3",
-    "s2#p1"
-   ]
-  },
-  {
-   "id": "turn-later",
-   "chapter": "turn",
-   "delta": {
-    "c1": {
-     "zone": "table",
-     "cell": [
-      4,
-      1
-     ]
-    },
-    "f1": {
-     "zone": "table",
-     "cell": [
-      1,
-      0
-     ]
-    },
-    "x5": {
-     "zone": "hand-p2",
-     "faceUp": false
-    },
-    "x2": {
-     "zone": "hand-p2",
-     "faceUp": false
-    },
-    "hunter2": {
-     "zone": "hand-p2",
-     "faceUp": false
-    },
-    "x3": {
-     "zone": "hand-p1",
-     "faceUp": true
-    },
-    "d1": {
-     "zone": "table",
-     "cell": [
-      4,
-      0
-     ]
-    },
-    "g1": {
-     "zone": "table",
-     "cell": [
-      0,
-      1
-     ]
-    },
-    "e1": {
-     "zone": "table",
-     "cell": [
-      1,
-      1
      ]
     }
    },
@@ -1856,246 +1785,2036 @@
     }
    ],
    "narration": {
-    "fr": "La partie continue ainsi, tour après tour. Peu à peu, un paysage se dessine, avec des prés, des forêts et des hameaux.",
-    "en": "Play goes on like this, turn after turn. Little by little, a landscape takes shape, with meadows, forests and hamlets."
+    "fr": "Dans La Guerre des Moutons, tu es berger. À tour de rôle, les joueurs posent des cartes pour dessiner un paysage de prés, de forêts et de villages.",
+    "en": "In Wooly Bully, you are a shepherd. Taking turns, players lay tiles to draw a landscape of meadows, forests and villages."
+   }
+  },
+  {
+   "id": "goal-win",
+   "chapter": "goal",
+   "highlight": [
+    {
+     "target": "t-21:e"
+    },
+    {
+     "target": "t-31:s"
+    },
+    {
+     "target": "t-31:w"
+    },
+    {
+     "target": "t-32:e"
+    },
+    {
+     "target": "t-32:n"
+    },
+    {
+     "target": "t-42:w"
+    }
+   ],
+   "callouts": [
+    {
+     "target": "t-31:w",
+     "text": {
+      "fr": "6 moutons rouges",
+      "en": "6 red sheep"
+     },
+     "position": "top",
+     "offset": [
+      0,
+      -30
+     ]
+    }
+   ],
+   "narration": {
+    "fr": "Ton but est d'enfermer le plus de moutons de ta couleur dans un même enclos. Ici, l'enclos rouge d'Alice compte six moutons. Mais chaque couleur reste secrète, et des loups rôdent dans les forêts.",
+    "en": "Your goal is to fence in as many sheep of your color as possible in a single field. Here, Alice's red field holds six sheep. But each color stays secret, and wolves prowl the forests."
+   },
+   "beats": [
+    {
+     "at": {
+      "fr": "Mais chaque couleur",
+      "en": "But each color"
+     },
+     "highlight": [
+      {
+       "target": "q-p1"
+      },
+      {
+       "target": "m-b"
+      },
+      {
+       "target": "hunter"
+      },
+      {
+       "target": "t-21:e"
+      },
+      {
+       "target": "t-31:s"
+      },
+      {
+       "target": "t-31:w"
+      },
+      {
+       "target": "t-32:e"
+      },
+      {
+       "target": "t-32:n"
+      },
+      {
+       "target": "t-42:w"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "components-tile",
+   "chapter": "components",
+   "title": {
+    "fr": "Les cartes terrain",
+    "en": "Landscape tiles"
+   },
+   "state": {
+    "m-r": {
+     "zone": "markers",
+     "index": 0
+    },
+    "m-b": {
+     "zone": "markers",
+     "index": 1
+    },
+    "m-j": {
+     "zone": "markers",
+     "index": 2
+    },
+    "m-n": {
+     "zone": "markers",
+     "index": 3
+    },
+    "hunter2": {
+     "zone": "bag",
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "t-43": {
+     "zone": "bag",
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "t-52": {
+     "zone": "bag",
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "t-34": {
+     "zone": "bag",
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "t-21": {
+     "zone": "bag",
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "t-23": {
+     "zone": "bag",
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "t-13": {
+     "zone": "bag",
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "t-53": {
+     "zone": "bag",
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "t-41": {
+     "zone": "bag",
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "t-11": {
+     "zone": "bag",
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "t-24": {
+     "zone": "bag",
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "t-44": {
+     "zone": "bag",
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "t-30": {
+     "zone": "bag",
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "t-14": {
+     "zone": "bag",
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "t-03": {
+     "zone": "bag",
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "t-20": {
+     "zone": "bag",
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "t-35": {
+     "zone": "bag",
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "t-54": {
+     "zone": "bag",
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "t-25": {
+     "zone": "bag",
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "x1": {
+     "zone": "bag",
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "x2": {
+     "zone": "bag",
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "x3": {
+     "zone": "bag",
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "x4": {
+     "zone": "bag",
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "x5": {
+     "zone": "bag",
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "x6": {
+     "zone": "bag",
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "x7": {
+     "zone": "bag",
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "x8": {
+     "zone": "bag",
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "x9": {
+     "zone": "bag",
+     "faceUp": false,
+     "scale": 0.8
+    },
+    "t-22": {
+     "zone": "showcase",
+     "x": 70,
+     "y": 170,
+     "scale": 2.6
+    },
+    "t-31": {
+     "zone": "showcase",
+     "x": 390,
+     "y": 170,
+     "scale": 2.6
+    }
+   },
+   "highlight": [
+    {
+     "target": "t-22"
+    },
+    {
+     "target": "t-31"
+    }
+   ],
+   "narration": {
+    "fr": "Le jeu se joue avec des cartes carrées. Leurs deux diagonales découpent chaque carte en quatre quarts, un par côté. Chaque quart est du pré, de la forêt ou du village, mais jamais forêt et village sur la même carte.",
+    "en": "The game is played with square tiles. Their two diagonals cut each tile into four quarters, one per side. Each quarter is meadow, forest or village, but never forest and village on the same tile."
+   },
+   "beats": [
+    {
+     "at": {
+      "fr": "Leurs deux diagonales",
+      "en": "Their two diagonals"
+     },
+     "highlight": [
+      {
+       "target": "t-22:n"
+      },
+      {
+       "target": "t-22:e"
+      },
+      {
+       "target": "t-22:s"
+      },
+      {
+       "target": "t-22:w"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Chaque quart est",
+      "en": "Each quarter is"
+     },
+     "highlight": [
+      {
+       "target": "t-22:s"
+      },
+      {
+       "target": "t-22:w"
+      },
+      {
+       "target": "t-31:n"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "t-22:s",
+       "text": {
+        "fr": "Pré",
+        "en": "Meadow"
+       },
+       "position": "bottom"
+      },
+      {
+       "target": "t-22:w",
+       "text": {
+        "fr": "Forêt",
+        "en": "Forest"
+       },
+       "position": "left"
+      },
+      {
+       "target": "t-31:n",
+       "text": {
+        "fr": "Village",
+        "en": "Village"
+       },
+       "position": "top"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p2",
+    "s1#p3",
+    "s1#p6"
+   ]
+  },
+  {
+   "id": "components-sheep",
+   "chapter": "components",
+   "title": {
+    "fr": "Les moutons",
+    "en": "Sheep"
+   },
+   "highlight": [
+    {
+     "target": "t-22:s"
+    }
+   ],
+   "narration": {
+    "fr": "Chaque quart de pré porte un mouton. Il y a quatre couleurs de moutons, chacune avec son motif. Rouge à pois, bleu à rayures, jaune à carreaux, et noir en zigzag.",
+    "en": "Each meadow quarter holds one sheep. Sheep come in four colors, each with its own pattern. Red with spots, blue with stripes, yellow with checks, and black with zigzags."
+   },
+   "beats": [
+    {
+     "at": {
+      "fr": "Il y a quatre couleurs",
+      "en": "Sheep come in four colors"
+     },
+     "delta": {
+      "t-22": {
+       "zone": "showcase",
+       "x": 30,
+       "y": 470,
+       "scale": 1.4
+      },
+      "t-31": {
+       "zone": "bag",
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "t-42": {
+       "zone": "showcase",
+       "x": 240,
+       "y": 190,
+       "scale": 2.4
+      }
+     },
+     "highlight": [
+      {
+       "target": "t-42"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Rouge à pois",
+      "en": "Red with spots"
+     },
+     "highlight": [
+      {
+       "target": "t-42:w"
+      },
+      {
+       "target": "t-42:e"
+      },
+      {
+       "target": "t-42:s"
+      },
+      {
+       "target": "t-42:n"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "t-42:w",
+       "text": {
+        "fr": "Rouge · pois",
+        "en": "Red · spots"
+       },
+       "position": "left"
+      },
+      {
+       "target": "t-42:e",
+       "text": {
+        "fr": "Bleu · rayures",
+        "en": "Blue · stripes"
+       },
+       "position": "right"
+      },
+      {
+       "target": "t-42:s",
+       "text": {
+        "fr": "Jaune · carreaux",
+        "en": "Yellow · checks"
+       },
+       "position": "bottom"
+      },
+      {
+       "target": "t-42:n",
+       "text": {
+        "fr": "Noir · zigzag",
+        "en": "Black · zigzags"
+       },
+       "position": "top"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p2",
+    "s1#p3"
+   ]
+  },
+  {
+   "id": "components-fences",
+   "chapter": "components",
+   "title": {
+    "fr": "Clôtures",
+    "en": "Fences"
+   },
+   "delta": {
+    "t-22": {
+     "zone": "showcase",
+     "x": 100,
+     "y": 300,
+     "scale": 2.2
+    },
+    "t-42": {
+     "zone": "showcase",
+     "x": 30,
+     "y": 40,
+     "scale": 1.2
+    },
+    "t-32": {
+     "zone": "showcase",
+     "x": 400,
+     "y": 300,
+     "scale": 2.2
+    }
+   },
+   "highlight": [
+    {
+     "target": "t-22:s"
+    },
+    {
+     "target": "t-22:e"
+    }
+   ],
+   "callouts": [
+    {
+     "target": "t-22:e",
+     "text": {
+      "fr": "Clôture",
+      "en": "Fence"
+     },
+     "position": "top"
+    }
+   ],
+   "narration": {
+    "fr": "Les diagonales sont des clôtures entre deux quarts. Au bord de la forêt, ce n'est qu'une lisière. Parfois, une clôture manque. Les deux quarts forment alors un seul pré, et leurs moutons ont toujours la même couleur.",
+    "en": "The diagonals are fences between two quarters. At the edge of a forest, it is just the tree line. Sometimes a fence is missing. The two quarters then form a single meadow, and their sheep always share the same color."
+   },
+   "beats": [
+    {
+     "at": {
+      "fr": "Au bord de la forêt",
+      "en": "At the edge of a forest"
+     },
+     "highlight": [
+      {
+       "target": "t-22:w"
+      },
+      {
+       "target": "t-22:s"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "t-22:w",
+       "text": {
+        "fr": "Lisière",
+        "en": "Tree line"
+       },
+       "position": "top"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Parfois, une clôture manque",
+      "en": "Sometimes a fence is missing"
+     },
+     "highlight": [
+      {
+       "target": "t-32:n"
+      },
+      {
+       "target": "t-32:e"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "t-32:n",
+       "text": {
+        "fr": "Un seul pré, deux moutons",
+        "en": "One meadow, two sheep"
+       },
+       "position": "top"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p3"
+   ]
+  },
+  {
+   "id": "components-special",
+   "chapter": "components",
+   "title": {
+    "fr": "Cartes spéciales",
+    "en": "Special tiles"
+   },
+   "highlight": [
+    {
+     "target": "bag"
+    }
+   ],
+   "narration": {
+    "fr": "Quelques cartes sont spéciales. La place du village, avec sa fontaine, commence le paysage. Le loup et le chasseur sont des cartes de forêt, il y en a quatre de chaque. Enfin, chaque carte point d'interrogation cache au dos un berger et quatre moutons d'une même couleur.",
+    "en": "A few tiles are special. The village square, with its fountain, starts the landscape. The wolf and the hunter are forest tiles, four of each. Finally, each question mark tile hides a shepherd and four sheep of one color on its back."
+   },
+   "beats": [
+    {
+     "at": {
+      "fr": "Quelques cartes sont spéciales",
+      "en": "A few tiles are special"
+     },
+     "end": true,
+     "delta": {
+      "t-22": {
+       "zone": "bag",
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "t-42": {
+       "zone": "bag",
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "t-32": {
+       "zone": "bag",
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "vil": {
+       "zone": "showcase",
+       "x": 60,
+       "y": 90,
+       "scale": 1.6
+      },
+      "wolf": {
+       "zone": "showcase",
+       "x": 280,
+       "y": 90,
+       "scale": 1.6
+      },
+      "hunter": {
+       "zone": "showcase",
+       "x": 500,
+       "y": 90,
+       "scale": 1.6
+      },
+      "q-p1": {
+       "zone": "showcase",
+       "x": 170,
+       "y": 370,
+       "scale": 1.6,
+       "faceUp": false
+      },
+      "q-p2": {
+       "zone": "showcase",
+       "x": 390,
+       "y": 370,
+       "scale": 1.6
+      }
+     },
+     "sequence": [
+      [
+       "t-22",
+       "t-42",
+       "t-32"
+      ],
+      [
+       "vil",
+       "wolf",
+       "hunter",
+       "q-p1",
+       "q-p2"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "bag"
+      },
+      {
+       "target": "vil"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Le loup et le chasseur",
+      "en": "The wolf and the hunter"
+     },
+     "highlight": [
+      {
+       "target": "wolf"
+      },
+      {
+       "target": "hunter"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Enfin, chaque carte",
+      "en": "Finally, each question mark"
+     },
+     "highlight": [
+      {
+       "target": "q-p1"
+      },
+      {
+       "target": "q-p2"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "q-p1",
+       "text": {
+        "fr": "Face « ? »",
+        "en": "“?” side"
+       },
+       "position": "bottom"
+      },
+      {
+       "target": "q-p2",
+       "text": {
+        "fr": "Dos : berger",
+        "en": "Back: shepherd"
+       },
+       "position": "bottom"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p2",
+    "s1#p4"
+   ]
+  },
+  {
+   "id": "components-blocks",
+   "chapter": "components",
+   "title": {
+    "fr": "Sur la table",
+    "en": "On the table"
+   },
+   "highlight": [
+    {
+     "target": "bag"
+    }
+   ],
+   "narration": {
+    "fr": "Autour de la table, toutes les cartes de paysage vont dans le sac, avec les loups et les chasseurs. Les quatre marqueurs de berger attendent à côté. Chaque joueur aura devant lui sa couleur secrète et sa main de cartes.",
+    "en": "Around the table, all the landscape tiles go into the bag, along with the wolves and hunters. The four shepherd markers wait next to it. Each player will have their secret color and their hand of tiles in front of them."
+   },
+   "beats": [
+    {
+     "at": {
+      "fr": "Autour de la table",
+      "en": "Around the table"
+     },
+     "end": true,
+     "delta": {
+      "wolf": {
+       "zone": "bag",
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "hunter": {
+       "zone": "bag",
+       "faceUp": false,
+       "scale": 0.8
+      }
+     },
+     "highlight": [
+      {
+       "target": "bag"
+      },
+      {
+       "target": "wolf"
+      },
+      {
+       "target": "hunter"
+      },
+      {
+       "target": "markers"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Chaque joueur aura",
+      "en": "Each player will have"
+     },
+     "highlight": [
+      {
+       "target": "dom-p1"
+      },
+      {
+       "target": "dom-p2"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p2",
+    "s1#p3"
+   ]
+  },
+  {
+   "id": "setup-village",
+   "chapter": "setup",
+   "highlight": [
+    {
+     "target": "table"
+    }
+   ],
+   "narration": {
+    "fr": "On pose d'abord la place du village au centre de la table. Tout le paysage va pousser autour d'elle.",
+    "en": "First, put the village square in the middle of the table. The whole landscape will grow around it."
+   },
+   "beats": [
+    {
+     "at": {
+      "fr": "On pose d'abord",
+      "en": "First, put"
+     },
+     "end": true,
+     "delta": {
+      "vil": {
+       "zone": "table",
+       "cell": [
+        3,
+        3
+       ]
+      }
+     },
+     "highlight": [
+      {
+       "target": "vil"
+      },
+      {
+       "target": "table"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p2"
+   ]
+  },
+  {
+   "id": "setup-color",
+   "chapter": "setup",
+   "highlight": [
+    {
+     "target": "q-p1"
+    },
+    {
+     "target": "q-p2"
+    }
+   ],
+   "narration": {
+    "fr": "Chaque joueur reçoit au hasard une carte point d'interrogation, et la pose devant lui sans montrer son dos. Lui seul connaît sa couleur. Ici, Alice est rouge et Bruno est bleu.",
+    "en": "Each player gets a random question mark tile and places it in front of them, without showing its back. Only they know their color. Here, Alice is red and Bruno is blue."
+   },
+   "beats": [
+    {
+     "at": {
+      "fr": "Chaque joueur reçoit",
+      "en": "Each player gets"
+     },
+     "end": true,
+     "delta": {
+      "q-p1": {
+       "zone": "secret-p1",
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "q-p2": {
+       "zone": "secret-p2",
+       "faceUp": false,
+       "scale": 0.8
+      }
+     },
+     "sequence": [
+      [
+       "q-p1"
+      ],
+      [
+       "q-p2"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "secret-p1"
+      },
+      {
+       "target": "secret-p2"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "q-p1",
+       "text": {
+        "fr": "Alice : rouge, en secret",
+        "en": "Alice: red, secretly"
+       },
+       "position": "left"
+      },
+      {
+       "target": "q-p2",
+       "text": {
+        "fr": "Bruno : bleu, en secret",
+        "en": "Bruno: blue, secretly"
+       },
+       "position": "left"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p2",
+    "s2#p1"
+   ]
+  },
+  {
+   "id": "setup-hand",
+   "chapter": "setup",
+   "highlight": [
+    {
+     "target": "bag"
+    }
+   ],
+   "narration": {
+    "fr": "Puis chacun pioche quatre cartes dans le sac et les garde en main, cachées des autres. On verra la main d'Alice, celle de Bruno reste cachée.",
+    "en": "Then everyone draws four tiles from the bag and keeps them in hand, hidden from the others. We will see Alice's hand, Bruno's stays hidden."
+   },
+   "beats": [
+    {
+     "at": {
+      "fr": "Puis chacun pioche",
+      "en": "Then everyone draws"
+     },
+     "end": true,
+     "delta": {
+      "t-43": {
+       "zone": "hand-p1",
+       "index": 1,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-52": {
+       "zone": "hand-p1",
+       "index": 2,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-34": {
+       "zone": "hand-p2",
+       "index": 2,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "t-21": {
+       "zone": "hand-p1",
+       "index": 3,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-23": {
+       "zone": "hand-p2",
+       "index": 3,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "t-22": {
+       "zone": "hand-p2",
+       "index": 1,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "t-42": {
+       "zone": "hand-p2",
+       "index": 0,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "t-32": {
+       "zone": "hand-p1",
+       "index": 0,
+       "faceUp": true,
+       "scale": 0.8
+      }
+     },
+     "sequence": [
+      [
+       "t-43",
+       "t-52",
+       "t-21",
+       "t-32"
+      ],
+      [
+       "t-34",
+       "t-23",
+       "t-22",
+       "t-42"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "bag"
+      },
+      {
+       "target": "hand-p1"
+      },
+      {
+       "target": "hand-p2"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p3"
+   ]
+  },
+  {
+   "id": "turn-first",
+   "chapter": "turn",
+   "section": "lay",
+   "title": {
+    "fr": "Première carte",
+    "en": "First tile"
+   },
+   "highlight": [
+    {
+     "target": "hand-p1"
+    },
+    {
+     "target": "vil"
+    }
+   ],
+   "narration": {
+    "fr": "Alice commence. Sa première carte doit toucher la place du village par un côté village, elle la pose donc juste au-dessus de la fontaine. Elle ne touche qu'une carte, alors elle en pioche une dans le sac.",
+    "en": "Alice starts. Her first tile must touch the village square with a village side, so she places it just above the fountain. It touches only one tile, so she draws one from the bag."
+   },
+   "beats": [
+    {
+     "at": {
+      "fr": "Alice commence",
+      "en": "Alice starts"
+     },
+     "end": true,
+     "delta": {
+      "t-43": {
+       "zone": "hand-p1",
+       "index": 0,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-52": {
+       "zone": "hand-p1",
+       "index": 1,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-21": {
+       "zone": "hand-p1",
+       "index": 2,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-32": {
+       "zone": "table",
+       "cell": [
+        3,
+        2
+       ]
+      }
+     },
+     "highlight": [
+      {
+       "target": "t-32:s"
+      },
+      {
+       "target": "vil"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Elle ne touche",
+      "en": "It touches only"
+     },
+     "highlight": [
+      {
+       "target": "bag"
+      },
+      {
+       "target": "hand-p1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Elle ne touche",
+      "en": "It touches only"
+     },
+     "end": true,
+     "delta": {
+      "t-31": {
+       "zone": "hand-p1",
+       "index": 3,
+       "faceUp": true,
+       "scale": 0.8
+      }
+     },
+     "highlight": [
+      {
+       "target": "bag"
+      },
+      {
+       "target": "hand-p1"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p3",
+    "s2#p1"
+   ]
+  },
+  {
+   "id": "turn-pass",
+   "chapter": "turn",
+   "section": "lay",
+   "title": {
+    "fr": "Pas de côté village",
+    "en": "No village side"
+   },
+   "highlight": [
+    {
+     "target": "hand-p1"
+    },
+    {
+     "target": "vil"
+    }
+   ],
+   "narration": {
+    "fr": "Et si Alice n'avait eu aucun côté village dans sa main ? Elle aurait passé son tour, sans piocher.",
+    "en": "And what if Alice had no village side in her hand? She would have passed her turn, without drawing."
    },
    "sourceRefs": [
     "s1#p3"
    ]
   },
   {
-   "id": "turn-field",
+   "id": "turn-match",
    "chapter": "turn",
+   "section": "lay",
+   "title": {
+    "fr": "Les dessins correspondent",
+    "en": "Matching sides"
+   },
+   "highlight": [
+    {
+     "target": "hand-p2"
+    },
+    {
+     "target": "t-32"
+    }
+   ],
+   "narration": {
+    "fr": "Au tour de Bruno. Les côtés qui se touchent doivent avoir le même dessin, pré contre pré de la même couleur, forêt contre forêt, village contre village. Bruno pose donc sa carte pour que son pré rouge touche le pré rouge d'Alice. Chacun peut poser des prés de toutes les couleurs. Puis il pioche une carte.",
+    "en": "Bruno's turn. Touching sides must show the same picture, meadow against meadow of the same color, forest against forest, village against village. So Bruno places his tile so that its red meadow touches Alice's red meadow. Anyone may lay meadows of any color. Then he draws a tile."
+   },
+   "beats": [
+    {
+     "at": {
+      "fr": "Bruno pose donc",
+      "en": "So Bruno places"
+     },
+     "highlight": [
+      {
+       "target": "t-32:e"
+      },
+      {
+       "target": "t-42:w"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Bruno pose donc",
+      "en": "So Bruno places"
+     },
+     "end": true,
+     "delta": {
+      "t-34": {
+       "zone": "hand-p2",
+       "index": 1,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "t-23": {
+       "zone": "hand-p2",
+       "index": 2,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "t-22": {
+       "zone": "hand-p2",
+       "index": 0,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "t-42": {
+       "zone": "table",
+       "cell": [
+        4,
+        2
+       ]
+      }
+     },
+     "highlight": [
+      {
+       "target": "t-32:e"
+      },
+      {
+       "target": "t-42:w"
+      },
+      {
+       "target": "t-42"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Puis il pioche",
+      "en": "Then he draws"
+     },
+     "highlight": [
+      {
+       "target": "bag"
+      },
+      {
+       "target": "hand-p2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Puis il pioche",
+      "en": "Then he draws"
+     },
+     "end": true,
+     "delta": {
+      "t-13": {
+       "zone": "hand-p2",
+       "index": 3,
+       "faceUp": false,
+       "scale": 0.8
+      }
+     },
+     "highlight": [
+      {
+       "target": "bag"
+      },
+      {
+       "target": "hand-p2"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p3",
+    "s2#p1"
+   ]
+  },
+  {
+   "id": "turn-multi",
+   "chapter": "turn",
+   "section": "multi",
+   "title": {
+    "fr": "Multipioche",
+    "en": "Multi-draw"
+   },
+   "highlight": [
+    {
+     "target": "hand-p1"
+    }
+   ],
+   "narration": {
+    "fr": "Alice glisse sa carte dans le coin, entre la fontaine et la carte de Bruno. Village contre village, jaune contre jaune, tout correspond. Sa carte touche deux cartes, elle en pioche donc deux. C'est la multipioche, on pioche autant de cartes qu'on en touche, donc de une à quatre.",
+    "en": "Alice slips her tile into the corner, between the fountain and Bruno's tile. Village against village, yellow against yellow, everything matches. Her tile touches two tiles, so she draws two. That's the multi-draw, you draw as many tiles as you touch, so from one to four."
+   },
+   "beats": [
+    {
+     "at": {
+      "fr": "Alice glisse",
+      "en": "Alice slips"
+     },
+     "end": true,
+     "delta": {
+      "t-43": {
+       "zone": "table",
+       "cell": [
+        4,
+        3
+       ]
+      },
+      "t-52": {
+       "zone": "hand-p1",
+       "index": 0,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-21": {
+       "zone": "hand-p1",
+       "index": 1,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-31": {
+       "zone": "hand-p1",
+       "index": 2,
+       "faceUp": true,
+       "scale": 0.8
+      }
+     },
+     "highlight": [
+      {
+       "target": "t-43"
+      },
+      {
+       "target": "t-43:w"
+      },
+      {
+       "target": "vil"
+      },
+      {
+       "target": "t-43:n"
+      },
+      {
+       "target": "t-42:s"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Sa carte touche",
+      "en": "Her tile touches"
+     },
+     "highlight": [
+      {
+       "target": "t-43"
+      },
+      {
+       "target": "vil"
+      },
+      {
+       "target": "t-42"
+      },
+      {
+       "target": "bag"
+      },
+      {
+       "target": "hand-p1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Sa carte touche",
+      "en": "Her tile touches"
+     },
+     "end": true,
+     "delta": {
+      "hunter2": {
+       "zone": "hand-p1",
+       "index": 4,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "wolf": {
+       "zone": "hand-p1",
+       "index": 3,
+       "faceUp": true,
+       "scale": 0.8
+      }
+     },
+     "highlight": [
+      {
+       "target": "t-43"
+      },
+      {
+       "target": "vil"
+      },
+      {
+       "target": "t-42"
+      },
+      {
+       "target": "bag"
+      },
+      {
+       "target": "hand-p1"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "t-43",
+       "text": {
+        "fr": "2 cartes touchées : 2 pioches",
+        "en": "2 tiles touched: draw 2"
+       },
+       "position": "bottom"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p3",
+    "s2#p1"
+   ]
+  },
+  {
+   "id": "turn-later",
+   "chapter": "turn",
+   "section": "multi",
+   "title": {
+    "fr": "Tour après tour",
+    "en": "Turn after turn"
+   },
+   "highlight": [
+    {
+     "target": "table"
+    }
+   ],
+   "narration": {
+    "fr": "Les tours s'enchaînent ainsi, voici les cinq suivants. Chacun à son tour pose une carte, puis pioche.",
+    "en": "Turns go on like this, here are the next five. Each player in turn places a tile, then draws."
+   },
+   "beats": [
+    {
+     "at": {
+      "fr": "Chacun à son tour",
+      "en": "Each player in turn"
+     },
+     "highlight": [
+      {
+       "target": "table"
+      },
+      {
+       "target": "bag"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Chacun à son tour",
+      "en": "Each player in turn"
+     },
+     "end": true,
+     "delta": {
+      "hunter2": {
+       "zone": "hand-p1",
+       "index": 2,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-52": {
+       "zone": "table",
+       "cell": [
+        5,
+        2
+       ]
+      },
+      "t-34": {
+       "zone": "table",
+       "cell": [
+        3,
+        4
+       ]
+      },
+      "t-21": {
+       "zone": "table",
+       "cell": [
+        2,
+        1
+       ]
+      },
+      "t-23": {
+       "zone": "table",
+       "cell": [
+        2,
+        3
+       ]
+      },
+      "t-13": {
+       "zone": "hand-p2",
+       "index": 0,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "t-53": {
+       "zone": "hand-p2",
+       "index": 2,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "t-41": {
+       "zone": "hand-p1",
+       "index": 3,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-11": {
+       "zone": "hand-p2",
+       "index": 3,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "t-24": {
+       "zone": "hand-p1",
+       "index": 4,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "x1": {
+       "zone": "hand-p2",
+       "index": 4,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "t-22": {
+       "zone": "table",
+       "cell": [
+        2,
+        2
+       ]
+      },
+      "t-31": {
+       "zone": "hand-p1",
+       "index": 0,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "wolf": {
+       "zone": "hand-p1",
+       "index": 1,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "hunter": {
+       "zone": "hand-p2",
+       "index": 1,
+       "faceUp": false,
+       "scale": 0.8
+      }
+     },
+     "sequence": [
+      [
+       "t-22"
+      ],
+      [
+       "hunter"
+      ],
+      [
+       "t-52"
+      ],
+      [
+       "t-41"
+      ],
+      [
+       "t-34"
+      ],
+      [
+       "t-53"
+      ],
+      [
+       "t-21"
+      ],
+      [
+       "t-24"
+      ],
+      [
+       "t-23"
+      ],
+      [
+       "t-11",
+       "x1"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "table"
+      },
+      {
+       "target": "bag"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p3"
+   ]
+  },
+  {
+   "id": "turn-open",
+   "chapter": "turn",
+   "section": "fields",
+   "title": {
+    "fr": "Un pré ouvert",
+    "en": "An open meadow"
+   },
+   "highlight": [
+    {
+     "target": "t-32:e"
+    },
+    {
+     "target": "t-32:n"
+    },
+    {
+     "target": "t-42:w"
+    }
+   ],
+   "callouts": [
+    {
+     "target": "t-32:n",
+     "text": {
+      "fr": "Ouvert : place vide",
+      "en": "Open: empty space"
+     },
+     "position": "top",
+     "offset": [
+      60,
+      -50
+     ]
+    }
+   ],
+   "narration": {
+    "fr": "Regarde le pré rouge au-dessus de la fontaine. Il a déjà trois moutons, mais son côté nord donne sur une place vide. Tant qu'un pré touche une place vide, il n'est pas fermé.",
+    "en": "Look at the red meadow above the fountain. It already has three sheep, but its north side faces an empty space. As long as a meadow touches an empty space, it is not closed."
+   },
+   "sourceRefs": [
+    "s1#p3"
+   ]
+  },
+  {
+   "id": "turn-close",
+   "chapter": "turn",
+   "section": "fields",
    "title": {
     "fr": "Un enclos fermé",
     "en": "A closed field"
    },
    "highlight": [
     {
-     "target": "a1:e"
+     "target": "hand-p1"
     },
     {
-     "target": "a1:n"
+     "target": "t-21:e"
     },
     {
-     "target": "b1:s"
+     "target": "t-32:e"
     },
     {
-     "target": "c1:n"
+     "target": "t-32:n"
     },
     {
-     "target": "c1:w"
-    },
-    {
-     "target": "d1:s"
-    }
-   ],
-   "callouts": [
-    {
-     "target": "d1:s",
-     "text": {
-      "fr": "6 quarts de pré, tous bordés",
-      "en": "6 meadow quarters, all bordered"
-     },
-     "position": "right"
+     "target": "t-42:w"
     }
    ],
    "narration": {
-    "fr": "Un pré entouré de tous côtés par des clôtures, du village ou de la forêt forme un enclos fermé. Il s'étend souvent sur plusieurs cartes : ici, quatre.",
-    "en": "A meadow surrounded on every side by fences, village or forest makes a closed field. It often spreads over several tiles: four, here."
+    "fr": "Alice pose une carte au-dessus, qui prolonge ce pré jusqu'à un autre mouton rouge. Le pré est maintenant entouré de tous côtés par des clôtures et du village, c'est un enclos fermé. Sa carte touche deux cartes, elle en pioche deux.",
+    "en": "Alice places a tile above it, which extends this meadow to another red sheep. The meadow is now surrounded on all sides by fences and village, so it is a closed field. Her tile touches two tiles, so she draws two."
    },
-   "sourceRefs": [
-    "s1#p2",
-    "s1#p5"
-   ]
-  },
-  {
-   "id": "turn-field-count",
-   "chapter": "turn",
-   "highlight": [
+   "beats": [
     {
-     "target": "a1:e"
-    },
-    {
-     "target": "a1:n"
-    },
-    {
-     "target": "b1:s"
-    },
-    {
-     "target": "c1:n"
-    },
-    {
-     "target": "c1:w"
-    },
-    {
-     "target": "d1:s"
-    }
-   ],
-   "callouts": [
-    {
-     "target": "c1:n",
-     "text": {
-      "fr": "6 moutons rouges",
-      "en": "6 red sheep"
+     "at": {
+      "fr": "Alice pose une carte",
+      "en": "Alice places a tile"
      },
-     "position": "right"
-    }
-   ],
-   "narration": {
-    "fr": "Comme les prés se raccordent couleur contre couleur, un enclos n'a qu'une couleur de moutons. Celui-ci a 6 moutons rouges : il vaut 6 points pour Alice, qui est rouge.",
-    "en": "Since meadows connect color to color, a field holds a single color of sheep. This one has 6 red sheep: it is worth 6 points to Alice, who is red."
-   },
-   "sourceRefs": [
-    "s1#p5"
-   ]
-  },
-  {
-   "id": "turn-open",
-   "chapter": "turn",
-   "highlight": [
-    {
-     "target": "a1:s"
-    }
-   ],
-   "callouts": [
-    {
-     "target": "a1:s",
-     "text": {
-      "fr": "Ouvert au sud",
-      "en": "Open to the south"
+     "end": true,
+     "delta": {
+      "hunter2": {
+       "zone": "hand-p1",
+       "index": 1,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-41": {
+       "zone": "hand-p1",
+       "index": 2,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-24": {
+       "zone": "hand-p1",
+       "index": 3,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-31": {
+       "zone": "table",
+       "cell": [
+        3,
+        1
+       ]
+      },
+      "wolf": {
+       "zone": "hand-p1",
+       "index": 0,
+       "faceUp": true,
+       "scale": 0.8
+      }
      },
-     "position": "bottom"
-    }
-   ],
-   "narration": {
-    "fr": "Ce pré-là n'est pas fermé : son côté sud donne sur le vide. Tant qu'aucune carte ne le ferme, ce n'est pas un enclos.",
-    "en": "This meadow is not closed: its south side opens onto nothing. Until a tile closes it, it is not a field."
-   },
-   "sourceRefs": [
-    "s1#p5"
-   ]
-  },
-  {
-   "id": "turn-forest-field",
-   "chapter": "turn",
-   "highlight": [
-    {
-     "target": "e1:n"
+     "highlight": [
+      {
+       "target": "t-31"
+      },
+      {
+       "target": "t-21:e"
+      },
+      {
+       "target": "t-31:s"
+      },
+      {
+       "target": "t-31:w"
+      },
+      {
+       "target": "t-32:e"
+      },
+      {
+       "target": "t-32:n"
+      },
+      {
+       "target": "t-42:w"
+      }
+     ]
     },
     {
-     "target": "e1:w"
-    },
-    {
-     "target": "f1:s"
-    },
-    {
-     "target": "g1:e"
-    }
-   ],
-   "callouts": [
-    {
-     "target": "e1:w",
-     "text": {
-      "fr": "4 moutons bleus",
-      "en": "4 blue sheep"
+     "at": {
+      "fr": "Sa carte touche",
+      "en": "Her tile touches"
      },
-     "position": "bottom"
-    }
-   ],
-   "narration": {
-    "fr": "L'enclos de Bruno est bordé en partie par la forêt. Il compte quand même : 4 moutons bleus. Mais gare aux loups qui rôdent dans les bois…",
-    "en": "Bruno's field is partly bordered by forest. It still counts: 4 blue sheep. But beware of the wolves lurking in the woods…"
-   },
-   "sourceRefs": [
-    "s1#p4",
-    "s1#p5"
-   ]
-  },
-  {
-   "id": "special-reveal",
-   "chapter": "special",
-   "title": {
-    "fr": "Dévoiler sa couleur",
-    "en": "Revealing your color"
-   },
-   "delta": {
-    "x4": {
-     "zone": "hand-p2",
-     "faceUp": false
+     "highlight": [
+      {
+       "target": "bag"
+      },
+      {
+       "target": "hand-p1"
+      },
+      {
+       "target": "t-31"
+      },
+      {
+       "target": "t-21:e"
+      },
+      {
+       "target": "t-31:s"
+      },
+      {
+       "target": "t-31:w"
+      },
+      {
+       "target": "t-32:e"
+      },
+      {
+       "target": "t-32:n"
+      },
+      {
+       "target": "t-42:w"
+      }
+     ]
     },
-    "qb": {
-     "zone": "table",
-     "cell": [
-      5,
-      0
+    {
+     "at": {
+      "fr": "Sa carte touche",
+      "en": "Her tile touches"
+     },
+     "end": true,
+     "delta": {
+      "t-44": {
+       "zone": "hand-p1",
+       "index": 4,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-30": {
+       "zone": "hand-p1",
+       "index": 5,
+       "faceUp": true,
+       "scale": 0.8
+      }
+     },
+     "highlight": [
+      {
+       "target": "bag"
+      },
+      {
+       "target": "hand-p1"
+      },
+      {
+       "target": "t-31"
+      },
+      {
+       "target": "t-21:e"
+      },
+      {
+       "target": "t-31:s"
+      },
+      {
+       "target": "t-31:w"
+      },
+      {
+       "target": "t-32:e"
+      },
+      {
+       "target": "t-32:n"
+      },
+      {
+       "target": "t-42:w"
+      }
      ]
     }
+   ],
+   "sourceRefs": [
+    "s1#p3"
+   ]
+  },
+  {
+   "id": "turn-count",
+   "chapter": "turn",
+   "section": "fields",
+   "title": {
+    "fr": "Compter les moutons",
+    "en": "Counting sheep"
    },
    "highlight": [
     {
-     "target": "qb"
+     "target": "t-21:e"
     },
     {
-     "target": "d1:e"
-    }
-   ],
-   "arrows": [
+     "target": "t-31:s"
+    },
     {
-     "from": "secret-p2",
-     "to": "qb"
+     "target": "t-31:w"
+    },
+    {
+     "target": "t-32:e"
+    },
+    {
+     "target": "t-32:n"
+    },
+    {
+     "target": "t-42:w"
     }
    ],
    "narration": {
-    "fr": "À tout moment, un joueur peut dévoiler sa couleur. Bruno retourne sa carte « ? » et la pose comme une carte normale, ici contre un pré bleu. Puis il pioche.",
-    "en": "At any time, a player may reveal their color. Bruno flips his \"?\" tile and plays it like a normal tile, here against a blue meadow. Then he draws."
+    "fr": "Les prés se raccordent toujours couleur contre couleur, donc un enclos n'a qu'une couleur de moutons. Celui-ci compte six moutons rouges. C'est une belle affaire pour Alice, qui est rouge.",
+    "en": "Meadows always connect color to color, so a field holds only one color of sheep. This one has six red sheep. That's great news for Alice, who is red."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Celui-ci compte",
+      "en": "This one has"
+     },
+     "highlight": [
+      {
+       "target": "t-21:e"
+      },
+      {
+       "target": "t-31:s"
+      },
+      {
+       "target": "t-31:w"
+      },
+      {
+       "target": "t-32:e"
+      },
+      {
+       "target": "t-32:n"
+      },
+      {
+       "target": "t-42:w"
+      },
+      {
+       "target": "q-p1"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "t-31:w",
+       "text": {
+        "fr": "6 moutons rouges",
+        "en": "6 red sheep"
+       },
+       "position": "top",
+       "offset": [
+        0,
+        -30
+       ]
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
-    "s1#p4",
+    "s1#p5",
     "s2#p2"
    ]
   },
   {
-   "id": "special-reveal-bonus",
-   "chapter": "special",
-   "delta": {
-    "m-blue": {
-     "zone": "secret-p2"
-    },
-    "k1": {
-     "zone": "table",
-     "cell": [
-      5,
-      1
-     ]
-    },
-    "x9": {
-     "zone": "hand-p2",
-     "faceUp": false
-    },
-    "x6": {
-     "zone": "hand-p2",
-     "faceUp": false
-    }
+   "id": "turn-forest",
+   "chapter": "turn",
+   "section": "fields",
+   "title": {
+    "fr": "Bordé de forêt",
+    "en": "Bordering a forest"
    },
    "highlight": [
     {
-     "target": "k1"
-    },
-    {
-     "target": "m-blue"
-    }
-   ],
-   "arrows": [
-    {
-     "from": "markers",
-     "to": "m-blue"
+     "target": "hand-p2"
     }
    ],
    "narration": {
-    "fr": "En récompense, Bruno rejoue aussitôt une autre carte : elle en touche deux, il pioche deux cartes. Puis il prend le marqueur bleu, pour que chacun se souvienne de sa couleur.",
-    "en": "As a reward, Bruno immediately plays another tile: it touches two, so he draws two. Then he takes the blue marker, so everyone remembers his color."
+    "fr": "Au tour de Bruno. Il pose une carte de forêt qui ferme un pré bleu, puis il pioche une carte. Un enclos peut être bordé de forêt, il reste fermé. Celui-ci compte quatre moutons bleus. Mais gare aux loups qui vivent dans les bois.",
+    "en": "Bruno's turn. He places a forest tile that closes a blue meadow, then he draws a tile. A field may border a forest, it is still closed. This one has four blue sheep. But beware of the wolves living in the woods."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Il pose une carte de forêt",
+      "en": "He places a forest tile"
+     },
+     "highlight": [
+      {
+       "target": "t-13"
+      },
+      {
+       "target": "hand-p2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Il pose une carte de forêt",
+      "en": "He places a forest tile"
+     },
+     "end": true,
+     "delta": {
+      "t-13": {
+       "zone": "table",
+       "cell": [
+        1,
+        3
+       ]
+      },
+      "t-53": {
+       "zone": "hand-p2",
+       "index": 1,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "t-11": {
+       "zone": "hand-p2",
+       "index": 2,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "x1": {
+       "zone": "hand-p2",
+       "index": 3,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "x2": {
+       "zone": "hand-p2",
+       "index": 4,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "hunter": {
+       "zone": "hand-p2",
+       "index": 0,
+       "faceUp": false,
+       "scale": 0.8
+      }
+     },
+     "sequence": [
+      [
+       "t-13"
+      ],
+      [
+       "t-53",
+       "t-11",
+       "x1",
+       "x2",
+       "hunter"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "t-13"
+      },
+      {
+       "target": "hand-p2"
+      },
+      {
+       "target": "t-13:e"
+      },
+      {
+       "target": "t-22:s"
+      },
+      {
+       "target": "t-23:n"
+      },
+      {
+       "target": "t-23:w"
+      },
+      {
+       "target": "t-22:w"
+      },
+      {
+       "target": "t-13:n"
+      },
+      {
+       "target": "t-13:s"
+      },
+      {
+       "target": "t-13:w"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Celui-ci compte",
+      "en": "This one has"
+     },
+     "highlight": [
+      {
+       "target": "t-13:e"
+      },
+      {
+       "target": "t-22:s"
+      },
+      {
+       "target": "t-23:n"
+      },
+      {
+       "target": "t-23:w"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "t-23:w",
+       "text": {
+        "fr": "4 moutons bleus",
+        "en": "4 blue sheep"
+       },
+       "position": "top",
+       "offset": [
+        0,
+        -30
+       ]
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p4",
     "s2#p2"
@@ -2104,144 +3823,300 @@
   {
    "id": "special-wolf",
    "chapter": "special",
+   "section": "wolf",
    "title": {
-    "fr": "Au loup !",
+    "fr": "Loup !",
     "en": "Wolf!"
-   },
-   "delta": {
-    "x7": {
-     "zone": "hand-p1"
-    },
-    "x8": {
-     "zone": "hand-p1"
-    },
-    "wolf": {
-     "zone": "table",
-     "cell": [
-      0,
-      0
-     ]
-    }
    },
    "highlight": [
     {
-     "target": "wolf"
-    }
-   ],
-   "callouts": [
+     "target": "hand-p1"
+    },
     {
-     "target": "wolf",
-     "text": {
-      "fr": "« Loup ! »",
-      "en": "\"Wolf!\""
-     },
-     "position": "right"
+     "target": "wolf"
+    },
+    {
+     "target": "t-23:w"
+    },
+    {
+     "target": "t-13:e"
     }
    ],
    "narration": {
-    "fr": "Alice crie « Loup ! » et pose son loup contre une forêt. Il touche deux cartes : elle pioche deux cartes.",
-    "en": "Alice shouts \"Wolf!\" and places her wolf against a forest. It touches two tiles: she draws two."
+    "fr": "Place aux loups. C'est au tour d'Alice. Elle ne sait pas qui est bleu, mais cet enclos bleu n'est pas à elle. Elle crie « Loup ! » et pose son loup contre la forêt qui le borde. Le loup touche deux cartes, elle en pioche deux.",
+    "en": "Now for the wolves. It's Alice's turn. She doesn't know who is blue, but this blue field isn't hers. She shouts “Wolf!” and places her wolf against the forest bordering it. The wolf touches two tiles, so she draws two."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Elle crie",
+      "en": "She shouts"
+     },
+     "highlight": [
+      {
+       "target": "wolf"
+      },
+      {
+       "target": "t-22:w"
+      },
+      {
+       "target": "t-13:n"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Elle crie",
+      "en": "She shouts"
+     },
+     "end": true,
+     "delta": {
+      "hunter2": {
+       "zone": "hand-p1",
+       "index": 0,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-41": {
+       "zone": "hand-p1",
+       "index": 1,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-24": {
+       "zone": "hand-p1",
+       "index": 2,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-44": {
+       "zone": "hand-p1",
+       "index": 3,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-30": {
+       "zone": "hand-p1",
+       "index": 4,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "wolf": {
+       "zone": "table",
+       "cell": [
+        1,
+        2
+       ]
+      }
+     },
+     "highlight": [
+      {
+       "target": "wolf"
+      },
+      {
+       "target": "t-22:w"
+      },
+      {
+       "target": "t-13:n"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Le loup touche",
+      "en": "The wolf touches"
+     },
+     "highlight": [
+      {
+       "target": "wolf"
+      },
+      {
+       "target": "bag"
+      },
+      {
+       "target": "hand-p1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Le loup touche",
+      "en": "The wolf touches"
+     },
+     "end": true,
+     "delta": {
+      "t-14": {
+       "zone": "hand-p1",
+       "index": 5,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-03": {
+       "zone": "hand-p1",
+       "index": 6,
+       "faceUp": true,
+       "scale": 0.8
+      }
+     },
+     "highlight": [
+      {
+       "target": "wolf"
+      },
+      {
+       "target": "bag"
+      },
+      {
+       "target": "hand-p1"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p4",
     "s2#p2"
    ]
   },
   {
-   "id": "special-wolf-forest",
+   "id": "special-forest",
    "chapter": "special",
+   "section": "wolf",
+   "title": {
+    "fr": "Une forêt",
+    "en": "A forest"
+   },
    "highlight": [
     {
-     "target": "a2:n"
+     "target": "wolf"
     },
     {
-     "target": "a2:w"
+     "target": "t-13:n"
     },
     {
-     "target": "f1:e"
+     "target": "t-13:s"
     },
     {
-     "target": "f1:n"
+     "target": "t-13:w"
     },
     {
-     "target": "f1:w"
-    },
-    {
-     "target": "g1:n"
-    },
-    {
-     "target": "g1:s"
-    },
-    {
-     "target": "g1:w"
-    },
-    {
-     "target": "wolf:e"
-    },
-    {
-     "target": "wolf:n"
-    },
-    {
-     "target": "wolf:s"
-    },
-    {
-     "target": "wolf:w"
+     "target": "t-22:w"
     }
    ],
    "narration": {
-    "fr": "Une forêt, ce sont tous les morceaux de forêt qui se touchent, d'une carte à l'autre. Le loup est maintenant dans toute cette forêt.",
-    "en": "A forest is all the forest pieces that touch each other, from tile to tile. The wolf is now in that whole forest."
+    "fr": "Une forêt, ce sont tous les morceaux de forêt qui se touchent, d'une carte à l'autre. Le loup rôde donc dans toute cette forêt.",
+    "en": "A forest is all the forest pieces that touch each other, from one tile to the next. So the wolf prowls through this whole forest."
    },
    "sourceRefs": [
     "s1#p4"
    ]
   },
   {
-   "id": "special-wolf-effect",
+   "id": "special-threat",
    "chapter": "special",
+   "section": "wolf",
+   "title": {
+    "fr": "Enclos menacé",
+    "en": "Threatened field"
+   },
    "highlight": [
     {
-     "target": "a2:e",
-     "style": "danger"
-    },
-    {
-     "target": "b1:w",
-     "style": "danger"
-    },
-    {
-     "target": "e1:n",
-     "style": "danger"
-    },
-    {
-     "target": "e1:w",
-     "style": "danger"
-    },
-    {
-     "target": "f1:s",
-     "style": "danger"
-    },
-    {
-     "target": "g1:e",
-     "style": "danger"
-    },
-    {
      "target": "wolf"
+    },
+    {
+     "target": "t-13:e",
+     "style": "danger"
+    },
+    {
+     "target": "t-22:s",
+     "style": "danger"
+    },
+    {
+     "target": "t-23:n",
+     "style": "danger"
+    },
+    {
+     "target": "t-23:w",
+     "style": "danger"
     }
    ],
    "callouts": [
     {
-     "target": "e1:w",
+     "target": "t-23:w",
      "text": {
       "fr": "Menacé : 0 point",
       "en": "Threatened: 0 points"
      },
-     "position": "bottom"
+     "position": "bottom",
+     "offset": [
+      0,
+      30
+     ]
     }
    ],
    "narration": {
-    "fr": "Le loup menace tous les enclos qui touchent sa forêt. Un enclos menacé ne vaut plus rien : celui de Bruno tombe à zéro.",
-    "en": "The wolf threatens every field touching its forest. A threatened field is worth nothing: Bruno's drops to zero."
+    "fr": "Le loup menace tous les enclos qui bordent sa forêt. Tant qu'il est là, l'enclos bleu de Bruno ne vaut plus rien. L'enclos rouge d'Alice ne touche aucune forêt, il ne risque rien.",
+    "en": "The wolf threatens every field that borders its forest. As long as it is there, Bruno's blue field is worth nothing. Alice's red field touches no forest, so it is safe."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "L'enclos rouge d'Alice",
+      "en": "Alice's red field"
+     },
+     "highlight": [
+      {
+       "target": "t-21:e"
+      },
+      {
+       "target": "t-31:s"
+      },
+      {
+       "target": "t-31:w"
+      },
+      {
+       "target": "t-32:e"
+      },
+      {
+       "target": "t-32:n"
+      },
+      {
+       "target": "t-42:w"
+      },
+      {
+       "target": "wolf"
+      },
+      {
+       "target": "t-13:e",
+       "style": "danger"
+      },
+      {
+       "target": "t-22:s",
+       "style": "danger"
+      },
+      {
+       "target": "t-23:n",
+       "style": "danger"
+      },
+      {
+       "target": "t-23:w",
+       "style": "danger"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "t-31:w",
+       "text": {
+        "fr": "À l'abri",
+        "en": "Safe"
+       },
+       "position": "top",
+       "offset": [
+        0,
+        -30
+       ]
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p4",
     "s2#p2"
@@ -2250,103 +4125,284 @@
   {
    "id": "special-hunter",
    "chapter": "special",
+   "section": "hunter",
    "title": {
-    "fr": "Le chasseur",
-    "en": "The hunter"
-   },
-   "delta": {
-    "hunter": {
-     "zone": "table",
-     "cell": [
-      0,
-      0
-     ],
-     "cover": true
-    }
+    "fr": "Chasseur !",
+    "en": "Hunter!"
    },
    "highlight": [
     {
-     "target": "hunter"
+     "target": "hand-p2"
     },
     {
-     "target": "e1:n"
-    },
-    {
-     "target": "e1:w"
-    },
-    {
-     "target": "f1:s"
-    },
-    {
-     "target": "g1:e"
-    }
-   ],
-   "callouts": [
-    {
-     "target": "hunter",
-     "text": {
-      "fr": "Un chasseur par loup",
-      "en": "One hunter per wolf"
-     },
-     "position": "right"
+     "target": "wolf"
     }
    ],
    "narration": {
-    "fr": "Bruno réplique : « Chasseur ! ». Il pose son chasseur sur le loup pour le recouvrir. Le loup est éliminé : son enclos est de nouveau à l'abri.",
-    "en": "Bruno answers: \"Hunter!\". He places his hunter on top of the wolf, covering it. The wolf is gone: his field is safe again."
+    "fr": "Bruno réplique aussitôt, même si ce n'est pas son tour. Il crie « Chasseur ! » et pose son chasseur sur le loup. Le loup est chassé, l'enclos bleu redevient sûr. Le chasseur touche deux cartes, Bruno en pioche deux.",
+    "en": "Bruno strikes back right away, even though it's not his turn. He shouts “Hunter!” and places his hunter on top of the wolf. The wolf is gone, the blue field is safe again. The hunter touches two tiles, so Bruno draws two."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Il crie",
+      "en": "He shouts"
+     },
+     "highlight": [
+      {
+       "target": "hunter"
+      },
+      {
+       "target": "wolf"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Il crie",
+      "en": "He shouts"
+     },
+     "end": true,
+     "delta": {
+      "t-53": {
+       "zone": "hand-p2",
+       "index": 0,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "t-11": {
+       "zone": "hand-p2",
+       "index": 1,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "x1": {
+       "zone": "hand-p2",
+       "index": 2,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "x2": {
+       "zone": "hand-p2",
+       "index": 3,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "hunter": {
+       "zone": "table",
+       "cell": [
+        1,
+        2
+       ],
+       "cover": true
+      }
+     },
+     "highlight": [
+      {
+       "target": "hunter"
+      },
+      {
+       "target": "wolf"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Le loup est chassé",
+      "en": "The wolf is gone"
+     },
+     "highlight": [
+      {
+       "target": "hunter"
+      },
+      {
+       "target": "t-13:e"
+      },
+      {
+       "target": "t-22:s"
+      },
+      {
+       "target": "t-23:n"
+      },
+      {
+       "target": "t-23:w"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Le chasseur touche",
+      "en": "The hunter touches"
+     },
+     "highlight": [
+      {
+       "target": "hunter"
+      },
+      {
+       "target": "bag"
+      },
+      {
+       "target": "hand-p2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Le chasseur touche",
+      "en": "The hunter touches"
+     },
+     "end": true,
+     "delta": {
+      "x3": {
+       "zone": "hand-p2",
+       "index": 4,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "x4": {
+       "zone": "hand-p2",
+       "index": 5,
+       "faceUp": false,
+       "scale": 0.8
+      }
+     },
+     "highlight": [
+      {
+       "target": "hunter"
+      },
+      {
+       "target": "bag"
+      },
+      {
+       "target": "hand-p2"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p4",
     "s2#p2"
    ]
   },
   {
-   "id": "special-hunter-guard",
+   "id": "special-guard",
    "chapter": "special",
-   "delta": {
-    "hunter2": {
-     "zone": "table",
-     "cell": [
-      1,
-      2
-     ]
-    },
-    "x10": {
-     "zone": "hand-p2",
-     "faceUp": false
-    }
+   "section": "hunter",
+   "title": {
+    "fr": "Garder une forêt",
+    "en": "Guarding a forest"
    },
    "highlight": [
     {
-     "target": "e1:s"
-    },
-    {
-     "target": "hunter2:e"
-    },
-    {
-     "target": "hunter2:n"
-    },
-    {
-     "target": "hunter2:s"
-    },
-    {
-     "target": "hunter2:w"
-    }
-   ],
-   "callouts": [
-    {
-     "target": "hunter2",
-     "text": {
-      "fr": "Forêt gardée",
-      "en": "Guarded forest"
-     },
-     "position": "right"
+     "target": "hand-p1"
     }
    ],
    "narration": {
-    "fr": "Un chasseur peut aussi être posé à l'avance contre une forêt sans loup. Plus aucun loup ne pourra entrer dans cette forêt.",
-    "en": "A hunter can also be placed ahead of time against a forest with no wolf. No wolf can enter that forest any more."
+    "fr": "Un chasseur peut aussi garder une forêt où il n'y a pas de loup. Alice pose le sien contre la forêt de droite, puis pioche une carte. Désormais, aucun loup ne pourra entrer dans cette forêt.",
+    "en": "A hunter can also guard a forest with no wolf in it. Alice places hers against the forest on the right, then draws a tile. From now on, no wolf can enter this forest."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Alice pose le sien",
+      "en": "Alice places hers"
+     },
+     "highlight": [
+      {
+       "target": "hunter2"
+      },
+      {
+       "target": "t-52:n"
+      },
+      {
+       "target": "hand-p1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Alice pose le sien",
+      "en": "Alice places hers"
+     },
+     "end": true,
+     "delta": {
+      "hunter2": {
+       "zone": "table",
+       "cell": [
+        5,
+        1
+       ]
+      },
+      "t-41": {
+       "zone": "hand-p1",
+       "index": 0,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-24": {
+       "zone": "hand-p1",
+       "index": 1,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-44": {
+       "zone": "hand-p1",
+       "index": 2,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-30": {
+       "zone": "hand-p1",
+       "index": 3,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-14": {
+       "zone": "hand-p1",
+       "index": 4,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-03": {
+       "zone": "hand-p1",
+       "index": 5,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-20": {
+       "zone": "hand-p1",
+       "index": 6,
+       "faceUp": true,
+       "scale": 0.8
+      }
+     },
+     "sequence": [
+      [
+       "hunter2"
+      ],
+      [
+       "t-41",
+       "t-24",
+       "t-44",
+       "t-30",
+       "t-14",
+       "t-03",
+       "t-20"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "hunter2"
+      },
+      {
+       "target": "t-52:n"
+      },
+      {
+       "target": "hand-p1"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p4",
     "s2#p2"
@@ -2355,30 +4411,291 @@
   {
    "id": "special-anytime",
    "chapter": "special",
+   "section": "hunter",
+   "title": {
+    "fr": "À tout moment",
+    "en": "At any time"
+   },
    "highlight": [
     {
-     "target": "hand-p1"
+     "target": "hunter"
     },
+    {
+     "target": "hunter2"
+    }
+   ],
+   "narration": {
+    "fr": "Loups et chasseurs se jouent à tout moment, même pendant le tour d'un autre joueur. On annonce à voix haute ce qu'on pose, et combien, par exemple « un loup et un chasseur ». Puis on pioche autant de cartes qu'on en touche.",
+    "en": "Wolves and hunters can be played at any time, even during another player's turn. You announce out loud what you play, and how many, for example “one wolf and one hunter”. Then you draw as many tiles as you touch."
+   },
+   "sourceRefs": [
+    "s1#p5",
+    "s2#p2"
+   ]
+  },
+  {
+   "id": "special-reveal",
+   "chapter": "special",
+   "section": "reveal",
+   "title": {
+    "fr": "Dévoiler sa couleur",
+    "en": "Revealing your color"
+   },
+   "highlight": [
+    {
+     "target": "q-p2"
+    }
+   ],
+   "narration": {
+    "fr": "Au tour de Bruno, qui décide de dévoiler sa couleur. Il retourne sa carte point d'interrogation, côté berger. Il la pose comme une carte normale, contre un pré bleu, puis il pioche une carte.",
+    "en": "Bruno's turn, and he decides to reveal his color. He flips his question mark tile to the shepherd side. He places it like any other tile, against a blue meadow, then draws a tile."
+   },
+   "beats": [
+    {
+     "at": {
+      "fr": "Il retourne",
+      "en": "He flips"
+     },
+     "highlight": [
+      {
+       "target": "q-p2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Il retourne",
+      "en": "He flips"
+     },
+     "end": true,
+     "delta": {
+      "q-p2": {
+       "zone": "secret-p2",
+       "scale": 0.8
+      }
+     },
+     "highlight": [
+      {
+       "target": "q-p2"
+      },
+      {
+       "target": "t-52:e"
+      },
+      {
+       "target": "bag"
+      },
+      {
+       "target": "hand-p2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Il la pose",
+      "en": "He places it"
+     },
+     "end": true,
+     "delta": {
+      "x5": {
+       "zone": "hand-p2",
+       "index": 6,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "q-p2": {
+       "zone": "table",
+       "cell": [
+        6,
+        2
+       ]
+      }
+     },
+     "sequence": [
+      [
+       "q-p2"
+      ],
+      [
+       "x5"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "q-p2"
+      },
+      {
+       "target": "t-52:e"
+      },
+      {
+       "target": "bag"
+      },
+      {
+       "target": "hand-p2"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p4",
+    "s2#p2"
+   ]
+  },
+  {
+   "id": "special-reveal-bonus",
+   "chapter": "special",
+   "section": "reveal",
+   "title": {
+    "fr": "Un coup de plus",
+    "en": "One more play"
+   },
+   "highlight": [
     {
      "target": "hand-p2"
     }
    ],
-   "callouts": [
+   "narration": {
+    "fr": "En récompense, Bruno joue tout de suite une carte de plus. Elle touche deux cartes, il en pioche deux. Il prend enfin le marqueur bleu, pour que chacun se souvienne de sa couleur.",
+    "en": "As a reward, Bruno immediately plays one more tile. It touches two tiles, so he draws two. Finally, he takes the blue marker, so everyone remembers his color."
+   },
+   "beats": [
     {
-     "target": "hand-p1",
-     "text": {
-      "fr": "« 1 Loup et 1 Chasseur ! »",
-      "en": "\"1 Wolf and 1 Hunter!\""
+     "at": {
+      "fr": "En récompense",
+      "en": "As a reward"
      },
-     "position": "top"
+     "end": true,
+     "delta": {
+      "t-53": {
+       "zone": "table",
+       "cell": [
+        5,
+        3
+       ]
+      },
+      "t-11": {
+       "zone": "hand-p2",
+       "index": 0,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "x1": {
+       "zone": "hand-p2",
+       "index": 1,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "x2": {
+       "zone": "hand-p2",
+       "index": 2,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "x3": {
+       "zone": "hand-p2",
+       "index": 3,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "x4": {
+       "zone": "hand-p2",
+       "index": 4,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "x5": {
+       "zone": "hand-p2",
+       "index": 5,
+       "faceUp": false,
+       "scale": 0.8
+      }
+     },
+     "highlight": [
+      {
+       "target": "t-53"
+      },
+      {
+       "target": "t-52"
+      },
+      {
+       "target": "t-43"
+      },
+      {
+       "target": "bag"
+      },
+      {
+       "target": "hand-p2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Elle touche deux",
+      "en": "It touches two"
+     },
+     "end": true,
+     "delta": {
+      "x6": {
+       "zone": "hand-p2",
+       "index": 6,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "x7": {
+       "zone": "hand-p2",
+       "index": 7,
+       "faceUp": false,
+       "scale": 0.8
+      }
+     },
+     "highlight": [
+      {
+       "target": "bag"
+      },
+      {
+       "target": "hand-p2"
+      },
+      {
+       "target": "m-b"
+      },
+      {
+       "target": "markers"
+      },
+      {
+       "target": "secret-p2"
+      },
+      {
+       "target": "t-53"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Il prend enfin",
+      "en": "Finally, he takes"
+     },
+     "end": true,
+     "delta": {
+      "m-b": {
+       "zone": "secret-p2"
+      }
+     },
+     "highlight": [
+      {
+       "target": "m-b"
+      },
+      {
+       "target": "markers"
+      },
+      {
+       "target": "secret-p2"
+      },
+      {
+       "target": "t-53"
+      }
+     ]
     }
    ],
-   "narration": {
-    "fr": "Loups et chasseurs se jouent à tout moment, même pendant le tour d'un autre. On annonce à voix haute ce qu'on pose et combien, puis on pioche normalement.",
-    "en": "Wolves and hunters can be played at any time, even during someone else's turn. Announce out loud what you play and how many, then draw as usual."
-   },
    "sourceRefs": [
-    "s1#p5",
+    "s1#p4",
     "s2#p2"
    ]
   },
@@ -2386,8 +4703,8 @@
    "id": "end-empty",
    "chapter": "end",
    "title": {
-    "fr": "Fin de partie",
-    "en": "End of the game"
+    "fr": "Le sac est vide",
+    "en": "The bag is empty"
    },
    "highlight": [
     {
@@ -2395,9 +4712,167 @@
     }
    ],
    "narration": {
-    "fr": "Quand le sac est vide, on continue à jouer jusqu'à ce que chacun ait posé sa dernière carte.",
-    "en": "When the bag is empty, play continues until everyone has placed their last tile."
+    "fr": "Plus tard dans la partie, le sac finit par se vider. On ne pioche plus, mais on continue à poser ses cartes.",
+    "en": "Later in the game, the bag runs out. Nobody draws anymore, but you keep placing your tiles."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Plus tard dans la partie",
+      "en": "Later in the game"
+     },
+     "end": true,
+     "delta": {
+      "t-41": {
+       "zone": "table",
+       "cell": [
+        4,
+        1
+       ]
+      },
+      "t-11": {
+       "zone": "table",
+       "cell": [
+        1,
+        1
+       ]
+      },
+      "t-24": {
+       "zone": "hand-p1",
+       "index": 0,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-44": {
+       "zone": "hand-p1",
+       "index": 1,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-30": {
+       "zone": "hand-p1",
+       "index": 2,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-14": {
+       "zone": "hand-p1",
+       "index": 3,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-03": {
+       "zone": "hand-p1",
+       "index": 4,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-20": {
+       "zone": "hand-p1",
+       "index": 5,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-35": {
+       "zone": "hand-p1",
+       "index": 6,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-54": {
+       "zone": "hand-p1",
+       "index": 7,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "t-25": {
+       "zone": "hand-p1",
+       "index": 8,
+       "faceUp": true,
+       "scale": 0.8
+      },
+      "x1": {
+       "zone": "hand-p2",
+       "index": 0,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "x2": {
+       "zone": "hand-p2",
+       "index": 1,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "x3": {
+       "zone": "hand-p2",
+       "index": 2,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "x4": {
+       "zone": "hand-p2",
+       "index": 3,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "x5": {
+       "zone": "hand-p2",
+       "index": 4,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "x6": {
+       "zone": "hand-p2",
+       "index": 5,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "x7": {
+       "zone": "hand-p2",
+       "index": 6,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "x8": {
+       "zone": "hand-p2",
+       "index": 7,
+       "faceUp": false,
+       "scale": 0.8
+      },
+      "x9": {
+       "zone": "hand-p2",
+       "index": 8,
+       "faceUp": false,
+       "scale": 0.8
+      }
+     },
+     "sequence": [
+      [
+       "t-41"
+      ],
+      [
+       "t-35",
+       "t-54",
+       "t-25"
+      ],
+      [
+       "t-11"
+      ],
+      [
+       "x8",
+       "x9"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "bag"
+      },
+      {
+       "target": "table"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p5"
    ]
@@ -2405,78 +4880,369 @@
   {
    "id": "end-quit",
    "chapter": "end",
+   "title": {
+    "fr": "Abandonner",
+    "en": "Giving up"
+   },
    "zoneText": {
     "score": {
-     "fr": "Bonus d’abandon : 1er +6  ·  2e +3  ·  3e +1",
-     "en": "Quitting bonus: 1st +6  ·  2nd +3  ·  3rd +1"
+     "fr": "Bonus : 1er à finir +6, 2e +3, 3e +1\nBruno : +6",
+     "en": "Bonus: 1st to finish +6, 2nd +3, 3rd +1\nBruno: +6"
     }
    },
    "highlight": [
     {
-     "target": "score"
+     "target": "dom-p2"
     }
    ],
    "narration": {
-    "fr": "On peut aussi abandonner quand on ne peut plus améliorer son enclos. Le premier joueur à finir gagne 6 points de bonus, le deuxième 3, et le troisième 1.",
-    "en": "You may also quit when you can no longer improve your field. The first player to finish scores a 6 point bonus, the second 3, and the third 1."
+    "fr": "On peut abandonner quand on pense ne plus pouvoir améliorer sa situation, ni gêner celle des autres. Bruno abandonne, il ne pose plus rien et il est le premier à finir. Ça lui rapporte six points de bonus. Le deuxième à finir en gagne trois, le troisième un seul.",
+    "en": "You may give up when you think you can no longer improve your position, nor hurt anyone else's. Bruno gives up, he lays no more tiles and is the first to finish. That earns him a six point bonus. The second to finish gets three, the third just one."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Ça lui rapporte",
+      "en": "That earns him"
+     },
+     "highlight": [
+      {
+       "target": "score"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p5",
     "s2#p2"
    ]
   },
   {
-   "id": "end-score",
+   "id": "end-last",
    "chapter": "end",
    "title": {
-    "fr": "Qui gagne ?",
-    "en": "Who wins?"
+    "fr": "Les dernières cartes",
+    "en": "The last tiles"
    },
    "zoneText": {
     "score": {
-     "fr": "Alice (rouge) : 6 + 6 = 12 🏆  ·  Bruno (bleu) : 4 + 3 = 7",
-     "en": "Alice (red): 6 + 6 = 12 🏆  ·  Bruno (blue): 4 + 3 = 7"
+     "fr": "Bonus : 1er à finir +6, 2e +3, 3e +1\nBruno : +6\nAlice : +3",
+     "en": "Bonus: 1st to finish +6, 2nd +3, 3rd +1\nBruno: +6\nAlice: +3"
     }
    },
    "highlight": [
     {
-     "target": "a1:e"
-    },
-    {
-     "target": "a1:n"
-    },
-    {
-     "target": "b1:s"
-    },
-    {
-     "target": "c1:n"
-    },
-    {
-     "target": "c1:w"
-    },
-    {
-     "target": "d1:s"
-    },
-    {
-     "target": "e1:n"
-    },
-    {
-     "target": "e1:w"
-    },
-    {
-     "target": "f1:s"
-    },
-    {
-     "target": "g1:e"
-    },
-    {
-     "target": "score"
+     "target": "hand-p1"
     }
    ],
    "narration": {
-    "fr": "Chacun marque un point par mouton de sa couleur dans son plus grand enclos fermé, plus son bonus. Alice a fini la première : 6 plus 6, soit 12. Bruno : 4 plus 3, soit 7.",
-    "en": "Everyone scores one point per sheep of their color in their largest closed field, plus their bonus. Alice finished first: 6 plus 6, so 12. Bruno: 4 plus 3, so 7."
+    "fr": "Alice, elle, continue de jouer. Elle pose ses dernières cartes, une par tour, sans piocher. Sa main est vide, elle finit en deuxième et gagne trois points de bonus. La partie s'arrête quand chacun a fini, en abandonnant ou en posant sa dernière carte.",
+    "en": "Alice keeps playing. She places her last tiles, one per turn, without drawing. Her hand is empty, so she finishes second and earns a three point bonus. The game ends once everyone has finished, by giving up or laying their last tile."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Elle pose ses dernières",
+      "en": "She places her last"
+     },
+     "highlight": [
+      {
+       "target": "hand-p1"
+      },
+      {
+       "target": "table"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Elle pose ses dernières",
+      "en": "She places her last"
+     },
+     "end": true,
+     "delta": {
+      "t-24": {
+       "zone": "table",
+       "cell": [
+        2,
+        4
+       ]
+      },
+      "t-44": {
+       "zone": "table",
+       "cell": [
+        4,
+        4
+       ]
+      },
+      "t-30": {
+       "zone": "table",
+       "cell": [
+        3,
+        0
+       ]
+      },
+      "t-14": {
+       "zone": "table",
+       "cell": [
+        1,
+        4
+       ]
+      },
+      "t-03": {
+       "zone": "table",
+       "cell": [
+        0,
+        3
+       ]
+      },
+      "t-20": {
+       "zone": "table",
+       "cell": [
+        2,
+        0
+       ]
+      },
+      "t-35": {
+       "zone": "table",
+       "cell": [
+        3,
+        5
+       ]
+      },
+      "t-54": {
+       "zone": "table",
+       "cell": [
+        5,
+        4
+       ]
+      },
+      "t-25": {
+       "zone": "table",
+       "cell": [
+        2,
+        5
+       ]
+      }
+     },
+     "sequence": [
+      [
+       "t-24"
+      ],
+      [
+       "t-44"
+      ],
+      [
+       "t-30"
+      ],
+      [
+       "t-14"
+      ],
+      [
+       "t-03"
+      ],
+      [
+       "t-20"
+      ],
+      [
+       "t-35"
+      ],
+      [
+       "t-54"
+      ],
+      [
+       "t-25"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "hand-p1"
+      },
+      {
+       "target": "table"
+      },
+      {
+       "target": "score"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p5"
+   ]
+  },
+  {
+   "id": "end-count-alice",
+   "chapter": "end",
+   "title": {
+    "fr": "Décompte",
+    "en": "Scoring"
+   },
+   "highlight": [
+    {
+     "target": "q-p1"
+    }
+   ],
+   "narration": {
+    "fr": "La partie est finie, chacun dévoile sa couleur. On marque un point par mouton dans son plus grand enclos fermé de sa couleur, s'il n'est menacé par aucun loup. Alice compte six moutons rouges, plus trois de bonus, soit neuf points.",
+    "en": "The game is over, and everyone reveals their color. You score one point per sheep in your largest closed field of your color, if no wolf threatens it. Alice has six red sheep, plus a three point bonus, for nine points."
+   },
+   "beats": [
+    {
+     "at": {
+      "fr": "La partie est finie",
+      "en": "The game is over"
+     },
+     "end": true,
+     "delta": {
+      "q-p1": {
+       "zone": "secret-p1",
+       "scale": 0.8
+      }
+     },
+     "highlight": [
+      {
+       "target": "q-p1"
+      },
+      {
+       "target": "m-b"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Alice compte",
+      "en": "Alice has"
+     },
+     "highlight": [
+      {
+       "target": "t-21:e"
+      },
+      {
+       "target": "t-31:s"
+      },
+      {
+       "target": "t-31:w"
+      },
+      {
+       "target": "t-32:e"
+      },
+      {
+       "target": "t-32:n"
+      },
+      {
+       "target": "t-42:w"
+      },
+      {
+       "target": "q-p1"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "t-31:w",
+       "text": {
+        "fr": "6 moutons rouges + 3 de bonus = 9",
+        "en": "6 red sheep + 3 bonus = 9"
+       },
+       "position": "top",
+       "offset": [
+        0,
+        -30
+       ]
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p5",
+    "s2#p2"
+   ]
+  },
+  {
+   "id": "end-count-bruno",
+   "chapter": "end",
+   "title": {
+    "fr": "Le vainqueur",
+    "en": "The winner"
+   },
+   "zoneText": {
+    "score": {
+     "fr": "Alice : 6 moutons + 3 de bonus = 9\nBruno : 4 moutons + 6 de bonus = 10 🏆",
+     "en": "Alice: 6 sheep + 3 bonus = 9\nBruno: 4 sheep + 6 bonus = 10 🏆"
+    }
+   },
+   "highlight": [
+    {
+     "target": "t-13:e"
+    },
+    {
+     "target": "t-22:s"
+    },
+    {
+     "target": "t-23:n"
+    },
+    {
+     "target": "t-23:w"
+    },
+    {
+     "target": "m-b"
+    }
+   ],
+   "narration": {
+    "fr": "Bruno compte quatre moutons bleus. Le loup est recouvert par le chasseur, son enclos compte donc. Avec six points de bonus, Bruno a dix points et gagne la partie, grâce à son abandon au bon moment.",
+    "en": "Bruno has four blue sheep. The wolf is covered by the hunter, so his field counts. With his six point bonus, Bruno has ten points and wins the game, thanks to giving up at the right time."
+   },
+   "beats": [
+    {
+     "at": {
+      "fr": "Le loup est recouvert",
+      "en": "The wolf is covered"
+     },
+     "highlight": [
+      {
+       "target": "t-13:e"
+      },
+      {
+       "target": "t-22:s"
+      },
+      {
+       "target": "t-23:n"
+      },
+      {
+       "target": "t-23:w"
+      },
+      {
+       "target": "hunter"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Avec six points",
+      "en": "With his six point"
+     },
+     "highlight": [
+      {
+       "target": "score"
+      },
+      {
+       "target": "m-b"
+      },
+      {
+       "target": "t-13:e"
+      },
+      {
+       "target": "t-22:s"
+      },
+      {
+       "target": "t-23:n"
+      },
+      {
+       "target": "t-23:w"
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p5",
     "s2#p2"
@@ -2485,21 +5251,118 @@
   {
    "id": "end-tie",
    "chapter": "end",
-   "zoneText": {
-    "memo": {
-     "fr": "1 point par mouton de ta\ncouleur dans ton plus grand\nenclos fermé, sans loup\n+ bonus d’abandon",
-     "en": "1 point per sheep of your\ncolor in your largest\nclosed field, wolf-free\n+ quitting bonus"
-    }
+   "title": {
+    "fr": "Égalité",
+    "en": "Ties"
    },
    "highlight": [
     {
-     "target": "memo"
+     "target": "t-42:e"
+    },
+    {
+     "target": "t-52:w"
+    }
+   ],
+   "callouts": [
+    {
+     "target": "t-52:w",
+     "text": {
+      "fr": "2 moutons : ne compte pas",
+      "en": "2 sheep: does not count"
+     },
+     "position": "top",
+     "offset": [
+      0,
+      -30
+     ]
     }
    ],
    "narration": {
-    "fr": "Les autres enclos ne rapportent rien. Ils servent seulement à départager les joueurs en cas d'égalité.",
-    "en": "Other fields score nothing. They are only used to break ties."
+    "fr": "Bruno a aussi un petit enclos bleu de deux moutons, à droite de la fontaine. Seul son plus grand enclos compte, ce petit enclos ne rapporte aucun point. Les autres enclos servent seulement à départager les joueurs en cas d'égalité.",
+    "en": "Bruno also has a small blue field with two sheep, to the right of the fountain. Only his largest field counts, so this small one scores no points. Other fields are only used to break a tie between players."
    },
+   "beats": [
+    {
+     "at": {
+      "fr": "Seul son plus grand",
+      "en": "Only his largest"
+     },
+     "highlight": [
+      {
+       "target": "t-13:e"
+      },
+      {
+       "target": "t-22:s"
+      },
+      {
+       "target": "t-23:n"
+      },
+      {
+       "target": "t-23:w"
+      },
+      {
+       "target": "t-42:e"
+      },
+      {
+       "target": "t-52:w"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "t-52:w",
+       "text": {
+        "fr": "2 moutons : ne compte pas",
+        "en": "2 sheep: does not count"
+       },
+       "position": "top",
+       "offset": [
+        0,
+        -30
+       ]
+      },
+      {
+       "target": "t-13:e",
+       "text": {
+        "fr": "4 moutons : compte",
+        "en": "4 sheep: counts"
+       },
+       "position": "bottom",
+       "offset": [
+        0,
+        30
+       ]
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Les autres enclos",
+      "en": "Other fields"
+     },
+     "highlight": [
+      {
+       "target": "t-42:e"
+      },
+      {
+       "target": "t-52:w"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "t-52:w",
+       "text": {
+        "fr": "Départage en cas d'égalité",
+        "en": "Tie-breaker"
+       },
+       "position": "top",
+       "offset": [
+        0,
+        -30
+       ]
+      }
+     ]
+    }
+   ],
    "sourceRefs": [
     "s1#p5"
    ]

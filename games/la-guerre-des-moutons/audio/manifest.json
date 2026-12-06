@@ -2,253 +2,505 @@
   "fr": {
     "goal-intro": {
       "file": "fr/goal-intro.mp3",
-      "hash": "48bd9353b569"
+      "hash": "42c51342c159"
     },
-    "goal-secret": {
-      "file": "fr/goal-secret.mp3",
-      "hash": "4c3911d4a811"
+    "goal-win": {
+      "file": "fr/goal-win.mp3",
+      "hash": "bc9b8ac0f92a",
+      "marks": [
+        7.491
+      ]
     },
-    "components-tiles": {
-      "file": "fr/components-tiles.mp3",
-      "hash": "6fa3f84424ae"
+    "components-tile": {
+      "file": "fr/components-tile.mp3",
+      "hash": "b10e1fc8a26f",
+      "marks": [
+        4.283,
+        8.61
+      ]
     },
     "components-sheep": {
       "file": "fr/components-sheep.mp3",
-      "hash": "75dd36fc1988"
+      "hash": "442f64f867b7",
+      "marks": [
+        2.683,
+        6.367
+      ]
     },
-    "components-merge": {
-      "file": "fr/components-merge.mp3",
-      "hash": "ddb6067eb241"
+    "components-fences": {
+      "file": "fr/components-fences.mp3",
+      "hash": "3937bf8a99e1",
+      "marks": [
+        3.452,
+        6.422
+      ]
     },
     "components-special": {
       "file": "fr/components-special.mp3",
-      "hash": "ca4b8bef869b"
+      "hash": "7b2010671378",
+      "marks": [
+        2.491,
+        6.839,
+        11.345
+      ]
     },
-    "components-markers": {
-      "file": "fr/components-markers.mp3",
-      "hash": "c7d5c917597a"
+    "components-blocks": {
+      "file": "fr/components-blocks.mp3",
+      "hash": "acb8a3e7e4aa",
+      "marks": [
+        5.586,
+        8.358
+      ]
     },
     "setup-village": {
       "file": "fr/setup-village.mp3",
-      "hash": "f5a25d5c3565"
+      "hash": "0380966cacdf",
+      "marks": [
+        5.203
+      ]
     },
     "setup-color": {
       "file": "fr/setup-color.mp3",
-      "hash": "3495a8737677"
+      "hash": "d2bab08b81da",
+      "marks": [
+        5.863
+      ]
     },
     "setup-hand": {
       "file": "fr/setup-hand.mp3",
-      "hash": "40d4695e326c"
+      "hash": "7eae57bf2773",
+      "marks": [
+        5.262
+      ]
     },
     "turn-first": {
       "file": "fr/turn-first.mp3",
-      "hash": "6e6e02de7b9e"
+      "hash": "03c22ef6df60",
+      "marks": [
+        3.082,
+        9.989,
+        13.375
+      ]
     },
-    "turn-draw": {
-      "file": "fr/turn-draw.mp3",
-      "hash": "58a9575ad2b5"
+    "turn-pass": {
+      "file": "fr/turn-pass.mp3",
+      "hash": "bce8fb80de16"
     },
     "turn-match": {
       "file": "fr/turn-match.mp3",
-      "hash": "e97ac91d8565"
+      "hash": "06de4729b870",
+      "marks": [
+        9.818,
+        14.467,
+        17.2,
+        18.834
+      ]
     },
     "turn-multi": {
       "file": "fr/turn-multi.mp3",
-      "hash": "d7f49e7fb725"
+      "hash": "79176f9d9264",
+      "marks": [
+        5.134,
+        9.601,
+        13.392
+      ]
     },
     "turn-later": {
       "file": "fr/turn-later.mp3",
-      "hash": "19d2470f1d8a"
-    },
-    "turn-field": {
-      "file": "fr/turn-field.mp3",
-      "hash": "73fa25d3fd23"
-    },
-    "turn-field-count": {
-      "file": "fr/turn-field-count.mp3",
-      "hash": "38c4dee502c7"
+      "hash": "9f76ee599cef",
+      "marks": [
+        3.635,
+        6.635
+      ]
     },
     "turn-open": {
       "file": "fr/turn-open.mp3",
-      "hash": "bbd3ed5f4517"
+      "hash": "2427020b75fd"
     },
-    "turn-forest-field": {
-      "file": "fr/turn-forest-field.mp3",
-      "hash": "f6a2424259c3"
+    "turn-close": {
+      "file": "fr/turn-close.mp3",
+      "hash": "c3d81a5fed2a",
+      "marks": [
+        4.897,
+        10.948,
+        14.028
+      ]
     },
-    "special-reveal": {
-      "file": "fr/special-reveal.mp3",
-      "hash": "185f0857ab58"
+    "turn-count": {
+      "file": "fr/turn-count.mp3",
+      "hash": "965139767ebc",
+      "marks": [
+        5.667
+      ]
     },
-    "special-reveal-bonus": {
-      "file": "fr/special-reveal-bonus.mp3",
-      "hash": "7d3770451c49"
+    "turn-forest": {
+      "file": "fr/turn-forest.mp3",
+      "hash": "eb2bd439f4fa",
+      "marks": [
+        1.773,
+        6.488,
+        10.206
+      ]
     },
     "special-wolf": {
       "file": "fr/special-wolf.mp3",
-      "hash": "2c6bd99a83c7"
+      "hash": "f5abf746f25c",
+      "marks": [
+        8.304,
+        9.578,
+        12.734,
+        15.491
+      ]
     },
-    "special-wolf-forest": {
-      "file": "fr/special-wolf-forest.mp3",
-      "hash": "240705c1067d"
+    "special-forest": {
+      "file": "fr/special-forest.mp3",
+      "hash": "7824bdac72c7"
     },
-    "special-wolf-effect": {
-      "file": "fr/special-wolf-effect.mp3",
-      "hash": "ed8938b4987c"
+    "special-threat": {
+      "file": "fr/special-threat.mp3",
+      "hash": "8ddb3237fc8d",
+      "marks": [
+        6.768
+      ]
     },
     "special-hunter": {
       "file": "fr/special-hunter.mp3",
-      "hash": "d1506c6d5f95"
+      "hash": "e476c8ef5942",
+      "marks": [
+        3.649,
+        5.333,
+        7.457,
+        10.693,
+        13.923
+      ]
     },
-    "special-hunter-guard": {
-      "file": "fr/special-hunter-guard.mp3",
-      "hash": "8a5b193c3faa"
+    "special-guard": {
+      "file": "fr/special-guard.mp3",
+      "hash": "70c1d69a8187",
+      "marks": [
+        3.752,
+        8.062
+      ]
     },
     "special-anytime": {
       "file": "fr/special-anytime.mp3",
-      "hash": "62967975e0f8"
+      "hash": "e4acade78c23"
+    },
+    "special-reveal": {
+      "file": "fr/special-reveal.mp3",
+      "hash": "3847f093baba",
+      "marks": [
+        3.623,
+        7.166,
+        11.912
+      ]
+    },
+    "special-reveal-bonus": {
+      "file": "fr/special-reveal-bonus.mp3",
+      "hash": "835e04aaa39e",
+      "marks": [
+        4.073,
+        6.981,
+        10.998
+      ]
     },
     "end-empty": {
       "file": "fr/end-empty.mp3",
-      "hash": "ae89508af8b5"
+      "hash": "6966cc62968b",
+      "marks": [
+        4.691
+      ]
     },
     "end-quit": {
       "file": "fr/end-quit.mp3",
-      "hash": "6133b97996fa"
+      "hash": "baa5fa122f8d",
+      "marks": [
+        10.503
+      ]
     },
-    "end-score": {
-      "file": "fr/end-score.mp3",
-      "hash": "e33666f0bd5b"
+    "end-last": {
+      "file": "fr/end-last.mp3",
+      "hash": "0b97bc17b568",
+      "marks": [
+        2.998,
+        6.774
+      ]
+    },
+    "end-count-alice": {
+      "file": "fr/end-count-alice.mp3",
+      "hash": "a08ad4846a66",
+      "marks": [
+        3.341,
+        9.569
+      ]
+    },
+    "end-count-bruno": {
+      "file": "fr/end-count-bruno.mp3",
+      "hash": "1dbb3c96f664",
+      "marks": [
+        2.808,
+        6.748
+      ]
     },
     "end-tie": {
       "file": "fr/end-tie.mp3",
-      "hash": "fac10403dba1"
+      "hash": "d0cea1cd0926",
+      "marks": [
+        4.898,
+        9.867
+      ]
     }
   },
   "en": {
     "goal-intro": {
       "file": "en/goal-intro.mp3",
-      "hash": "66c58e90fa7f"
+      "hash": "88a85cb88c88"
     },
-    "goal-secret": {
-      "file": "en/goal-secret.mp3",
-      "hash": "abec16ece7e0"
+    "goal-win": {
+      "file": "en/goal-win.mp3",
+      "hash": "53bb0ccf1a84",
+      "marks": [
+        7.675
+      ]
     },
-    "components-tiles": {
-      "file": "en/components-tiles.mp3",
-      "hash": "2dd4972cf326"
+    "components-tile": {
+      "file": "en/components-tile.mp3",
+      "hash": "4a4ca612332d",
+      "marks": [
+        3.597,
+        7.957
+      ]
     },
     "components-sheep": {
       "file": "en/components-sheep.mp3",
-      "hash": "d6e0cb1083a1"
+      "hash": "b2514488f4af",
+      "marks": [
+        2.335,
+        5.516
+      ]
     },
-    "components-merge": {
-      "file": "en/components-merge.mp3",
-      "hash": "f1b948cec3ea"
+    "components-fences": {
+      "file": "en/components-fences.mp3",
+      "hash": "5dda895012cc",
+      "marks": [
+        3.096,
+        6.309
+      ]
     },
     "components-special": {
       "file": "en/components-special.mp3",
-      "hash": "ef2052294fe0"
+      "hash": "9db95c9f8c17",
+      "marks": [
+        1.92,
+        5.588,
+        9.104
+      ]
     },
-    "components-markers": {
-      "file": "en/components-markers.mp3",
-      "hash": "20001f940b84"
+    "components-blocks": {
+      "file": "en/components-blocks.mp3",
+      "hash": "2ac0857477df",
+      "marks": [
+        5.856,
+        8.365
+      ]
     },
     "setup-village": {
       "file": "en/setup-village.mp3",
-      "hash": "4c2be2c3c9bf"
+      "hash": "ca3edd5a8db5",
+      "marks": [
+        3.976
+      ]
     },
     "setup-color": {
       "file": "en/setup-color.mp3",
-      "hash": "f1215946cb0d"
+      "hash": "70d5be1b0ef1",
+      "marks": [
+        5.816
+      ]
     },
     "setup-hand": {
       "file": "en/setup-hand.mp3",
-      "hash": "a3c79719a27a"
+      "hash": "6edbc8001c8f",
+      "marks": [
+        5.726
+      ]
     },
     "turn-first": {
       "file": "en/turn-first.mp3",
-      "hash": "8d7d596e368d"
+      "hash": "c95e253e159d",
+      "marks": [
+        2.459,
+        8.136,
+        11.807
+      ]
     },
-    "turn-draw": {
-      "file": "en/turn-draw.mp3",
-      "hash": "53ee3ce54819"
+    "turn-pass": {
+      "file": "en/turn-pass.mp3",
+      "hash": "b4904c9fb432"
     },
     "turn-match": {
       "file": "en/turn-match.mp3",
-      "hash": "b8cb0820d4d9"
+      "hash": "3bd9b88e4641",
+      "marks": [
+        9.463,
+        14.465,
+        16.923,
+        18.207
+      ]
     },
     "turn-multi": {
       "file": "en/turn-multi.mp3",
-      "hash": "ccb4609b6afb"
+      "hash": "cde63807fc41",
+      "marks": [
+        4.95,
+        9.151,
+        12.59
+      ]
     },
     "turn-later": {
       "file": "en/turn-later.mp3",
-      "hash": "a34718bc526e"
-    },
-    "turn-field": {
-      "file": "en/turn-field.mp3",
-      "hash": "8e30a4a884eb"
-    },
-    "turn-field-count": {
-      "file": "en/turn-field-count.mp3",
-      "hash": "8e29ee640e65"
+      "hash": "6fe32e1e1c15",
+      "marks": [
+        3.261,
+        6.139
+      ]
     },
     "turn-open": {
       "file": "en/turn-open.mp3",
-      "hash": "35640a078682"
+      "hash": "c77089830d55"
     },
-    "turn-forest-field": {
-      "file": "en/turn-forest-field.mp3",
-      "hash": "495497729d0b"
+    "turn-close": {
+      "file": "en/turn-close.mp3",
+      "hash": "4af4e1007ac2",
+      "marks": [
+        4.808,
+        10.42,
+        13.74
+      ]
     },
-    "special-reveal": {
-      "file": "en/special-reveal.mp3",
-      "hash": "0abd857d5cb7"
+    "turn-count": {
+      "file": "en/turn-count.mp3",
+      "hash": "543c46399d1e",
+      "marks": [
+        5.296
+      ]
     },
-    "special-reveal-bonus": {
-      "file": "en/special-reveal-bonus.mp3",
-      "hash": "b98339aa59aa"
+    "turn-forest": {
+      "file": "en/turn-forest.mp3",
+      "hash": "aaf107bf2794",
+      "marks": [
+        1.347,
+        5.999,
+        9.138
+      ]
     },
     "special-wolf": {
       "file": "en/special-wolf.mp3",
-      "hash": "29ce59813b1c"
+      "hash": "d1c200365d1d",
+      "marks": [
+        8.383,
+        9.785,
+        12.764,
+        15.856
+      ]
     },
-    "special-wolf-forest": {
-      "file": "en/special-wolf-forest.mp3",
-      "hash": "9b4c5371f60f"
+    "special-forest": {
+      "file": "en/special-forest.mp3",
+      "hash": "5526f2ba6370"
     },
-    "special-wolf-effect": {
-      "file": "en/special-wolf-effect.mp3",
-      "hash": "8e5ed9948370"
+    "special-threat": {
+      "file": "en/special-threat.mp3",
+      "hash": "2256da131520",
+      "marks": [
+        7.516
+      ]
     },
     "special-hunter": {
       "file": "en/special-hunter.mp3",
-      "hash": "d8ca119e9931"
+      "hash": "665dcbf60927",
+      "marks": [
+        4.07,
+        5.365,
+        7.997,
+        11.084,
+        14.367
+      ]
     },
-    "special-hunter-guard": {
-      "file": "en/special-hunter-guard.mp3",
-      "hash": "4b1db49a1831"
+    "special-guard": {
+      "file": "en/special-guard.mp3",
+      "hash": "38bbf8bf4006",
+      "marks": [
+        3.244,
+        7.467
+      ]
     },
     "special-anytime": {
       "file": "en/special-anytime.mp3",
-      "hash": "75acfbb811dd"
+      "hash": "c90577f6fb67"
+    },
+    "special-reveal": {
+      "file": "en/special-reveal.mp3",
+      "hash": "ac3fc5df79e6",
+      "marks": [
+        3.404,
+        6.57,
+        10.998
+      ]
+    },
+    "special-reveal-bonus": {
+      "file": "en/special-reveal-bonus.mp3",
+      "hash": "7662512be52b",
+      "marks": [
+        3.649,
+        6.702,
+        10.71
+      ]
     },
     "end-empty": {
       "file": "en/end-empty.mp3",
-      "hash": "fc5032df2fbc"
+      "hash": "78524b5ecc05",
+      "marks": [
+        3.833
+      ]
     },
     "end-quit": {
       "file": "en/end-quit.mp3",
-      "hash": "b24c1dd48878"
+      "hash": "bbbd379259c9",
+      "marks": [
+        10.14
+      ]
     },
-    "end-score": {
-      "file": "en/end-score.mp3",
-      "hash": "cc9998d78b47"
+    "end-last": {
+      "file": "en/end-last.mp3",
+      "hash": "0aa79408bed2",
+      "marks": [
+        1.642,
+        5.653
+      ]
+    },
+    "end-count-alice": {
+      "file": "en/end-count-alice.mp3",
+      "hash": "c6b914ccbd39",
+      "marks": [
+        3.193,
+        8.738
+      ]
+    },
+    "end-count-bruno": {
+      "file": "en/end-count-bruno.mp3",
+      "hash": "bb1fd8529650",
+      "marks": [
+        1.974,
+        5.207
+      ]
     },
     "end-tie": {
       "file": "en/end-tie.mp3",
-      "hash": "4a1276267899"
+      "hash": "7fc043a0f1cf",
+      "marks": [
+        4.385,
+        8.716
+      ]
     }
   }
 }
