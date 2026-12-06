@@ -9,7 +9,7 @@ Rendre les règles de jeux de société accessibles : un **scénario JSON** par 
 - `skills/moteur-rdj/` — skill pour étendre le lecteur (`player/`, schéma, validateur) quand un storyboard liste des besoins moteur ; carte du code dans `references/architecture.md`.
 - `schema/scenario.schema.json` — source de vérité du format. Types miroirs : `player/src/scenario.ts` (garder synchronisés).
 - `player/` — Vite + TypeScript sans framework. `render/board.ts` (zones, composants, tuiles hexagonales, animations WAAPI, caméra mobile) ; géométrie du plateau d'hexagones (`layout: "hex"`, intersections, côtés) dans `scenario.ts`, `render/design.ts` (cartes dessinées : terrains, quarts/diagonales, clôtures, moutons), `render/highlight.ts` (anneaux, parties de carte, flèches, bulles), `audio.ts` (mp3 du manifest sinon Web Speech).
-- `scripts/` — `validate.ts` (schéma + sémantique), `snapshot.ts` (Playwright), `tts.ts` (audio incrémental, fournisseur via `TTS_PROVIDER`, défaut `piper`).
+- `scripts/` — `validate.ts` (schéma + sémantique), `snapshot.ts` (Playwright), `tts.ts` (audio incrémental et parallèle, fournisseur via `TTS_PROVIDER`, défaut `piper` servi par `piper-server.py`).
 - `games/demo/` — mini-scénario de référence pour développer le lecteur.
 
 ## Commandes
@@ -23,12 +23,12 @@ bin/rdj npm run typecheck
 RDJ_PORT=5173 bin/rdj npm run dev          # http://localhost:5173/?game=demo
 RDJ_IMAGE=playwright bin/rdj npm run snapshot -- <slug> [--mobile] [--lang en]
 bin/rdj npm run build                      # dist/ statique (games/ copié)
-python3 games/<slug>/gen.py                # réécrit scenario.json (jeux avec générateur : puerto-rico, wingspan)
+python3 games/<slug>/gen.py                # réécrit scenario.json (jeux avec générateur : puerto-rico, wingspan, catan, la-guerre-des-moutons)
 RDJ_IMAGE=tts bin/rdj npm run tts -- <slug>  # audio Piper (image docker/tts.Dockerfile, voix dans .cache/piper-voices)
 RDJ_IMAGE=tts bin/rdj npm run tts -- --sample fr "Texte"   # comparer des voix (TTS_VOICE_FR=…)
 ```
 
-Audio : Piper par défaut (siwis FR, lessac EN, choisies par l'utilisateur), OpenAI disponible via `TTS_PROVIDER=openai` pour une future version publique. Le lecteur ne retombe sur Web Speech que si le navigateur a une voix de la bonne langue.
+Audio : Piper par défaut (siwis FR, lessac EN, choisies par l'utilisateur), OpenAI disponible via `TTS_PROVIDER=openai` pour une future version publique. Le lecteur ne retombe sur Web Speech que si le navigateur a une voix de la bonne langue. Piper tourne dans des processus Python persistants (`scripts/piper-server.py`, voix chargées une fois) et les étapes sont synthétisées en parallèle : `TTS_WORKERS` (défaut 2) processus, `PIPER_THREADS` threads ONNX chacun (défaut cœurs / processus).
 
 `playwright` est épinglé dans `package.json` : sa version doit correspondre à l'image Docker `mcr.microsoft.com/playwright:v<version>-noble`.
 

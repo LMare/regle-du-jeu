@@ -32,7 +32,7 @@ ARGS=(--rm -v "$ROOT:/work" -w /work
       -e npm_config_cache=/work/.cache/npm)
 [[ -t 0 && -t 1 ]] && ARGS+=(-it)
 [[ -n "${RDJ_PORT:-}" ]] && ARGS+=(-p "${RDJ_PORT}:${RDJ_PORT}" -e "PORT=${RDJ_PORT}")
-for v in OPENAI_API_KEY TTS_PROVIDER TTS_MODEL TTS_VOICE_FR TTS_VOICE_EN TTS_SPEED; do
+for v in OPENAI_API_KEY TTS_PROVIDER TTS_MODEL TTS_VOICE_FR TTS_VOICE_EN TTS_SPEED TTS_WORKERS PIPER_THREADS TTS_JOIN_GAP; do
   [[ -n "${!v:-}" ]] && ARGS+=(-e "$v")
 done
 # SELinux (Fedora) : relabel du volume.
