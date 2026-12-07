@@ -29,6 +29,15 @@ En mode `rapide`, ne pose aucune question après le choix du mode, sauf blocage 
 
 ## Droits
 Règles reformulées ; aucun texte ni visuel officiel reproduit.
+
+## Droits des visuels
+Verdict : réutilisables / non / inconnu. Licence (ex. CC BY 4.0) ou accord éditeur, où elle est écrite (source, page, lien), attribution demandée (auteurs, illustrateurs).
+
+## Inventaire des visuels
+| Composant | Source, page / fichier | Vue | Qualité | Remarque |
+|-----------|------------------------|-----|---------|----------|
+| Tuile ingrédient | s1 p.6, p06-066 | à plat | ~90 px par tuile | 2 sur 6 seulement |
+| Plateau personnel | s1 p.4, p04-041 | biais, rendu 3D | moyenne | à redresser ; photo de face : à chercher |
 ```
 
 ## Gabarit `rules.md`

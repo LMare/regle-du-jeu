@@ -3,7 +3,9 @@
 //   ./?game=<slug>&lang=fr     → lecteur, étape via #step=<id>
 //   &snap=1                    → sans animation (captures d'écran)
 //   &video=1                   → plein écran sans contrôles, lecture pilotée par scripts/video.ts
-import { type Scenario, type ResolvedStep, resolveSteps, t, beatView, beatOffsets, spokenText } from './scenario.ts';
+//   &art=0                     → dessin abstrait seul, sans les visuels officiels du scénario
+import { type Scenario, type ResolvedStep, resolveSteps, t, beatView, beatOffsets, spokenText, scenarioImages } from './scenario.ts';
+import { NO_ART, loadArt } from './render/art.ts';
 import { BoardView, MOVE_MS, BEAT_MS } from './render/board.ts';
 import { Narrator } from './audio.ts';
 import { Stepper } from './ui/stepper.ts';
@@ -26,6 +28,8 @@ declare global {
       /** Lecture continue de l'étape `from` à l'étape `to` (incluses), puis arrêt. */
       play?: (from: number, to: number) => void;
       playing?: () => boolean;
+      /** Défauts de mise en scène du dernier rendu (bulle qui couvre sa cible…). */
+      issues?: () => string[];
     }
   }
 }
@@ -128,7 +132,10 @@ async function player(slug: string) {
 
   $('player').hidden = false;
   const resolved: ResolvedStep[] = resolveSteps(sc);
-  const board = new BoardView($('board') as unknown as SVGSVGElement, sc);
+  // Visuels officiels : préchargés avant le premier dessin ; une image qui ne charge pas laisse le dessin abstrait.
+  const images = params.get('art') === '0' ? [] : scenarioImages(sc);
+  const art = images.length ? await loadArt(base, images) : NO_ART;
+  const board = new BoardView($('board') as unknown as SVGSVGElement, sc, art);
   const narrator = await Narrator.load(base);
   let lang = pickLang(sc.game.languages);
   let index = 0;
@@ -155,6 +162,9 @@ async function player(slug: string) {
       if (playing) startLoop();
     });
     stepper.build(lang);
+    const credits = $('credits');
+    credits.textContent = images.length ? t(sc.game.credits, lang) : '';
+    credits.hidden = !credits.textContent;
     updatePlayButton();
     updateMuteButton();
     updateFsButton();
@@ -457,6 +467,7 @@ async function player(slug: string) {
       startLoop();
     },
     playing: () => playing,
+    issues: () => board.overlayIssues,
   };
 }
 

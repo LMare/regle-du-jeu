@@ -16,11 +16,15 @@ export interface Game {
   age?: number;
   year?: number;
   publisher?: string;
+  /** Crédits des visuels officiels (obligatoire dès qu'une image est utilisée). */
+  /** Droit d'utiliser les visuels : licence libre, accord éditeur, ou test privé (jamais publié). */
+  artRights?: 'licence' | 'accord' | 'test';
+  credits?: Text;
   designers?: string[];
   sources: Source[];
 }
 
-export interface Board { width: number; height: number; cardSize?: [number, number]; tokenSize?: number }
+export interface Board { width: number; height: number; cardSize?: [number, number]; tokenSize?: number; image?: string }
 export interface Player { id: string; name: Text; color: string }
 
 /** group : cadre qui entoure d'autres zones (le plateau complet d'un joueur), dessiné dessous, sans composant. */
@@ -53,6 +57,12 @@ export interface Zone {
   kind: ZoneKind;
   label?: Text;
   owner?: string;
+  /** Étiquette à gauche (défaut) ou centrée. */
+  labelAlign?: 'start' | 'middle';
+  /** Image de fond (chemin relatif au dossier du jeu). */
+  image?: string;
+  /** Rectangle de l'image de fond s'il déborde de la zone (repère du plateau). */
+  imageRect?: [number, number, number, number];
   rect: [number, number, number, number];
   layout?: ZoneLayout;
   gap?: number;
@@ -63,6 +73,8 @@ export interface Zone {
   /** Layout cells : cases vides dessinées (cols × rows cases de taille size). */
   grid?: { cols: number; rows: number; size: [number, number] };
   hidden?: boolean;
+  /** Contenu caché aux autres joueurs : œil barré en haut à droite de la zone. */
+  secret?: boolean;
   text?: Text;
   match?: 'edges' | 'parts';
   hex?: HexGrid;
@@ -89,7 +101,7 @@ export type HalfDiagonal = 'ne' | 'se' | 'sw' | 'nw';
 export const SIDES: Side[] = ['n', 'e', 's', 'w'];
 
 export type Mark = 'none' | 'spots' | 'stripes' | 'checks' | 'zigzag';
-export interface Part { terrain: string; icon?: string; color?: string; mark?: Mark; count?: number }
+export interface Part { terrain: string; icon?: string; color?: string; mark?: Mark; count?: number; image?: string }
 
 /**
  * Deux parties se raccordent-elles ? 'edges' : même terrain ; 'parts' : même terrain et même couleur
@@ -109,7 +121,7 @@ export interface Design {
   /** Connecteurs : barre du centre au milieu de chacun de ces côtés (carte non tournée). */
   links?: Side[];
   /** Disque central cerclé, par-dessus les connecteurs. */
-  hub?: { color?: string; icon?: string };
+  hub?: { color?: string; icon?: string; image?: string };
   linkColor?: string;
 }
 
@@ -131,6 +143,8 @@ export interface CardField {
   bold?: boolean;
   /** Dessine un dos de carte miniature dans le champ (ex. « piocher une carte »). */
   back?: boolean;
+  /** Visuel officiel dans le rectangle du champ. */
+  image?: string;
 }
 
 export interface Component {
@@ -144,7 +158,9 @@ export interface Component {
   owner?: string;
   shape?: 'rect' | 'circle' | 'hex' | 'diamond' | 'house' | 'city' | 'wagon' | 'none';
   size?: [number, number];
+  /** Visuel officiel de la face (chemin relatif au dossier du jeu), par-dessus le dessin abstrait. */
   image?: string | null;
+  backImage?: string;
   back?: string;
   design?: Design;
   /** Jeton ou dé à deux faces au choix : deux symboles séparés par une diagonale (remplace value). */
@@ -490,6 +506,15 @@ function layoutRaw(sc: Scenario, placements: StateMap): Map<string, Pos> {
             // Places fixes : la place k est à k × (largeur + écart), resserrées si elles débordent.
             const k = it.p.index ?? i, m = Math.max(n, ...items.map((o) => (o.p.index ?? 0) + 1));
             const step = m > 1 ? Math.min(w + gap, (zw - 2 * pad - w) / (m - 1)) : 0;
+            // Capacité connue (places) : le bloc des emplacements est centré dans la zone ; chaque pièce
+            // est centrée sur sa place, même si elle est un peu plus petite ou plus grande.
+            const pl = zone.places;
+            if (pl && m <= pl.count) {
+              const pw = pl.size[0], pstep = pl.count > 1 ? Math.min(pw + gap, (zw - 2 * pad - pw) / (pl.count - 1)) : 0;
+              const block = pw + (pl.count - 1) * pstep;
+              x = zx + Math.max(pad, (zw - block) / 2) + k * pstep + (pw - w) / 2;
+              break;
+            }
             x = zx + pad + k * step;
             break;
           }
@@ -890,4 +915,24 @@ export function componentOutline(c: Component, pos: Pos, board: Board): [number,
   }
   if (((pos.rotate % 360) + 360) % 360 === 0 && (pos.scale ?? 1) === 1) return null;
   return ([[0, 0], [w, 0], [w, h], [0, h]] as [number, number][]).map((pt) => toBoard(pt, pos, w, h));
+}
+
+/** Toutes les images citées par le scénario (chemins relatifs au dossier du jeu), sans doublon. */
+export function scenarioImages(sc: Scenario): string[] {
+  const out = new Set<string>();
+  const add = (x?: string | null) => { if (x) out.add(x); };
+  add(sc.board.image);
+  for (const z of sc.zones) add(z.image);
+  for (const c of sc.components) {
+    add(c.image);
+    add(c.backImage);
+    for (const f of c.fields ?? []) add(f.image);
+    const d = c.design;
+    if (d) {
+      add(d.hub?.image);
+      add(d.fill?.image);
+      for (const q of Object.values(d.quarters ?? {})) add(q.image);
+    }
+  }
+  return [...out];
 }

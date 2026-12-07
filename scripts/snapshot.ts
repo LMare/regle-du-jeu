@@ -1,6 +1,7 @@
 // Capture chaque étape d'un jeu pour relecture visuelle (humaine ou par Claude).
 //   RDJ_IMAGE=playwright bin/rdj npm run snapshot -- <slug> [--lang en] [--mobile] [--steps a,b,c] [--beats]
 // --beats : capture aussi chaque temps des étapes qui en ont (…-<NN>-<stepId>-t<k>.png ; t0 = début de l'étape).
+// Chaque temps est de toute façon contrôlé : les défauts vus par le lecteur (bulle sans place libre) sont listés à la fin.
 // Sortie : games/<slug>/.snapshots/<viewport>-<lang>-<NN>-<stepId>.png
 import { mkdirSync, rmSync, existsSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
@@ -33,6 +34,7 @@ const server = await createServer({ configFile: join(ROOT, 'vite.config.ts'), se
 await server.listen();
 const browser = await chromium.launch();
 const problems: string[] = [];
+const warnings = new Set<string>();
 let count = 0;
 
 try {
@@ -48,15 +50,21 @@ try {
     const beats = await page.evaluate(() => window.__rdj!.beats ?? []);
     for (let i = 0; i < steps.length; i++) {
       if (only && !only.includes(steps[i])) continue;
-      const n = withBeats ? beats[i] : 0;
-      for (let k = 0; k < n; k++) {
+      // Chaque temps est contrôlé (bulles sans place libre…), même sans --beats ; capturé seulement avec --beats.
+      const note = async (where: string) => {
+        for (const m of await page.evaluate(() => window.__rdj!.issues?.() ?? [])) warnings.add(`${vp.name} ${where} : ${m}`);
+      };
+      for (let k = 0; k < beats[i]; k++) {
         await page.evaluate(([s, b]) => window.__rdj!.go(s, b), [i, k]);
         await page.waitForTimeout(60);
+        await note(`${steps[i]} (temps ${k})`);
+        if (!withBeats) continue;
         await page.screenshot({ path: join(out, `${vp.name}-${lang}-${String(i + 1).padStart(2, '0')}-${steps[i]}-t${k}.png`), fullPage: vp.full });
         count++;
       }
       await page.evaluate((n) => window.__rdj!.go(n), i);
       await page.waitForTimeout(60);
+      await note(steps[i]);
       const file = join(out, `${vp.name}-${lang}-${String(i + 1).padStart(2, '0')}-${steps[i]}.png`);
       await page.screenshot({ path: file, fullPage: vp.full });
       count++;
@@ -69,6 +77,10 @@ try {
 }
 
 console.log(`${count} capture(s) dans ${out.replace(ROOT + '/', '')}`);
+if (warnings.size) {
+  console.log('Mise en scène à revoir :');
+  for (const w of warnings) console.log('  ⚠ ' + w);
+}
 if (problems.length) {
   console.log('Problèmes détectés :');
   for (const p of problems) console.log('  ' + p);

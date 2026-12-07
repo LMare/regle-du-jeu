@@ -8,22 +8,19 @@ import {
   trackGeometry, trackWaypoints, parseTrackTarget, trackTargetPolygon,
 } from '../scenario.ts';
 import { drawDesign, terrainPatterns } from './design.ts';
+import { type Art, NO_ART, artImage } from './art.ts';
 import { renderOverlay, type BBox, type Shape } from './highlight.ts';
 import { svgEl } from './svg.ts';
+import { ui } from '../ui/i18n.ts';
+import { MOVE_MS, BEAT_MS, VIEW_MS, VIEW_HOLD_MS, CAM_MS, overlayDelayMs } from '../timing.ts';
+export { MOVE_MS, BEAT_MS };
 
 const TONES: Record<Tone, string> = {
   neutral: '#8a9499', info: '#3d85c6', success: '#3f9e6b', warning: '#e8961e', danger: '#d64545', accent: '#8e5bd6',
 };
 
-/** Durée d'un déplacement de pièce. */
-export const MOVE_MS = 750;
-// Pause entre deux groupes d'une séquence (step.sequence) : le mouvement précédent est fini avant le suivant.
-export const BEAT_MS = MOVE_MS + 220;
-/** Bascule de plateaux (vues de groupes), puis un temps d'arrêt avant que les pièces bougent. */
-const VIEW_MS = 1100;
-const VIEW_HOLD_MS = 350;
-/** Mouvement de caméra ; les pièces attendent qu'il soit fini pour bouger. */
-const CAM_MS = 900;
+/** Côté du logo « caché aux autres joueurs » (zone secret). */
+const SECRET_SIZE = 18;
 /** Décalage entre deux cartes qui partent de (ou rentrent dans) la même pile. */
 const FLOW_STAGGER_MS = 90;
 /** Largeur (px écran) du plateau sous laquelle la caméra suit l'action. */
@@ -51,7 +48,8 @@ export class BoardView {
   private ownerColor: Map<string, string>;
   private terrains: Map<string, Terrain>;
 
-  constructor(private svg: SVGSVGElement, private sc: Scenario) {
+  /** art : visuels officiels chargés (par-dessus le dessin abstrait) ; NO_ART pour le seul dessin abstrait. */
+  constructor(private svg: SVGSVGElement, private sc: Scenario, private art: Art = NO_ART) {
     const { width, height } = sc.board;
     svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
     svg.replaceChildren();
@@ -62,6 +60,8 @@ export class BoardView {
     this.terrains = new Map((sc.terrains ?? []).map((tr) => [tr.id, tr]));
 
     this.defs();
+    const boardArt = this.art(sc.board.image);
+    if (boardArt) artImage(svgEl('g', { class: 'board-art' }, svg), boardArt, 0, 0, width, height);
     this.zonesLayer = svgEl('g', { class: 'zones' }, svg);
     this.compsLayer = svgEl('g', { class: 'comps' }, svg);
     this.ringLayer = svgEl('g', { class: 'rings' }, svg);
@@ -99,9 +99,22 @@ export class BoardView {
       bg.style.strokeWidth = '2.5';
       bg.style.fill = hexAlpha(owner, z.kind === 'info' ? 0.9 : 0.1);
     }
+    const zoneArt = this.art(z.image);
+    if (zoneArt) {
+      const [ix, iy, iw, ih] = z.imageRect ?? z.rect;
+      artImage(g, zoneArt, ix, iy, iw, ih, svgEl('rect', { x: ix, y: iy, width: iw, height: ih, rx: 12 }));
+    }
     if (z.label) {
       const lbl = svgEl('text', { class: 'zone-label', x: x + 12, y: y + LABEL_BAND - 5 }, g);
       if (owner) lbl.style.fill = owner === '#fff' ? '' : lighten(owner);
+    }
+    if (z.secret) {
+      // Œil barré : ce que contient la zone est caché aux autres joueurs.
+      const sg = svgEl('g', { class: 'zone-secret', transform: `translate(${x + w - SECRET_SIZE - 6}, ${y + 5})` }, g);
+      svgEl('title', {}, sg);
+      svgEl('rect', { class: 'zone-secret-bg', x: -3, y: -3, width: SECRET_SIZE + 6, height: SECRET_SIZE + 6, rx: 6 }, sg);
+      svgEl('path', { class: 'zone-secret-eye', d: 'M1 9C4 4.2 14 4.2 17 9C14 13.8 4 13.8 1 9Z M9 6.6A2.4 2.4 0 1 1 9 11.4A2.4 2.4 0 1 1 9 6.6Z M3 15L15 3' }, sg);
+      if (owner && owner !== '#fff') sg.style.color = lighten(owner);
     }
     if (z.kind === 'info') svgEl('text', { class: 'zone-text', x: x + 14, y: y + (z.label ? LABEL_BAND : 0) + 28 }, g);
     // Piste numérotée : une case par valeur, numéro toutes les « every » cases.
@@ -117,6 +130,8 @@ export class BoardView {
         }
       });
     }
+    // Les emplacements dessinés par le lecteur ne servent qu'au rendu abstrait : un visuel officiel montre déjà les siens.
+    if (zoneArt) return;
     // Quadrillage : cases vides dessinées (les cartes posées les recouvrent).
     for (const [px, py, pw, ph] of gridRects(z)) svgEl('rect', { class: 'zone-place', x: px + 1, y: py + 1, width: pw - 2, height: ph - 2, rx: 5 }, g);
     // Emplacements vides : là où une pièce peut venir (les pièces posées les recouvrent).
@@ -148,12 +163,16 @@ export class BoardView {
       }, front);
       v.style.fontSize = `${Math.min(w, h) * (c.value !== undefined ? 0.26 : 0.13)}px`;
       if (c.textColor) v.style.fill = c.textColor;
+      const faceArt = this.art(c.image);
+      if (faceArt) artImage(front, faceArt, 0, 0, w, h, svgEl('polygon', { points: pts }));
       const back = svgEl('g', { class: 'face-down-only card-back' }, g);
       svgEl('polygon', { class: 'card-bg', points: pts }, back);
+      const backArt = this.art(c.backImage);
+      if (backArt) artImage(back, backArt, 0, 0, w, h, svgEl('polygon', { points: pts }));
     } else if (c.kind === 'card' || c.kind === 'tile') {
       const r = c.kind === 'card' ? 7 : 4;
       const front = svgEl('g', { class: 'face-up-only card-front' }, g);
-      if (c.design) drawDesign(front, c, w, h, this.terrains);
+      if (c.design) drawDesign(front, c, w, h, this.terrains, this.art);
       else if (c.fields) this.drawFields(front, c.fields, w, h, r);
       else {
       svgEl('rect', { class: 'card-bg', width: w, height: h, rx: r }, front);
@@ -176,11 +195,21 @@ export class BoardView {
       if (color && c.tone === 'danger') main.style.fill = TONES.danger;
       if (c.textColor) main.style.fill = c.textColor;
       }
+      // Visuel officiel de toute la face : par-dessus le dessin abstrait (les parties restent ciblables).
+      const faceArt = this.art(c.image);
+      if (faceArt) {
+        artImage(front, faceArt, 0, 0, w, h, svgEl('rect', { width: w, height: h, rx: r }));
+        svgEl('rect', { class: 'art-outline', width: w, height: h, rx: r }, front);
+      }
 
       const back = svgEl('g', { class: 'face-down-only card-back' }, g);
       svgEl('rect', { class: 'card-bg', width: w, height: h, rx: r }, back);
       svgEl('rect', { x: 5, y: 5, width: w - 10, height: h - 10, rx: Math.max(2, r - 3), fill: 'url(#card-back-pat)', class: 'back-pattern' }, back);
-      if (c.back) {
+      const backArt = this.art(c.backImage);
+      if (backArt) {
+        artImage(back, backArt, 0, 0, w, h, svgEl('rect', { width: w, height: h, rx: r }));
+        svgEl('rect', { class: 'art-outline', width: w, height: h, rx: r }, back);
+      } else if (c.back) {
         const bt = svgEl('text', { class: 'back-text', x: w / 2, y: h / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, back);
         bt.textContent = c.back;
       }
@@ -227,6 +256,13 @@ export class BoardView {
       }
       s.setAttribute('class', 'token-shape');
       s.setAttribute('fill', fill);
+      const tokArt = this.art(c.image);
+      if (tokArt) {
+        // Visuel officiel découpé à la forme du jeton : il remplace le symbole.
+        artImage(g, tokArt, 0, 0, w, h, s.cloneNode() as SVGElement);
+        this.compEls.set(c.id, g);
+        return;
+      }
       if (c.kind === 'die') { s.setAttribute('fill', '#fffdf8'); s.style.stroke = fill; s.style.strokeWidth = '2.5'; }
       if (c.choice) {
         // Face au choix : diagonale, un symbole de chaque côté.
@@ -262,6 +298,8 @@ export class BoardView {
     for (const f of fields) {
       const x = f.x * w, y = f.y * h, fw = f.w * w, fh = f.h * h;
       if (f.fill) svgEl('rect', { class: 'field-bg', x, y, width: fw, height: fh, fill: f.fill }, g);
+      const fieldArt = this.art(f.image);
+      if (fieldArt) artImage(g, fieldArt, x, y, fw, fh);
       if (f.back) {
         // Dos de carte miniature, au ratio d'une carte, centré dans le champ.
         const [cw0, ch0] = this.sc.board.cardSize ?? [72, 100];
@@ -293,8 +331,13 @@ export class BoardView {
     const fb = this.sc.game.languages[0];
     for (const z of this.sc.zones) {
       const g = this.zoneEls.get(z.id)!;
-      const lbl = g.querySelector('.zone-label');
-      if (lbl) lbl.textContent = t(z.label, lang, fb);
+      const lbl = g.querySelector<SVGTextElement>('.zone-label');
+      const sec = g.querySelector('.zone-secret title');
+      if (sec) sec.textContent = ui(lang, 'secret');
+      if (lbl) {
+        lbl.textContent = t(z.label, lang, fb);
+        this.placeLabel(z, lbl, z.kind === 'group' ? this.views[z.id]?.scale ?? 1 : 1);
+      }
       const txt = g.querySelector<SVGTextElement>('.zone-text');
       if (txt) {
         txt.replaceChildren();
@@ -450,6 +493,7 @@ export class BoardView {
     const viewLead = twoPhase ? VIEW_MS + VIEW_HOLD_MS : 0;
     const camMs = this.frameStep(step, pos, animate, viewLead);
     const PH = viewLead + (camMs ? camMs + 120 : 0);
+    let anyMove = false;
     // Séquence : chaque groupe de composants bouge après le précédent.
     const beatOf = new Map<string, number>();
     if (animate) (step.sequence ?? []).forEach((g, i) => g.forEach((id) => beatOf.set(id, i)));
@@ -465,7 +509,9 @@ export class BoardView {
       const c = this.comps.get(id)!;
       const p = pos.get(id)!;
       const tf = tfOf(c, p);
-      const before = this.shown.get(id);
+      // Animation en cours (temps lancé par la voix avant la fin du précédent) : on repart de la position
+      // affichée, au lieu de sauter à la destination précédente.
+      const before = liveTransform(el) ?? this.shown.get(id);
       // Réordonne (les animations passent par WAAPI, insensibles au déplacement DOM).
       if (focus.has(id)) {
         ringSlots.set(id, svgEl('g', { class: 'ring-slot' }, this.focusLayer));
@@ -478,6 +524,7 @@ export class BoardView {
       el.getAnimations().forEach((a) => a.cancel());
       const from = !before ? sourceTf(id) : undefined;
       const mid = before ? midTf(id) : undefined;
+      if (animate && ((before && before !== tf) || mid || from || !before)) anyMove = true;
       if (animate && before && mid) {
         // Suit son plateau pendant la bascule, attend, puis fait son propre déplacement.
         const T = PH + MOVE_MS;
@@ -505,8 +552,9 @@ export class BoardView {
 
     for (const [id, el] of this.compEls) {
       if (pos.has(id) || !this.shown.has(id)) continue;
-      const before = this.shown.get(id)!;
+      const before = liveTransform(el) ?? this.shown.get(id)!;
       this.shown.delete(id);
+      if (animate) anyMove = true;
       el.getAnimations().forEach((a) => a.cancel());
       const hide = () => {
         if (this.shown.has(id)) return;
@@ -537,9 +585,11 @@ export class BoardView {
     for (const [id, el] of this.zoneEls) el.classList.toggle('is-focus', focus.has(id));
     for (const [id, el] of this.compEls) el.classList.toggle('is-focus', focus.has(id) || el.parentNode === this.leaveLayer);
 
-    this.svg.style.setProperty('--overlay-delay', animate ? `${PH + MOVE_MS * 0.7 + beats * BEAT_MS}ms` : '0ms');
+    // Mises en valeur : après la caméra et les mouvements ; tout de suite si rien ne bouge (temps « au début
+    // de la phrase » qui ne fait que désigner un objet).
+    this.svg.style.setProperty('--overlay-delay', animate ? `${overlayDelayMs(PH, anyMove, beats + 1)}ms` : '0ms');
     this.ringLayer.replaceChildren();
-    renderOverlay(this.overlayLayer, step, lang, this.sc, (id) => this.bboxOf(id, pos), (id) => this.shapeOf(id, pos),
+    this.overlayIssues = renderOverlay(this.overlayLayer, step, lang, this.sc, (id) => this.bboxOf(id, pos), (id) => this.shapeOf(id, pos),
       (id) => this.ringOf(id, pos), (id) => ringSlots.get(id) ?? this.ringLayer);
 
   }
@@ -557,6 +607,29 @@ export class BoardView {
   }
 
   private views: Record<string, View> = {};
+  /** Défauts de mise en scène vus au dernier rendu (bulle sans place libre…), lus par le script de captures. */
+  overlayIssues: string[] = [];
+
+  /** Étiquette de zone : à gauche avec une marge de 12, sauf si la marge restante à droite serait plus petite
+   *  (zone étroite, texte long, autre langue) ou si `labelAlign: "middle"` : alors centrée. Groupe réduit par
+   *  sa vue (s < 1) : titre juste au-dessus du cadre, à gauche, pour ne pas masquer son contenu. */
+  private placeLabel(z: Zone, lbl: SVGTextElement, s: number) {
+    const [x, y, w] = z.rect, m = 12;
+    if (s < 1) {
+      lbl.setAttribute('text-anchor', 'start');
+      lbl.setAttribute('x', String(x + 4 / s));
+      lbl.setAttribute('y', String(y - 4 / s));
+      return;
+    }
+    let len = 0;
+    try { len = lbl.getComputedTextLength(); } catch { /* pas encore affiché */ }
+    // Zone secrète : le logo occupe le coin droit, l'étiquette se range à sa gauche.
+    const icon = z.secret ? SECRET_SIZE + 10 : 0;
+    const mid = z.labelAlign === 'middle' || (len > 0 && w - icon - m - len < m);
+    lbl.setAttribute('text-anchor', mid ? 'middle' : 'start');
+    lbl.setAttribute('x', String(mid ? x + (w - icon) / 2 : x + m));
+    lbl.setAttribute('y', String(y + LABEL_BAND - 5));
+  }
   private zoneTf = new Map<string, string>();
 
   /** Zones d'un groupe : déplacées et réduites selon la vue du groupe (animé). Le titre du groupe garde une taille lisible. */
@@ -568,7 +641,7 @@ export class BoardView {
       const g = this.zoneEls.get(z.id)!;
       const m = zoneMap(this.sc, z.id, this.views);
       const tf = m ? `translate(${m.x - m.gx * m.scale}px, ${m.y - m.gy * m.scale}px) scale(${m.scale})` : 'translate(0px, 0px) scale(1)';
-      const before = this.zoneTf.get(z.id) ?? 'translate(0px, 0px) scale(1)';
+      const before = liveTransform(g) ?? this.zoneTf.get(z.id) ?? 'translate(0px, 0px) scale(1)';
       g.getAnimations().forEach((a) => a.cancel());
       g.style.transform = tf;
       if (animate && before !== tf) {
@@ -584,9 +657,7 @@ export class BoardView {
         const s = m?.scale ?? 1;
         if (lbl) {
           lbl.style.fontSize = `${13 / s}px`;
-          // Groupe réduit : titre juste au-dessus du cadre, pour ne pas masquer son contenu.
-          lbl.setAttribute('x', String(z.rect[0] + (s < 1 ? 4 / s : 12)));
-          lbl.setAttribute('y', String(s < 1 ? z.rect[1] - 4 / s : z.rect[1] + LABEL_BAND - 5));
+          this.placeLabel(z, lbl, s);
         }
         const bg = g.querySelector<SVGRectElement>('.zone-bg');
         if (bg) bg.style.strokeWidth = `${3 / s}px`;
@@ -640,7 +711,9 @@ export class BoardView {
       ? fit(Math.min(...boxes.map((b) => b.x)) - pad, Math.min(...boxes.map((b) => b.y)) - pad,
         Math.max(...boxes.map((b) => b.x + b.w)) + pad, Math.max(...boxes.map((b) => b.y + b.h)) + pad, maxZoom)
       : [0, 0, W, H];
-    const from = this.camera ?? [0, 0, W, H];
+    // Caméra en mouvement (temps suivant lancé avant la fin) : on repart du cadrage affiché, sans saut.
+    const shownBox = this.svg.getAttribute('viewBox')?.split(/[\s,]+/).map(Number);
+    const from = shownBox?.length === 4 && shownBox.every(Number.isFinite) ? shownBox : this.camera ?? [0, 0, W, H];
     this.camera = target as [number, number, number, number];
     cancelAnimationFrame(this.cameraAnim);
     const set = (v: number[]) => this.svg.setAttribute('viewBox', v.map((n) => n.toFixed(1)).join(' '));
@@ -678,4 +751,11 @@ function lighten(hex: string) {
   const n = hex.length === 4 ? hex.slice(1).split('').map((ch) => ch + ch).join('') : hex.slice(1);
   const mix = (i: number) => Math.round(parseInt(n.slice(i, i + 2), 16) * 0.45 + 255 * 0.55);
   return `rgb(${mix(0)},${mix(2)},${mix(4)})`;
+}
+
+/** Transformation affichée d'un élément en cours d'animation (null s'il est immobile). */
+function liveTransform(el: Element): string | null {
+  if (!el.getAnimations().some((a) => a.playState === 'running' || a.playState === 'paused')) return null;
+  const tf = getComputedStyle(el).transform;
+  return tf && tf !== 'none' ? tf : null;
 }

@@ -18,6 +18,8 @@ const VALUED = /^--(lang|from|to)$/;
 const slug = args.find((a, i) => !a.startsWith('--') && !VALUED.test(args[i - 1] ?? ''));
 const opt = (name: string) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : undefined; };
 const portrait = args.includes('--portrait');
+// Visuels en test privé : masqués, sauf --test-art (vidéo pour soi, à ne pas publier).
+const testArt = args.includes('--test-art');
 // Viewport CSS × facteur d'échelle = taille de la vidéo. 1280×720 garde la mise en page du lecteur sur ordinateur.
 const fmt = portrait
   ? { width: 432, height: 768, scale: 2.5, out: [1080, 1920] }
@@ -38,7 +40,7 @@ if (spawnSync('ffmpeg', ['-version']).status !== 0) {
 
 type Txt = Record<string, string>;
 const sc = JSON.parse(readFileSync(scPath, 'utf8')) as {
-  game: { title: Txt; tagline?: Txt; languages: string[] };
+  game: { title: Txt; tagline?: Txt; languages: string[]; artRights?: string };
   chapters: { id: string; title: Txt }[];
   steps: { id: string; chapter: string }[];
 };
@@ -46,6 +48,8 @@ const tr = (x: Txt | undefined, l: string) => x?.[l] ?? x?.[sc.game.languages[0]
 const manifestPath = join(ROOT, 'games', slug, 'audio', 'manifest.json');
 const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) as Record<string, Record<string, { file: string }>> : {};
 
+const noArt = sc.game.artRights === 'test' && !testArt;
+if (noArt) console.warn('visuels en test privé : vidéo sans visuels officiels (--test-art pour les garder, vidéo à ne pas publier)');
 const langOpt = opt('lang') ?? 'fr';
 const langs = langOpt === 'all' ? sc.game.languages : [langOpt];
 const stepIndex = (id: string | undefined, dflt: number) => {
@@ -110,7 +114,7 @@ async function record(lang: string) {
     };
   })();`);
 
-  await page.goto(`http://127.0.0.1:${PORT}/?game=${slug}&lang=${lang}&video=1`);
+  await page.goto(`http://127.0.0.1:${PORT}/?game=${slug}&lang=${lang}&video=1${noArt ? '&art=0' : ''}`);
   await page.waitForFunction(() => window.__rdj?.ready || window.__rdj?.error, null, { timeout: 15000 });
   const err = await page.evaluate(() => window.__rdj?.error);
   if (err) throw new Error(`Le lecteur n'a pas chargé le jeu : ${err}`);

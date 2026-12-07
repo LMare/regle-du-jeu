@@ -11,6 +11,8 @@
     "validate": "tsx scripts/validate.ts",
     "snapshot": "tsx scripts/snapshot.ts",
     "tts": "tsx scripts/tts.ts",
+    "beats": "tsx scripts/beats.ts",
+    "texts": "tsx scripts/texts.ts",
     "video": "tsx scripts/video.ts",
     "typecheck": "tsc --noEmit"
   },

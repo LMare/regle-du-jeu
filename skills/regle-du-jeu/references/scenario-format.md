@@ -27,6 +27,10 @@ Un composant n'existe sur le plateau que s'il est placé. Déclare dans `compone
 
 ### Zones
 
+L'étiquette d'une zone est à gauche (marge de 12). Le lecteur la centre de lui-même quand la place restante à droite serait plus petite que cette marge (zone étroite, texte plus long dans l'autre langue). `labelAlign: "middle"` la centre toujours (colonne de jetons ou de cartes).
+
+**Zone secrète (`secret: true`)** : le contenu est caché aux autres joueurs (main, cartes Destination, objectifs, couleur secrète). Le lecteur dessine un œil barré en haut à droite de la zone (info-bulle « Caché aux autres joueurs »). Voir « Informations cachées » plus bas.
+
 `kind` → disposition par défaut :
 
 | kind | layout par défaut | usage |
@@ -48,7 +52,7 @@ Une zone `hidden: true` n'est pas dessinée (emplacement invisible, ex. « carte
 
 **Places fixes (`"slots": true`)**, layouts `row`, `column`, `grid` : l'`index` de chaque composant est sa place (0, 1, 2…). Une pièce qui part laisse un trou, une pièce qui arrive prend une place libre, **les autres ne bougent pas**. C'est ce que fait un joueur à la table : il ne retasse pas les pièces. Utilise-le pour tout ce qui reçoit et perd des pièces une par une : marché, cases d'un plateau commun (maison de commerce, navires, rangée de cartes à prendre), réserve personnelle de marchandises. Garde l'index d'une pièce d'une étape à l'autre, et donne à celle qui arrive la première place libre. Le validateur signale deux pièces sur la même place, ou une pièce sans `index`. Sans `slots`, les pièces se tassent (bien pour une pile de pièces de monnaie où l'on prend toujours la dernière).
 
-**Emplacements vides (`places`)**, avec `slots` : `"places": { "count": 4, "size": [30, 30] }` dessine en pointillé les `count` places de la zone, à la position exacte où une pièce de taille `size` s'y pose (`"shape": "circle"` pour des ronds). Utilise-le dès qu'une zone a une **capacité** que la règle compte : navire de 4 places, maison de commerce à 4 cases, rangée de cartes, cases d'un plateau. Le joueur voit ce qui reste de libre, comme sur le vrai plateau, et le validateur refuse une pièce posée au-delà de la capacité (`index` ≥ `count`). Donne à `size` la taille des pièces qui viennent s'y poser.
+**Emplacements vides (`places`)**, avec `slots` : `"places": { "count": 4, "size": [30, 30] }` dessine en pointillé les `count` places de la zone, à la position exacte où une pièce de taille `size` s'y pose (`"shape": "circle"` pour des ronds). Utilise-le dès qu'une zone a une **capacité** que la règle compte : navire de 4 places, maison de commerce à 4 cases, rangée de cartes, cases d'un plateau. Le joueur voit ce qui reste de libre, comme sur le vrai plateau, et le validateur refuse une pièce posée au-delà de la capacité (`index` ≥ `count`). Donne à `size` la taille des pièces qui viennent s'y poser. Dans une rangée (`layout: "row"`), le bloc des `count` places est **centré** dans la zone, et chaque pièce est centrée sur sa place : une carte seule dans une zone à une place est au milieu.
 
 ### Composants
 
@@ -61,7 +65,40 @@ Une zone `hidden: true` n'est pas dessinée (emplacement invisible, ex. « carte
 - `design` : dessin de la carte découpée en parties (voir ci-dessous). Remplace bandeau, `value` et `badge`.
 - `fields` : **carte détaillée** (voir ci-dessous). Remplace aussi bandeau, `value` et `badge`.
 - `choice: ["🐛", "🌾"]` : jeton ou dé dont la face donne **le choix** entre deux symboles. Ils sont séparés par une diagonale. Dis dans la narration que c'est au choix.
-- Visuels abstraits uniquement : `image` reste `null`.
+- Visuels abstraits par défaut : `image` reste `null`, sauf visuels officiels autorisés (voir ci-dessous).
+
+### Visuels officiels (`image`)
+
+Seulement si la **licence** (ex. CC BY) ou un **accord éditeur** l'autorise, vérifié et noté dans `sources.md` (texte de la licence, page, lien). Sinon tout reste abstrait.
+
+Une image se pose **par-dessus** le dessin abstrait, qui reste dessous et sert de repli : image absente, illisible, ou lecteur ouvert avec `?art=0`. Le scénario garde donc tout son dessin abstrait (`value`, `design`, `fields`), et les parties restent ciblables (`"<carte>:<champ>"`, connecteurs…).
+
+```json
+"game":  { "credits": { "fr": "Visuels : <jeu>, <auteurs> (<éditeur>). Licence CC BY 4.0.", "en": "…" } },
+"board": { "image": "images/plateau.webp" },
+"zones": [{ "id": "main", "image": "images/plateau-principal.webp" }],
+"components": [
+  { "id": "o-r1", "kind": "card", "image": "images/ordre-rotate.webp", "backImage": "images/dos.webp", "fields": [ … ] },
+  { "id": "a-o1", "kind": "tile", "design": { "split": "none", "fill": { "terrain": "bois" },
+      "hub": { "color": "#25a7a4", "icon": "👁️", "image": "images/oeil.webp" }, "links": ["n", "e", "w"] } },
+  { "id": "r-o1", "kind": "tile", "design": { "split": "none", "fill": { "terrain": "ing-o", "image": "images/oeil.webp" } } }
+]
+```
+
+- Où : `board.image` (fond du plateau), `zone.image` (fond de zone ; `imageRect: [x, y, l, h]` si l'image doit déborder de la zone, par exemple un plateau imprimé avec un portrait à gauche des cases, recalé pour que ses cases tombent sur celles d'un quadrillage `cells` ; une zone avec image ne dessine plus ses emplacements vides `grid`/`places`, l'image montre les siens : donne aux pièces la taille des empreintes imprimées, et au quadrillage leur espacement avec `gap`), `component.image` (toute la face, découpée à la forme : carte, tuile, hexagone, jeton ; sur un jeton elle remplace le symbole), `component.backImage` (dos des cartes et tuiles), `design.hub.image` (dans le disque central), `part.image` (une partie de `design` : `fill` ou un quart), `field.image` (le rectangle d'un champ, sous son texte).
+- **Caler la mise en page sur les mesures** (`images/mesures.json`, écrit par l'agent `extracteur-visuels`) : taille des tuiles = empreinte imprimée ; `gap` du quadrillage = pas × échelle − tuile ; proportions des cartes = celles de leur image. Pour un plateau à empreintes, avec `k = TILE / size` (moyenne x, y), on fait tomber le centre de la grille imprimée sur celui du quadrillage :
+  ```python
+  k = TILE / (sum(m['size']) / 2)
+  cx = <x du centre du quadrillage>   # bord gauche des cases + ((cols - 1) * (TILE + gap) + TILE) / 2
+  ix = cx - (m['first_center'][0] + (cols - 1) / 2 * m['pitch'][0]) * k     # idem en y
+  zone['imageRect'] = [round(ix), round(iy), round(m['image_size'][0] * k), round(m['image_size'][1] * k)]
+  ```
+  Lis les mesures dans le générateur plutôt que de les recopier : une image refaite se recale toute seule.
+- **Image d'une partie plutôt que de toute la face** quand la face porte une information que le lecteur dessine et anime : sur une tuile à connecteurs, mets l'image dans `hub` (les connecteurs restent dessinés et tournent avec la tuile) ; une image entière les montrerait figés.
+- Fichiers dans `games/<slug>/images/`, en **webp**, à la taille d'affichage (une tuile de 72 unités : ~150 px suffisent). Chemins relatifs au dossier du jeu.
+- `game.credits` est **obligatoire** dès qu'une image est utilisée : le lecteur l'affiche sous le menu des chapitres.
+- `game.artRights` dit d'où vient le droit : `"licence"` (licence libre vérifiée), `"accord"` (accord de l'éditeur, détaillé dans `sources.md`) ou `"test"` (test privé : `npm run build` ne copie pas `images/`, la vidéo les masque sauf `--test-art`).
+- Le validateur signale un fichier manquant, un chemin qui sort du dossier du jeu, une image trop lourde et l'absence de crédits.
 
 ### Cartes détaillées (`fields`)
 
@@ -201,7 +238,7 @@ Chaque groupe bouge (arrive, part, se déplace) après la fin du précédent : i
   - `labelOffset` : décale l'étiquette (en unités du plateau) quand elle cache le départ d'une flèche ou une carte.
   - Une flèche qui passe sur des cartes atténuées (hors mise en valeur) n'est pas gênante : elles sont à l'arrière-plan.
   - Vérifie chaque étape à flèches sur la capture : départ, arrivée, étiquette lisible.
-- `callouts: [{ "target": "...", "text": {fr,en}, "position": "top|bottom|left|right", "offset": [dx, dy] }]` — bulle de 240 de large, 1 phrase courte. Deux bulles sur des cibles voisines se chevauchent : écarte-les avec `offset` (ex. `[0, -26]` et `[0, 26]`). Pour des cartes comparées côte à côte, mets toutes les bulles du même côté (même `position`), alignées, et espace les cartes d'au moins 240.
+- `callouts: [{ "target": "...", "text": {fr,en}, "position": "top|bottom|left|right", "offset": [dx, dy] }]` — bulle de 240 de large au plus, 1 phrase courte. `position` est le côté **préféré** : si la bulle y couvrirait sa cible, une pièce mise en valeur ou pointée, ou une autre bulle, le lecteur prend le premier autre côté libre (dans l'ordre haut, bas, droite, gauche). S'il n'y en a aucun, il garde le moins gênant, et `snapshot` le signale dans « Mise en scène à revoir » (à chaque temps, même sans `--beats`) : écarte les cibles, raccourcis le texte ou décale avec `offset`. Pour des cartes comparées côte à côte, mets toutes les bulles du même côté (même `position`), alignées, et espace les cartes d'au moins 240.
 - `zoneText: { "<zoneInfo>": {fr,en} }` — met à jour un encart `info` (persiste aux étapes suivantes).
 
 Règle d'or : **ce que dit la narration doit être visible** (mis en valeur, fléché ou annoté) sur la même étape.
@@ -246,8 +283,18 @@ Quand la narration décrit **plusieurs gestes l'un après l'autre**, montre chaq
 - `at` est le **début exact d'une phrase** de la narration, dans chaque langue. Le validateur le vérifie. Une phrase par geste : c'est ce qui permet de couper sans blanc.
 - **`"end": true` pour un geste** : le temps se joue à la **fin** de la phrase `at` (la phrase annonce le geste, le geste conclut la phrase). C'est le réglage normal pour tout ce qui bouge, y compris sur la première phrase de l'étape. Sans `end`, le temps se joue au début de la phrase : réservé au déplacement d'une mise en valeur (« La maison de commerce contient déjà un maïs » → on entoure la maison). Deux temps ne peuvent pas tomber au même instant (fin d'une phrase = début de la suivante) : fusionne-les.
 - L'état de l'étape (temps 0) ne contient que ce qui doit être vu **avant** la voix : le rôle pris, l'état de départ. Le reste bouge dans des temps, pour qu'on voie le plateau avant le geste (navires encore vides, maison encore pleine).
-- Lecture : avec la voix, chaque temps part quand l'audio arrive à sa phrase (le script `tts` note ces instants dans le manifest) ; sans voix, les temps s'enchaînent seuls, à peu près une seconde d'écart ; capture et saut direct montrent l'état final. `snapshot --beats` capture aussi chaque temps.
+- Lecture : avec la voix, chaque temps part quand l'audio arrive à sa phrase (le script `tts` note ces instants dans le manifest) ; sans voix, les temps s'enchaînent seuls, à peu près une seconde d'écart ; capture et saut direct montrent l'état final. `snapshot --beats` capture aussi chaque temps. Le lecteur joue la caméra puis les pièces, et allume les mises en valeur **tout de suite** quand rien ne bouge (temps « au début de la phrase »), sinon à la fin des mouvements. Un temps lancé par la voix avant la fin du précédent reprend les pièces là où elles sont, sans saut. Avec l'audio, le validateur vérifie que chaque temps a fini de s'afficher (bascule de plateaux, caméra, séquence, mises en valeur) avant le temps suivant : sinon il avertit, et on allonge la phrase ou on allège ce temps.
 - **Étape, temps ou `sequence` ?** Une étape = une idée, avec un titre au menu. Un temps = un geste montré quand la phrase le dit. `sequence` = l'ordre des pièces à l'intérieur d'un même geste (le rôle, puis la marchandise, puis l'argent).
+
+## Informations cachées
+
+Quand la règle cache des cartes aux autres joueurs, choisis **une convention et garde-la tout le tutoriel** :
+- toute zone dont le contenu est secret a `secret: true` (œil barré), y compris quand le tutoriel montre ses cartes ;
+- le joueur que suit l'étape (plateau au premier plan, dont la voix décrit les choix) a ses cartes secrètes **face visible**, pour qu'on comprenne ce qu'il décide ; les autres joueurs ont les leurs **face cachée** (`faceUp: false`) ;
+- la voix le dit une fois, à la mise en place (« Chacun garde ses cartes secrètes. Ici, on regarde celles d'Alice. »), puis n'y revient pas ;
+- une carte secrète n'est montrée chez un autre joueur que quand la règle la révèle (fin de partie, décompte) : retourne-la à ce moment-là, à l'écran comme dans la narration.
+
+Jeu simple où tout montrer aide davantage (deux joueurs, peu de cartes) : tout face visible est possible, mais les zones restent `secret` et la voix dit, à la mise en place, qu'en vrai ces cartes sont cachées.
 
 ## Mises en scène selon le jeu
 
@@ -255,12 +302,14 @@ Ces recettes ne valent **que si le jeu s'y prête** : choisis celles qui servent
 
 | Si le jeu… | alors | exemples |
 |---|---|---|
+| a des **informations cachées** (mains, objectifs secrets) | zones `secret: true` ; une seule convention pour tout le tutoriel (voir ci-dessous) | demo, Les Aventuriers du Rail |
 | a un **plateau personnel** par joueur | zone `group` par joueur ; plateaux au même rectangle d'origine, celui qui ne joue pas réduit dans un coin (`view`), bascule par `views` | Wingspan |
 | se joue **à tour de rôle** avec des effets entre joueurs | alterne les tours des joueurs (sauter des tours complets est permis si l'état reste cohérent : pièces, ressources, cartes restantes) | Wingspan, Catan |
 | se joue **en simultané** | une étape pour la révélation commune, puis la résolution dans l'ordre de la règle | 6 qui prend |
 | a des **cartes riches** (plusieurs informations utiles) | cartes `fields` ; une carte présentée de près (`scale`), une étape par notion, puis comparaison de variantes côte à côte | Wingspan |
 | a des **cartes ou tuiles dont le dessin compte** | `design` + `cells` + `match` | La guerre des moutons |
 | a des **tuiles à chemins** qu'on tourne, échange ou décale pour relier des connecteurs | `design` à `links` + `hub` dans un quadrillage `cells` (`grid` pour les cases vides) ; `rotate` cumulé pour que la tuile tourne dans le bon sens ; liaisons montrées en ciblant les connecteurs `"<tuile>:<côté>"` | Pepper&Carrot: The Potion Contest |
+| a des **visuels officiels autorisés** (licence libre, accord éditeur) | `image` sur les composants (ou sur une partie : `hub`, `fill`, champ) par-dessus le dessin abstrait, `game.credits` ; le composant sans image garde son dessin | Pepper&Carrot: The Potion Contest |
 | a un **plateau commun d'hexagones** | `layout: "hex"`, intersections et côtés | Catan |
 | a une **réserve commune** dont les pièces vont et viennent | `source` sur les pièces, zone `discard` pour ce qui est défaussé | Catan, Wingspan |
 | a un **décompte final à plusieurs sources** | carnet de score : une tuile `fields` (une ligne par source, une colonne par joueur) dans une zone `hidden` au-dessus du matériel commun ; les valeurs apparaissent ligne par ligne, en mettant en valeur la ligne (`"<carnet>:<ligne>"`) et l'endroit du plateau d'où viennent les points | Wingspan |

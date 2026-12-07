@@ -23,8 +23,8 @@
     { "id": "score", "kind": "info", "label": { "fr": "Score", "en": "Score" }, "rect": [20, 310, 300, 140],
       "text": { "fr": "Alice : 0\nBruno : 0", "en": "Alice: 0\nBruno: 0" } },
     { "id": "penalty-p2", "kind": "pile", "owner": "p2", "label": { "fr": "Pénalités de Bruno", "en": "Bruno's penalties" }, "rect": [340, 310, 160, 140] },
-    { "id": "hand-p1", "kind": "hand", "owner": "p1", "label": { "fr": "Main d'Alice", "en": "Alice's hand" }, "rect": [20, 470, 470, 150], "layout": "fan" },
-    { "id": "hand-p2", "kind": "hand", "owner": "p2", "label": { "fr": "Main de Bruno", "en": "Bruno's hand" }, "rect": [510, 470, 470, 150], "layout": "fan" }
+    { "id": "hand-p1", "secret": true, "kind": "hand", "owner": "p1", "label": { "fr": "Main d'Alice", "en": "Alice's hand" }, "rect": [20, 470, 470, 150], "layout": "fan" },
+    { "id": "hand-p2", "secret": true, "kind": "hand", "owner": "p2", "label": { "fr": "Main de Bruno", "en": "Bruno's hand" }, "rect": [510, 470, 470, 150], "layout": "fan" }
   ],
   "components": [
     { "id": "c12", "kind": "card", "value": 12, "badge": "🐮1" },

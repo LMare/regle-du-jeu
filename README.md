@@ -96,3 +96,7 @@ Seules les phrases nouvelles ou modifiées sont régénérées.
 - **Docker demande `sudo`** : ajouter son utilisateur au groupe `docker` (`sudo usermod -aG docker $USER`, puis se reconnecter).
 - **Port 5173 déjà utilisé** : choisir un autre port, ex. `RDJ_PORT=5174 bin/rdj npm run dev`.
 - **Pas de son** : vérifier que le navigateur n'est pas en muet et cliquer une fois dans la page (les navigateurs bloquent l'audio avant une interaction).
+
+## Licences
+
+Licences des outils, des voix de synthèse et des visuels, et ce qu'elles impliquent : [docs/licences.md](docs/licences.md).

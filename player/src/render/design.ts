@@ -5,6 +5,7 @@ import {
   DIVIDERS, SIDES, quarterPolygon, quarterAnchor, linkPolygon, HUB_RADIUS,
 } from '../scenario.ts';
 import { svgEl } from './svg.ts';
+import { type Art, NO_ART, artImage } from './art.ts';
 
 const FENCE = '#7a4a22';
 
@@ -44,7 +45,7 @@ export function terrainPatterns(defs: SVGDefsElement, terrains: Terrain[]) {
 }
 
 /** Dessine la face d'une carte à design dans `g` (repère 0..w × 0..h). */
-export function drawDesign(g: SVGGElement, c: Component, w: number, h: number, terrains: Map<string, Terrain>) {
+export function drawDesign(g: SVGGElement, c: Component, w: number, h: number, terrains: Map<string, Terrain>, art: Art = NO_ART) {
   const d = c.design!;
   const clipId = `clip-${c.id}`;
   const clip = svgEl('clipPath', { id: clipId }, g);
@@ -55,7 +56,10 @@ export function drawDesign(g: SVGGElement, c: Component, w: number, h: number, t
 
   if (d.split === 'none' && d.fill) {
     svgEl('rect', { width: w, height: h, fill: fill(d.fill) }, body);
-    drawIcons(body, d.fill, w, h, null);
+    const partArt = art(d.fill.image);
+    // Visuel officiel de la partie : à la place des icônes.
+    if (partArt) artImage(body, partArt, 0, 0, w, h);
+    else drawIcons(body, d.fill, w, h, null);
   } else if (d.split === 'diagonals' && d.quarters) {
     for (const s of SIDES) {
       const q = d.quarters[s];
@@ -65,17 +69,21 @@ export function drawDesign(g: SVGGElement, c: Component, w: number, h: number, t
         fill: fill(q), stroke: color(q), 'stroke-width': 0.8, 'stroke-linejoin': 'round',
       }, body);
     }
+    for (const s of SIDES) {
+      const qa = art(d.quarters[s].image);
+      if (qa) artImage(body, qa, 0, 0, w, h, svgEl('polygon', { points: quarterPolygon(s, w, h).map((pt) => pt.join(',')).join(' ') }));
+    }
     drawDividers(body, d, w, h, terrains);
-    for (const s of SIDES) drawIcons(body, d.quarters[s], w, h, s);
+    for (const s of SIDES) if (!art(d.quarters[s].image)) drawIcons(body, d.quarters[s], w, h, s);
   }
-  if (d.links?.length || d.hub) drawLinks(body, d, w, h);
+  if (d.links?.length || d.hub) drawLinks(body, d, w, h, art);
   svgEl('rect', { class: 'tile-outline', width: w, height: h, rx: 3 }, g);
 }
 
 const LINK = '#e8d39a';
 
 /** Connecteurs (barres du centre au milieu des bords) puis disque central cerclé avec son symbole. */
-function drawLinks(g: SVGGElement, d: Design, w: number, h: number) {
+function drawLinks(g: SVGGElement, d: Design, w: number, h: number, art: Art) {
   const m = Math.min(w, h), ink = d.linkColor ?? LINK;
   for (const s of d.links ?? []) {
     svgEl('polygon', {
@@ -87,7 +95,10 @@ function drawLinks(g: SVGGElement, d: Design, w: number, h: number) {
   const r = m * (HUB_RADIUS - 0.045);
   svgEl('circle', { cx: w / 2, cy: h / 2, r: r + m * 0.045, fill: ink, stroke: 'rgba(0,0,0,.45)', 'stroke-width': 1 }, g);
   svgEl('circle', { cx: w / 2, cy: h / 2, r, fill: d.hub.color ?? '#888' }, g);
-  if (d.hub.icon) {
+  const hubArt = art(d.hub.image);
+  // Visuel officiel dans le disque, à la place du symbole ; le cercle et les connecteurs restent dessinés.
+  if (hubArt) artImage(g, hubArt, w / 2 - r, h / 2 - r, 2 * r, 2 * r, svgEl('circle', { cx: w / 2, cy: h / 2, r }));
+  else if (d.hub.icon) {
     const t = svgEl('text', { class: 'design-icon', x: w / 2, y: h / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, g);
     t.style.fontSize = `${r * 1.15}px`;
     t.textContent = d.hub.icon;

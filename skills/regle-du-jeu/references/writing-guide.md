@@ -4,10 +4,24 @@ Le texte est **affiché et lu à voix haute**. Il s'adresse à quelqu'un qui dé
 
 ## Ton
 
-- **FR** : tutoiement, chaleureux, simple. « Tu poses ta carte… », « Chaque joueur reçoit… ».
-- **EN** : *you*, même ton. Pas une traduction mot à mot : réécris naturellement.
-- Phrases courtes (≤ 20 mots). Une idée par étape. Présent de l'indicatif.
+- **Troisième personne partout**, en FR comme en EN : le tutoriel raconte une partie entre joueurs fictifs, il ne s'adresse pas à l'auditeur. Les joueurs agissent (« Alice pose sa carte »), la règle se dit au général (« chaque joueur reçoit… », « on mélange les cartes », « un joueur peut… »). Jamais « tu », « vous », « ton », « votre » ; en anglais pas de *you* (« each player », « players », « a player »). Le solo aussi : « Le joueur solo affronte la pioche. »
+- Chaleureux et simple, pas administratif. Présent de l'indicatif.
+- **EN** : même ton. Pas une traduction mot à mot : réécris naturellement.
+- Phrases courtes (≤ 20 mots). Une idée par étape.
 - Le joueur fictif agit (« Alice joue le 41 »), puis la règle est généralisée (« la carte va toujours après la plus proche en dessous »).
+
+## Langue soignée pour la voix de synthèse
+
+La narration est lue par une voix de synthèse : elle suit la grammaire et la ponctuation pour placer l'intonation. Une faute, un mot mal choisi ou une tournure maladroite s'entendent, et une voix artificielle les rend encore plus visibles. Le texte doit être **beau à entendre**.
+- **Orthographe et accords impeccables** : accords en genre et en nombre (« une action personnelle », « Chacune ne sert qu'une fois »), participes, majuscules des noms de cartes. Relis chaque phrase en cherchant les fautes, pas seulement le sens.
+- **Un nom de carte qui est un verbe ou un mot inattendu** ne s'emploie pas seul comme un nom : la voix le lit comme un verbe et l'intonation tombe à faux. Fais-le précéder de ce qu'il désigne.
+  ✗ « Elle joue son Pousser personnel. » ✓ « Elle joue sa propre action Pousser. »
+  ✗ « Il prend le Marchand. » si l'auditeur ne sait pas encore que c'est un rôle ✓ « Il prend le rôle de Marchand. »
+- **Des mots du contexte** : le vocabulaire d'un joueur autour d'une table, pas celui d'une notice technique (« pioche », « défausse », « poser », pas « allouer », « instancier »). Un mot qui a un autre sens courant dans le jeu (« ordre » quand on parle aussi d'ordre de jeu) se remplace.
+- **Le rythme** : alterne phrases courtes et un peu plus longues ; évite trois phrases qui commencent pareil. Une phrase doit pouvoir se dire d'un souffle.
+- **Les pronoms** : chaque « il », « elle », « le » renvoie sans hésitation au bon nom. En cas de doute, répète le nom.
+- **Homographes et mots que la voix lit mal** : évite les mots dont la prononciation dépend du sens (« les poules couvent », « fils », « est » / « est »), les sigles et les abréviations. Écoute 2 ou 3 fichiers audio après génération.
+- **Le titre affiché n'est pas lu**, mais il suit les mêmes règles d'orthographe.
 
 ## Écrit pour l'oral
 

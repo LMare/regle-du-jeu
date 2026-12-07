@@ -5,12 +5,12 @@ Rendre les règles de jeux de société accessibles : un **scénario JSON** par 
 ## Organisation
 
 - `skills/regle-du-jeu/` — le skill de production (aussi exposé via `.claude/skills/` et le plugin `.claude-plugin/`). Il produit **uniquement des données** dans `games/<slug>/` : `sources.md`, `rules.md`, `storyboard.md` (plan des étapes, besoins moteur), `scenario.json`, `audio/`, et pour les gros jeux `gen.py` (générateur Python qui écrit `scenario.json` et vérifie la partie d'exemple : on retouche le script, jamais le JSON à la main).
-- `agents/` — sous-agents appelés par ce skill (exposés via `.claude/agents/`) : `lecteur-regles` (PDF/web → `sources.md` + `rules.md`, anatomie des composants) et `relecteur-naif` (relit les captures sans connaître la règle).
+- `agents/` — sous-agents appelés par ce skill (exposés via `.claude/agents/`) : `lecteur-regles` (PDF/web → `sources.md` + `rules.md`, anatomie des composants, droits et inventaire des visuels), `extracteur-visuels` (avec `--art` : découpe, redresse, mesure les empreintes → `images/*.webp`, `images/mesures.json`, `art.md`), `relecteur-naif` (relit les captures sans connaître la règle) et `relecteur-langue` (relit tous les textes FR/EN pour la voix de synthèse, avant l'audio).
 - `skills/video-rdj/` — skill pour exporter un tutoriel en vidéo mp4 (YouTube, Shorts), via `scripts/video.ts`.
 - `skills/moteur-rdj/` — skill pour étendre le lecteur (`player/`, schéma, validateur) quand un storyboard liste des besoins moteur ; carte du code dans `references/architecture.md`.
 - `schema/scenario.schema.json` — source de vérité du format. Types miroirs : `player/src/scenario.ts` (garder synchronisés).
 - `player/` — Vite + TypeScript sans framework. `render/board.ts` (zones, composants, tuiles hexagonales, animations WAAPI, caméra mobile) ; géométrie du plateau d'hexagones (`layout: "hex"`, intersections, côtés) dans `scenario.ts`, `render/design.ts` (cartes dessinées : terrains, quarts/diagonales, clôtures, moutons), `render/highlight.ts` (anneaux, parties de carte, flèches, bulles), `audio.ts` (mp3 du manifest sinon Web Speech).
-- `scripts/` — `validate.ts` (schéma + sémantique), `snapshot.ts` (Playwright), `video.ts` (enregistrement mp4 en temps réel : capture CDP du lecteur en `?video=1` + mp3 posés à leur instant, montage ffmpeg), `tts.ts` (audio incrémental et parallèle, fournisseur via `TTS_PROVIDER`, défaut `piper` servi par `piper-server.py`).
+- `scripts/` — `validate.ts` (schéma + sémantique, rythme des temps d'après l'audio), `snapshot.ts` (Playwright ; liste aussi les bulles sans place libre), `beats.ts` (tableau des temps, pour relire les mises en valeur), `video.ts` (enregistrement mp4 en temps réel : capture CDP du lecteur en `?video=1` + mp3 posés à leur instant, montage ffmpeg), `art-tools.py` (visuels officiels sans IA, Pillow + poppler : images d'un PDF, planches contact, redressement, mesure des empreintes `slots`, webp), `tts.ts` (audio incrémental et parallèle, fournisseur via `TTS_PROVIDER`, défaut `piper` servi par `piper-server.py`).
 - `games/demo/` — mini-scénario de référence pour développer le lecteur.
 
 ## Commandes
@@ -23,11 +23,14 @@ bin/rdj npm run validate [-- games/<slug>]
 bin/rdj npm run typecheck
 RDJ_PORT=5173 bin/rdj npm run dev          # http://localhost:5173/?game=demo
 RDJ_IMAGE=playwright bin/rdj npm run snapshot -- <slug> [--mobile] [--lang en]
+bin/rdj npm run -s beats -- <slug> [--lang en] [--steps a,b]   # tableau des temps : phrase ↔ mises en valeur, à relire
+bin/rdj npm run -s texts -- <slug>          # tous les textes FR/EN, pour le sous-agent relecteur-langue
 bin/rdj npm run build                      # dist/ statique (games/ copié)
 python3 games/<slug>/gen.py                # réécrit scenario.json (jeux avec générateur : puerto-rico, wingspan, catan, la-guerre-des-moutons)
 RDJ_IMAGE=tts bin/rdj npm run tts -- <slug>  # audio Piper (image docker/tts.Dockerfile, voix dans .cache/piper-voices)
 RDJ_IMAGE=tts bin/rdj npm run tts -- --sample fr "Texte"   # comparer des voix (TTS_VOICE_FR=…)
 RDJ_IMAGE=video bin/rdj npm run video -- <slug> [--lang fr|en|all] [--portrait] [--from id --to id]  # videos/<slug>-<lang>.mp4 + .txt (chapitres YouTube)
+python3 scripts/art-tools.py <pdf|contact|corners|rectify|circle|trim|grid|slots|webp> …   # visuels officiels (-h pour l'aide)
 ```
 
 Audio : Piper par défaut (siwis FR, lessac EN, choisies par l'utilisateur), OpenAI disponible via `TTS_PROVIDER=openai` pour une future version publique. Le lecteur ne retombe sur Web Speech que si le navigateur a une voix de la bonne langue. Piper tourne dans des processus Python persistants (`scripts/piper-server.py`, voix chargées une fois) et les étapes sont synthétisées en parallèle : `TTS_WORKERS` (défaut 2) processus, `PIPER_THREADS` threads ONNX chacun (défaut cœurs / processus).
@@ -37,5 +40,6 @@ Audio : Piper par défaut (siwis FR, lessac EN, choisies par l'utilisateur), Ope
 ## Conventions
 
 - Tout texte visible est `{ "fr": …, "en": … }`. UI du lecteur : `player/src/ui/i18n.ts`.
-- Visuels abstraits uniquement (`image: null`) tant qu'il n'y a pas d'accord éditeur.
+- Licences des outils, voix et visuels, et ce qu'elles impliquent : `docs/licences.md` (la voix EN `lessac` est réservée à la recherche).
+- Visuels abstraits par défaut (`image: null`). Visuels officiels (`image`, par-dessus le dessin abstrait, `game.credits` obligatoire, `?art=0` pour les masquer) seulement avec une licence libre vérifiée ou un accord éditeur ; fichiers webp dans `games/<slug>/images/`.
 - Le site public (Next/Vite, affiliation, QR codes) est hors de ce dépôt pour l'instant ; le lecteur supporte déjà les liens profonds `?game=<slug>&lang=<l>#step=<id>`.

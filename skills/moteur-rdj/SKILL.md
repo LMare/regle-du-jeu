@@ -31,7 +31,7 @@ Ne code qu'après accord. Si plusieurs besoins, traite-les un par un.
 - **Générique, jamais spécifique à un jeu** : pas de `if (slug === 'wingspan')`, pas de vocabulaire d'un jeu dans le code (« habitat », « mouton » ne vont que dans les données). Nomme les concepts d'après la forme (`split: "bands"`), pas d'après le jeu.
 - **Données d'abord** : la nouvelle capacité est un champ facultatif du format, avec un défaut qui ne change rien aux scénarios existants. Les jeux existants doivent s'afficher **à l'identique**.
 - **États, pas animations** : le scénario décrit des états ; le lecteur déduit les animations du passage d'un état à l'autre.
-- **Visuels abstraits** : formes, couleurs, symboles courts ; aucune image d'éditeur. Pense aux daltoniens (motif en plus de la couleur).
+- **Visuels abstraits** : formes, couleurs, symboles courts. Les visuels officiels (`image`, quand une licence ou un accord le permet) se posent par-dessus et ne remplacent jamais le dessin abstrait, qui doit rester complet et lisible seul. Pense aux daltoniens (motif en plus de la couleur).
 - **Tout texte visible est traduit** (`{ fr, en }`), et l'UI passe par `player/src/ui/i18n.ts`.
 - **Ciblable** : si la capacité crée de nouvelles parties visibles, elles doivent pouvoir être visées par `highlight`, `arrows`, `callouts` et `camera` (voir `shapeOf`/`ringOf`/`bboxOf` dans `board.ts`).
 - **Mobile** : vérifie la capacité en `--mobile` (caméra automatique sous 640 px).

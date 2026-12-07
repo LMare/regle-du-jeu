@@ -23,6 +23,7 @@ RDJ_IMAGE=video bin/rdj npm run video -- <slug> [--lang fr|en|all] [--portrait]
 
 - Sans `--lang` : français. `--lang all` : une vidéo par langue du scénario.
 - `--portrait` : 1080×1920 pour les Shorts, Reels et TikTok. Seule la narration reste sous le plateau.
+- `--test-art` : garde les visuels d'un jeu en test privé (`game.artRights: "test"`, masqués par défaut). Vidéo pour soi, à ne pas publier.
 - `--from <stepId> --to <stepId>` : un extrait. Pour tester vite, ou pour un Short d'un seul chapitre (un Short dure moins de 60 s).
 - La première fois, l'image Docker `rdj-video` (Playwright + ffmpeg) est construite.
 

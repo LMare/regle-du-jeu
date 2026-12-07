@@ -10,8 +10,9 @@ import addFormats from 'ajv-formats';
 import {
   type Scenario, type Text, type Side, type Part, type Placement, resolveSteps, layoutPositions, componentSize, placedSize, zoneRect, defaultViews,
   DIVIDERS, SIDES, gridRects, beatOffsets, beatView, parseTarget, partAt, partsMatch, unrotateSide, parseHexTarget, hexGeometry,
-  parseTrackTarget, trackGeometry,
+  parseTrackTarget, trackGeometry, scenarioImages, type ResolvedStep, type Step,
 } from '../player/src/scenario.ts';
+import { settleMs } from '../player/src/timing.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const MAX_NARRATION = 320; // caractères ; au-delà, ça devient long à l'oral
@@ -362,6 +363,7 @@ function check(file: string): Report {
       const last = gridRects(z).at(-1)!, [x, y, w, h] = z.rect;
       if (last[0] + last[2] > x + w + 0.5 || last[1] + last[3] > y + h + 0.5) err(`zone ${z.id} : les ${z.grid.cols}×${z.grid.rows} cases de "grid" débordent de la zone`);
     }
+    if (z.secret && z.hidden) warn(`zone ${z.id} : "secret" ignoré sur une zone invisible`);
     if (z.places && !z.slots) err(`zone ${z.id} : "places" demande "slots": true (les emplacements sont des places fixes)`);
   }
   // Débordements : composant hors de sa zone après mise en page.
@@ -397,6 +399,132 @@ function check(file: string): Report {
       }
     });
   });
+  // ---- Mise en scène de chaque changement d'état (entrée d'étape, puis chaque temps).
+  type Change = { st: (typeof sc.steps)[number]; k: number; where: string; from: ResolvedStep; to: ResolvedStep; view: Step; prevView: Step | null; own: boolean };
+  const changes: Change[] = [];
+  resolved.forEach((r, i) => {
+    const st = sc.steps[i];
+    const prevFinal = i > 0 ? resolved[i - 1] : null;
+    const prevView = i > 0 ? beatView(sc.steps[i - 1], sc.steps[i - 1].beats?.length ?? 0) : null;
+    const states = r.beats ?? [r];
+    states.forEach((to, k) => {
+      const from = k === 0 ? prevFinal : states[k - 1];
+      if (!from) return;
+      const b = k > 0 ? st.beats![k - 1] : null;
+      changes.push({
+        st, k, where: r.beats ? `étape ${st.id} (temps ${k})` : `étape ${st.id}`, from, to, view: beatView(st, k),
+        prevView: k === 0 ? prevView : beatView(st, k - 1),
+        // Le temps donne ses propres mises en valeur (sinon il hérite de celles du temps précédent).
+        own: !b || !!(b.highlight || b.arrows || b.callouts),
+      });
+    });
+  });
+  const samePlace = (a?: Placement, b?: Placement) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+  const changedIds = (c: Change) => [...new Set([...Object.keys(c.from.placements), ...Object.keys(c.to.placements)])]
+    .filter((id) => !samePlace(c.from.placements[id], c.to.placements[id]));
+  /** Ce que montre un état : cibles des mises en valeur, flèches et bulles (identifiant de base). */
+  const shownIds = (v: Step) => new Set([...(v.highlight ?? []).map((h) => h.target), ...(v.arrows ?? []).flatMap((a) => [a.from, a.to]),
+    ...(v.callouts ?? []).map((c) => c.target)].map((id) => parseTarget(id)[0].split('@')[0]));
+  const withGroups = (zid?: string) => (zid ? [zid, zones.get(zid)?.group].filter((x): x is string => !!x) : []);
+
+  // Déplacement : la pièce, son origine ou sa destination doit être mise en valeur, sinon l'œil ne sait pas où regarder.
+  for (const c of changes) {
+    // Entrée d'une étape qui repose tout le plateau (« state », ou plus de 4 pièces qui changent de zone) :
+    // changement de scène, pas un geste à suivre.
+    if (c.k === 0 && (c.st.state || changedIds(c).filter((id) => c.from.placements[id]?.zone !== c.to.placements[id]?.zone).length > 4)) continue;
+    // Allumé au temps précédent (annonce du geste au début de la phrase) ou à ce temps-ci.
+    const seen = new Set([...shownIds(c.view), ...(c.k > 0 && c.prevView ? shownIds(c.prevView) : [])]);
+    const lost = changedIds(c).filter((id) => {
+      const a = c.from.placements[id], b = c.to.placements[id];
+      if (!a || !b || a.zone === b.zone) return false;
+      if (sc.components.find((x) => x.id === id)?.source) return false; // aller-retour avec la réserve : la source suffit
+      return ![id, ...withGroups(a.zone), ...withGroups(b.zone)].some((x) => seen.has(x));
+    });
+    if (lost.length) warn(`${c.where} : ${lost.slice(0, 4).join(', ')}${lost.length > 4 ? '…' : ''} change de zone sans que la pièce, son origine ou sa destination soit mise en valeur`);
+  }
+
+  // Geste en fin de phrase : ce qui va bouger (pièce, origine ou destination) doit être allumé avant, dès le début
+  // de la phrase, sinon tout s'allume après coup. Et une énumération éteint l'élément précédent : un temps qui
+  // ne fait qu'ajouter des mises en valeur à celles du temps d'avant les accumule.
+  for (const c of changes) {
+    const b = c.k > 0 ? c.st.beats![c.k - 1] : null;
+    if (!b || !c.prevView) continue;
+    if (b.end && b.delta) {
+      const before = shownIds(c.prevView);
+      const movers = Object.keys(b.delta).filter((id) => c.from.placements[id] && c.to.placements[id] && c.from.placements[id].zone !== c.to.placements[id].zone);
+      const blind = movers.filter((id) => ![id, ...withGroups(c.from.placements[id].zone), ...withGroups(c.to.placements[id].zone)].some((x) => before.has(x)));
+      if (blind.length) warn(`${c.where} : ${blind.slice(0, 3).join(', ')}${blind.length > 3 ? '…' : ''} bouge en fin de phrase sans être allumé avant (ni son origine, ni sa destination) : ajoute un temps au début de la phrase qui les allume`);
+    }
+    if (!b.end && (b.highlight || b.callouts)) {
+      const prevT = new Set((c.prevView.highlight ?? []).map((h) => h.target)), nowT = new Set((b.highlight ?? []).map((h) => h.target));
+      const prevC = new Set((c.prevView.callouts ?? []).map((x) => x.target)), nowC = new Set((b.callouts ?? []).map((x) => x.target));
+      const grows = (p: Set<string>, n: Set<string>) => p.size > 0 && n.size > p.size && [...p].every((x) => n.has(x));
+      if (grows(prevC, nowC)) warn(`${c.where} : les bulles s'accumulent (celles du temps précédent restent) : chaque temps ne garde que la bulle de sa phrase`);
+      else if (grows(prevT, nowT) && prevT.size >= 2) warn(`${c.where} : ce temps ajoute ses mises en valeur à celles du temps précédent ; n'allume que ce que dit sa phrase (garde l'ancien seulement si la phrase en parle encore)`);
+    }
+  }
+
+  // Doublon : une pièce allumée dans une zone elle-même allumée fait deux contours au même endroit.
+  for (const c of changes) {
+    if (!c.own) continue;
+    const lit = new Set((c.view.highlight ?? []).map((h) => h.target));
+    // Seulement quand la pièce occupe une bonne part de sa zone (case d'une carte, place unique) : sur un grand
+    // plateau, allumer le plateau et un pion désigne deux choses différentes.
+    const pos = layoutPositions(sc, c.to.placements, c.to.views);
+    const fills = (id: string) => {
+      const z = zones.get(c.to.placements[id].zone)!, p = pos.get(id), comp = sc.components.find((x) => x.id === id);
+      if (!p || !comp) return false;
+      const [w, h] = componentSize(comp, sc.board);
+      const sc2 = (p.scale ?? 1) ** 2;
+      return (w * h * sc2) / (z.rect[2] * z.rect[3]) >= 0.3;
+    };
+    const dup = [...lit].filter((id) => !id.includes(':') && c.to.placements[id] && lit.has(c.to.placements[id].zone)
+      && zones.get(c.to.placements[id].zone)?.kind !== 'group' && fills(id));
+    if (dup.length) warn(`${c.where} : ${dup.slice(0, 3).join(', ')}${dup.length > 3 ? '…' : ''} allumé en plus de sa zone « ${c.to.placements[dup[0]].zone} » (deux contours au même endroit) : garde l'un ou l'autre`);
+  }
+
+  // Zone trop large : la zone est mise en valeur alors qu'une seule de ses pièces change sur place (pivote, se
+  // retourne, change de case) : la pièce elle-même est plus précise.
+  for (const c of changes) {
+    if (!c.own) continue;
+    const moved = changedIds(c);
+    for (const h of c.view.highlight ?? []) {
+      const z = zones.get(h.target);
+      if (!z || z.kind === 'group') continue;
+      const inZone = Object.entries(c.to.placements).filter(([, p]) => p.zone === z.id).map(([id]) => id);
+      if (inZone.length < 3) continue;
+      const touched = moved.filter((id) => c.from.placements[id]?.zone === z.id || c.to.placements[id]?.zone === z.id);
+      const stays = touched.filter((id) => c.from.placements[id]?.zone === z.id && c.to.placements[id]?.zone === z.id);
+      if (touched.length === 1 && stays.length === 1 && !shownIds(c.view).has(stays[0])) {
+        warn(`${c.where} : toute la zone « ${z.id} » est mise en valeur alors que seul ${stays[0]} change : mets plutôt en valeur ${stays[0]}`);
+      }
+    }
+  }
+
+  // Rythme : chaque changement doit avoir fini de s'afficher (caméra, pièces, mises en valeur) avant que la voix
+  // lance le temps suivant (marques de l'audio). Sinon les animations se coupent et tout arrive d'un coup.
+  const manifestFile = join(dirname(file), 'audio', 'manifest.json');
+  if (existsSync(manifestFile)) {
+    const manifest = JSON.parse(readFileSync(manifestFile, 'utf8')) as Record<string, Record<string, { marks?: number[] }>>;
+    const camOf = (v: Step | null) => JSON.stringify(v?.camera ?? []);
+    for (const c of changes) {
+      if (!c.st.beats?.length) continue;
+      const views = JSON.stringify(c.from.views) !== JSON.stringify(c.to.views);
+      const camera = camOf(c.view) !== camOf(c.prevView);
+      const moves = changedIds(c).length > 0;
+      const need = settleMs(views, camera, moves, c.view.sequence?.length ?? 1) / 1000;
+      for (const lang of Object.keys(manifest)) {
+        const marks = manifest[lang][c.st.id]?.marks;
+        if (!marks || marks.length !== c.st.beats.length) continue;
+        const start = c.k === 0 ? 0 : marks[c.k - 1];
+        const next = marks[c.k];
+        if (next === undefined) continue;
+        if (need > next - start + 0.1) {
+          warn(`${c.where} [${lang}] : l'affichage dure ~${need.toFixed(1)} s${views ? ' (bascule de plateaux)' : ''}${camera ? ' (caméra)' : ''}, mais la voix passe au temps suivant après ${(next - start).toFixed(1)} s ; allonge la phrase, ou allège ce temps`);
+        }
+      }
+    }
+  }
   const OPP: Record<Side, Side> = { n: 's', s: 'n', e: 'w', w: 'e' };
   const DIR: Record<Side, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
   const reportedEdges = new Set<string>();
@@ -530,6 +658,28 @@ function check(file: string): Report {
       }
     }
   });
+
+  // Visuels officiels : fichiers présents dans le dossier du jeu, crédits affichés.
+  const images = scenarioImages(sc);
+  for (const img of images) {
+    if (img.split('/').includes('..')) { err(`image « ${img} » : le chemin doit rester dans le dossier du jeu`); continue; }
+    const f = join(dirname(file), img);
+    if (!existsSync(f) || !statSync(f).isFile()) err(`image « ${img} » introuvable (chemin relatif au dossier du jeu)`);
+    else if (statSync(f).size > 400_000) warn(`image « ${img} » lourde (${Math.round(statSync(f).size / 1000)} ko) : la convertir en webp ou la réduire`);
+  }
+  for (const z of sc.zones) {
+    if (!z.imageRect) continue;
+    if (!z.image) warn(`zone ${z.id} : "imageRect" sans "image"`);
+    const [ix, iy, iw, ih] = z.imageRect;
+    if (ix < 0 || iy < 0 || ix + iw > sc.board.width || iy + ih > sc.board.height) warn(`zone ${z.id} : "imageRect" déborde du plateau`);
+  }
+  if (images.length && !sc.game.artRights) warn('images utilisées sans game.artRights (licence, accord ou test)');
+  if (images.length && sc.game.artRights === 'test') warn('visuels en test privé (game.artRights = "test") : ni le build ni la vidéo ne les publient');
+  if (images.length && !sc.game.credits) err('images utilisées sans game.credits : la licence ou l\'accord éditeur impose de créditer les auteurs');
+  for (const c of sc.components) {
+    if (c.image && c.kind !== 'card' && c.kind !== 'tile' && (c.shape === 'none' || c.shape === 'wagon')) warn(`composant ${c.id} : "image" ignoré pour la forme « ${c.shape} »`);
+    if (c.backImage && c.kind !== 'card' && c.kind !== 'tile') warn(`composant ${c.id} : "backImage" ignoré (seules les cartes et tuiles ont un dos)`);
+  }
 
   if (sc.game.slug !== basename(dirname(file))) {
     warn(`game.slug « ${sc.game.slug} » ≠ nom du dossier « ${basename(dirname(file))} »`);

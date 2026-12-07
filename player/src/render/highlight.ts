@@ -9,6 +9,8 @@ export interface Shape { points: [number, number][] }
 const RING_PAD = 6;
 const CALLOUT_W = 240;
 const CALLOUT_H = 110;
+/** Marge autour d'une bulle dans son cadre, pour son ombre. */
+const SHADOW = 16;
 const XHTML = 'http://www.w3.org/1999/xhtml';
 
 const center = (b: BBox) => ({ x: b.x + b.w / 2, y: b.y + b.h / 2 });
@@ -30,8 +32,9 @@ export function renderOverlay(
   ring: (id: string) => Shape | null = () => null,
   /** Calque où dessiner l'anneau d'une cible (sous le composant mis en valeur). Défaut : le calque d'overlay. */
   ringLayer: (id: string) => SVGGElement = () => layer,
-) {
+): string[] {
   layer.replaceChildren();
+  const issues: string[] = [];
   const fb = sc.game.languages[0];
   const W = sc.board.width, H = sc.board.height;
 
@@ -92,27 +95,81 @@ export function renderOverlay(
     }
   }
 
+  // Bulles : côté demandé (ou au-dessus / en dessous), sinon le premier autre côté libre. Une bulle ne doit couvrir
+  // ni sa cible, ni une pièce mise en valeur ou pointée, ni une autre bulle. Aucun côté libre : le moins gênant,
+  // et un avertissement (lu par le script de captures).
+  const zoneIds = new Set(sc.zones.map((z) => z.id));
+  const isZone = (id: string) => zoneIds.has(id);
+  const obstacles: { id: string; b: BBox; weight: number }[] = [];
+  const addObstacle = (id: string) => {
+    const b = bbox(id);
+    if (b && !obstacles.some((o) => o.id === id)) obstacles.push({ id, b, weight: isZone(id) ? 0 : 1 });
+  };
+  for (const h of step.highlight ?? []) addObstacle(h.target);
+  for (const a of step.arrows ?? []) { addObstacle(a.from); addObstacle(a.to); }
+  const placed: { id: string; b: BBox }[] = [];
   for (const c of step.callouts ?? []) {
     const b = bbox(c.target);
     if (!b) continue;
-    const ce = center(b);
-    const pos = c.position ?? (b.y > CALLOUT_H + 10 ? 'top' : 'bottom');
-    let x = ce.x - CALLOUT_W / 2, y = b.y - CALLOUT_H - 8;
-    let justify = 'center', align = 'flex-end';
-    if (pos === 'bottom') { y = b.y + b.h + 8; align = 'flex-start'; }
-    if (pos === 'left') { x = b.x - CALLOUT_W - 8; y = ce.y - CALLOUT_H / 2; justify = 'flex-end'; align = 'center'; }
-    if (pos === 'right') { x = b.x + b.w + 8; y = ce.y - CALLOUT_H / 2; justify = 'flex-start'; align = 'center'; }
-    x += c.offset?.[0] ?? 0;
-    y += c.offset?.[1] ?? 0;
-    x = Math.max(4, Math.min(W - CALLOUT_W - 4, x));
-    y = Math.max(4, Math.min(H - CALLOUT_H - 4, y));
-    const fo = svgEl('foreignObject', { x, y, width: CALLOUT_W, height: CALLOUT_H, class: 'callout' }, layer);
-    const wrap = document.createElementNS(XHTML, 'div') as HTMLDivElement;
-    wrap.style.cssText = `display:flex;width:100%;height:100%;justify-content:${justify};align-items:${align};`;
+    const text = t(c.text, lang, fb);
+    const fo = svgEl('foreignObject', { x: 0, y: 0, width: CALLOUT_W, height: CALLOUT_H, class: 'callout' }, layer);
     const box = document.createElementNS(XHTML, 'div') as HTMLDivElement;
     box.className = 'callout-box';
-    box.textContent = t(c.text, lang, fb);
-    wrap.appendChild(box);
-    fo.appendChild(wrap);
+    box.textContent = text;
+    fo.appendChild(box);
+    // Taille réelle de la bulle (unités du plateau) ; estimée si le plateau n'est pas encore affiché.
+    // Arrondi vers le haut : une largeur arrondie vers le bas ferait passer le texte à la ligne.
+    const bw = Math.min(CALLOUT_W, Math.ceil(box.getBoundingClientRect().width ? box.offsetWidth + 1 : text.length * 8 + 24));
+    const bh = Math.min(CALLOUT_H, Math.ceil(box.offsetHeight ? box.offsetHeight + 1 : Math.ceil((text.length * 8) / (CALLOUT_W - 24)) * 20 + 16));
+    const best = placeCallout(c.position, b, [bw, bh], c.offset, W, H, c.target, obstacles, placed);
+    // Le cadre déborde de la bulle de SHADOW de chaque côté, pour ne pas rogner son ombre.
+    fo.setAttribute('x', String(best.rect.x - SHADOW));
+    fo.setAttribute('y', String(best.rect.y - SHADOW));
+    fo.setAttribute('width', String(bw + 2 * SHADOW));
+    fo.setAttribute('height', String(bh + 2 * SHADOW));
+    box.style.margin = `${SHADOW}px`;
+    box.style.width = `${bw}px`;
+    box.style.boxSizing = 'border-box';
+    placed.push({ id: c.target, b: best.rect });
+    if (best.hits.length) issues.push(`bulle « ${text.slice(0, 40)} » (${c.target}) : aucun côté libre, elle couvre ${best.hits.join(', ')}`);
   }
+  return issues;
+}
+
+type Side = 'top' | 'bottom' | 'left' | 'right';
+const overlap = (a: BBox, b: BBox) =>
+  Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+
+/** Place une bulle de taille [bw, bh] autour de la boîte b de sa cible : côté préféré d'abord, puis les autres ;
+ *  garde le premier qui ne couvre rien (cible, pièces mises en valeur, bulles déjà posées), sinon le moins gênant.
+ *  Pur (sans DOM) : `hits` liste ce qu'elle couvre encore. */
+export function placeCallout(
+  pref: Side | undefined, b: BBox, [bw, bh]: [number, number], offset: [number, number] | undefined, W: number, H: number,
+  target: string, obstacles: { id: string; b: BBox; weight: number }[], placed: { id: string; b: BBox }[],
+): { rect: BBox; hits: string[] } {
+  const first: Side = pref ?? (b.y > bh + 10 ? 'top' : 'bottom');
+  const order = [first, ...(['top', 'bottom', 'right', 'left'] as Side[]).filter((s) => s !== first)];
+  const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+  let best: { rect: BBox; hits: string[]; score: number } | null = null;
+  for (const side of order) {
+    let x = cx - bw / 2, y = b.y - bh - 8;
+    if (side === 'bottom') y = b.y + b.h + 8;
+    if (side === 'left') { x = b.x - bw - 8; y = cy - bh / 2; }
+    if (side === 'right') { x = b.x + b.w + 8; y = cy - bh / 2; }
+    x += offset?.[0] ?? 0;
+    y += offset?.[1] ?? 0;
+    const rect = { x: Math.max(4, Math.min(W - bw - 4, x)), y: Math.max(4, Math.min(H - bh - 4, y)), w: bw, h: bh };
+    // Petit recouvrement toléré (coin de l'anneau doré) : 4 % de la plus petite des deux boîtes.
+    const covers = (o: BBox) => overlap(rect, o) > 0.04 * Math.min(o.w * o.h, bw * bh);
+    const hits: string[] = [];
+    let score = 0;
+    // Bulle repoussée par le bord du plateau : elle s'éloigne de sa cible, petit malus.
+    score += (Math.abs(rect.x - x) + Math.abs(rect.y - y)) * 0.01;
+    if (covers(b)) { hits.push(`sa cible ${target}`); score += 1000 * overlap(rect, b); }
+    for (const o of obstacles) if (o.id !== target && o.weight && covers(o.b)) { hits.push(o.id); score += 100 * overlap(rect, o.b); }
+    for (const p of placed) if (covers(p.b)) { hits.push(`la bulle de ${p.id}`); score += 1000 * overlap(rect, p.b); }
+    if (!hits.length) return { rect, hits };
+    if (!best || score < best.score) best = { rect, hits, score };
+  }
+  return { rect: best!.rect, hits: best!.hits };
 }

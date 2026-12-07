@@ -124,6 +124,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .narration-text { margin: 0; font-size: 1.12rem; line-height: 1.6; }
 .narration-text .speaking { background: linear-gradient(transparent 60%, rgb(244 166 42 / .35) 60%); }
 .step-sources { margin: 12px 0 0; font-size: .78rem; color: var(--ink-soft); }
+/* Crédits des visuels officiels (game.credits), sous le menu des chapitres. */
+.credits { margin: 0; padding: 8px 4px; font-size: .72rem; line-height: 1.35; color: var(--ink-soft); flex-shrink: 0; }
+body.fs .credits { padding: 8px 18px; border-top: 1px solid var(--line); }
+/* Contour fin par-dessus un visuel officiel (il couvre le contour du dessin abstrait). */
+.art-outline { fill: none; stroke: rgba(0, 0, 0, .35); stroke-width: 1; }
 .step-sources:empty { display: none; }
 .step-sources a { color: inherit; }
 
@@ -181,6 +186,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .track-num { fill: rgb(255 255 255 / .75); font-weight: 700; pointer-events: none; }
 .zone-place { fill: rgb(0 0 0 / .12); stroke: rgb(255 255 255 / .38); stroke-width: 1.5; stroke-dasharray: 4 3; }
 .zone-label { fill: rgb(255 255 255 / .75); font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+.zone-secret { color: rgb(255 255 255 / .85); pointer-events: all; }
+.zone-secret-bg { fill: rgb(0 0 0 / .35); }
+.zone-secret-eye { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .zone[data-kind="info"] .zone-label { fill: var(--ink-soft); }
 .zone-text { fill: var(--ink); font-size: 18px; font-weight: 600; }
 

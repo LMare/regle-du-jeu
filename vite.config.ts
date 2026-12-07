@@ -52,7 +52,14 @@ function gamesPlugin(): Plugin {
     closeBundle() {
       const dest = join(outDir, 'games');
       mkdirSync(dest, { recursive: true });
-      cpSync(GAMES, dest, { recursive: true, filter: (src) => !src.includes('.snapshots') && !src.endsWith('.md') && !src.endsWith('.py') });
+      // Visuels en test privé (game.artRights = "test") : jamais publiés, le lecteur retombe sur le dessin abstrait.
+      const testArt = readdirSync(GAMES).filter((slug) => {
+        const f = join(GAMES, slug, 'scenario.json');
+        return existsSync(f) && JSON.parse(readFileSync(f, 'utf8')).game?.artRights === 'test';
+      }).map((slug) => join(GAMES, slug, 'images'));
+      for (const d of testArt) console.warn(`visuels en test privé non publiés : ${d}`);
+      cpSync(GAMES, dest, { recursive: true, filter: (src) => !src.includes('.snapshots') && !src.endsWith('.md') && !src.endsWith('.py')
+        && !testArt.some((d) => src === d || src.startsWith(d + '/')) });
       writeFileSync(join(dest, 'index.json'), JSON.stringify(gamesIndex()));
     },
   };

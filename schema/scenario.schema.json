@@ -31,6 +31,8 @@
         "age": { "type": "integer", "minimum": 1 },
         "year": { "type": "integer" },
         "publisher": { "type": "string" },
+        "artRights": { "enum": ["licence", "accord", "test"], "description": "Droit d'utiliser les visuels officiels : licence libre vérifiée, accord de l'éditeur (noté dans sources.md), ou test privé (le build ne publie pas les images, la vidéo les masque)." },
+        "credits": { "$ref": "#/$defs/text", "description": "Crédits des visuels officiels (auteurs, illustrateurs, licence), affichés par le lecteur. Obligatoire dès qu'une image est utilisée (licence libre ou accord éditeur)." },
         "designers": { "type": "array", "items": { "type": "string" } },
         "sources": {
           "type": "array", "minItems": 1,
@@ -59,7 +61,8 @@
         "width": { "type": "number", "exclusiveMinimum": 0 },
         "height": { "type": "number", "exclusiveMinimum": 0 },
         "cardSize": { "$ref": "#/$defs/size", "description": "Taille par défaut des cartes. Défaut [64, 92]." },
-        "tokenSize": { "type": "number", "exclusiveMinimum": 0, "description": "Diamètre par défaut des jetons. Défaut 36." }
+        "tokenSize": { "type": "number", "exclusiveMinimum": 0, "description": "Diamètre par défaut des jetons. Défaut 36." },
+        "image": { "$ref": "#/$defs/image", "description": "Image de fond de tout le plateau (sous les zones)." }
       }
     },
 
@@ -108,6 +111,9 @@
           },
           "label": { "$ref": "#/$defs/text" },
           "owner": { "$ref": "#/$defs/id", "description": "Id de joueur propriétaire (couleur de la zone)." },
+          "labelAlign": { "enum": ["start", "middle"], "description": "Position de l'étiquette : à gauche (défaut, centrée d'office si la place à droite serait plus petite que la marge de gauche) ou toujours centrée (colonne de jetons ou de cartes)." },
+          "image": { "$ref": "#/$defs/image", "description": "Image de fond de la zone (couvre son rectangle, sous l'étiquette et les pièces)." },
+          "imageRect": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4, "description": "[x, y, largeur, hauteur] de l'image de fond dans le repère du plateau, quand elle doit déborder de la zone (ex. plateau imprimé avec un portrait à gauche des cases : les cases de l'image tombent sur celles du quadrillage). Défaut : le rectangle de la zone." },
           "rect": {
             "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4,
             "description": "[x, y, largeur, hauteur] dans le repère du plateau."
@@ -173,6 +179,7 @@
             }
           },
           "hidden": { "type": "boolean", "description": "Zone invisible (sert juste d'emplacement)." },
+          "secret": { "type": "boolean", "description": "Zone dont le contenu est caché aux autres joueurs (main, cartes gardées secrètes) : un œil barré s'affiche en haut à droite de la zone, même si le tutoriel montre ses cartes face visible pour expliquer." },
           "text": { "$ref": "#/$defs/text", "description": "Contenu d'une zone 'info'." }
         }
       }
@@ -196,7 +203,8 @@
           "owner": { "$ref": "#/$defs/id" },
           "shape": { "enum": ["rect", "circle", "hex", "diamond", "house", "city", "wagon", "none"], "description": "Forme des jetons et pions. house : maison à toit pointu ; city : bâtiment à clocher (plus grand) ; wagon : wagon vu de côté (caisse à liseré clair, fenêtres, deux roues), dans le sens de la longueur ; none : pas de forme ni de contour, seulement le symbole de value en grand (pièce en volume représentée par un émoji, ex. 🥚). Une tuile 'hex' est dessinée en hexagone." },
           "size": { "$ref": "#/$defs/size" },
-          "image": { "type": ["string", "null"], "description": "Réservé : visuel officiel (accord éditeur). Ignoré tant que null." },
+          "image": { "oneOf": [{ "$ref": "#/$defs/image" }, { "type": "null" }], "description": "Visuel officiel de la face (licence libre ou accord éditeur) : couvre toute la face, découpé à la forme du composant, par-dessus le dessin abstrait (qui reste la solution de repli). null : visuel abstrait seul." },
+          "backImage": { "$ref": "#/$defs/image", "description": "Visuel officiel du dos (face cachée), même règle que image." },
           "back": { "type": "string", "description": "Texte affiché au dos (face cachée)." },
           "design": { "$ref": "#/$defs/design" },
           "textColor": { "$ref": "#/$defs/color", "description": "Couleur du texte de value/label (ex. chiffre sombre sur jeton clair)." },
@@ -219,7 +227,8 @@
                 "size": { "type": "number", "minimum": 0, "maximum": 1, "description": "Taille du texte en fraction de la hauteur de la carte. Défaut : 60 % de la hauteur du champ." },
                 "align": { "enum": ["start", "middle", "end"] },
                 "bold": { "type": "boolean" },
-                "back": { "type": "boolean", "description": "Dessine un dos de carte miniature dans le champ (text : symbole du dos). Ex. « piocher une carte »." }
+                "back": { "type": "boolean", "description": "Dessine un dos de carte miniature dans le champ (text : symbole du dos). Ex. « piocher une carte »." },
+                "image": { "$ref": "#/$defs/image", "description": "Visuel officiel dans le rectangle du champ (par-dessus fill, sous text)." }
               }
             }
           },
@@ -379,7 +388,8 @@
         "icon": { "type": "string", "description": "Icône dessinée par le lecteur ('sheep' : mouton coloré par color) ou, à défaut, emoji / texte court." },
         "color": { "$ref": "#/$defs/color" },
         "mark": { "enum": ["none", "spots", "stripes", "checks", "zigzag"], "description": "Motif sur l'icône : distingue les couleurs sans dépendre de leur perception (daltonisme)." },
-        "count": { "type": "integer", "minimum": 1, "maximum": 4, "description": "Nombre de symboles (défaut 1)." }
+        "count": { "type": "integer", "minimum": 1, "maximum": 4, "description": "Nombre de symboles (défaut 1)." },
+        "image": { "$ref": "#/$defs/image", "description": "Visuel officiel de la partie, découpé à sa forme (par-dessus le terrain, à la place des icônes)." }
       }
     },
     "design": {
@@ -415,13 +425,15 @@
           "description": "Disque central (par-dessus les connecteurs), cerclé, avec un symbole.",
           "properties": {
             "color": { "$ref": "#/$defs/color" },
-            "icon": { "type": "string", "description": "Emoji ou texte court au centre du disque." }
+            "icon": { "type": "string", "description": "Emoji ou texte court au centre du disque." },
+            "image": { "$ref": "#/$defs/image", "description": "Visuel officiel dans le disque (découpé en rond, à la place du symbole). Les connecteurs restent dessinés par le lecteur." }
           }
         },
         "linkColor": { "$ref": "#/$defs/color", "description": "Couleur des connecteurs et du cercle du disque (défaut beige doré)." }
       }
     },
     "lang": { "type": "string", "pattern": "^[a-z]{2}$" },
+    "image": { "type": "string", "pattern": "^[^/\\\\.][^\\\\]*\\.(png|jpe?g|webp|avif|svg)$", "description": "Chemin d'une image relatif au dossier du jeu (ex. images/carte.webp). Visuels officiels seulement si la licence ou un accord éditeur le permet, avec game.credits." },
     "color": { "type": "string", "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" },
     "size": { "type": "array", "items": { "type": "number", "exclusiveMinimum": 0 }, "minItems": 2, "maxItems": 2 },
     "text": {

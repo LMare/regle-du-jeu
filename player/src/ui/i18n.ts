@@ -6,7 +6,7 @@ const UI = {
     speed: 'Vitesse de lecture', fullscreen: 'Plein écran (F)', exitFullscreen: 'Quitter le plein écran', hideSide: 'Masquer le texte et les étapes', showSide: 'Afficher le texte et les étapes', step: 'Étape', source: 'Source', sources: 'Sources',
     homeTitle: 'Apprendre à jouer, pas à pas', homeSub: 'Choisis un jeu : le plateau s’anime et une voix t’explique chaque étape.',
     players: 'joueurs', minutes: 'min', age: 'ans et +', noGames: 'Aucun jeu pour l’instant.',
-    loadError: 'Impossible de charger ce jeu.', back: 'Retour à la liste',
+    loadError: 'Impossible de charger ce jeu.', back: 'Retour à la liste', secret: 'Caché aux autres joueurs',
   },
   en: {
     chapters: 'Chapters', prev: 'Previous step', next: 'Next step', play: 'Autoplay',
@@ -14,7 +14,7 @@ const UI = {
     speed: 'Playback speed', fullscreen: 'Full screen (F)', exitFullscreen: 'Exit full screen', hideSide: 'Hide text and steps', showSide: 'Show text and steps', step: 'Step', source: 'Source', sources: 'Sources',
     homeTitle: 'Learn to play, step by step', homeSub: 'Pick a game: the board comes alive and a voice walks you through each step.',
     players: 'players', minutes: 'min', age: '+', noGames: 'No games yet.',
-    loadError: 'Could not load this game.', back: 'Back to the list',
+    loadError: 'Could not load this game.', back: 'Back to the list', secret: 'Hidden from other players',
   },
 } as const;
 
