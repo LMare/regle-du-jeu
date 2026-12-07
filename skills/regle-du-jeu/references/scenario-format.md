@@ -60,7 +60,7 @@ Une zone `hidden: true` n'est pas dessinée (emplacement invisible, ex. « carte
 - `value` : gros texte central (numéro, symbole court). Sinon `label` traduit (petit texte).
 - `badge` : info secondaire courte dans le bandeau de la carte (`🐮×5`, `+2`, `★`).
 - `tone` : `neutral`, `info`, `success`, `warning`, `danger`, `accent` — colore le bandeau. `color` (hex) est prioritaire. Sinon couleur du `owner`.
-- `shape` : `rect`, `circle`, `hex`, `diamond`, `house` (maison à toit pointu), `city` (bâtiment à clocher), `wagon` (wagon vu de côté, liseré clair et roues, dans le sens de la longueur : pièce posée sur une case de route) pour les jetons et pions, `none` (pas de forme ni de contour : seulement le symbole de `value`, en grand). `none` convient aux pièces en volume qu'un jeton rond trahirait : œufs, figurines, cubes de bois (`{ "kind": "token", "shape": "none", "value": "🥚", "size": [20, 20] }`).
+- `shape` : `rect`, `circle`, `hex`, `diamond`, `house` (maison à toit pointu), `city` (bâtiment à clocher), `meeple` (bonhomme stylisé, comme un pion en bois de joueur : bandit, ouvrier ; `value` court sur le buste, ou rien), `wagon` (wagon vu de côté, liseré clair et roues, dans le sens de la longueur : pièce posée sur une case de route) pour les jetons et pions, `none` (pas de forme ni de contour : seulement le symbole de `value`, en grand). `none` convient aux pièces en volume qu'un jeton rond trahirait : œufs, figurines, cubes de bois (`{ "kind": "token", "shape": "none", "value": "🥚", "size": [20, 20] }`).
 - `back` : texte au dos (face cachée).
 - `design` : dessin de la carte découpée en parties (voir ci-dessous). Remplace bandeau, `value` et `badge`.
 - `fields` : **carte détaillée** (voir ci-dessous). Remplace aussi bandeau, `value` et `badge`.

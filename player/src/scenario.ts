@@ -156,7 +156,7 @@ export interface Component {
   tone?: Tone;
   color?: string;
   owner?: string;
-  shape?: 'rect' | 'circle' | 'hex' | 'diamond' | 'house' | 'city' | 'wagon' | 'none';
+  shape?: 'rect' | 'circle' | 'hex' | 'diamond' | 'house' | 'city' | 'wagon' | 'meeple' | 'none';
   size?: [number, number];
   /** Visuel officiel de la face (chemin relatif au dossier du jeu), par-dessus le dessin abstrait. */
   image?: string | null;

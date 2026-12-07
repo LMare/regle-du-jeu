@@ -242,6 +242,12 @@ export class BoardView {
       else if (shape === 'rect') s = svgEl('rect', { width: w, height: h, rx: Math.min(w, h) * 0.2 }, g);
       else if (shape === 'diamond') s = svgEl('polygon', { points: `${w / 2},0 ${w},${h / 2} ${w / 2},${h} 0,${h / 2}` }, g);
       else if (shape === 'house') s = svgEl('polygon', { points: `0,${h} 0,${h * 0.45} ${w / 2},0 ${w},${h * 0.45} ${w},${h}` }, g);
+      else if (shape === 'meeple') {
+        // Bonhomme stylisé (pion en bois) : tête ronde, bras écartés, jambes. Le symbole de value se pose sur le buste.
+        const M = 'M.5,0C.63,0 .71,.09 .71,.2C.71,.27 .67,.32 .62,.35L.94,.45C1,.47 1,.58 .94,.6L.72,.62L.88,.95C.9,1 .86,1 .82,1'
+          + 'L.6,1L.5,.8L.4,1L.18,1C.14,1 .1,1 .12,.95L.28,.62L.06,.6C0,.58 0,.47 .06,.45L.38,.35C.33,.32 .29,.27 .29,.2C.29,.09 .37,0 .5,0Z';
+        s = svgEl('path', { d: M, transform: `scale(${w},${h})`, 'vector-effect': 'non-scaling-stroke' }, g);
+      }
       else if (shape === 'city') {
         // Clocher à gauche, nef à droite.
         const pts: [number, number][] = [[0, 1], [0, 0.32], [0.22, 0], [0.44, 0.32], [0.44, 0.52], [0.72, 0.28], [1, 0.52], [1, 1]];
@@ -263,6 +269,8 @@ export class BoardView {
         this.compEls.set(c.id, g);
         return;
       }
+      // Bonhomme sans value : la silhouette suffit (l'étiquette reste dans les mises en valeur, pas sur le pion).
+      if (shape === 'meeple' && c.value === undefined) { this.compEls.set(c.id, g); return; }
       if (c.kind === 'die') { s.setAttribute('fill', '#fffdf8'); s.style.stroke = fill; s.style.strokeWidth = '2.5'; }
       if (c.choice) {
         // Face au choix : diagonale, un symbole de chaque côté.
@@ -278,10 +286,10 @@ export class BoardView {
         return;
       }
       const v = svgEl('text', {
-        class: 'token-value card-value', x: w / 2, y: h / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central',
+        class: 'token-value card-value', x: w / 2, y: shape === 'meeple' ? h * 0.56 : h / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central',
         'data-label': c.value === undefined ? '1' : '0',
       }, g);
-      v.style.fontSize = `${Math.min(w, h) * (c.value !== undefined ? 0.45 : 0.28)}px`;
+      v.style.fontSize = `${Math.min(w, h) * (c.value !== undefined ? (shape === 'meeple' ? 0.26 : 0.45) : 0.28)}px`;
       v.style.fill = c.textColor ?? (c.kind === 'die' ? fill : '#fff');
     }
     this.compEls.set(c.id, g);
