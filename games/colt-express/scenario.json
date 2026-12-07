@@ -1,0 +1,10881 @@
+{
+ "$schema": "../../schema/scenario.schema.json",
+ "schemaVersion": "0.1",
+ "game": {
+  "slug": "colt-express",
+  "title": {
+   "fr": "Colt Express",
+   "en": "Colt Express"
+  },
+  "tagline": {
+   "fr": "Des bandits programment leurs actions pour dévaliser un train, en se tirant dessus sous l'œil du Marshal.",
+   "en": "Bandits plan their moves to rob a train, shooting at each other under the eye of the Marshal."
+  },
+  "languages": [
+   "fr",
+   "en"
+  ],
+  "players": [
+   2,
+   6
+  ],
+  "durationMin": 40,
+  "age": 10,
+  "year": 2014,
+  "publisher": "Ludonaute",
+  "designers": [
+   "Christophe Raimbault"
+  ],
+  "sources": [
+   {
+    "id": "s1",
+    "label": "Colt Express — Règle du jeu (Ludonaute, 2014)",
+    "url": "https://www.data.ludonaute.fr/Colt_Express/RULES/Colt_Express_Rules_2014_FR.pdf",
+    "accessed": "2026-12-07"
+   },
+   {
+    "id": "s2",
+    "label": "Colt Express — Rules (Ludonaute, 2014)",
+    "url": "https://www.data.ludonaute.fr/Colt_Express/RULES/Colt_Express_Rules_2014_EN.pdf",
+    "accessed": "2026-12-07"
+   },
+   {
+    "id": "s3",
+    "label": "Colt Express — Règle révisée (Ludonaute, 2016)",
+    "url": "https://www.data.ludonaute.fr/Colt_Express_10ans/RULES/RULES%20BASE%20FR.pdf",
+    "accessed": "2026-12-07"
+   },
+   {
+    "id": "s5",
+    "label": "Colt Express — Résumé des cartes Manche (Ludonaute)",
+    "url": "https://www.data.ludonaute.fr/Colt_Express/EXTRA/Colt_Express_Round_Cards_Summary_FR_EN_DE.pdf",
+    "accessed": "2026-12-07"
+   }
+  ]
+ },
+ "board": {
+  "width": 1100,
+  "height": 760,
+  "cardSize": [
+   44,
+   62
+  ],
+  "tokenSize": 32
+ },
+ "players": [
+  {
+   "id": "p1",
+   "name": {
+    "fr": "Alice",
+    "en": "Alice"
+   },
+   "color": "#3b6fd1"
+  },
+  {
+   "id": "p2",
+   "name": {
+    "fr": "Bruno",
+    "en": "Bruno"
+   },
+   "color": "#3a3a3a"
+  },
+  {
+   "id": "p3",
+   "name": {
+    "fr": "Chloé",
+    "en": "Chloé"
+   },
+   "color": "#c845b4"
+  }
+ ],
+ "zones": [
+  {
+   "id": "car-0",
+   "kind": "group",
+   "rect": [
+    15,
+    10,
+    255,
+    252
+   ],
+   "label": {
+    "fr": "Wagon de queue",
+    "en": "Caboose"
+   }
+  },
+  {
+   "id": "roof-0",
+   "kind": "area",
+   "rect": [
+    25,
+    38,
+    235,
+    82
+   ],
+   "label": {
+    "fr": "Toit",
+    "en": "Roof"
+   },
+   "group": "car-0",
+   "layout": "free"
+  },
+  {
+   "id": "in-0",
+   "kind": "area",
+   "rect": [
+    25,
+    130,
+    235,
+    122
+   ],
+   "label": {
+    "fr": "Intérieur",
+    "en": "Inside"
+   },
+   "group": "car-0",
+   "layout": "free"
+  },
+  {
+   "id": "car-1",
+   "kind": "group",
+   "rect": [
+    285,
+    10,
+    255,
+    252
+   ],
+   "label": {
+    "fr": "Wagon 2",
+    "en": "Car 2"
+   }
+  },
+  {
+   "id": "roof-1",
+   "kind": "area",
+   "rect": [
+    295,
+    38,
+    235,
+    82
+   ],
+   "label": {
+    "fr": "Toit",
+    "en": "Roof"
+   },
+   "group": "car-1",
+   "layout": "free"
+  },
+  {
+   "id": "in-1",
+   "kind": "area",
+   "rect": [
+    295,
+    130,
+    235,
+    122
+   ],
+   "label": {
+    "fr": "Intérieur",
+    "en": "Inside"
+   },
+   "group": "car-1",
+   "layout": "free"
+  },
+  {
+   "id": "car-2",
+   "kind": "group",
+   "rect": [
+    555,
+    10,
+    255,
+    252
+   ],
+   "label": {
+    "fr": "Wagon 3",
+    "en": "Car 3"
+   }
+  },
+  {
+   "id": "roof-2",
+   "kind": "area",
+   "rect": [
+    565,
+    38,
+    235,
+    82
+   ],
+   "label": {
+    "fr": "Toit",
+    "en": "Roof"
+   },
+   "group": "car-2",
+   "layout": "free"
+  },
+  {
+   "id": "in-2",
+   "kind": "area",
+   "rect": [
+    565,
+    130,
+    235,
+    122
+   ],
+   "label": {
+    "fr": "Intérieur",
+    "en": "Inside"
+   },
+   "group": "car-2",
+   "layout": "free"
+  },
+  {
+   "id": "car-3",
+   "kind": "group",
+   "rect": [
+    825,
+    10,
+    255,
+    252
+   ],
+   "label": {
+    "fr": "Locomotive",
+    "en": "Locomotive"
+   }
+  },
+  {
+   "id": "roof-3",
+   "kind": "area",
+   "rect": [
+    835,
+    38,
+    235,
+    82
+   ],
+   "label": {
+    "fr": "Toit",
+    "en": "Roof"
+   },
+   "group": "car-3",
+   "layout": "free"
+  },
+  {
+   "id": "in-3",
+   "kind": "area",
+   "rect": [
+    835,
+    130,
+    235,
+    122
+   ],
+   "label": {
+    "fr": "Intérieur",
+    "en": "Inside"
+   },
+   "group": "car-3",
+   "layout": "free"
+  },
+  {
+   "id": "rounds",
+   "kind": "deck",
+   "rect": [
+    15,
+    275,
+    120,
+    165
+   ],
+   "label": {
+    "fr": "Cartes Manche",
+    "en": "Round cards"
+   }
+  },
+  {
+   "id": "round",
+   "kind": "area",
+   "rect": [
+    150,
+    275,
+    330,
+    165
+   ],
+   "label": {
+    "fr": "Manche en cours",
+    "en": "Current round"
+   },
+   "layout": "free"
+  },
+  {
+   "id": "pile",
+   "kind": "pile",
+   "rect": [
+    495,
+    275,
+    230,
+    165
+   ],
+   "label": {
+    "fr": "Pile commune",
+    "en": "Common deck"
+   },
+   "layout": "stack"
+  },
+  {
+   "id": "played",
+   "kind": "slot",
+   "rect": [
+    740,
+    275,
+    235,
+    165
+   ],
+   "label": {
+    "fr": "Carte jouée",
+    "en": "Card being played"
+   },
+   "slots": true,
+   "places": {
+    "count": 1,
+    "size": [
+     44,
+     62
+    ]
+   }
+  },
+  {
+   "id": "reserve",
+   "kind": "area",
+   "rect": [
+    990,
+    275,
+    95,
+    165
+   ],
+   "label": {
+    "fr": "Réserve",
+    "en": "Supply"
+   },
+   "layout": "free",
+   "labelAlign": "middle"
+  },
+  {
+   "id": "dom-p1",
+   "kind": "group",
+   "rect": [
+    15,
+    455,
+    350,
+    295
+   ],
+   "label": {
+    "fr": "Alice joue Doc",
+    "en": "Alice plays Doc"
+   },
+   "owner": "p1"
+  },
+  {
+   "id": "hand-p1",
+   "kind": "hand",
+   "rect": [
+    25,
+    483,
+    330,
+    102
+   ],
+   "label": {
+    "fr": "Main",
+    "en": "Hand"
+   },
+   "group": "dom-p1",
+   "layout": "fan",
+   "secret": true,
+   "owner": "p1"
+  },
+  {
+   "id": "barrel-p1",
+   "kind": "pile",
+   "rect": [
+    25,
+    597,
+    80,
+    143
+   ],
+   "label": {
+    "fr": "Barillet",
+    "en": "Cylinder"
+   },
+   "group": "dom-p1",
+   "layout": "stack",
+   "owner": "p1",
+   "labelAlign": "middle"
+  },
+  {
+   "id": "loot-p1",
+   "kind": "area",
+   "rect": [
+    115,
+    597,
+    150,
+    143
+   ],
+   "label": {
+    "fr": "Butin",
+    "en": "Loot"
+   },
+   "group": "dom-p1",
+   "layout": "free",
+   "owner": "p1"
+  },
+  {
+   "id": "deck-p1",
+   "kind": "deck",
+   "rect": [
+    275,
+    597,
+    80,
+    143
+   ],
+   "label": {
+    "fr": "Pioche",
+    "en": "Deck"
+   },
+   "group": "dom-p1",
+   "owner": "p1",
+   "labelAlign": "middle"
+  },
+  {
+   "id": "fp-p1",
+   "kind": "slot",
+   "rect": [
+    333,
+    458,
+    26,
+    26
+   ],
+   "hidden": true,
+   "layout": "free"
+  },
+  {
+   "id": "dom-p2",
+   "kind": "group",
+   "rect": [
+    375,
+    455,
+    350,
+    295
+   ],
+   "label": {
+    "fr": "Bruno joue Django",
+    "en": "Bruno plays Django"
+   },
+   "owner": "p2"
+  },
+  {
+   "id": "hand-p2",
+   "kind": "hand",
+   "rect": [
+    385,
+    483,
+    330,
+    102
+   ],
+   "label": {
+    "fr": "Main",
+    "en": "Hand"
+   },
+   "group": "dom-p2",
+   "layout": "fan",
+   "secret": true,
+   "owner": "p2"
+  },
+  {
+   "id": "barrel-p2",
+   "kind": "pile",
+   "rect": [
+    385,
+    597,
+    80,
+    143
+   ],
+   "label": {
+    "fr": "Barillet",
+    "en": "Cylinder"
+   },
+   "group": "dom-p2",
+   "layout": "stack",
+   "owner": "p2",
+   "labelAlign": "middle"
+  },
+  {
+   "id": "loot-p2",
+   "kind": "area",
+   "rect": [
+    475,
+    597,
+    150,
+    143
+   ],
+   "label": {
+    "fr": "Butin",
+    "en": "Loot"
+   },
+   "group": "dom-p2",
+   "layout": "free",
+   "owner": "p2"
+  },
+  {
+   "id": "deck-p2",
+   "kind": "deck",
+   "rect": [
+    635,
+    597,
+    80,
+    143
+   ],
+   "label": {
+    "fr": "Pioche",
+    "en": "Deck"
+   },
+   "group": "dom-p2",
+   "owner": "p2",
+   "labelAlign": "middle"
+  },
+  {
+   "id": "fp-p2",
+   "kind": "slot",
+   "rect": [
+    693,
+    458,
+    26,
+    26
+   ],
+   "hidden": true,
+   "layout": "free"
+  },
+  {
+   "id": "dom-p3",
+   "kind": "group",
+   "rect": [
+    735,
+    455,
+    350,
+    295
+   ],
+   "label": {
+    "fr": "Chloé joue Belle",
+    "en": "Chloé plays Belle"
+   },
+   "owner": "p3"
+  },
+  {
+   "id": "hand-p3",
+   "kind": "hand",
+   "rect": [
+    745,
+    483,
+    330,
+    102
+   ],
+   "label": {
+    "fr": "Main",
+    "en": "Hand"
+   },
+   "group": "dom-p3",
+   "layout": "fan",
+   "secret": true,
+   "owner": "p3"
+  },
+  {
+   "id": "barrel-p3",
+   "kind": "pile",
+   "rect": [
+    745,
+    597,
+    80,
+    143
+   ],
+   "label": {
+    "fr": "Barillet",
+    "en": "Cylinder"
+   },
+   "group": "dom-p3",
+   "layout": "stack",
+   "owner": "p3",
+   "labelAlign": "middle"
+  },
+  {
+   "id": "loot-p3",
+   "kind": "area",
+   "rect": [
+    835,
+    597,
+    150,
+    143
+   ],
+   "label": {
+    "fr": "Butin",
+    "en": "Loot"
+   },
+   "group": "dom-p3",
+   "layout": "free",
+   "owner": "p3"
+  },
+  {
+   "id": "deck-p3",
+   "kind": "deck",
+   "rect": [
+    995,
+    597,
+    80,
+    143
+   ],
+   "label": {
+    "fr": "Pioche",
+    "en": "Deck"
+   },
+   "group": "dom-p3",
+   "owner": "p3",
+   "labelAlign": "middle"
+  },
+  {
+   "id": "fp-p3",
+   "kind": "slot",
+   "rect": [
+    1053,
+    458,
+    26,
+    26
+   ],
+   "hidden": true,
+   "layout": "free"
+  },
+  {
+   "id": "cat",
+   "kind": "area",
+   "rect": [
+    0,
+    0,
+    1100,
+    760
+   ],
+   "hidden": true,
+   "layout": "free"
+  }
+ ],
+ "components": [
+  {
+   "id": "b-p1",
+   "kind": "pawn",
+   "shape": "meeple",
+   "size": [
+    28,
+    34
+   ],
+   "owner": "p1",
+   "label": {
+    "fr": "Bandit d'Alice",
+    "en": "Alice's bandit"
+   },
+   "image": null
+  },
+  {
+   "id": "b-p2",
+   "kind": "pawn",
+   "shape": "meeple",
+   "size": [
+    28,
+    34
+   ],
+   "owner": "p2",
+   "label": {
+    "fr": "Bandit de Bruno",
+    "en": "Bruno's bandit"
+   },
+   "image": null
+  },
+  {
+   "id": "b-p3",
+   "kind": "pawn",
+   "shape": "meeple",
+   "size": [
+    28,
+    34
+   ],
+   "owner": "p3",
+   "label": {
+    "fr": "Bandit de Chloé",
+    "en": "Chloé's bandit"
+   },
+   "image": null
+  },
+  {
+   "id": "marshal",
+   "kind": "pawn",
+   "shape": "meeple",
+   "size": [
+    28,
+    34
+   ],
+   "color": "#d8a31a",
+   "value": "★",
+   "label": {
+    "fr": "Marshal",
+    "en": "Marshal"
+   },
+   "image": null
+  },
+  {
+   "id": "pu-1",
+   "kind": "tile",
+   "size": [
+    24,
+    24
+   ],
+   "back": "💰",
+   "color": "#e9d9a8",
+   "value": "400",
+   "label": {
+    "fr": "Bourse",
+    "en": "Purse"
+   },
+   "image": null
+  },
+  {
+   "id": "pu-2",
+   "kind": "tile",
+   "size": [
+    24,
+    24
+   ],
+   "back": "💰",
+   "color": "#e9d9a8",
+   "value": "300",
+   "label": {
+    "fr": "Bourse",
+    "en": "Purse"
+   },
+   "image": null
+  },
+  {
+   "id": "pu-3",
+   "kind": "tile",
+   "size": [
+    24,
+    24
+   ],
+   "back": "💰",
+   "color": "#e9d9a8",
+   "value": "450",
+   "label": {
+    "fr": "Bourse",
+    "en": "Purse"
+   },
+   "image": null
+  },
+  {
+   "id": "pu-4",
+   "kind": "tile",
+   "size": [
+    24,
+    24
+   ],
+   "back": "💰",
+   "color": "#e9d9a8",
+   "value": "350",
+   "label": {
+    "fr": "Bourse",
+    "en": "Purse"
+   },
+   "image": null
+  },
+  {
+   "id": "pu-5",
+   "kind": "tile",
+   "size": [
+    24,
+    24
+   ],
+   "back": "💰",
+   "color": "#e9d9a8",
+   "value": "250",
+   "label": {
+    "fr": "Bourse",
+    "en": "Purse"
+   },
+   "image": null
+  },
+  {
+   "id": "pu-6",
+   "kind": "tile",
+   "size": [
+    24,
+    24
+   ],
+   "back": "💰",
+   "color": "#e9d9a8",
+   "value": "500",
+   "label": {
+    "fr": "Bourse",
+    "en": "Purse"
+   },
+   "image": null
+  },
+  {
+   "id": "s-p1",
+   "kind": "tile",
+   "size": [
+    24,
+    24
+   ],
+   "back": "💰",
+   "color": "#e9d9a8",
+   "value": "250",
+   "label": {
+    "fr": "Bourse",
+    "en": "Purse"
+   },
+   "image": null
+  },
+  {
+   "id": "s-p2",
+   "kind": "tile",
+   "size": [
+    24,
+    24
+   ],
+   "back": "💰",
+   "color": "#e9d9a8",
+   "value": "250",
+   "label": {
+    "fr": "Bourse",
+    "en": "Purse"
+   },
+   "image": null
+  },
+  {
+   "id": "s-p3",
+   "kind": "tile",
+   "size": [
+    24,
+    24
+   ],
+   "back": "💰",
+   "color": "#e9d9a8",
+   "value": "250",
+   "label": {
+    "fr": "Bourse",
+    "en": "Purse"
+   },
+   "image": null
+  },
+  {
+   "id": "j-1",
+   "kind": "token",
+   "shape": "diamond",
+   "size": [
+    26,
+    26
+   ],
+   "color": "#d23c3c",
+   "value": "💎",
+   "label": {
+    "fr": "Bijou",
+    "en": "Jewel"
+   },
+   "image": null
+  },
+  {
+   "id": "j-2",
+   "kind": "token",
+   "shape": "diamond",
+   "size": [
+    26,
+    26
+   ],
+   "color": "#d23c3c",
+   "value": "💎",
+   "label": {
+    "fr": "Bijou",
+    "en": "Jewel"
+   },
+   "image": null
+  },
+  {
+   "id": "sb-1",
+   "kind": "tile",
+   "size": [
+    30,
+    24
+   ],
+   "color": "#8a5a2b",
+   "value": "💼",
+   "label": {
+    "fr": "Cagnotte",
+    "en": "Strongbox"
+   },
+   "image": null
+  },
+  {
+   "id": "sb-2",
+   "kind": "tile",
+   "size": [
+    30,
+    24
+   ],
+   "color": "#8a5a2b",
+   "value": "💼",
+   "label": {
+    "fr": "Cagnotte",
+    "en": "Strongbox"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p1-move1",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p1",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3b6fd1"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "⇄",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3b6fd1"
+    }
+   ],
+   "label": {
+    "fr": "Déplacement",
+    "en": "Move"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p1-move2",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p1",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3b6fd1"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "⇄",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3b6fd1"
+    }
+   ],
+   "label": {
+    "fr": "Déplacement",
+    "en": "Move"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p1-floor1",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p1",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3b6fd1"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "⇅",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3b6fd1"
+    }
+   ],
+   "label": {
+    "fr": "Changement d'étage",
+    "en": "Floor Change"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p1-floor2",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p1",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3b6fd1"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "⇅",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3b6fd1"
+    }
+   ],
+   "label": {
+    "fr": "Changement d'étage",
+    "en": "Floor Change"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p1-fire1",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p1",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3b6fd1"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "🔫",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3b6fd1"
+    }
+   ],
+   "label": {
+    "fr": "Tir",
+    "en": "Fire"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p1-fire2",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p1",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3b6fd1"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "🔫",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3b6fd1"
+    }
+   ],
+   "label": {
+    "fr": "Tir",
+    "en": "Fire"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p1-rob1",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p1",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3b6fd1"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "$",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3b6fd1"
+    }
+   ],
+   "label": {
+    "fr": "Braquage",
+    "en": "Robbery"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p1-rob2",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p1",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3b6fd1"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "$",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3b6fd1"
+    }
+   ],
+   "label": {
+    "fr": "Braquage",
+    "en": "Robbery"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p1-punch1",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p1",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3b6fd1"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "👊",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3b6fd1"
+    }
+   ],
+   "label": {
+    "fr": "Coup de poing",
+    "en": "Punch"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p1-marshal1",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p1",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3b6fd1"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "★",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3b6fd1"
+    }
+   ],
+   "label": {
+    "fr": "Marshal",
+    "en": "Marshal"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p2-move1",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p2",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3a3a3a"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "⇄",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3a3a3a"
+    }
+   ],
+   "label": {
+    "fr": "Déplacement",
+    "en": "Move"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p2-move2",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p2",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3a3a3a"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "⇄",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3a3a3a"
+    }
+   ],
+   "label": {
+    "fr": "Déplacement",
+    "en": "Move"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p2-floor1",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p2",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3a3a3a"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "⇅",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3a3a3a"
+    }
+   ],
+   "label": {
+    "fr": "Changement d'étage",
+    "en": "Floor Change"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p2-floor2",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p2",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3a3a3a"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "⇅",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3a3a3a"
+    }
+   ],
+   "label": {
+    "fr": "Changement d'étage",
+    "en": "Floor Change"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p2-fire1",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p2",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3a3a3a"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "🔫",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3a3a3a"
+    }
+   ],
+   "label": {
+    "fr": "Tir",
+    "en": "Fire"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p2-fire2",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p2",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3a3a3a"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "🔫",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3a3a3a"
+    }
+   ],
+   "label": {
+    "fr": "Tir",
+    "en": "Fire"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p2-rob1",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p2",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3a3a3a"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "$",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3a3a3a"
+    }
+   ],
+   "label": {
+    "fr": "Braquage",
+    "en": "Robbery"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p2-rob2",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p2",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3a3a3a"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "$",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3a3a3a"
+    }
+   ],
+   "label": {
+    "fr": "Braquage",
+    "en": "Robbery"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p2-punch1",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p2",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3a3a3a"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "👊",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3a3a3a"
+    }
+   ],
+   "label": {
+    "fr": "Coup de poing",
+    "en": "Punch"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p2-marshal1",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p2",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3a3a3a"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "★",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3a3a3a"
+    }
+   ],
+   "label": {
+    "fr": "Marshal",
+    "en": "Marshal"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p3-move1",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p3",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c845b4"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "⇄",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c845b4"
+    }
+   ],
+   "label": {
+    "fr": "Déplacement",
+    "en": "Move"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p3-move2",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p3",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c845b4"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "⇄",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c845b4"
+    }
+   ],
+   "label": {
+    "fr": "Déplacement",
+    "en": "Move"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p3-floor1",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p3",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c845b4"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "⇅",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c845b4"
+    }
+   ],
+   "label": {
+    "fr": "Changement d'étage",
+    "en": "Floor Change"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p3-floor2",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p3",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c845b4"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "⇅",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c845b4"
+    }
+   ],
+   "label": {
+    "fr": "Changement d'étage",
+    "en": "Floor Change"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p3-fire1",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p3",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c845b4"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "🔫",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c845b4"
+    }
+   ],
+   "label": {
+    "fr": "Tir",
+    "en": "Fire"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p3-fire2",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p3",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c845b4"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "🔫",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c845b4"
+    }
+   ],
+   "label": {
+    "fr": "Tir",
+    "en": "Fire"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p3-rob1",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p3",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c845b4"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "$",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c845b4"
+    }
+   ],
+   "label": {
+    "fr": "Braquage",
+    "en": "Robbery"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p3-rob2",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p3",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c845b4"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "$",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c845b4"
+    }
+   ],
+   "label": {
+    "fr": "Braquage",
+    "en": "Robbery"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p3-punch1",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p3",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c845b4"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "👊",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c845b4"
+    }
+   ],
+   "label": {
+    "fr": "Coup de poing",
+    "en": "Punch"
+   },
+   "image": null
+  },
+  {
+   "id": "a-p3-marshal1",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p3",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c845b4"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "★",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "foot",
+     "x": 0,
+     "y": 0.86,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c845b4"
+    }
+   ],
+   "label": {
+    "fr": "Marshal",
+    "en": "Marshal"
+   },
+   "image": null
+  },
+  {
+   "id": "bl-p1-1",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p1",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3b6fd1"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "text": "💥",
+     "size": 0.24
+    },
+    {
+     "id": "n",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.3,
+     "text": "1",
+     "size": 0.24,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Balle 1",
+    "en": "Bullet 1"
+   },
+   "image": null
+  },
+  {
+   "id": "bl-p1-2",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p1",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3b6fd1"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "text": "💥",
+     "size": 0.24
+    },
+    {
+     "id": "n",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.3,
+     "text": "2",
+     "size": 0.24,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Balle 2",
+    "en": "Bullet 2"
+   },
+   "image": null
+  },
+  {
+   "id": "bl-p1-3",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p1",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3b6fd1"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "text": "💥",
+     "size": 0.24
+    },
+    {
+     "id": "n",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.3,
+     "text": "3",
+     "size": 0.24,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Balle 3",
+    "en": "Bullet 3"
+   },
+   "image": null
+  },
+  {
+   "id": "bl-p1-4",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p1",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3b6fd1"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "text": "💥",
+     "size": 0.24
+    },
+    {
+     "id": "n",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.3,
+     "text": "4",
+     "size": 0.24,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Balle 4",
+    "en": "Bullet 4"
+   },
+   "image": null
+  },
+  {
+   "id": "bl-p1-5",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p1",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3b6fd1"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "text": "💥",
+     "size": 0.24
+    },
+    {
+     "id": "n",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.3,
+     "text": "5",
+     "size": 0.24,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Balle 5",
+    "en": "Bullet 5"
+   },
+   "image": null
+  },
+  {
+   "id": "bl-p1-6",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p1",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3b6fd1"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "text": "💥",
+     "size": 0.24
+    },
+    {
+     "id": "n",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.3,
+     "text": "6",
+     "size": 0.24,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Balle 6",
+    "en": "Bullet 6"
+   },
+   "image": null
+  },
+  {
+   "id": "bl-p2-1",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p2",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3a3a3a"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "text": "💥",
+     "size": 0.24
+    },
+    {
+     "id": "n",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.3,
+     "text": "1",
+     "size": 0.24,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Balle 1",
+    "en": "Bullet 1"
+   },
+   "image": null
+  },
+  {
+   "id": "bl-p2-2",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p2",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3a3a3a"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "text": "💥",
+     "size": 0.24
+    },
+    {
+     "id": "n",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.3,
+     "text": "2",
+     "size": 0.24,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Balle 2",
+    "en": "Bullet 2"
+   },
+   "image": null
+  },
+  {
+   "id": "bl-p2-3",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p2",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3a3a3a"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "text": "💥",
+     "size": 0.24
+    },
+    {
+     "id": "n",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.3,
+     "text": "3",
+     "size": 0.24,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Balle 3",
+    "en": "Bullet 3"
+   },
+   "image": null
+  },
+  {
+   "id": "bl-p2-4",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p2",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3a3a3a"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "text": "💥",
+     "size": 0.24
+    },
+    {
+     "id": "n",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.3,
+     "text": "4",
+     "size": 0.24,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Balle 4",
+    "en": "Bullet 4"
+   },
+   "image": null
+  },
+  {
+   "id": "bl-p2-5",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p2",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3a3a3a"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "text": "💥",
+     "size": 0.24
+    },
+    {
+     "id": "n",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.3,
+     "text": "5",
+     "size": 0.24,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Balle 5",
+    "en": "Bullet 5"
+   },
+   "image": null
+  },
+  {
+   "id": "bl-p2-6",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p2",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#3a3a3a"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "text": "💥",
+     "size": 0.24
+    },
+    {
+     "id": "n",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.3,
+     "text": "6",
+     "size": 0.24,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Balle 6",
+    "en": "Bullet 6"
+   },
+   "image": null
+  },
+  {
+   "id": "bl-p3-1",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p3",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c845b4"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "text": "💥",
+     "size": 0.24
+    },
+    {
+     "id": "n",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.3,
+     "text": "1",
+     "size": 0.24,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Balle 1",
+    "en": "Bullet 1"
+   },
+   "image": null
+  },
+  {
+   "id": "bl-p3-2",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p3",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c845b4"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "text": "💥",
+     "size": 0.24
+    },
+    {
+     "id": "n",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.3,
+     "text": "2",
+     "size": 0.24,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Balle 2",
+    "en": "Bullet 2"
+   },
+   "image": null
+  },
+  {
+   "id": "bl-p3-3",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p3",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c845b4"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "text": "💥",
+     "size": 0.24
+    },
+    {
+     "id": "n",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.3,
+     "text": "3",
+     "size": 0.24,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Balle 3",
+    "en": "Bullet 3"
+   },
+   "image": null
+  },
+  {
+   "id": "bl-p3-4",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p3",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c845b4"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "text": "💥",
+     "size": 0.24
+    },
+    {
+     "id": "n",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.3,
+     "text": "4",
+     "size": 0.24,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Balle 4",
+    "en": "Bullet 4"
+   },
+   "image": null
+  },
+  {
+   "id": "bl-p3-5",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p3",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c845b4"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "text": "💥",
+     "size": 0.24
+    },
+    {
+     "id": "n",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.3,
+     "text": "5",
+     "size": 0.24,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Balle 5",
+    "en": "Bullet 5"
+   },
+   "image": null
+  },
+  {
+   "id": "bl-p3-6",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p3",
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c845b4"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "text": "💥",
+     "size": 0.24
+    },
+    {
+     "id": "n",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.3,
+     "text": "6",
+     "size": 0.24,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Balle 6",
+    "en": "Bullet 6"
+   },
+   "image": null
+  },
+  {
+   "id": "nb-1",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#e07b24"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "text": "💥",
+     "size": 0.24
+    },
+    {
+     "id": "n",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.3,
+     "text": "★",
+     "size": 0.24,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Balle neutre",
+    "en": "Neutral Bullet"
+   },
+   "image": null
+  },
+  {
+   "id": "nb-2",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#e07b24"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "text": "💥",
+     "size": 0.24
+    },
+    {
+     "id": "n",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.3,
+     "text": "★",
+     "size": 0.24,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Balle neutre",
+    "en": "Neutral Bullet"
+   },
+   "image": null
+  },
+  {
+   "id": "nb-3",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#e07b24"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "text": "💥",
+     "size": 0.24
+    },
+    {
+     "id": "n",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.3,
+     "text": "★",
+     "size": 0.24,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Balle neutre",
+    "en": "Neutral Bullet"
+   },
+   "image": null
+  },
+  {
+   "id": "nb-4",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#e07b24"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "text": "💥",
+     "size": 0.24
+    },
+    {
+     "id": "n",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.3,
+     "text": "★",
+     "size": 0.24,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Balle neutre",
+    "en": "Neutral Bullet"
+   },
+   "image": null
+  },
+  {
+   "id": "nb-5",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#e07b24"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "text": "💥",
+     "size": 0.24
+    },
+    {
+     "id": "n",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.3,
+     "text": "★",
+     "size": 0.24,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Balle neutre",
+    "en": "Neutral Bullet"
+   },
+   "image": null
+  },
+  {
+   "id": "nb-6",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#e07b24"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "text": "💥",
+     "size": 0.24
+    },
+    {
+     "id": "n",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.3,
+     "text": "★",
+     "size": 0.24,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Balle neutre",
+    "en": "Neutral Bullet"
+   },
+   "image": null
+  },
+  {
+   "id": "nb-7",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#e07b24"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "text": "💥",
+     "size": 0.24
+    },
+    {
+     "id": "n",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.3,
+     "text": "★",
+     "size": 0.24,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Balle neutre",
+    "en": "Neutral Bullet"
+   },
+   "image": null
+  },
+  {
+   "id": "nb-8",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#e07b24"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "text": "💥",
+     "size": 0.24
+    },
+    {
+     "id": "n",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.3,
+     "text": "★",
+     "size": 0.24,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Balle neutre",
+    "en": "Neutral Bullet"
+   },
+   "image": null
+  },
+  {
+   "id": "ch-p1",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p1",
+   "back": "1000 $",
+   "fields": [
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.2,
+     "fill": "#3b6fd1",
+     "color": "#fff",
+     "text": "Doc",
+     "size": 0.13,
+     "bold": true
+    },
+    {
+     "id": "icon",
+     "x": 0.1,
+     "y": 0.28,
+     "w": 0.8,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "7",
+     "size": 0.26,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Carte Personnage",
+    "en": "Character card"
+   },
+   "image": null
+  },
+  {
+   "id": "ch-p2",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p2",
+   "back": "1000 $",
+   "fields": [
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.2,
+     "fill": "#3a3a3a",
+     "color": "#fff",
+     "text": "Django",
+     "size": 0.13,
+     "bold": true
+    },
+    {
+     "id": "icon",
+     "x": 0.1,
+     "y": 0.28,
+     "w": 0.8,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "➹",
+     "size": 0.26,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Carte Personnage",
+    "en": "Character card"
+   },
+   "image": null
+  },
+  {
+   "id": "ch-p3",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p3",
+   "back": "1000 $",
+   "fields": [
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.2,
+     "fill": "#c845b4",
+     "color": "#fff",
+     "text": "Belle",
+     "size": 0.13,
+     "bold": true
+    },
+    {
+     "id": "icon",
+     "x": 0.1,
+     "y": 0.28,
+     "w": 0.8,
+     "h": 0.62,
+     "fill": "#f6efdc",
+     "text": "♛",
+     "size": 0.26,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Carte Personnage",
+    "en": "Character card"
+   },
+   "image": null
+  },
+  {
+   "id": "first",
+   "kind": "token",
+   "size": [
+    26,
+    26
+   ],
+   "color": "#d8a31a",
+   "value": "1",
+   "label": {
+    "fr": "Premier Joueur",
+    "en": "First Player"
+   },
+   "image": null
+  },
+  {
+   "id": "rc-1",
+   "kind": "tile",
+   "size": [
+    300,
+    120
+   ],
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "t0",
+     "x": 0.03,
+     "y": 0.08,
+     "w": 0.12,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "color": "#1d1d1d",
+     "text": "👁",
+     "size": 0.22,
+     "bold": true
+    },
+    {
+     "id": "t1",
+     "x": 0.16999999999999998,
+     "y": 0.08,
+     "w": 0.12,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "color": "#1d1d1d",
+     "text": "👁",
+     "size": 0.22,
+     "bold": true
+    },
+    {
+     "id": "t2",
+     "x": 0.30999999999999994,
+     "y": 0.08,
+     "w": 0.12,
+     "h": 0.42,
+     "fill": "#2b2b2b",
+     "color": "#ffffff",
+     "text": "◠",
+     "size": 0.22,
+     "bold": true
+    },
+    {
+     "id": "t3",
+     "x": 0.44999999999999996,
+     "y": 0.08,
+     "w": 0.12,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "color": "#1d1d1d",
+     "text": "↺",
+     "size": 0.22,
+     "bold": true
+    },
+    {
+     "id": "event",
+     "x": 0.68,
+     "y": 0.08,
+     "w": 0.3,
+     "h": 0.21,
+     "fill": "#fff4d6",
+     "text": {
+      "fr": "Marshal",
+      "en": "Angry"
+     },
+     "size": 0.11,
+     "bold": true
+    },
+    {
+     "id": "event2",
+     "x": 0.68,
+     "y": 0.29,
+     "w": 0.3,
+     "h": 0.21,
+     "fill": "#fff4d6",
+     "text": {
+      "fr": "en colère",
+      "en": "Marshal"
+     },
+     "size": 0.11,
+     "bold": true
+    },
+    {
+     "id": "art",
+     "x": 0,
+     "y": 0.58,
+     "w": 1,
+     "h": 0.42,
+     "fill": "#b8c46a",
+     "color": "#1d1d1d",
+     "text": {
+      "fr": "Carte Manche 2-4",
+      "en": "Round card 2-4"
+     },
+     "size": 0.14,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Carte Manche",
+    "en": "Round card"
+   },
+   "image": null
+  },
+  {
+   "id": "rc-2",
+   "kind": "tile",
+   "size": [
+    300,
+    120
+   ],
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "t0",
+     "x": 0.03,
+     "y": 0.08,
+     "w": 0.12,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "color": "#1d1d1d",
+     "text": "👁",
+     "size": 0.22,
+     "bold": true
+    },
+    {
+     "id": "t1",
+     "x": 0.16999999999999998,
+     "y": 0.08,
+     "w": 0.12,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "color": "#1d1d1d",
+     "text": "👁",
+     "size": 0.22,
+     "bold": true
+    },
+    {
+     "id": "t2",
+     "x": 0.30999999999999994,
+     "y": 0.08,
+     "w": 0.12,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "color": "#1d1d1d",
+     "text": "👁",
+     "size": 0.22,
+     "bold": true
+    },
+    {
+     "id": "t3",
+     "x": 0.44999999999999996,
+     "y": 0.08,
+     "w": 0.12,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "color": "#1d1d1d",
+     "text": "👁",
+     "size": 0.22,
+     "bold": true
+    },
+    {
+     "id": "event",
+     "x": 0.68,
+     "y": 0.08,
+     "w": 0.3,
+     "h": 0.42,
+     "fill": "#fff4d6",
+     "text": {
+      "fr": "Freinage",
+      "en": "Braking"
+     },
+     "size": 0.11,
+     "bold": true
+    },
+    {
+     "id": "art",
+     "x": 0,
+     "y": 0.58,
+     "w": 1,
+     "h": 0.42,
+     "fill": "#b8c46a",
+     "color": "#1d1d1d",
+     "text": {
+      "fr": "Carte Manche 2-4",
+      "en": "Round card 2-4"
+     },
+     "size": 0.14,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Carte Manche",
+    "en": "Round card"
+   },
+   "image": null
+  },
+  {
+   "id": "rc-3",
+   "kind": "tile",
+   "size": [
+    300,
+    120
+   ],
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "t0",
+     "x": 0.03,
+     "y": 0.08,
+     "w": 0.12,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "color": "#1d1d1d",
+     "text": "👁",
+     "size": 0.22,
+     "bold": true
+    },
+    {
+     "id": "t1",
+     "x": 0.16999999999999998,
+     "y": 0.08,
+     "w": 0.12,
+     "h": 0.42,
+     "fill": "#2b2b2b",
+     "color": "#ffffff",
+     "text": "◠",
+     "size": 0.22,
+     "bold": true
+    },
+    {
+     "id": "t2",
+     "x": 0.30999999999999994,
+     "y": 0.08,
+     "w": 0.2,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "color": "#1d1d1d",
+     "text": "⏩",
+     "size": 0.22,
+     "bold": true
+    },
+    {
+     "id": "t3",
+     "x": 0.5299999999999999,
+     "y": 0.08,
+     "w": 0.12,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "color": "#1d1d1d",
+     "text": "👁",
+     "size": 0.22,
+     "bold": true
+    },
+    {
+     "id": "event",
+     "x": 0.68,
+     "y": 0.08,
+     "w": 0.3,
+     "h": 0.21,
+     "fill": "#fff4d6",
+     "text": {
+      "fr": "Prenez",
+      "en": "Take"
+     },
+     "size": 0.11,
+     "bold": true
+    },
+    {
+     "id": "event2",
+     "x": 0.68,
+     "y": 0.29,
+     "w": 0.3,
+     "h": 0.21,
+     "fill": "#fff4d6",
+     "text": {
+      "fr": "tout !",
+      "en": "It All!"
+     },
+     "size": 0.11,
+     "bold": true
+    },
+    {
+     "id": "art",
+     "x": 0,
+     "y": 0.58,
+     "w": 1,
+     "h": 0.42,
+     "fill": "#b8c46a",
+     "color": "#1d1d1d",
+     "text": {
+      "fr": "Carte Manche 2-4",
+      "en": "Round card 2-4"
+     },
+     "size": 0.14,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Carte Manche",
+    "en": "Round card"
+   },
+   "image": null
+  },
+  {
+   "id": "rc-4",
+   "kind": "tile",
+   "size": [
+    300,
+    120
+   ],
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "t0",
+     "x": 0.03,
+     "y": 0.08,
+     "w": 0.12,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "color": "#1d1d1d",
+     "text": "👁",
+     "size": 0.22,
+     "bold": true
+    },
+    {
+     "id": "t1",
+     "x": 0.16999999999999998,
+     "y": 0.08,
+     "w": 0.12,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "color": "#1d1d1d",
+     "text": "👁",
+     "size": 0.22,
+     "bold": true
+    },
+    {
+     "id": "t2",
+     "x": 0.30999999999999994,
+     "y": 0.08,
+     "w": 0.12,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "color": "#1d1d1d",
+     "text": "👁",
+     "size": 0.22,
+     "bold": true
+    },
+    {
+     "id": "t3",
+     "x": 0.44999999999999996,
+     "y": 0.08,
+     "w": 0.12,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "color": "#1d1d1d",
+     "text": "👁",
+     "size": 0.22,
+     "bold": true
+    },
+    {
+     "id": "t4",
+     "x": 0.59,
+     "y": 0.08,
+     "w": 0.12,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "color": "#1d1d1d",
+     "text": "👁",
+     "size": 0.22,
+     "bold": true
+    },
+    {
+     "id": "event",
+     "x": 0.68,
+     "y": 0.08,
+     "w": 0.3,
+     "h": 0.21,
+     "fill": "#fff4d6",
+     "text": {
+      "fr": "Rébellion des",
+      "en": "Passengers'"
+     },
+     "size": 0.11,
+     "bold": true
+    },
+    {
+     "id": "event2",
+     "x": 0.68,
+     "y": 0.29,
+     "w": 0.3,
+     "h": 0.21,
+     "fill": "#fff4d6",
+     "text": {
+      "fr": "passagers",
+      "en": "Rebellion"
+     },
+     "size": 0.11,
+     "bold": true
+    },
+    {
+     "id": "art",
+     "x": 0,
+     "y": 0.58,
+     "w": 1,
+     "h": 0.42,
+     "fill": "#b8c46a",
+     "color": "#1d1d1d",
+     "text": {
+      "fr": "Carte Manche 2-4",
+      "en": "Round card 2-4"
+     },
+     "size": 0.14,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Carte Manche",
+    "en": "Round card"
+   },
+   "image": null
+  },
+  {
+   "id": "rc-st",
+   "kind": "tile",
+   "size": [
+    300,
+    120
+   ],
+   "back": "🚂",
+   "fields": [
+    {
+     "id": "t0",
+     "x": 0.03,
+     "y": 0.08,
+     "w": 0.12,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "color": "#1d1d1d",
+     "text": "👁",
+     "size": 0.22,
+     "bold": true
+    },
+    {
+     "id": "t1",
+     "x": 0.16999999999999998,
+     "y": 0.08,
+     "w": 0.12,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "color": "#1d1d1d",
+     "text": "👁",
+     "size": 0.22,
+     "bold": true
+    },
+    {
+     "id": "t2",
+     "x": 0.30999999999999994,
+     "y": 0.08,
+     "w": 0.12,
+     "h": 0.42,
+     "fill": "#2b2b2b",
+     "color": "#ffffff",
+     "text": "◠",
+     "size": 0.22,
+     "bold": true
+    },
+    {
+     "id": "t3",
+     "x": 0.44999999999999996,
+     "y": 0.08,
+     "w": 0.12,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "color": "#1d1d1d",
+     "text": "👁",
+     "size": 0.22,
+     "bold": true
+    },
+    {
+     "id": "event",
+     "x": 0.68,
+     "y": 0.08,
+     "w": 0.3,
+     "h": 0.21,
+     "fill": "#fff4d6",
+     "text": {
+      "fr": "Vengeance",
+      "en": "Marshal's"
+     },
+     "size": 0.11,
+     "bold": true
+    },
+    {
+     "id": "event2",
+     "x": 0.68,
+     "y": 0.29,
+     "w": 0.3,
+     "h": 0.21,
+     "fill": "#fff4d6",
+     "text": {
+      "fr": "du Marshal",
+      "en": "Revenge"
+     },
+     "size": 0.11,
+     "bold": true
+    },
+    {
+     "id": "art",
+     "x": 0,
+     "y": 0.58,
+     "w": 1,
+     "h": 0.42,
+     "fill": "#7a3b22",
+     "color": "#fff",
+     "text": {
+      "fr": "Arrivée en gare",
+      "en": "Train Station"
+     },
+     "size": 0.14,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Arrivée en gare",
+    "en": "Train Station"
+   },
+   "image": null
+  },
+  {
+   "id": "cat-bg",
+   "kind": "tile",
+   "size": [
+    1100,
+    760
+   ],
+   "fields": [
+    {
+     "id": "bg",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "fill": "#1f2433"
+    }
+   ],
+   "image": null
+  },
+  {
+   "id": "cat-a-move",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c9a227"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.5,
+     "fill": "#f6efdc",
+     "text": "⇄",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0.72,
+     "w": 1,
+     "h": 0.24,
+     "text": {
+      "fr": "Déplacement",
+      "en": "Move"
+     },
+     "size": 0.085,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Déplacement",
+    "en": "Move"
+   },
+   "image": null
+  },
+  {
+   "id": "cat-a-floor",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c9a227"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.5,
+     "fill": "#f6efdc",
+     "text": "⇅",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0.72,
+     "w": 1,
+     "h": 0.12,
+     "text": {
+      "fr": "Changement",
+      "en": "Floor"
+     },
+     "size": 0.1,
+     "bold": true
+    },
+    {
+     "id": "name2",
+     "x": 0,
+     "y": 0.84,
+     "w": 1,
+     "h": 0.12,
+     "text": {
+      "fr": "d'étage",
+      "en": "Change"
+     },
+     "size": 0.1,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Changement d'étage",
+    "en": "Floor Change"
+   },
+   "image": null
+  },
+  {
+   "id": "cat-a-fire",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c9a227"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.5,
+     "fill": "#f6efdc",
+     "text": "🔫",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0.72,
+     "w": 1,
+     "h": 0.24,
+     "text": {
+      "fr": "Tir",
+      "en": "Fire"
+     },
+     "size": 0.085,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Tir",
+    "en": "Fire"
+   },
+   "image": null
+  },
+  {
+   "id": "cat-a-rob",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c9a227"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.5,
+     "fill": "#f6efdc",
+     "text": "$",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0.72,
+     "w": 1,
+     "h": 0.24,
+     "text": {
+      "fr": "Braquage",
+      "en": "Robbery"
+     },
+     "size": 0.085,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Braquage",
+    "en": "Robbery"
+   },
+   "image": null
+  },
+  {
+   "id": "cat-a-punch",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c9a227"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.5,
+     "fill": "#f6efdc",
+     "text": "👊",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0.72,
+     "w": 1,
+     "h": 0.24,
+     "text": {
+      "fr": "Coup de poing",
+      "en": "Punch"
+     },
+     "size": 0.085,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Coup de poing",
+    "en": "Punch"
+   },
+   "image": null
+  },
+  {
+   "id": "cat-a-marshal",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "fields": [
+    {
+     "id": "band",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.14,
+     "fill": "#c9a227"
+    },
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.2,
+     "w": 0.84,
+     "h": 0.5,
+     "fill": "#f6efdc",
+     "text": "★",
+     "size": 0.3,
+     "bold": true
+    },
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0.72,
+     "w": 1,
+     "h": 0.24,
+     "text": {
+      "fr": "Marshal",
+      "en": "Marshal"
+     },
+     "size": 0.085,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Marshal",
+    "en": "Marshal"
+   },
+   "image": null
+  },
+  {
+   "id": "cat-rc",
+   "kind": "tile",
+   "size": [
+    300,
+    120
+   ],
+   "fields": [
+    {
+     "id": "t0",
+     "x": 0.03,
+     "y": 0.08,
+     "w": 0.12,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "color": "#1d1d1d",
+     "text": "👁",
+     "size": 0.22,
+     "bold": true
+    },
+    {
+     "id": "t1",
+     "x": 0.16999999999999998,
+     "y": 0.08,
+     "w": 0.12,
+     "h": 0.42,
+     "fill": "#2b2b2b",
+     "color": "#ffffff",
+     "text": "◠",
+     "size": 0.22,
+     "bold": true
+    },
+    {
+     "id": "t2",
+     "x": 0.30999999999999994,
+     "y": 0.08,
+     "w": 0.2,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "color": "#1d1d1d",
+     "text": "⏩",
+     "size": 0.22,
+     "bold": true
+    },
+    {
+     "id": "t3",
+     "x": 0.5299999999999999,
+     "y": 0.08,
+     "w": 0.12,
+     "h": 0.42,
+     "fill": "#f6efdc",
+     "color": "#1d1d1d",
+     "text": "👁",
+     "size": 0.22,
+     "bold": true
+    },
+    {
+     "id": "event",
+     "x": 0.68,
+     "y": 0.08,
+     "w": 0.3,
+     "h": 0.21,
+     "fill": "#fff4d6",
+     "text": {
+      "fr": "Prenez",
+      "en": "Take"
+     },
+     "size": 0.11,
+     "bold": true
+    },
+    {
+     "id": "event2",
+     "x": 0.68,
+     "y": 0.29,
+     "w": 0.3,
+     "h": 0.21,
+     "fill": "#fff4d6",
+     "text": {
+      "fr": "tout !",
+      "en": "It All!"
+     },
+     "size": 0.11,
+     "bold": true
+    },
+    {
+     "id": "art",
+     "x": 0,
+     "y": 0.58,
+     "w": 1,
+     "h": 0.42,
+     "fill": "#b8c46a",
+     "color": "#1d1d1d",
+     "text": {
+      "fr": "Carte Manche 2-4",
+      "en": "Round card 2-4"
+     },
+     "size": 0.14,
+     "bold": true
+    }
+   ],
+   "label": {
+    "fr": "Carte Manche",
+    "en": "Round card"
+   },
+   "image": null
+  },
+  {
+   "id": "cat-e-angry",
+   "kind": "tile",
+   "size": [
+    500,
+    100
+   ],
+   "fields": [
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.34,
+     "fill": "#b8c46a",
+     "color": "#1d1d1d",
+     "text": {
+      "fr": "Marshal en colère",
+      "en": "Angry Marshal"
+     },
+     "size": 0.2,
+     "bold": true
+    },
+    {
+     "id": "l1",
+     "x": 0,
+     "y": 0.34,
+     "w": 1,
+     "h": 0.33,
+     "fill": "#f3ead2",
+     "text": {
+      "fr": "Chaque bandit sur le toit du wagon du Marshal",
+      "en": "Each bandit on the roof of the Marshal's car"
+     },
+     "size": 0.17
+    },
+    {
+     "id": "l2",
+     "x": 0,
+     "y": 0.67,
+     "w": 1,
+     "h": 0.33,
+     "fill": "#f3ead2",
+     "text": {
+      "fr": "reçoit une Balle neutre. Puis le Marshal recule d'un wagon.",
+      "en": "takes a Neutral Bullet. Then the Marshal moves back one car."
+     },
+     "size": 0.17
+    }
+   ],
+   "image": null
+  },
+  {
+   "id": "cat-e-swivel",
+   "kind": "tile",
+   "size": [
+    500,
+    100
+   ],
+   "fields": [
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.34,
+     "fill": "#b8c46a",
+     "color": "#1d1d1d",
+     "text": {
+      "fr": "Potence tournante",
+      "en": "Swivel Arm"
+     },
+     "size": 0.2,
+     "bold": true
+    },
+    {
+     "id": "l1",
+     "x": 0,
+     "y": 0.34,
+     "w": 1,
+     "h": 0.33,
+     "fill": "#f3ead2",
+     "text": {
+      "fr": "Tous les bandits sur un toit",
+      "en": "All bandits on a roof"
+     },
+     "size": 0.17
+    },
+    {
+     "id": "l2",
+     "x": 0,
+     "y": 0.67,
+     "w": 1,
+     "h": 0.33,
+     "fill": "#f3ead2",
+     "text": {
+      "fr": "vont sur le toit du Wagon de queue.",
+      "en": "go to the roof of the caboose."
+     },
+     "size": 0.17
+    }
+   ],
+   "image": null
+  },
+  {
+   "id": "cat-e-braking",
+   "kind": "tile",
+   "size": [
+    500,
+    100
+   ],
+   "fields": [
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.34,
+     "fill": "#b8c46a",
+     "color": "#1d1d1d",
+     "text": {
+      "fr": "Freinage",
+      "en": "Braking"
+     },
+     "size": 0.2,
+     "bold": true
+    },
+    {
+     "id": "l1",
+     "x": 0,
+     "y": 0.34,
+     "w": 1,
+     "h": 0.33,
+     "fill": "#f3ead2",
+     "text": {
+      "fr": "Tous les bandits sur un toit avancent d'un wagon",
+      "en": "All bandits on a roof move one car"
+     },
+     "size": 0.17
+    },
+    {
+     "id": "l2",
+     "x": 0,
+     "y": 0.67,
+     "w": 1,
+     "h": 0.33,
+     "fill": "#f3ead2",
+     "text": {
+      "fr": "vers la Locomotive.",
+      "en": "toward the locomotive."
+     },
+     "size": 0.17
+    }
+   ],
+   "image": null
+  },
+  {
+   "id": "cat-e-takeall",
+   "kind": "tile",
+   "size": [
+    500,
+    100
+   ],
+   "fields": [
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.34,
+     "fill": "#b8c46a",
+     "color": "#1d1d1d",
+     "text": {
+      "fr": "Prenez tout !",
+      "en": "Take It All!"
+     },
+     "size": 0.2,
+     "bold": true
+    },
+    {
+     "id": "l1",
+     "x": 0,
+     "y": 0.34,
+     "w": 1,
+     "h": 0.33,
+     "fill": "#f3ead2",
+     "text": {
+      "fr": "La deuxième Cagnotte est posée",
+      "en": "The second Strongbox is placed"
+     },
+     "size": 0.17
+    },
+    {
+     "id": "l2",
+     "x": 0,
+     "y": 0.67,
+     "w": 1,
+     "h": 0.33,
+     "fill": "#f3ead2",
+     "text": {
+      "fr": "à l'intérieur du wagon du Marshal.",
+      "en": "inside the Marshal's car."
+     },
+     "size": 0.17
+    }
+   ],
+   "image": null
+  },
+  {
+   "id": "cat-e-rebellion",
+   "kind": "tile",
+   "size": [
+    500,
+    100
+   ],
+   "fields": [
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.34,
+     "fill": "#b8c46a",
+     "color": "#1d1d1d",
+     "text": {
+      "fr": "Rébellion des passagers",
+      "en": "Passengers' Rebellion"
+     },
+     "size": 0.2,
+     "bold": true
+    },
+    {
+     "id": "l1",
+     "x": 0,
+     "y": 0.34,
+     "w": 1,
+     "h": 0.33,
+     "fill": "#f3ead2",
+     "text": {
+      "fr": "Chaque bandit à l'intérieur d'un wagon",
+      "en": "Each bandit inside a car"
+     },
+     "size": 0.17
+    },
+    {
+     "id": "l2",
+     "x": 0,
+     "y": 0.67,
+     "w": 1,
+     "h": 0.33,
+     "fill": "#f3ead2",
+     "text": {
+      "fr": "reçoit une Balle neutre.",
+      "en": "takes a Neutral Bullet."
+     },
+     "size": 0.17
+    }
+   ],
+   "image": null
+  },
+  {
+   "id": "cat-e-pickpocket",
+   "kind": "tile",
+   "size": [
+    500,
+    100
+   ],
+   "fields": [
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.34,
+     "fill": "#e8c25a",
+     "color": "#1d1d1d",
+     "text": {
+      "fr": "Vol à la tire",
+      "en": "Pickpocketing"
+     },
+     "size": 0.2,
+     "bold": true
+    },
+    {
+     "id": "l1",
+     "x": 0,
+     "y": 0.34,
+     "w": 1,
+     "h": 0.33,
+     "fill": "#f3ead2",
+     "text": {
+      "fr": "Un bandit seul sur sa position",
+      "en": "A bandit alone on their spot"
+     },
+     "size": 0.17
+    },
+    {
+     "id": "l2",
+     "x": 0,
+     "y": 0.67,
+     "w": 1,
+     "h": 0.33,
+     "fill": "#f3ead2",
+     "text": {
+      "fr": "peut y prendre une Bourse, s'il y en a une.",
+      "en": "may take a Purse there, if there is one."
+     },
+     "size": 0.17
+    }
+   ],
+   "image": null
+  },
+  {
+   "id": "cat-e-revenge",
+   "kind": "tile",
+   "size": [
+    500,
+    100
+   ],
+   "fields": [
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.34,
+     "fill": "#e8c25a",
+     "color": "#1d1d1d",
+     "text": {
+      "fr": "Vengeance du Marshal",
+      "en": "Marshal's Revenge"
+     },
+     "size": 0.2,
+     "bold": true
+    },
+    {
+     "id": "l1",
+     "x": 0,
+     "y": 0.34,
+     "w": 1,
+     "h": 0.33,
+     "fill": "#f3ead2",
+     "text": {
+      "fr": "Chaque bandit sur le toit du wagon du Marshal",
+      "en": "Each bandit on the roof of the Marshal's car"
+     },
+     "size": 0.17
+    },
+    {
+     "id": "l2",
+     "x": 0,
+     "y": 0.67,
+     "w": 1,
+     "h": 0.33,
+     "fill": "#f3ead2",
+     "text": {
+      "fr": "perd sa Bourse de plus faible valeur.",
+      "en": "loses their lowest-value Purse."
+     },
+     "size": 0.17
+    }
+   ],
+   "image": null
+  },
+  {
+   "id": "cat-e-hostage",
+   "kind": "tile",
+   "size": [
+    500,
+    100
+   ],
+   "fields": [
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.34,
+     "fill": "#e8c25a",
+     "color": "#1d1d1d",
+     "text": {
+      "fr": "Prise d'otage du conducteur",
+      "en": "Hostage-Taking of the Conductor"
+     },
+     "size": 0.2,
+     "bold": true
+    },
+    {
+     "id": "l1",
+     "x": 0,
+     "y": 0.34,
+     "w": 1,
+     "h": 0.33,
+     "fill": "#f3ead2",
+     "text": {
+      "fr": "Chaque bandit dans la Locomotive",
+      "en": "Each bandit in or on the locomotive"
+     },
+     "size": 0.17
+    },
+    {
+     "id": "l2",
+     "x": 0,
+     "y": 0.67,
+     "w": 1,
+     "h": 0.33,
+     "fill": "#f3ead2",
+     "text": {
+      "fr": "ou sur son toit gagne 250 $.",
+      "en": "earns $250."
+     },
+     "size": 0.17
+    }
+   ],
+   "image": null
+  },
+  {
+   "id": "cat-pw-doc",
+   "kind": "tile",
+   "size": [
+    500,
+    100
+   ],
+   "fields": [
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.34,
+     "fill": "#3b6fd1",
+     "color": "#ffffff",
+     "text": {
+      "fr": "Doc",
+      "en": "Doc"
+     },
+     "size": 0.2,
+     "bold": true
+    },
+    {
+     "id": "l1",
+     "x": 0,
+     "y": 0.34,
+     "w": 1,
+     "h": 0.33,
+     "fill": "#f3ead2",
+     "text": {
+      "fr": "Tire sept cartes au lieu de six",
+      "en": "Draws seven cards instead of six"
+     },
+     "size": 0.17
+    },
+    {
+     "id": "l2",
+     "x": 0,
+     "y": 0.67,
+     "w": 1,
+     "h": 0.33,
+     "fill": "#f3ead2",
+     "text": {
+      "fr": "en début de manche.",
+      "en": "at the start of each round."
+     },
+     "size": 0.17
+    }
+   ],
+   "image": null
+  },
+  {
+   "id": "cat-pw-ghost",
+   "kind": "tile",
+   "size": [
+    500,
+    100
+   ],
+   "fields": [
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.34,
+     "fill": "#e8e8e8",
+     "color": "#1d1d1d",
+     "text": {
+      "fr": "Ghost",
+      "en": "Ghost"
+     },
+     "size": 0.2,
+     "bold": true
+    },
+    {
+     "id": "l1",
+     "x": 0,
+     "y": 0.34,
+     "w": 1,
+     "h": 0.33,
+     "fill": "#f3ead2",
+     "text": {
+      "fr": "Au premier tour de chaque manche, peut poser",
+      "en": "On the first turn of each round, may play"
+     },
+     "size": 0.17
+    },
+    {
+     "id": "l2",
+     "x": 0,
+     "y": 0.67,
+     "w": 1,
+     "h": 0.33,
+     "fill": "#f3ead2",
+     "text": {
+      "fr": "sa carte face cachée.",
+      "en": "his card face down."
+     },
+     "size": 0.17
+    }
+   ],
+   "image": null
+  },
+  {
+   "id": "cat-pw-cheyenne",
+   "kind": "tile",
+   "size": [
+    500,
+    100
+   ],
+   "fields": [
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.34,
+     "fill": "#3f9a45",
+     "color": "#ffffff",
+     "text": {
+      "fr": "Cheyenne",
+      "en": "Cheyenne"
+     },
+     "size": 0.2,
+     "bold": true
+    },
+    {
+     "id": "l1",
+     "x": 0,
+     "y": 0.34,
+     "w": 1,
+     "h": 0.33,
+     "fill": "#f3ead2",
+     "text": {
+      "fr": "Quand son Coup de poing fait tomber",
+      "en": "When her Punch knocks loose"
+     },
+     "size": 0.17
+    },
+    {
+     "id": "l2",
+     "x": 0,
+     "y": 0.67,
+     "w": 1,
+     "h": 0.33,
+     "fill": "#f3ead2",
+     "text": {
+      "fr": "une Bourse, elle peut la garder.",
+      "en": "a Purse, she may keep it."
+     },
+     "size": 0.17
+    }
+   ],
+   "image": null
+  },
+  {
+   "id": "cat-pw-tuco",
+   "kind": "tile",
+   "size": [
+    500,
+    100
+   ],
+   "fields": [
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.34,
+     "fill": "#d64545",
+     "color": "#ffffff",
+     "text": {
+      "fr": "Tuco",
+      "en": "Tuco"
+     },
+     "size": 0.2,
+     "bold": true
+    },
+    {
+     "id": "l1",
+     "x": 0,
+     "y": 0.34,
+     "w": 1,
+     "h": 0.33,
+     "fill": "#f3ead2",
+     "text": {
+      "fr": "Peut tirer à travers le toit sur un bandit",
+      "en": "May fire through the roof at a bandit"
+     },
+     "size": 0.17
+    },
+    {
+     "id": "l2",
+     "x": 0,
+     "y": 0.67,
+     "w": 1,
+     "h": 0.33,
+     "fill": "#f3ead2",
+     "text": {
+      "fr": "de son wagon, à l'autre étage.",
+      "en": "in his car, on the other floor."
+     },
+     "size": 0.17
+    }
+   ],
+   "image": null
+  },
+  {
+   "id": "cat-pw-django",
+   "kind": "tile",
+   "size": [
+    500,
+    100
+   ],
+   "fields": [
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.34,
+     "fill": "#3a3a3a",
+     "color": "#ffffff",
+     "text": {
+      "fr": "Django",
+      "en": "Django"
+     },
+     "size": 0.2,
+     "bold": true
+    },
+    {
+     "id": "l1",
+     "x": 0,
+     "y": 0.34,
+     "w": 1,
+     "h": 0.33,
+     "fill": "#f3ead2",
+     "text": {
+      "fr": "Son Tir repousse la cible d'un wagon,",
+      "en": "His shot pushes the target one car away,"
+     },
+     "size": 0.17
+    },
+    {
+     "id": "l2",
+     "x": 0,
+     "y": 0.67,
+     "w": 1,
+     "h": 0.33,
+     "fill": "#f3ead2",
+     "text": {
+      "fr": "dans le sens du tir.",
+      "en": "in the direction of the shot."
+     },
+     "size": 0.17
+    }
+   ],
+   "image": null
+  },
+  {
+   "id": "cat-pw-belle",
+   "kind": "tile",
+   "size": [
+    500,
+    100
+   ],
+   "fields": [
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 0.34,
+     "fill": "#c845b4",
+     "color": "#ffffff",
+     "text": {
+      "fr": "Belle",
+      "en": "Belle"
+     },
+     "size": 0.2,
+     "bold": true
+    },
+    {
+     "id": "l1",
+     "x": 0,
+     "y": 0.34,
+     "w": 1,
+     "h": 0.33,
+     "fill": "#f3ead2",
+     "text": {
+      "fr": "Ne peut pas être la cible d'un Tir ou d'un",
+      "en": "Can't be targeted by Fire or Punch"
+     },
+     "size": 0.17
+    },
+    {
+     "id": "l2",
+     "x": 0,
+     "y": 0.67,
+     "w": 1,
+     "h": 0.33,
+     "fill": "#f3ead2",
+     "text": {
+      "fr": "Coup de poing si un autre bandit peut l'être.",
+      "en": "if another bandit can be."
+     },
+     "size": 0.17
+    }
+   ],
+   "image": null
+  }
+ ],
+ "chapters": [
+  {
+   "id": "goal",
+   "title": {
+    "fr": "But du jeu",
+    "en": "Goal"
+   }
+  },
+  {
+   "id": "components",
+   "title": {
+    "fr": "Matériel",
+    "en": "Components"
+   }
+  },
+  {
+   "id": "setup",
+   "title": {
+    "fr": "Mise en place",
+    "en": "Setup"
+   }
+  },
+  {
+   "id": "turn",
+   "title": {
+    "fr": "Une manche",
+    "en": "A round"
+   },
+   "sections": [
+    {
+     "id": "round",
+     "title": {
+      "fr": "Début de manche",
+      "en": "Start of a round"
+     }
+    },
+    {
+     "id": "plan",
+     "title": {
+      "fr": "Phase 1 : le Plan",
+      "en": "Phase 1: Schemin'"
+     }
+    },
+    {
+     "id": "action",
+     "title": {
+      "fr": "Phase 2 : l'Action",
+      "en": "Phase 2: Stealin'"
+     }
+    },
+    {
+     "id": "roundend",
+     "title": {
+      "fr": "Fin de manche",
+      "en": "End of a round"
+     }
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": {
+    "fr": "Cas particuliers",
+    "en": "Special cases"
+   },
+   "sections": [
+    {
+     "id": "turns",
+     "title": {
+      "fr": "Accélération",
+      "en": "Speeding-Up"
+     }
+    },
+    {
+     "id": "fire",
+     "title": {
+      "fr": "Ligne de vue",
+      "en": "Line of sight"
+     }
+    },
+    {
+     "id": "events",
+     "title": {
+      "fr": "Événements",
+      "en": "Events"
+     }
+    },
+    {
+     "id": "powers",
+     "title": {
+      "fr": "Pouvoirs des bandits",
+      "en": "Bandit powers"
+     }
+    },
+    {
+     "id": "limits",
+     "title": {
+      "fr": "Limites et variante",
+      "en": "Limits and variant"
+     }
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "title": {
+    "fr": "Fin de partie",
+    "en": "End of the game"
+   }
+  }
+ ],
+ "steps": [
+  {
+   "id": "goal-loot",
+   "chapter": "goal",
+   "title": {
+    "fr": "Le hold-up",
+    "en": "The hold-up"
+   },
+   "narration": {
+    "fr": "Chaque joueur incarne un bandit qui attaque un train du Far West. Celui qui finit la partie avec le butin le plus riche gagne.",
+    "en": "Each player is a bandit robbing a train in the Wild West. Whoever ends the game with the richest loot wins."
+   },
+   "state": {
+    "b-p1": {
+     "zone": "in-0",
+     "x": 12,
+     "y": 28
+    },
+    "b-p3": {
+     "zone": "in-0",
+     "x": 56,
+     "y": 28
+    },
+    "pu-1": {
+     "zone": "in-0",
+     "x": 12,
+     "y": 84,
+     "faceUp": false
+    },
+    "j-1": {
+     "zone": "in-0",
+     "x": 46,
+     "y": 84
+    },
+    "b-p2": {
+     "zone": "in-1",
+     "x": 12,
+     "y": 28
+    },
+    "pu-2": {
+     "zone": "in-1",
+     "x": 12,
+     "y": 84,
+     "faceUp": false
+    },
+    "pu-3": {
+     "zone": "in-1",
+     "x": 46,
+     "y": 84,
+     "faceUp": false
+    },
+    "j-2": {
+     "zone": "in-1",
+     "x": 80,
+     "y": 84
+    },
+    "pu-4": {
+     "zone": "in-2",
+     "x": 12,
+     "y": 84,
+     "faceUp": false
+    },
+    "pu-5": {
+     "zone": "in-2",
+     "x": 46,
+     "y": 84,
+     "faceUp": false
+    },
+    "pu-6": {
+     "zone": "in-2",
+     "x": 80,
+     "y": 84,
+     "faceUp": false
+    },
+    "sb-1": {
+     "zone": "in-3",
+     "x": 12,
+     "y": 84
+    },
+    "marshal": {
+     "zone": "in-3",
+     "x": 192,
+     "y": 28
+    },
+    "s-p1": {
+     "zone": "loot-p1",
+     "x": 62,
+     "y": 30,
+     "faceUp": false
+    },
+    "ch-p1": {
+     "zone": "loot-p1",
+     "x": 8,
+     "y": 32,
+     "faceUp": true
+    },
+    "a-p1-fire1": {
+     "zone": "deck-p1",
+     "index": 0,
+     "faceUp": false
+    },
+    "a-p1-fire2": {
+     "zone": "deck-p1",
+     "index": 1,
+     "faceUp": false
+    },
+    "a-p1-move2": {
+     "zone": "deck-p1",
+     "index": 2,
+     "faceUp": false
+    },
+    "a-p1-punch1": {
+     "zone": "deck-p1",
+     "index": 3,
+     "faceUp": false
+    },
+    "a-p1-rob2": {
+     "zone": "deck-p1",
+     "index": 4,
+     "faceUp": false
+    },
+    "a-p1-rob1": {
+     "zone": "deck-p1",
+     "index": 5,
+     "faceUp": false
+    },
+    "a-p1-floor2": {
+     "zone": "deck-p1",
+     "index": 6,
+     "faceUp": false
+    },
+    "a-p1-marshal1": {
+     "zone": "deck-p1",
+     "index": 7,
+     "faceUp": false
+    },
+    "a-p1-move1": {
+     "zone": "deck-p1",
+     "index": 8,
+     "faceUp": false
+    },
+    "a-p1-floor1": {
+     "zone": "deck-p1",
+     "index": 9,
+     "faceUp": false
+    },
+    "bl-p1-1": {
+     "zone": "barrel-p1",
+     "index": 0
+    },
+    "bl-p1-2": {
+     "zone": "barrel-p1",
+     "index": 1
+    },
+    "bl-p1-3": {
+     "zone": "barrel-p1",
+     "index": 2
+    },
+    "bl-p1-4": {
+     "zone": "barrel-p1",
+     "index": 3
+    },
+    "bl-p1-5": {
+     "zone": "barrel-p1",
+     "index": 4
+    },
+    "bl-p1-6": {
+     "zone": "barrel-p1",
+     "index": 5
+    },
+    "s-p2": {
+     "zone": "loot-p2",
+     "x": 62,
+     "y": 30,
+     "faceUp": false
+    },
+    "ch-p2": {
+     "zone": "loot-p2",
+     "x": 8,
+     "y": 32,
+     "faceUp": true
+    },
+    "a-p2-rob2": {
+     "zone": "deck-p2",
+     "index": 0,
+     "faceUp": false
+    },
+    "a-p2-fire2": {
+     "zone": "deck-p2",
+     "index": 1,
+     "faceUp": false
+    },
+    "a-p2-move2": {
+     "zone": "deck-p2",
+     "index": 2,
+     "faceUp": false
+    },
+    "a-p2-marshal1": {
+     "zone": "deck-p2",
+     "index": 3,
+     "faceUp": false
+    },
+    "a-p2-punch1": {
+     "zone": "deck-p2",
+     "index": 4,
+     "faceUp": false
+    },
+    "a-p2-move1": {
+     "zone": "deck-p2",
+     "index": 5,
+     "faceUp": false
+    },
+    "a-p2-floor2": {
+     "zone": "deck-p2",
+     "index": 6,
+     "faceUp": false
+    },
+    "a-p2-fire1": {
+     "zone": "deck-p2",
+     "index": 7,
+     "faceUp": false
+    },
+    "a-p2-floor1": {
+     "zone": "deck-p2",
+     "index": 8,
+     "faceUp": false
+    },
+    "a-p2-rob1": {
+     "zone": "deck-p2",
+     "index": 9,
+     "faceUp": false
+    },
+    "bl-p2-1": {
+     "zone": "barrel-p2",
+     "index": 0
+    },
+    "bl-p2-2": {
+     "zone": "barrel-p2",
+     "index": 1
+    },
+    "bl-p2-3": {
+     "zone": "barrel-p2",
+     "index": 2
+    },
+    "bl-p2-4": {
+     "zone": "barrel-p2",
+     "index": 3
+    },
+    "bl-p2-5": {
+     "zone": "barrel-p2",
+     "index": 4
+    },
+    "bl-p2-6": {
+     "zone": "barrel-p2",
+     "index": 5
+    },
+    "s-p3": {
+     "zone": "loot-p3",
+     "x": 62,
+     "y": 30,
+     "faceUp": false
+    },
+    "ch-p3": {
+     "zone": "loot-p3",
+     "x": 8,
+     "y": 32,
+     "faceUp": true
+    },
+    "a-p3-fire2": {
+     "zone": "deck-p3",
+     "index": 0,
+     "faceUp": false
+    },
+    "a-p3-move2": {
+     "zone": "deck-p3",
+     "index": 1,
+     "faceUp": false
+    },
+    "a-p3-punch1": {
+     "zone": "deck-p3",
+     "index": 2,
+     "faceUp": false
+    },
+    "a-p3-move1": {
+     "zone": "deck-p3",
+     "index": 3,
+     "faceUp": false
+    },
+    "a-p3-marshal1": {
+     "zone": "deck-p3",
+     "index": 4,
+     "faceUp": false
+    },
+    "a-p3-floor2": {
+     "zone": "deck-p3",
+     "index": 5,
+     "faceUp": false
+    },
+    "a-p3-fire1": {
+     "zone": "deck-p3",
+     "index": 6,
+     "faceUp": false
+    },
+    "a-p3-rob2": {
+     "zone": "deck-p3",
+     "index": 7,
+     "faceUp": false
+    },
+    "a-p3-rob1": {
+     "zone": "deck-p3",
+     "index": 8,
+     "faceUp": false
+    },
+    "a-p3-floor1": {
+     "zone": "deck-p3",
+     "index": 9,
+     "faceUp": false
+    },
+    "bl-p3-1": {
+     "zone": "barrel-p3",
+     "index": 0
+    },
+    "bl-p3-2": {
+     "zone": "barrel-p3",
+     "index": 1
+    },
+    "bl-p3-3": {
+     "zone": "barrel-p3",
+     "index": 2
+    },
+    "bl-p3-4": {
+     "zone": "barrel-p3",
+     "index": 3
+    },
+    "bl-p3-5": {
+     "zone": "barrel-p3",
+     "index": 4
+    },
+    "bl-p3-6": {
+     "zone": "barrel-p3",
+     "index": 5
+    },
+    "nb-1": {
+     "zone": "reserve",
+     "x": 25,
+     "y": 72.0,
+     "index": 0
+    },
+    "nb-2": {
+     "zone": "reserve",
+     "x": 26,
+     "y": 73.5,
+     "index": 1
+    },
+    "nb-3": {
+     "zone": "reserve",
+     "x": 27,
+     "y": 75.0,
+     "index": 2
+    },
+    "nb-4": {
+     "zone": "reserve",
+     "x": 28,
+     "y": 76.5,
+     "index": 3
+    },
+    "nb-5": {
+     "zone": "reserve",
+     "x": 29,
+     "y": 78.0,
+     "index": 4
+    },
+    "nb-6": {
+     "zone": "reserve",
+     "x": 30,
+     "y": 79.5,
+     "index": 5
+    },
+    "nb-7": {
+     "zone": "reserve",
+     "x": 31,
+     "y": 81.0,
+     "index": 6
+    },
+    "nb-8": {
+     "zone": "reserve",
+     "x": 32,
+     "y": 82.5,
+     "index": 7
+    },
+    "sb-2": {
+     "zone": "reserve",
+     "x": 33,
+     "y": 32
+    },
+    "rc-st": {
+     "zone": "rounds",
+     "index": 0,
+     "faceUp": false,
+     "scale": 0.3
+    },
+    "rc-4": {
+     "zone": "rounds",
+     "index": 1,
+     "faceUp": false,
+     "scale": 0.3
+    },
+    "rc-3": {
+     "zone": "rounds",
+     "index": 2,
+     "faceUp": false,
+     "scale": 0.3
+    },
+    "rc-2": {
+     "zone": "rounds",
+     "index": 3,
+     "faceUp": false,
+     "scale": 0.3
+    },
+    "rc-1": {
+     "zone": "rounds",
+     "index": 4,
+     "faceUp": false,
+     "scale": 0.3
+    },
+    "first": {
+     "zone": "fp-p1",
+     "x": 0,
+     "y": 0
+    }
+   },
+   "highlight": [
+    {
+     "target": "car-0"
+    },
+    {
+     "target": "car-1"
+    },
+    {
+     "target": "car-2"
+    },
+    {
+     "target": "car-3"
+    }
+   ]
+  },
+  {
+   "id": "goal-gunslinger",
+   "chapter": "goal",
+   "title": {
+    "fr": "As de la gâchette",
+    "en": "Gunslinger"
+   },
+   "narration": {
+    "fr": "Les bandits se tirent aussi dessus. Celui qui a tiré le plus de balles devient l'As de la gâchette, et gagne mille dollars de plus.",
+    "en": "The bandits also shoot at each other. Whoever fired the most bullets becomes the Gunslinger, and earns an extra thousand dollars."
+   },
+   "highlight": [
+    {
+     "target": "barrel-p1"
+    },
+    {
+     "target": "barrel-p2"
+    },
+    {
+     "target": "barrel-p3"
+    }
+   ]
+  },
+  {
+   "id": "comp-train",
+   "chapter": "components",
+   "title": {
+    "fr": "Le train",
+    "en": "The train"
+   },
+   "narration": {
+    "fr": "Le train roule vers la droite, avec la Locomotive à l'avant et le Wagon de queue à l'arrière. Chaque wagon a deux étages, l'intérieur et le toit. La Locomotive compte comme un wagon.",
+    "en": "The train runs to the right, with the locomotive at the front and the caboose at the back. Each car has two floors, the inside and the roof. The locomotive counts as a car."
+   },
+   "highlight": [
+    {
+     "target": "car-3"
+    },
+    {
+     "target": "car-0"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Chaque wagon a deux étages",
+      "en": "Each car has two floors"
+     },
+     "highlight": [
+      {
+       "target": "roof-1"
+      },
+      {
+       "target": "in-1"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "roof-1",
+       "text": {
+        "fr": "Toit",
+        "en": "Roof"
+       },
+       "position": "top",
+       "offset": [
+        0,
+        0
+       ]
+      },
+      {
+       "target": "in-1",
+       "text": {
+        "fr": "Intérieur",
+        "en": "Inside"
+       },
+       "position": "bottom"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "La Locomotive compte",
+      "en": "The locomotive counts"
+     },
+     "highlight": [
+      {
+       "target": "car-3"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p2",
+    "s1#p4"
+   ]
+  },
+  {
+   "id": "comp-loot",
+   "chapter": "components",
+   "title": {
+    "fr": "Le butin",
+    "en": "Loot"
+   },
+   "narration": {
+    "fr": "Le butin est posé dans les wagons. Une Bourse vaut de deux cent cinquante à cinq cents dollars, et sa valeur reste cachée. Un Bijou vaut cinq cents dollars. La Cagnotte, dans la Locomotive, vaut mille dollars.",
+    "en": "The loot lies inside the cars. A Purse is worth two hundred and fifty to five hundred dollars, and its value stays hidden. A Jewel is worth five hundred dollars. The Strongbox, in the locomotive, is worth a thousand dollars."
+   },
+   "highlight": [
+    {
+     "target": "in-0"
+    },
+    {
+     "target": "in-1"
+    },
+    {
+     "target": "in-2"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Une Bourse vaut",
+      "en": "A Purse is worth"
+     },
+     "highlight": [
+      {
+       "target": "pu-2"
+      },
+      {
+       "target": "pu-3"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "pu-2",
+       "text": {
+        "fr": "Bourse : 250 à 500 $",
+        "en": "Purse: $250 to $500"
+       },
+       "position": "bottom"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Un Bijou vaut",
+      "en": "A Jewel is worth"
+     },
+     "highlight": [
+      {
+       "target": "j-2"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "j-2",
+       "text": {
+        "fr": "Bijou : 500 $",
+        "en": "Jewel: $500"
+       },
+       "position": "bottom"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "La Cagnotte, dans",
+      "en": "The Strongbox, in"
+     },
+     "highlight": [
+      {
+       "target": "sb-1"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "sb-1",
+       "text": {
+        "fr": "Cagnotte : 1000 $",
+        "en": "Strongbox: $1000"
+       },
+       "position": "bottom"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p2"
+   ]
+  },
+  {
+   "id": "comp-domain",
+   "chapter": "components",
+   "title": {
+    "fr": "Le domaine du joueur",
+    "en": "A player's area"
+   },
+   "narration": {
+    "fr": "Chaque joueur a sa pioche de dix cartes Action, toutes de sa couleur. Son barillet est une pile de six cartes Balle, et la carte du dessus indique combien de balles il lui reste. Son butin se pose sur sa carte Personnage.",
+    "en": "Each player has a deck of ten Action cards, all in their color. Their cylinder is a pile of six Bullet cards, and the top one shows how many bullets are left. Their loot sits on their Character card."
+   },
+   "highlight": [
+    {
+     "target": "deck-p1"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Son barillet est",
+      "en": "Their cylinder is"
+     },
+     "highlight": [
+      {
+       "target": "barrel-p1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Son butin se pose",
+      "en": "Their loot sits"
+     },
+     "highlight": [
+      {
+       "target": "loot-p1"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p2",
+    "s3#p4"
+   ]
+  },
+  {
+   "id": "comp-actions-move",
+   "chapter": "components",
+   "title": {
+    "fr": "Se déplacer",
+    "en": "Moving"
+   },
+   "narration": {
+    "fr": "Il existe six sortes de cartes Action. Le Déplacement fait changer de wagon. Le Changement d'étage fait passer de l'intérieur au toit, ou du toit à l'intérieur. La carte Marshal déplace le Marshal.",
+    "en": "There are six kinds of Action cards. The Move card takes a bandit to another car. The Floor Change card takes them from the inside to the roof, or back down. The Marshal card moves the Marshal."
+   },
+   "delta": {
+    "cat-bg": {
+     "zone": "cat",
+     "x": 0,
+     "y": 0
+    },
+    "cat-a-move": {
+     "zone": "cat",
+     "x": 100,
+     "y": 230,
+     "scale": 2.4
+    },
+    "cat-a-floor": {
+     "zone": "cat",
+     "x": 265,
+     "y": 230,
+     "scale": 2.4
+    },
+    "cat-a-fire": {
+     "zone": "cat",
+     "x": 430,
+     "y": 230,
+     "scale": 2.4
+    },
+    "cat-a-rob": {
+     "zone": "cat",
+     "x": 595,
+     "y": 230,
+     "scale": 2.4
+    },
+    "cat-a-punch": {
+     "zone": "cat",
+     "x": 760,
+     "y": 230,
+     "scale": 2.4
+    },
+    "cat-a-marshal": {
+     "zone": "cat",
+     "x": 925,
+     "y": 230,
+     "scale": 2.4
+    }
+   },
+   "highlight": [
+    {
+     "target": "cat-a-move"
+    },
+    {
+     "target": "cat-a-floor"
+    },
+    {
+     "target": "cat-a-fire"
+    },
+    {
+     "target": "cat-a-rob"
+    },
+    {
+     "target": "cat-a-punch"
+    },
+    {
+     "target": "cat-a-marshal"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Le Déplacement fait",
+      "en": "The Move card"
+     },
+     "highlight": [
+      {
+       "target": "cat-a-move"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Le Changement d'étage",
+      "en": "The Floor Change card"
+     },
+     "highlight": [
+      {
+       "target": "cat-a-floor"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "La carte Marshal",
+      "en": "The Marshal card"
+     },
+     "highlight": [
+      {
+       "target": "cat-a-marshal"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p4",
+    "s3#p4"
+   ]
+  },
+  {
+   "id": "comp-actions-fight",
+   "chapter": "components",
+   "title": {
+    "fr": "Se battre et voler",
+    "en": "Fighting and robbing"
+   },
+   "narration": {
+    "fr": "Le Tir donne une balle à un autre bandit. Le Braquage fait ramasser un butin. Le Coup de poing fait tomber un butin d'un bandit, puis pousse ce bandit dans un wagon voisin.",
+    "en": "The Fire card gives a bullet to another bandit. With a Robbery, a bandit picks up a piece of loot. A Punch makes a bandit drop a piece of loot, then pushes them into a neighboring car."
+   },
+   "highlight": [
+    {
+     "target": "cat-a-fire"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Le Braquage fait",
+      "en": "With a Robbery"
+     },
+     "highlight": [
+      {
+       "target": "cat-a-rob"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Le Coup de poing",
+      "en": "A Punch makes"
+     },
+     "highlight": [
+      {
+       "target": "cat-a-punch"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p4"
+   ]
+  },
+  {
+   "id": "comp-round",
+   "chapter": "components",
+   "title": {
+    "fr": "Cartes Manche",
+    "en": "Round cards"
+   },
+   "narration": {
+    "fr": "Les cartes Manche forment une pile, une carte par manche. Chacune dit comment se joue la manche, et se termine par un événement. La dernière est toujours une Arrivée en gare.",
+    "en": "The Round cards form a pile, one card per round. Each one shows how the round is played, and ends with an event. The last one is always a Train Station card."
+   },
+   "delta": {
+    "cat-bg": null,
+    "cat-a-move": null,
+    "cat-a-floor": null,
+    "cat-a-fire": null,
+    "cat-a-rob": null,
+    "cat-a-punch": null,
+    "cat-a-marshal": null
+   },
+   "highlight": [
+    {
+     "target": "rounds"
+    }
+   ],
+   "sourceRefs": [
+    "s1#p2",
+    "s1#p5"
+   ]
+  },
+  {
+   "id": "comp-marshal",
+   "chapter": "components",
+   "title": {
+    "fr": "Le Marshal",
+    "en": "The Marshal"
+   },
+   "narration": {
+    "fr": "Le Marshal protège le train, et reste toujours à l'intérieur. Un bandit qui se retrouve à l'intérieur avec lui reçoit une Balle neutre de la réserve, puis s'enfuit sur le toit. Une Balle reçue ne sert à rien et encombre la main de la victime.",
+    "en": "The Marshal guards the train, and always stays inside. A bandit who ends up inside with him takes a Neutral Bullet from the supply, then flees to the roof. A bullet that hits a bandit is useless and just clogs up their hand."
+   },
+   "highlight": [
+    {
+     "target": "marshal"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Un bandit qui se retrouve",
+      "en": "A bandit who ends up"
+     },
+     "highlight": [
+      {
+       "target": "nb-8"
+      },
+      {
+       "target": "roof-3"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Une Balle reçue",
+      "en": "A bullet that hits"
+     },
+     "highlight": [
+      {
+       "target": "hand-p1"
+      },
+      {
+       "target": "deck-p1"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p2",
+    "s1#p4"
+   ]
+  },
+  {
+   "id": "setup-train",
+   "chapter": "setup",
+   "title": {
+    "fr": "Le train",
+    "en": "The train"
+   },
+   "narration": {
+    "fr": "Le train compte autant de wagons que de joueurs, de trois à six, plus la Locomotive. À trois joueurs, il y a donc trois wagons. Chaque wagon reçoit le butin indiqué sur son plancher, les Bourses face cachée.",
+    "en": "The train has as many cars as there are players, from three to six, plus the locomotive. With three players, that means three cars. Each car gets the loot printed on its floorboards, with Purses face down."
+   },
+   "delta": {
+    "b-p1": null,
+    "b-p3": null,
+    "pu-1": null,
+    "j-1": null,
+    "b-p2": null,
+    "pu-2": null,
+    "pu-3": null,
+    "j-2": null,
+    "pu-4": null,
+    "pu-5": null,
+    "pu-6": null,
+    "sb-1": null,
+    "marshal": null,
+    "s-p1": null,
+    "ch-p1": null,
+    "a-p1-fire1": null,
+    "a-p1-fire2": null,
+    "a-p1-move2": null,
+    "a-p1-punch1": null,
+    "a-p1-rob2": null,
+    "a-p1-rob1": null,
+    "a-p1-floor2": null,
+    "a-p1-marshal1": null,
+    "a-p1-move1": null,
+    "a-p1-floor1": null,
+    "bl-p1-1": null,
+    "bl-p1-2": null,
+    "bl-p1-3": null,
+    "bl-p1-4": null,
+    "bl-p1-5": null,
+    "bl-p1-6": null,
+    "s-p2": null,
+    "ch-p2": null,
+    "a-p2-rob2": null,
+    "a-p2-fire2": null,
+    "a-p2-move2": null,
+    "a-p2-marshal1": null,
+    "a-p2-punch1": null,
+    "a-p2-move1": null,
+    "a-p2-floor2": null,
+    "a-p2-fire1": null,
+    "a-p2-floor1": null,
+    "a-p2-rob1": null,
+    "bl-p2-1": null,
+    "bl-p2-2": null,
+    "bl-p2-3": null,
+    "bl-p2-4": null,
+    "bl-p2-5": null,
+    "bl-p2-6": null,
+    "s-p3": null,
+    "ch-p3": null,
+    "a-p3-fire2": null,
+    "a-p3-move2": null,
+    "a-p3-punch1": null,
+    "a-p3-move1": null,
+    "a-p3-marshal1": null,
+    "a-p3-floor2": null,
+    "a-p3-fire1": null,
+    "a-p3-rob2": null,
+    "a-p3-rob1": null,
+    "a-p3-floor1": null,
+    "bl-p3-1": null,
+    "bl-p3-2": null,
+    "bl-p3-3": null,
+    "bl-p3-4": null,
+    "bl-p3-5": null,
+    "bl-p3-6": null,
+    "nb-1": null,
+    "nb-2": null,
+    "nb-3": null,
+    "nb-4": null,
+    "nb-5": null,
+    "nb-6": null,
+    "nb-7": null,
+    "nb-8": null,
+    "sb-2": null,
+    "rc-st": null,
+    "rc-4": null,
+    "rc-3": null,
+    "rc-2": null,
+    "rc-1": null,
+    "first": null
+   },
+   "highlight": [
+    {
+     "target": "car-0"
+    },
+    {
+     "target": "car-1"
+    },
+    {
+     "target": "car-2"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Chaque wagon reçoit",
+      "en": "Each car gets"
+     },
+     "highlight": [
+      {
+       "target": "in-0"
+      },
+      {
+       "target": "in-1"
+      },
+      {
+       "target": "in-2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Chaque wagon reçoit",
+      "en": "Each car gets"
+     },
+     "end": true,
+     "delta": {
+      "pu-1": {
+       "zone": "in-0",
+       "x": 12,
+       "y": 84,
+       "faceUp": false
+      },
+      "j-1": {
+       "zone": "in-0",
+       "x": 46,
+       "y": 84
+      },
+      "pu-2": {
+       "zone": "in-1",
+       "x": 12,
+       "y": 84,
+       "faceUp": false
+      },
+      "pu-3": {
+       "zone": "in-1",
+       "x": 46,
+       "y": 84,
+       "faceUp": false
+      },
+      "j-2": {
+       "zone": "in-1",
+       "x": 80,
+       "y": 84
+      },
+      "pu-4": {
+       "zone": "in-2",
+       "x": 12,
+       "y": 84,
+       "faceUp": false
+      },
+      "pu-5": {
+       "zone": "in-2",
+       "x": 46,
+       "y": 84,
+       "faceUp": false
+      },
+      "pu-6": {
+       "zone": "in-2",
+       "x": 80,
+       "y": 84,
+       "faceUp": false
+      }
+     },
+     "highlight": [
+      {
+       "target": "in-0"
+      },
+      {
+       "target": "in-1"
+      },
+      {
+       "target": "in-2"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p2"
+   ]
+  },
+  {
+   "id": "setup-loco",
+   "chapter": "setup",
+   "title": {
+    "fr": "Le Marshal",
+    "en": "The Marshal"
+   },
+   "narration": {
+    "fr": "Le Marshal et une Cagnotte vont dans la Locomotive. La deuxième Cagnotte et les Balles neutres restent dans la réserve.",
+    "en": "The Marshal and one Strongbox go into the locomotive. The second Strongbox and the Neutral Bullets stay in the supply."
+   },
+   "highlight": [
+    {
+     "target": "in-3"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Le Marshal et une",
+      "en": "The Marshal and one"
+     },
+     "end": true,
+     "delta": {
+      "marshal": {
+       "zone": "in-3",
+       "x": 192,
+       "y": 28
+      },
+      "sb-1": {
+       "zone": "in-3",
+       "x": 12,
+       "y": 84
+      }
+     },
+     "highlight": [
+      {
+       "target": "reserve"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "La deuxième Cagnotte",
+      "en": "The second Strongbox"
+     },
+     "end": true,
+     "delta": {
+      "nb-1": {
+       "zone": "reserve",
+       "x": 25,
+       "y": 72.0,
+       "index": 0
+      },
+      "nb-2": {
+       "zone": "reserve",
+       "x": 26,
+       "y": 73.5,
+       "index": 1
+      },
+      "nb-3": {
+       "zone": "reserve",
+       "x": 27,
+       "y": 75.0,
+       "index": 2
+      },
+      "nb-4": {
+       "zone": "reserve",
+       "x": 28,
+       "y": 76.5,
+       "index": 3
+      },
+      "nb-5": {
+       "zone": "reserve",
+       "x": 29,
+       "y": 78.0,
+       "index": 4
+      },
+      "nb-6": {
+       "zone": "reserve",
+       "x": 30,
+       "y": 79.5,
+       "index": 5
+      },
+      "nb-7": {
+       "zone": "reserve",
+       "x": 31,
+       "y": 81.0,
+       "index": 6
+      },
+      "nb-8": {
+       "zone": "reserve",
+       "x": 32,
+       "y": 82.5,
+       "index": 7
+      },
+      "sb-2": {
+       "zone": "reserve",
+       "x": 33,
+       "y": 32
+      }
+     },
+     "highlight": [
+      {
+       "target": "reserve"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p2"
+   ]
+  },
+  {
+   "id": "setup-players",
+   "chapter": "setup",
+   "title": {
+    "fr": "Les bandits",
+    "en": "The bandits"
+   },
+   "narration": {
+    "fr": "Chaque joueur prend un bandit et pose devant lui sa carte Personnage, son barillet plein et ses dix cartes Action mélangées. Il reçoit aussi une Bourse de deux cent cinquante dollars.",
+    "en": "Each player takes a bandit and places their Character card, their full cylinder and their ten shuffled Action cards in front of them. They also get a Purse worth two hundred and fifty dollars."
+   },
+   "highlight": [
+    {
+     "target": "dom-p1"
+    },
+    {
+     "target": "dom-p2"
+    },
+    {
+     "target": "dom-p3"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Chaque joueur prend",
+      "en": "Each player takes"
+     },
+     "end": true,
+     "delta": {
+      "ch-p1": {
+       "zone": "loot-p1",
+       "x": 8,
+       "y": 32,
+       "faceUp": true
+      },
+      "a-p1-fire1": {
+       "zone": "deck-p1",
+       "index": 0,
+       "faceUp": false
+      },
+      "a-p1-fire2": {
+       "zone": "deck-p1",
+       "index": 1,
+       "faceUp": false
+      },
+      "a-p1-move2": {
+       "zone": "deck-p1",
+       "index": 2,
+       "faceUp": false
+      },
+      "a-p1-punch1": {
+       "zone": "deck-p1",
+       "index": 3,
+       "faceUp": false
+      },
+      "a-p1-rob2": {
+       "zone": "deck-p1",
+       "index": 4,
+       "faceUp": false
+      },
+      "a-p1-rob1": {
+       "zone": "deck-p1",
+       "index": 5,
+       "faceUp": false
+      },
+      "a-p1-floor2": {
+       "zone": "deck-p1",
+       "index": 6,
+       "faceUp": false
+      },
+      "a-p1-marshal1": {
+       "zone": "deck-p1",
+       "index": 7,
+       "faceUp": false
+      },
+      "a-p1-move1": {
+       "zone": "deck-p1",
+       "index": 8,
+       "faceUp": false
+      },
+      "a-p1-floor1": {
+       "zone": "deck-p1",
+       "index": 9,
+       "faceUp": false
+      },
+      "bl-p1-1": {
+       "zone": "barrel-p1",
+       "index": 0
+      },
+      "bl-p1-2": {
+       "zone": "barrel-p1",
+       "index": 1
+      },
+      "bl-p1-3": {
+       "zone": "barrel-p1",
+       "index": 2
+      },
+      "bl-p1-4": {
+       "zone": "barrel-p1",
+       "index": 3
+      },
+      "bl-p1-5": {
+       "zone": "barrel-p1",
+       "index": 4
+      },
+      "bl-p1-6": {
+       "zone": "barrel-p1",
+       "index": 5
+      },
+      "ch-p2": {
+       "zone": "loot-p2",
+       "x": 8,
+       "y": 32,
+       "faceUp": true
+      },
+      "a-p2-rob2": {
+       "zone": "deck-p2",
+       "index": 0,
+       "faceUp": false
+      },
+      "a-p2-fire2": {
+       "zone": "deck-p2",
+       "index": 1,
+       "faceUp": false
+      },
+      "a-p2-move2": {
+       "zone": "deck-p2",
+       "index": 2,
+       "faceUp": false
+      },
+      "a-p2-marshal1": {
+       "zone": "deck-p2",
+       "index": 3,
+       "faceUp": false
+      },
+      "a-p2-punch1": {
+       "zone": "deck-p2",
+       "index": 4,
+       "faceUp": false
+      },
+      "a-p2-move1": {
+       "zone": "deck-p2",
+       "index": 5,
+       "faceUp": false
+      },
+      "a-p2-floor2": {
+       "zone": "deck-p2",
+       "index": 6,
+       "faceUp": false
+      },
+      "a-p2-fire1": {
+       "zone": "deck-p2",
+       "index": 7,
+       "faceUp": false
+      },
+      "a-p2-floor1": {
+       "zone": "deck-p2",
+       "index": 8,
+       "faceUp": false
+      },
+      "a-p2-rob1": {
+       "zone": "deck-p2",
+       "index": 9,
+       "faceUp": false
+      },
+      "bl-p2-1": {
+       "zone": "barrel-p2",
+       "index": 0
+      },
+      "bl-p2-2": {
+       "zone": "barrel-p2",
+       "index": 1
+      },
+      "bl-p2-3": {
+       "zone": "barrel-p2",
+       "index": 2
+      },
+      "bl-p2-4": {
+       "zone": "barrel-p2",
+       "index": 3
+      },
+      "bl-p2-5": {
+       "zone": "barrel-p2",
+       "index": 4
+      },
+      "bl-p2-6": {
+       "zone": "barrel-p2",
+       "index": 5
+      },
+      "ch-p3": {
+       "zone": "loot-p3",
+       "x": 8,
+       "y": 32,
+       "faceUp": true
+      },
+      "a-p3-fire2": {
+       "zone": "deck-p3",
+       "index": 0,
+       "faceUp": false
+      },
+      "a-p3-move2": {
+       "zone": "deck-p3",
+       "index": 1,
+       "faceUp": false
+      },
+      "a-p3-punch1": {
+       "zone": "deck-p3",
+       "index": 2,
+       "faceUp": false
+      },
+      "a-p3-move1": {
+       "zone": "deck-p3",
+       "index": 3,
+       "faceUp": false
+      },
+      "a-p3-marshal1": {
+       "zone": "deck-p3",
+       "index": 4,
+       "faceUp": false
+      },
+      "a-p3-floor2": {
+       "zone": "deck-p3",
+       "index": 5,
+       "faceUp": false
+      },
+      "a-p3-fire1": {
+       "zone": "deck-p3",
+       "index": 6,
+       "faceUp": false
+      },
+      "a-p3-rob2": {
+       "zone": "deck-p3",
+       "index": 7,
+       "faceUp": false
+      },
+      "a-p3-rob1": {
+       "zone": "deck-p3",
+       "index": 8,
+       "faceUp": false
+      },
+      "a-p3-floor1": {
+       "zone": "deck-p3",
+       "index": 9,
+       "faceUp": false
+      },
+      "bl-p3-1": {
+       "zone": "barrel-p3",
+       "index": 0
+      },
+      "bl-p3-2": {
+       "zone": "barrel-p3",
+       "index": 1
+      },
+      "bl-p3-3": {
+       "zone": "barrel-p3",
+       "index": 2
+      },
+      "bl-p3-4": {
+       "zone": "barrel-p3",
+       "index": 3
+      },
+      "bl-p3-5": {
+       "zone": "barrel-p3",
+       "index": 4
+      },
+      "bl-p3-6": {
+       "zone": "barrel-p3",
+       "index": 5
+      }
+     },
+     "highlight": [
+      {
+       "target": "loot-p1"
+      },
+      {
+       "target": "loot-p2"
+      },
+      {
+       "target": "loot-p3"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Il reçoit aussi",
+      "en": "They also get"
+     },
+     "end": true,
+     "delta": {
+      "s-p1": {
+       "zone": "loot-p1",
+       "x": 62,
+       "y": 30,
+       "faceUp": false
+      },
+      "s-p2": {
+       "zone": "loot-p2",
+       "x": 62,
+       "y": 30,
+       "faceUp": false
+      },
+      "s-p3": {
+       "zone": "loot-p3",
+       "x": 62,
+       "y": 30,
+       "faceUp": false
+      }
+     },
+     "highlight": [
+      {
+       "target": "loot-p1"
+      },
+      {
+       "target": "loot-p2"
+      },
+      {
+       "target": "loot-p3"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p2"
+   ]
+  },
+  {
+   "id": "setup-bandits",
+   "chapter": "setup",
+   "title": {
+    "fr": "Les trois bandits",
+    "en": "The three bandits"
+   },
+   "narration": {
+    "fr": "Chaque bandit a sa couleur, celle de son pion, de ses cartes et de ses Balles. Alice joue Doc, en bleu, qui prend une carte de plus en main. Bruno joue Django, en noir, dont les Tirs repoussent la cible. Chloé joue Belle, en violet, qu'on ne peut pas viser tant qu'un autre bandit peut l'être.",
+    "en": "Each bandit has a color, used for their pawn, their cards and their Bullets. Alice plays Doc, in blue, who draws an extra card. Bruno plays Django, in black, whose shots push the target one car away. Chloé plays Belle, in purple, who is safe as long as another bandit can be targeted."
+   },
+   "highlight": [
+    {
+     "target": "dom-p1"
+    },
+    {
+     "target": "dom-p2"
+    },
+    {
+     "target": "dom-p3"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Alice joue Doc",
+      "en": "Alice plays Doc"
+     },
+     "highlight": [
+      {
+       "target": "ch-p1"
+      },
+      {
+       "target": "deck-p1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Bruno joue Django",
+      "en": "Bruno plays Django"
+     },
+     "highlight": [
+      {
+       "target": "ch-p2"
+      },
+      {
+       "target": "deck-p2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Chloé joue Belle",
+      "en": "Chloé plays Belle"
+     },
+     "highlight": [
+      {
+       "target": "ch-p3"
+      },
+      {
+       "target": "deck-p3"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p2",
+    "s1#p5"
+   ]
+  },
+  {
+   "id": "setup-rounds",
+   "chapter": "setup",
+   "title": {
+    "fr": "Cartes Manche",
+    "en": "Round cards"
+   },
+   "narration": {
+    "fr": "On tire au hasard quatre cartes Manche et une carte Arrivée en gare. On pose les quatre cartes Manche par-dessus l'Arrivée en gare, qui sera jouée en dernier.",
+    "en": "Four random Round cards and one Train Station card are drawn. The four Round cards go on top of the Train Station card, which will be played last."
+   },
+   "highlight": [
+    {
+     "target": "rounds"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "On pose les quatre",
+      "en": "The four Round cards"
+     },
+     "highlight": [
+      {
+       "target": "rounds"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "On pose les quatre",
+      "en": "The four Round cards"
+     },
+     "end": true,
+     "delta": {
+      "rc-st": {
+       "zone": "rounds",
+       "index": 0,
+       "faceUp": false,
+       "scale": 0.3
+      },
+      "rc-4": {
+       "zone": "rounds",
+       "index": 1,
+       "faceUp": false,
+       "scale": 0.3
+      },
+      "rc-3": {
+       "zone": "rounds",
+       "index": 2,
+       "faceUp": false,
+       "scale": 0.3
+      },
+      "rc-2": {
+       "zone": "rounds",
+       "index": 3,
+       "faceUp": false,
+       "scale": 0.3
+      },
+      "rc-1": {
+       "zone": "rounds",
+       "index": 4,
+       "faceUp": false,
+       "scale": 0.3
+      }
+     },
+     "highlight": [
+      {
+       "target": "rounds"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p2"
+   ]
+  },
+  {
+   "id": "setup-start",
+   "chapter": "setup",
+   "title": {
+    "fr": "Départ",
+    "en": "Starting spots"
+   },
+   "narration": {
+    "fr": "Le Premier Joueur est tiré au hasard, ici Alice. Les joueurs impairs, en comptant à partir d'Alice, partent de l'intérieur du Wagon de queue. Les joueurs pairs partent du wagon juste devant.",
+    "en": "The First Player is chosen at random, here Alice. Odd-numbered players, counting Alice as first, start inside the caboose. Even-numbered players start in the car just ahead."
+   },
+   "highlight": [
+    {
+     "target": "dom-p1"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Le Premier Joueur est",
+      "en": "The First Player is"
+     },
+     "end": true,
+     "delta": {
+      "first": {
+       "zone": "fp-p1",
+       "x": 0,
+       "y": 0
+      }
+     },
+     "highlight": [
+      {
+       "target": "in-0"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Les joueurs impairs",
+      "en": "Odd-numbered players"
+     },
+     "end": true,
+     "delta": {
+      "b-p1": {
+       "zone": "in-0",
+       "x": 12,
+       "y": 28
+      },
+      "b-p3": {
+       "zone": "in-0",
+       "x": 56,
+       "y": 28
+      }
+     },
+     "highlight": [
+      {
+       "target": "in-1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Les joueurs pairs",
+      "en": "Even-numbered players"
+     },
+     "end": true,
+     "delta": {
+      "b-p2": {
+       "zone": "in-1",
+       "x": 12,
+       "y": 28
+      }
+     },
+     "highlight": [
+      {
+       "target": "in-1"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p2"
+   ]
+  },
+  {
+   "id": "turn-structure",
+   "chapter": "turn",
+   "section": "round",
+   "title": {
+    "fr": "Manches et phases",
+    "en": "Rounds and phases"
+   },
+   "narration": {
+    "fr": "Une partie dure cinq manches, et chaque manche a deux phases. D'abord le Plan, où chacun pose à son tour une carte Action sur une pile commune. Puis l'Action, où l'on joue ces cartes dans l'ordre où elles ont été posées.",
+    "en": "A game lasts five rounds, and each round has two phases. First comes Schemin', where everyone takes turns placing an Action card on a common deck. Then comes Stealin', where those cards are carried out in the order they were placed."
+   },
+   "highlight": [
+    {
+     "target": "rounds"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "D'abord le Plan",
+      "en": "First comes Schemin'"
+     },
+     "highlight": [
+      {
+       "target": "hand-p1"
+      },
+      {
+       "target": "pile"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Puis l'Action",
+      "en": "Then comes Stealin'"
+     },
+     "highlight": [
+      {
+       "target": "pile"
+      },
+      {
+       "target": "car-0"
+      },
+      {
+       "target": "car-1"
+      },
+      {
+       "target": "car-2"
+      },
+      {
+       "target": "car-3"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p3"
+   ]
+  },
+  {
+   "id": "turn-deal",
+   "chapter": "turn",
+   "section": "round",
+   "title": {
+    "fr": "Tirer sa main",
+    "en": "Drawing a hand"
+   },
+   "narration": {
+    "fr": "En début de manche, chaque joueur mélange sa pioche et en tire six cartes. Alice joue Doc, qui a le droit d'en tirer sept. Les mains restent secrètes, mais ici on regarde celle d'Alice.",
+    "en": "At the start of a round, each player shuffles their deck and draws six cards. Alice plays Doc, who gets to draw seven. Hands are kept secret, but here Alice's hand is shown."
+   },
+   "highlight": [
+    {
+     "target": "deck-p1"
+    },
+    {
+     "target": "deck-p2"
+    },
+    {
+     "target": "deck-p3"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "En début de manche",
+      "en": "At the start of a round"
+     },
+     "end": true,
+     "delta": {
+      "a-p1-floor1": {
+       "zone": "hand-p1",
+       "index": 0,
+       "faceUp": true
+      },
+      "a-p1-move1": {
+       "zone": "hand-p1",
+       "index": 1,
+       "faceUp": true
+      },
+      "a-p1-marshal1": {
+       "zone": "hand-p1",
+       "index": 2,
+       "faceUp": true
+      },
+      "a-p1-floor2": {
+       "zone": "hand-p1",
+       "index": 3,
+       "faceUp": true
+      },
+      "a-p1-rob1": {
+       "zone": "hand-p1",
+       "index": 4,
+       "faceUp": true
+      },
+      "a-p1-rob2": {
+       "zone": "hand-p1",
+       "index": 5,
+       "faceUp": true
+      },
+      "a-p2-rob1": {
+       "zone": "hand-p2",
+       "index": 0,
+       "faceUp": false
+      },
+      "a-p2-floor1": {
+       "zone": "hand-p2",
+       "index": 1,
+       "faceUp": false
+      },
+      "a-p2-fire1": {
+       "zone": "hand-p2",
+       "index": 2,
+       "faceUp": false
+      },
+      "a-p2-floor2": {
+       "zone": "hand-p2",
+       "index": 3,
+       "faceUp": false
+      },
+      "a-p2-move1": {
+       "zone": "hand-p2",
+       "index": 4,
+       "faceUp": false
+      },
+      "a-p2-punch1": {
+       "zone": "hand-p2",
+       "index": 5,
+       "faceUp": false
+      },
+      "a-p3-floor1": {
+       "zone": "hand-p3",
+       "index": 0,
+       "faceUp": false
+      },
+      "a-p3-rob1": {
+       "zone": "hand-p3",
+       "index": 1,
+       "faceUp": false
+      },
+      "a-p3-rob2": {
+       "zone": "hand-p3",
+       "index": 2,
+       "faceUp": false
+      },
+      "a-p3-fire1": {
+       "zone": "hand-p3",
+       "index": 3,
+       "faceUp": false
+      },
+      "a-p3-floor2": {
+       "zone": "hand-p3",
+       "index": 4,
+       "faceUp": false
+      },
+      "a-p3-marshal1": {
+       "zone": "hand-p3",
+       "index": 5,
+       "faceUp": false
+      }
+     },
+     "highlight": [
+      {
+       "target": "hand-p1"
+      },
+      {
+       "target": "a-p1-punch1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Alice joue Doc",
+      "en": "Alice plays Doc"
+     },
+     "end": true,
+     "delta": {
+      "a-p1-punch1": {
+       "zone": "hand-p1",
+       "index": 6,
+       "faceUp": true
+      }
+     },
+     "highlight": [
+      {
+       "target": "hand-p1"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p3",
+    "s1#p5"
+   ]
+  },
+  {
+   "id": "turn-reveal",
+   "chapter": "turn",
+   "section": "round",
+   "title": {
+    "fr": "La carte Manche",
+    "en": "The Round card"
+   },
+   "narration": {
+    "fr": "Alice est Premier Joueur. Elle retourne la carte Manche du dessus.",
+    "en": "Alice is the First Player. She turns over the top Round card."
+   },
+   "highlight": [
+    {
+     "target": "first"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Elle retourne",
+      "en": "She turns over"
+     },
+     "highlight": [
+      {
+       "target": "round"
+      },
+      {
+       "target": "rc-1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Elle retourne",
+      "en": "She turns over"
+     },
+     "end": true,
+     "delta": {
+      "rc-1": {
+       "zone": "round",
+       "x": 15,
+       "y": 33
+      }
+     },
+     "highlight": [
+      {
+       "target": "round"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p3"
+   ]
+  },
+  {
+   "id": "plan-types",
+   "chapter": "turn",
+   "section": "plan",
+   "title": {
+    "fr": "Types de tours",
+    "en": "Kinds of turns"
+   },
+   "narration": {
+    "fr": "La carte Manche a une case par tour de table. Une case claire veut dire que les cartes se posent face visible. Une case sombre est un Tunnel, où on les pose face cachée. La flèche circulaire annonce un Aiguillage, et ce tour-là se joue dans l'autre sens.",
+    "en": "The Round card has one box per turn. A light box means cards are played face up. A dark box is a Tunnel, where they are played face down. The circular arrow is a Switching turn, played in the opposite direction."
+   },
+   "highlight": [
+    {
+     "target": "rc-1:t0"
+    },
+    {
+     "target": "rc-1:t1"
+    },
+    {
+     "target": "rc-1:t2"
+    },
+    {
+     "target": "rc-1:t3"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Une case claire",
+      "en": "A light box"
+     },
+     "highlight": [
+      {
+       "target": "rc-1:t0"
+      },
+      {
+       "target": "rc-1:t1"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "rc-1:t0",
+       "text": {
+        "fr": "Normal",
+        "en": "Normal"
+       },
+       "position": "bottom",
+       "offset": [
+        20,
+        60
+       ]
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Une case sombre",
+      "en": "A dark box"
+     },
+     "highlight": [
+      {
+       "target": "rc-1:t2"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "rc-1:t2",
+       "text": {
+        "fr": "Tunnel",
+        "en": "Tunnel"
+       },
+       "position": "bottom",
+       "offset": [
+        0,
+        60
+       ]
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "La flèche circulaire",
+      "en": "The circular arrow"
+     },
+     "highlight": [
+      {
+       "target": "rc-1:t3"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "rc-1:t3",
+       "text": {
+        "fr": "Aiguillage",
+        "en": "Switching"
+       },
+       "position": "bottom",
+       "offset": [
+        0,
+        60
+       ]
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p5"
+   ]
+  },
+  {
+   "id": "plan-choice",
+   "chapter": "turn",
+   "section": "plan",
+   "title": {
+    "fr": "Poser ou piocher",
+    "en": "Play or draw"
+   },
+   "narration": {
+    "fr": "Pendant le Plan, chacun joue à son tour en commençant par le Premier Joueur. Il pose une carte de sa main sur la pile commune, ou bien il pioche trois cartes. Rien ne bouge encore dans le train.",
+    "en": "During Schemin', players take turns starting with the First Player. On their turn, a player either places a card from their hand on the common deck, or draws three cards. Nothing moves in the train yet."
+   },
+   "highlight": [
+    {
+     "target": "first"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Il pose une carte",
+      "en": "On their turn"
+     },
+     "highlight": [
+      {
+       "target": "hand-p1"
+      },
+      {
+       "target": "pile"
+      },
+      {
+       "target": "deck-p1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Rien ne bouge",
+      "en": "Nothing moves"
+     },
+     "highlight": [
+      {
+       "target": "car-0"
+      },
+      {
+       "target": "car-1"
+      },
+      {
+       "target": "car-2"
+      },
+      {
+       "target": "car-3"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p3"
+   ]
+  },
+  {
+   "id": "plan-t1",
+   "chapter": "turn",
+   "section": "plan",
+   "title": {
+    "fr": "1er tour",
+    "en": "Turn 1"
+   },
+   "narration": {
+    "fr": "Le premier tour se joue face visible. Alice pose un Changement d'étage. Bruno pose un Braquage. Chloé pose elle aussi un Changement d'étage.",
+    "en": "The first turn is played face up. Alice places a Floor Change card. Bruno places a Robbery card. Chloé also places a Floor Change card."
+   },
+   "highlight": [
+    {
+     "target": "rc-1:t0"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Alice pose",
+      "en": "Alice places"
+     },
+     "highlight": [
+      {
+       "target": "pile"
+      },
+      {
+       "target": "a-p1-floor1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Alice pose",
+      "en": "Alice places"
+     },
+     "end": true,
+     "delta": {
+      "a-p1-floor1": {
+       "zone": "pile",
+       "index": 0,
+       "faceUp": true
+      }
+     },
+     "highlight": [
+      {
+       "target": "pile"
+      },
+      {
+       "target": "a-p2-rob1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Bruno pose",
+      "en": "Bruno places"
+     },
+     "end": true,
+     "delta": {
+      "a-p2-rob1": {
+       "zone": "pile",
+       "index": 1,
+       "faceUp": true
+      }
+     },
+     "highlight": [
+      {
+       "target": "pile"
+      },
+      {
+       "target": "a-p3-floor1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Chloé pose",
+      "en": "Chloé also"
+     },
+     "end": true,
+     "delta": {
+      "a-p3-floor1": {
+       "zone": "pile",
+       "index": 2,
+       "faceUp": true
+      }
+     },
+     "highlight": [
+      {
+       "target": "hand-p3"
+      },
+      {
+       "target": "pile"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p3",
+    "s1#p5"
+   ]
+  },
+  {
+   "id": "plan-t2",
+   "chapter": "turn",
+   "section": "plan",
+   "title": {
+    "fr": "2e tour",
+    "en": "Turn 2"
+   },
+   "narration": {
+    "fr": "Le deuxième tour se joue aussi face visible. Alice pose un Déplacement. Bruno pose un Changement d'étage. Chloé n'a pas les cartes qu'elle voudrait, alors elle choisit de piocher trois cartes.",
+    "en": "The second turn is also face up. Alice places a Move card. Bruno places a Floor Change card. Chloé doesn't have the cards she wants, so she chooses to draw three cards."
+   },
+   "highlight": [
+    {
+     "target": "rc-1:t1"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Alice pose",
+      "en": "Alice places"
+     },
+     "highlight": [
+      {
+       "target": "pile"
+      },
+      {
+       "target": "a-p1-move1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Alice pose",
+      "en": "Alice places"
+     },
+     "end": true,
+     "delta": {
+      "a-p1-move1": {
+       "zone": "pile",
+       "index": 3,
+       "faceUp": true
+      }
+     },
+     "highlight": [
+      {
+       "target": "pile"
+      },
+      {
+       "target": "a-p2-floor1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Bruno pose",
+      "en": "Bruno places"
+     },
+     "end": true,
+     "delta": {
+      "a-p2-floor1": {
+       "zone": "pile",
+       "index": 4,
+       "faceUp": true
+      }
+     },
+     "highlight": [
+      {
+       "target": "hand-p3"
+      },
+      {
+       "target": "a-p3-move1"
+      },
+      {
+       "target": "a-p3-punch1"
+      },
+      {
+       "target": "a-p3-move2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Chloé n'a pas",
+      "en": "Chloé doesn't"
+     },
+     "end": true,
+     "delta": {
+      "a-p3-move1": {
+       "zone": "hand-p3",
+       "index": 0,
+       "faceUp": false
+      },
+      "a-p3-punch1": {
+       "zone": "hand-p3",
+       "index": 6,
+       "faceUp": false
+      },
+      "a-p3-move2": {
+       "zone": "hand-p3",
+       "index": 7,
+       "faceUp": false
+      }
+     },
+     "highlight": [
+      {
+       "target": "hand-p3"
+      },
+      {
+       "target": "deck-p3"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p3",
+    "s1#p5"
+   ]
+  },
+  {
+   "id": "plan-t3",
+   "chapter": "turn",
+   "section": "plan",
+   "title": {
+    "fr": "3e tour : Tunnel",
+    "en": "Turn 3: Tunnel"
+   },
+   "narration": {
+    "fr": "Le troisième tour est un Tunnel, donc les cartes se posent face cachée. Alice pose sa carte Marshal. Bruno et Chloé posent chacun une carte que personne ne voit.",
+    "en": "The third turn is a Tunnel, so cards are placed face down. Alice places her Marshal card. Bruno and Chloé each place a card that nobody can see."
+   },
+   "highlight": [
+    {
+     "target": "rc-1:t2"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Alice pose",
+      "en": "Alice places"
+     },
+     "highlight": [
+      {
+       "target": "pile"
+      },
+      {
+       "target": "a-p1-marshal1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Alice pose",
+      "en": "Alice places"
+     },
+     "end": true,
+     "delta": {
+      "a-p1-marshal1": {
+       "zone": "pile",
+       "index": 5,
+       "faceUp": false
+      }
+     },
+     "highlight": [
+      {
+       "target": "pile"
+      },
+      {
+       "target": "a-p2-fire1"
+      },
+      {
+       "target": "a-p3-move1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Bruno et Chloé",
+      "en": "Bruno and Chloé"
+     },
+     "end": true,
+     "delta": {
+      "a-p2-fire1": {
+       "zone": "pile",
+       "index": 6,
+       "faceUp": false
+      },
+      "a-p3-move1": {
+       "zone": "pile",
+       "index": 7,
+       "faceUp": false
+      }
+     },
+     "sequence": [
+      [
+       "a-p2-fire1"
+      ],
+      [
+       "a-p3-move1"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "hand-p2"
+      },
+      {
+       "target": "hand-p3"
+      },
+      {
+       "target": "pile"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p3",
+    "s1#p5"
+   ]
+  },
+  {
+   "id": "plan-t4",
+   "chapter": "turn",
+   "section": "plan",
+   "title": {
+    "fr": "4e tour : Aiguillage",
+    "en": "Turn 4: Switching"
+   },
+   "narration": {
+    "fr": "Le quatrième tour est un Aiguillage. Alice commence, puis on tourne dans l'autre sens, et Chloé joue avant Bruno. Alice pose un Changement d'étage. Chloé pose un Coup de poing. Bruno pose un Changement d'étage.",
+    "en": "The fourth turn is a Switching turn. Alice goes first, then play goes the other way round, so Chloé plays before Bruno. Alice places a Floor Change card. Chloé places a Punch card. Bruno places a Floor Change card."
+   },
+   "highlight": [
+    {
+     "target": "rc-1:t3"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Alice pose",
+      "en": "Alice places"
+     },
+     "highlight": [
+      {
+       "target": "pile"
+      },
+      {
+       "target": "a-p1-floor2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Alice pose",
+      "en": "Alice places"
+     },
+     "end": true,
+     "delta": {
+      "a-p1-floor2": {
+       "zone": "pile",
+       "index": 8,
+       "faceUp": true
+      }
+     },
+     "highlight": [
+      {
+       "target": "pile"
+      },
+      {
+       "target": "a-p3-punch1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Chloé pose",
+      "en": "Chloé places"
+     },
+     "end": true,
+     "delta": {
+      "a-p3-punch1": {
+       "zone": "pile",
+       "index": 9,
+       "faceUp": true
+      }
+     },
+     "highlight": [
+      {
+       "target": "pile"
+      },
+      {
+       "target": "a-p2-floor2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Bruno pose",
+      "en": "Bruno places"
+     },
+     "end": true,
+     "delta": {
+      "a-p2-floor2": {
+       "zone": "pile",
+       "index": 10,
+       "faceUp": true
+      }
+     },
+     "highlight": [
+      {
+       "target": "hand-p2"
+      },
+      {
+       "target": "pile"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p3",
+    "s1#p5",
+    "s2#p5"
+   ]
+  },
+  {
+   "id": "plan-end",
+   "chapter": "turn",
+   "section": "plan",
+   "title": {
+    "fr": "Fin du Plan",
+    "en": "End of Schemin'"
+   },
+   "narration": {
+    "fr": "Le Plan est fini. Chacun remet sur sa pioche les cartes qui lui restent en main. Comme seule la carte du dessus de la pile commune est visible, il fallait retenir ce que les autres avaient posé.",
+    "en": "Schemin' is over. Everyone puts the cards left in their hand back on top of their deck. In the common deck, only the top card shows, so players had to remember what the others played."
+   },
+   "highlight": [
+    {
+     "target": "rc-1"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Chacun remet",
+      "en": "Everyone puts"
+     },
+     "highlight": [
+      {
+       "target": "deck-p1"
+      },
+      {
+       "target": "deck-p2"
+      },
+      {
+       "target": "deck-p3"
+      },
+      {
+       "target": "hand-p1"
+      },
+      {
+       "target": "hand-p2"
+      },
+      {
+       "target": "hand-p3"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Chacun remet",
+      "en": "Everyone puts"
+     },
+     "end": true,
+     "delta": {
+      "a-p1-rob1": {
+       "zone": "deck-p1",
+       "index": 3,
+       "faceUp": false
+      },
+      "a-p1-rob2": {
+       "zone": "deck-p1",
+       "index": 4,
+       "faceUp": false
+      },
+      "a-p1-punch1": {
+       "zone": "deck-p1",
+       "index": 5,
+       "faceUp": false
+      },
+      "a-p2-move1": {
+       "zone": "deck-p2",
+       "index": 4,
+       "faceUp": false
+      },
+      "a-p2-punch1": {
+       "zone": "deck-p2",
+       "index": 5,
+       "faceUp": false
+      },
+      "a-p3-rob1": {
+       "zone": "deck-p3",
+       "index": 1,
+       "faceUp": false
+      },
+      "a-p3-rob2": {
+       "zone": "deck-p3",
+       "index": 2,
+       "faceUp": false
+      },
+      "a-p3-fire1": {
+       "zone": "deck-p3",
+       "index": 3,
+       "faceUp": false
+      },
+      "a-p3-floor2": {
+       "zone": "deck-p3",
+       "index": 4,
+       "faceUp": false
+      },
+      "a-p3-marshal1": {
+       "zone": "deck-p3",
+       "index": 5,
+       "faceUp": false
+      },
+      "a-p3-move2": {
+       "zone": "deck-p3",
+       "index": 6,
+       "faceUp": false
+      }
+     },
+     "highlight": [
+      {
+       "target": "pile"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p3"
+   ]
+  },
+  {
+   "id": "action-flip",
+   "chapter": "turn",
+   "section": "action",
+   "title": {
+    "fr": "L'Action",
+    "en": "Stealin'"
+   },
+   "narration": {
+    "fr": "Au début de l'Action, Alice retourne la pile commune d'un bloc. La première carte posée se retrouve ainsi sur le dessus. On retourne les cartes une par une, et chaque action est obligatoire si elle est possible.",
+    "en": "At the start of Stealin', Alice flips the common deck over in one go. The first card placed is now on top. Cards are turned over one by one, and every action must be carried out if possible."
+   },
+   "highlight": [
+    {
+     "target": "pile"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Au début de l'Action",
+      "en": "At the start of Stealin'"
+     },
+     "end": true,
+     "delta": {
+      "a-p1-floor1": {
+       "zone": "pile",
+       "index": 20,
+       "faceUp": false
+      },
+      "a-p2-rob1": {
+       "zone": "pile",
+       "index": 19,
+       "faceUp": false
+      },
+      "a-p3-floor1": {
+       "zone": "pile",
+       "index": 18,
+       "faceUp": false
+      },
+      "a-p1-move1": {
+       "zone": "pile",
+       "index": 17,
+       "faceUp": false
+      },
+      "a-p2-floor1": {
+       "zone": "pile",
+       "index": 16,
+       "faceUp": false
+      },
+      "a-p1-marshal1": {
+       "zone": "pile",
+       "index": 15,
+       "faceUp": false
+      },
+      "a-p2-fire1": {
+       "zone": "pile",
+       "index": 14,
+       "faceUp": false
+      },
+      "a-p3-move1": {
+       "zone": "pile",
+       "index": 13,
+       "faceUp": false
+      },
+      "a-p1-floor2": {
+       "zone": "pile",
+       "index": 12,
+       "faceUp": false
+      },
+      "a-p3-punch1": {
+       "zone": "pile",
+       "index": 11,
+       "faceUp": false
+      },
+      "a-p2-floor2": {
+       "zone": "pile",
+       "index": 10,
+       "faceUp": false
+      }
+     },
+     "highlight": [
+      {
+       "target": "pile"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "On retourne les cartes",
+      "en": "Cards are turned"
+     },
+     "highlight": [
+      {
+       "target": "pile"
+      },
+      {
+       "target": "played"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p3"
+   ]
+  },
+  {
+   "id": "action-1",
+   "chapter": "turn",
+   "section": "action",
+   "title": {
+    "fr": "Alice monte",
+    "en": "Alice climbs up"
+   },
+   "narration": {
+    "fr": "On retourne la première carte, le Changement d'étage d'Alice. Elle monte sur le toit du Wagon de queue.",
+    "en": "The first card turned over is Alice's Floor Change. She climbs onto the roof of the caboose."
+   },
+   "highlight": [
+    {
+     "target": "b-p1"
+    },
+    {
+     "target": "pile"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "On retourne la première",
+      "en": "The first card"
+     },
+     "end": true,
+     "delta": {
+      "a-p1-floor1": {
+       "zone": "played",
+       "index": 0
+      }
+     },
+     "highlight": [
+      {
+       "target": "b-p1"
+      },
+      {
+       "target": "roof-0"
+      },
+      {
+       "target": "a-p1-floor1"
+      },
+      {
+       "target": "deck-p1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Elle monte",
+      "en": "She climbs"
+     },
+     "end": true,
+     "delta": {
+      "b-p1": {
+       "zone": "roof-0",
+       "x": 12,
+       "y": 30
+      },
+      "a-p1-floor1": {
+       "zone": "deck-p1",
+       "index": 6,
+       "faceUp": false
+      }
+     },
+     "sequence": [
+      [
+       "b-p1"
+      ],
+      [
+       "a-p1-floor1"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "roof-0"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p3",
+    "s1#p4"
+   ]
+  },
+  {
+   "id": "action-2",
+   "chapter": "turn",
+   "section": "action",
+   "title": {
+    "fr": "Bruno braque",
+    "en": "Bruno robs"
+   },
+   "narration": {
+    "fr": "Puis vient le Braquage de Bruno. Il ramasse un butin à sa position, à l'intérieur du wagon 2. Il choisit le Bijou et le pose sur sa carte Personnage.",
+    "en": "Next comes Bruno's Robbery. He picks up loot from his own spot, inside car 2. He chooses the Jewel and puts it on his Character card."
+   },
+   "highlight": [
+    {
+     "target": "b-p2"
+    },
+    {
+     "target": "pile"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Puis vient",
+      "en": "Next comes"
+     },
+     "end": true,
+     "delta": {
+      "a-p2-rob1": {
+       "zone": "played",
+       "index": 0
+      }
+     },
+     "highlight": [
+      {
+       "target": "in-1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Il choisit le Bijou",
+      "en": "He chooses the Jewel"
+     },
+     "highlight": [
+      {
+       "target": "j-2"
+      },
+      {
+       "target": "loot-p2"
+      },
+      {
+       "target": "a-p2-rob1"
+      },
+      {
+       "target": "deck-p2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Il choisit le Bijou",
+      "en": "He chooses the Jewel"
+     },
+     "end": true,
+     "delta": {
+      "j-2": {
+       "zone": "loot-p2",
+       "x": 91,
+       "y": 30
+      },
+      "a-p2-rob1": {
+       "zone": "deck-p2",
+       "index": 6,
+       "faceUp": false
+      }
+     },
+     "sequence": [
+      [
+       "j-2"
+      ],
+      [
+       "a-p2-rob1"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "loot-p2"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p4"
+   ]
+  },
+  {
+   "id": "action-3",
+   "chapter": "turn",
+   "section": "action",
+   "title": {
+    "fr": "Chloé monte",
+    "en": "Chloé climbs up"
+   },
+   "narration": {
+    "fr": "Voici le Changement d'étage de Chloé. Elle monte elle aussi sur le toit du Wagon de queue, à côté d'Alice.",
+    "en": "Here is Chloé's Floor Change. She too climbs onto the roof of the caboose, next to Alice."
+   },
+   "highlight": [
+    {
+     "target": "b-p3"
+    },
+    {
+     "target": "pile"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Voici le Changement",
+      "en": "Here is Chloé's"
+     },
+     "end": true,
+     "delta": {
+      "a-p3-floor1": {
+       "zone": "played",
+       "index": 0
+      }
+     },
+     "highlight": [
+      {
+       "target": "b-p3"
+      },
+      {
+       "target": "roof-0"
+      },
+      {
+       "target": "a-p3-floor1"
+      },
+      {
+       "target": "deck-p3"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Elle monte",
+      "en": "She too climbs"
+     },
+     "end": true,
+     "delta": {
+      "b-p3": {
+       "zone": "roof-0",
+       "x": 56,
+       "y": 30
+      },
+      "a-p3-floor1": {
+       "zone": "deck-p3",
+       "index": 7,
+       "faceUp": false
+      }
+     },
+     "sequence": [
+      [
+       "b-p3"
+      ],
+      [
+       "a-p3-floor1"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "roof-0"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p3",
+    "s1#p4"
+   ]
+  },
+  {
+   "id": "action-4",
+   "chapter": "turn",
+   "section": "action",
+   "title": {
+    "fr": "Alice sur les toits",
+    "en": "Alice on the roofs"
+   },
+   "narration": {
+    "fr": "Puis le Déplacement d'Alice. À l'intérieur, on ne se déplace que d'un wagon, mais sur le toit on peut aller jusqu'à trois wagons plus loin. Alice avance de deux wagons, jusqu'au toit du wagon 3.",
+    "en": "Then comes Alice's Move. Inside, a bandit moves just one car, but on the roof they can go up to three cars away. Alice moves forward two cars, onto the roof of car 3."
+   },
+   "highlight": [
+    {
+     "target": "b-p1"
+    },
+    {
+     "target": "pile"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Puis le Déplacement",
+      "en": "Then comes Alice's"
+     },
+     "end": true,
+     "delta": {
+      "a-p1-move1": {
+       "zone": "played",
+       "index": 0
+      }
+     },
+     "highlight": [
+      {
+       "target": "b-p1"
+      },
+      {
+       "target": "roof-1"
+      },
+      {
+       "target": "roof-2"
+      },
+      {
+       "target": "roof-3"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Alice avance",
+      "en": "Alice moves"
+     },
+     "highlight": [
+      {
+       "target": "b-p1"
+      },
+      {
+       "target": "roof-2"
+      },
+      {
+       "target": "a-p1-move1"
+      },
+      {
+       "target": "deck-p1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Alice avance",
+      "en": "Alice moves"
+     },
+     "end": true,
+     "delta": {
+      "b-p1": {
+       "zone": "roof-2",
+       "x": 12,
+       "y": 30
+      },
+      "a-p1-move1": {
+       "zone": "deck-p1",
+       "index": 7,
+       "faceUp": false
+      }
+     },
+     "sequence": [
+      [
+       "b-p1"
+      ],
+      [
+       "a-p1-move1"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "roof-2"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p4"
+   ]
+  },
+  {
+   "id": "action-5",
+   "chapter": "turn",
+   "section": "action",
+   "title": {
+    "fr": "Bruno monte",
+    "en": "Bruno climbs up"
+   },
+   "narration": {
+    "fr": "Vient ensuite le Changement d'étage de Bruno. Il monte sur le toit du wagon 2.",
+    "en": "Next comes Bruno's Floor Change. He climbs onto the roof of car 2."
+   },
+   "highlight": [
+    {
+     "target": "b-p2"
+    },
+    {
+     "target": "pile"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Vient ensuite",
+      "en": "Next comes"
+     },
+     "end": true,
+     "delta": {
+      "a-p2-floor1": {
+       "zone": "played",
+       "index": 0
+      }
+     },
+     "highlight": [
+      {
+       "target": "b-p2"
+      },
+      {
+       "target": "roof-1"
+      },
+      {
+       "target": "a-p2-floor1"
+      },
+      {
+       "target": "deck-p2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Il monte",
+      "en": "He climbs"
+     },
+     "end": true,
+     "delta": {
+      "b-p2": {
+       "zone": "roof-1",
+       "x": 12,
+       "y": 30
+      },
+      "a-p2-floor1": {
+       "zone": "deck-p2",
+       "index": 7,
+       "faceUp": false
+      }
+     },
+     "sequence": [
+      [
+       "b-p2"
+      ],
+      [
+       "a-p2-floor1"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "roof-1"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p3",
+    "s1#p4"
+   ]
+  },
+  {
+   "id": "action-6",
+   "chapter": "turn",
+   "section": "action",
+   "title": {
+    "fr": "Le Marshal recule",
+    "en": "The Marshal moves"
+   },
+   "narration": {
+    "fr": "La carte suivante, posée pendant le Tunnel, est la carte Marshal d'Alice. Alice compte descendre dans la Locomotive, alors elle en éloigne le Marshal, qui recule dans le wagon 3, toujours à l'intérieur.",
+    "en": "The next card, played during the Tunnel, is Alice's Marshal card. Alice plans to climb down into the locomotive, so she sends the Marshal back into car 3, where he stays inside as always."
+   },
+   "highlight": [
+    {
+     "target": "b-p1"
+    },
+    {
+     "target": "pile"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "La carte suivante",
+      "en": "The next card"
+     },
+     "end": true,
+     "delta": {
+      "a-p1-marshal1": {
+       "zone": "played",
+       "index": 0
+      }
+     },
+     "highlight": [
+      {
+       "target": "marshal"
+      },
+      {
+       "target": "in-2"
+      },
+      {
+       "target": "a-p1-marshal1"
+      },
+      {
+       "target": "deck-p1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Alice compte",
+      "en": "Alice plans"
+     },
+     "end": true,
+     "delta": {
+      "marshal": {
+       "zone": "in-2",
+       "x": 192,
+       "y": 28
+      },
+      "a-p1-marshal1": {
+       "zone": "deck-p1",
+       "index": 8,
+       "faceUp": false
+      }
+     },
+     "sequence": [
+      [
+       "marshal"
+      ],
+      [
+       "a-p1-marshal1"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "in-2"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p4"
+   ]
+  },
+  {
+   "id": "action-7",
+   "chapter": "turn",
+   "section": "action",
+   "title": {
+    "fr": "Bruno vise",
+    "en": "Bruno takes aim"
+   },
+   "narration": {
+    "fr": "Voici le Tir de Bruno, depuis le toit du wagon 2. Sur les toits, on vise le premier bandit de chaque côté, à n'importe quelle distance. Bruno voit Chloé et Alice, mais Chloé joue Belle, qu'on ne peut pas viser si un autre bandit peut l'être.",
+    "en": "Next comes Bruno's Fire card, played from the roof of car 2. On the roofs, a bandit can target the nearest bandit on either side, at any distance. Bruno can see Chloé and Alice, but Chloé plays Belle, who can't be targeted if another bandit can be."
+   },
+   "highlight": [
+    {
+     "target": "b-p2"
+    },
+    {
+     "target": "pile"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Voici le Tir",
+      "en": "Next comes Bruno's"
+     },
+     "end": true,
+     "delta": {
+      "a-p2-fire1": {
+       "zone": "played",
+       "index": 0
+      }
+     },
+     "highlight": [
+      {
+       "target": "b-p2"
+      },
+      {
+       "target": "roof-0"
+      },
+      {
+       "target": "roof-2"
+      },
+      {
+       "target": "roof-3"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Bruno voit",
+      "en": "Bruno can see"
+     },
+     "highlight": [
+      {
+       "target": "b-p2"
+      },
+      {
+       "target": "b-p3",
+       "style": "danger"
+      },
+      {
+       "target": "b-p1"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "b-p3",
+       "text": {
+        "fr": "Belle : protégée",
+        "en": "Belle: protected"
+       },
+       "position": "bottom",
+       "offset": [
+        0,
+        14
+       ]
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p4",
+    "s1#p5"
+   ]
+  },
+  {
+   "id": "action-7b",
+   "chapter": "turn",
+   "section": "action",
+   "title": {
+    "fr": "Django tire",
+    "en": "Django fires"
+   },
+   "narration": {
+    "fr": "Bruno tire donc sur Alice, et Alice reçoit la carte du dessus du barillet de Bruno. Bruno joue Django, alors son Tir repousse aussi Alice d'un wagon, jusqu'au toit de la Locomotive.",
+    "en": "So Bruno fires at Alice, and gives her the top card of his cylinder. Bruno plays Django, so his shot also pushes Alice one car further, onto the roof of the locomotive."
+   },
+   "highlight": [
+    {
+     "target": "a-p2-fire1"
+    },
+    {
+     "target": "b-p2"
+    },
+    {
+     "target": "bl-p2-6"
+    },
+    {
+     "target": "b-p1"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Bruno tire",
+      "en": "So Bruno fires"
+     },
+     "end": true,
+     "delta": {
+      "bl-p2-6": {
+       "zone": "deck-p1",
+       "index": 9,
+       "faceUp": true
+      }
+     },
+     "highlight": [
+      {
+       "target": "b-p1"
+      },
+      {
+       "target": "roof-3"
+      },
+      {
+       "target": "a-p2-fire1"
+      },
+      {
+       "target": "deck-p2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Bruno joue Django",
+      "en": "Bruno plays Django"
+     },
+     "end": true,
+     "delta": {
+      "b-p1": {
+       "zone": "roof-3",
+       "x": 12,
+       "y": 30
+      },
+      "a-p2-fire1": {
+       "zone": "deck-p2",
+       "index": 8,
+       "faceUp": false
+      }
+     },
+     "sequence": [
+      [
+       "b-p1"
+      ],
+      [
+       "a-p2-fire1"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "roof-3"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p4",
+    "s1#p5"
+   ]
+  },
+  {
+   "id": "action-8",
+   "chapter": "turn",
+   "section": "action",
+   "title": {
+    "fr": "Chloé avance",
+    "en": "Chloé moves"
+   },
+   "narration": {
+    "fr": "La carte de Chloé, posée pendant le Tunnel, est un Déplacement. Chloé avance d'un wagon sur les toits et rejoint Bruno.",
+    "en": "Chloé's card, played during the Tunnel, is a Move card. She moves forward one car along the roofs and joins Bruno."
+   },
+   "highlight": [
+    {
+     "target": "b-p3"
+    },
+    {
+     "target": "pile"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "La carte de Chloé",
+      "en": "Chloé's card"
+     },
+     "end": true,
+     "delta": {
+      "a-p3-move1": {
+       "zone": "played",
+       "index": 0
+      }
+     },
+     "highlight": [
+      {
+       "target": "b-p3"
+      },
+      {
+       "target": "roof-1"
+      },
+      {
+       "target": "a-p3-move1"
+      },
+      {
+       "target": "deck-p3"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Chloé avance",
+      "en": "She moves"
+     },
+     "end": true,
+     "delta": {
+      "b-p3": {
+       "zone": "roof-1",
+       "x": 56,
+       "y": 30
+      },
+      "a-p3-move1": {
+       "zone": "deck-p3",
+       "index": 8,
+       "faceUp": false
+      }
+     },
+     "sequence": [
+      [
+       "b-p3"
+      ],
+      [
+       "a-p3-move1"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "roof-1"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p3",
+    "s1#p4"
+   ]
+  },
+  {
+   "id": "action-9",
+   "chapter": "turn",
+   "section": "action",
+   "title": {
+    "fr": "Alice descend",
+    "en": "Alice climbs down"
+   },
+   "narration": {
+    "fr": "Vient ensuite le Changement d'étage d'Alice. Elle descend dans la Locomotive, que le Marshal a quittée, et se retrouve à côté de la Cagnotte.",
+    "en": "Next is Alice's Floor Change. She climbs down into the locomotive, which the Marshal has left, and lands right next to the Strongbox."
+   },
+   "highlight": [
+    {
+     "target": "b-p1"
+    },
+    {
+     "target": "pile"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Vient ensuite",
+      "en": "Next is Alice's"
+     },
+     "end": true,
+     "delta": {
+      "a-p1-floor2": {
+       "zone": "played",
+       "index": 0
+      }
+     },
+     "highlight": [
+      {
+       "target": "b-p1"
+      },
+      {
+       "target": "in-3"
+      },
+      {
+       "target": "a-p1-floor2"
+      },
+      {
+       "target": "deck-p1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Elle descend",
+      "en": "She climbs down"
+     },
+     "end": true,
+     "delta": {
+      "b-p1": {
+       "zone": "in-3",
+       "x": 12,
+       "y": 28
+      },
+      "a-p1-floor2": {
+       "zone": "deck-p1",
+       "index": 10,
+       "faceUp": false
+      }
+     },
+     "sequence": [
+      [
+       "b-p1"
+      ],
+      [
+       "a-p1-floor2"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "in-3"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p3",
+    "s1#p4"
+   ]
+  },
+  {
+   "id": "action-10",
+   "chapter": "turn",
+   "section": "action",
+   "title": {
+    "fr": "Coup de poing",
+    "en": "Punch"
+   },
+   "narration": {
+    "fr": "Vient ensuite le Coup de poing de Chloé, contre Bruno, qui est à la même position qu'elle. Chloé choisit de faire tomber le Bijou de Bruno sur le toit. Puis elle pousse Bruno sur le toit voisin, celui du wagon 3.",
+    "en": "Next comes Chloé's Punch, against Bruno, who shares her spot. Chloé chooses Bruno's Jewel, which drops onto the roof. Then she pushes Bruno onto the neighboring roof, on car 3."
+   },
+   "highlight": [
+    {
+     "target": "b-p3"
+    },
+    {
+     "target": "pile"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Vient ensuite le Coup",
+      "en": "Next comes Chloé's"
+     },
+     "end": true,
+     "delta": {
+      "a-p3-punch1": {
+       "zone": "played",
+       "index": 0
+      }
+     },
+     "highlight": [
+      {
+       "target": "j-2"
+      },
+      {
+       "target": "roof-1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Chloé choisit de faire",
+      "en": "Chloé chooses Bruno's"
+     },
+     "end": true,
+     "delta": {
+      "j-2": {
+       "zone": "roof-1",
+       "x": 150,
+       "y": 36
+      }
+     },
+     "highlight": [
+      {
+       "target": "b-p2"
+      },
+      {
+       "target": "roof-2"
+      },
+      {
+       "target": "a-p3-punch1"
+      },
+      {
+       "target": "deck-p3"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Puis elle pousse",
+      "en": "Then she pushes"
+     },
+     "end": true,
+     "delta": {
+      "b-p2": {
+       "zone": "roof-2",
+       "x": 12,
+       "y": 30
+      },
+      "a-p3-punch1": {
+       "zone": "deck-p3",
+       "index": 9,
+       "faceUp": false
+      }
+     },
+     "sequence": [
+      [
+       "b-p2"
+      ],
+      [
+       "a-p3-punch1"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "roof-2"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p4"
+   ]
+  },
+  {
+   "id": "action-11",
+   "chapter": "turn",
+   "section": "action",
+   "title": {
+    "fr": "Bruno et le Marshal",
+    "en": "Bruno and the Marshal"
+   },
+   "narration": {
+    "fr": "La dernière carte est le Changement d'étage de Bruno. Il descend dans le wagon 3. Le Marshal y est, alors Bruno reçoit une Balle neutre et s'enfuit aussitôt sur le toit.",
+    "en": "The last card is Bruno's Floor Change. He climbs down into car 3. The Marshal is there, so Bruno takes a Neutral Bullet and flees straight back up to the roof."
+   },
+   "highlight": [
+    {
+     "target": "b-p2"
+    },
+    {
+     "target": "pile"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "La dernière carte",
+      "en": "The last card"
+     },
+     "end": true,
+     "delta": {
+      "a-p2-floor2": {
+       "zone": "played",
+       "index": 0
+      }
+     },
+     "highlight": [
+      {
+       "target": "b-p2"
+      },
+      {
+       "target": "in-2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Il descend",
+      "en": "He climbs down"
+     },
+     "end": true,
+     "delta": {
+      "b-p2": {
+       "zone": "in-2",
+       "x": 12,
+       "y": 28
+      }
+     },
+     "highlight": [
+      {
+       "target": "b-p2"
+      },
+      {
+       "target": "marshal"
+      },
+      {
+       "target": "deck-p2"
+      },
+      {
+       "target": "nb-8"
+      },
+      {
+       "target": "a-p2-floor2"
+      },
+      {
+       "target": "roof-2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Le Marshal y est",
+      "en": "The Marshal is there"
+     },
+     "end": true,
+     "delta": {
+      "b-p2": {
+       "zone": "roof-2",
+       "x": 12,
+       "y": 30
+      },
+      "nb-8": {
+       "zone": "deck-p2",
+       "index": 9,
+       "faceUp": true
+      },
+      "a-p2-floor2": {
+       "zone": "deck-p2",
+       "index": 10,
+       "faceUp": false
+      }
+     },
+     "sequence": [
+      [
+       "b-p2",
+       "nb-8"
+      ],
+      [
+       "a-p2-floor2"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "b-p2"
+      },
+      {
+       "target": "marshal"
+      },
+      {
+       "target": "deck-p2"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p4"
+   ]
+  },
+  {
+   "id": "roundend-event",
+   "chapter": "turn",
+   "section": "roundend",
+   "title": {
+    "fr": "Événement",
+    "en": "Event"
+   },
+   "narration": {
+    "fr": "La carte Manche se termine par l'événement Marshal en colère. Chaque bandit sur le toit du wagon du Marshal reçoit une Balle neutre, et ici c'est encore Bruno. Puis le Marshal recule d'un wagon vers l'arrière.",
+    "en": "The Round card ends with the Angry Marshal event. Each bandit on the roof of the Marshal's car takes a Neutral Bullet, which once again means Bruno. Then the Marshal moves back one car."
+   },
+   "highlight": [
+    {
+     "target": "rc-1:event"
+    },
+    {
+     "target": "rc-1:event2"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Chaque bandit sur",
+      "en": "Each bandit on"
+     },
+     "highlight": [
+      {
+       "target": "roof-2"
+      },
+      {
+       "target": "deck-p2"
+      },
+      {
+       "target": "nb-7"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Chaque bandit sur",
+      "en": "Each bandit on"
+     },
+     "end": true,
+     "delta": {
+      "nb-7": {
+       "zone": "deck-p2",
+       "index": 11,
+       "faceUp": true
+      }
+     },
+     "highlight": [
+      {
+       "target": "marshal"
+      },
+      {
+       "target": "in-1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Puis le Marshal",
+      "en": "Then the Marshal"
+     },
+     "end": true,
+     "delta": {
+      "marshal": {
+       "zone": "in-1",
+       "x": 192,
+       "y": 28
+      }
+     },
+     "highlight": [
+      {
+       "target": "in-1"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p5"
+   ]
+  },
+  {
+   "id": "roundend-next",
+   "chapter": "turn",
+   "section": "roundend",
+   "title": {
+    "fr": "Manche suivante",
+    "en": "Next round"
+   },
+   "narration": {
+    "fr": "La manche est finie. Chacun mélange toute sa pioche, Balles reçues comprises, qui y resteront jusqu'à la fin de la partie. Le joueur à gauche d'Alice, Bruno, devient Premier Joueur pour la manche suivante.",
+    "en": "The round is over. Everyone shuffles their whole deck, including any bullets they received, which stay there until the end of the game. The player to Alice's left, Bruno, becomes First Player for the next round."
+   },
+   "highlight": [
+    {
+     "target": "deck-p2"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Chacun mélange",
+      "en": "Everyone shuffles"
+     },
+     "highlight": [
+      {
+       "target": "deck-p1"
+      },
+      {
+       "target": "deck-p2"
+      },
+      {
+       "target": "deck-p3"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Chacun mélange",
+      "en": "Everyone shuffles"
+     },
+     "end": true,
+     "delta": {
+      "a-p1-fire2": {
+       "zone": "deck-p1",
+       "index": 0,
+       "faceUp": false
+      },
+      "a-p1-floor2": {
+       "zone": "deck-p1",
+       "index": 1,
+       "faceUp": false
+      },
+      "a-p1-rob1": {
+       "zone": "deck-p1",
+       "index": 2,
+       "faceUp": false
+      },
+      "bl-p2-6": {
+       "zone": "deck-p1",
+       "index": 3,
+       "faceUp": false
+      },
+      "a-p1-marshal1": {
+       "zone": "deck-p1",
+       "index": 4,
+       "faceUp": false
+      },
+      "a-p1-rob2": {
+       "zone": "deck-p1",
+       "index": 5,
+       "faceUp": false
+      },
+      "a-p1-move1": {
+       "zone": "deck-p1",
+       "index": 6,
+       "faceUp": false
+      },
+      "a-p1-fire1": {
+       "zone": "deck-p1",
+       "index": 7,
+       "faceUp": false
+      },
+      "a-p1-floor1": {
+       "zone": "deck-p1",
+       "index": 8,
+       "faceUp": false
+      },
+      "a-p1-move2": {
+       "zone": "deck-p1",
+       "index": 9,
+       "faceUp": false
+      },
+      "a-p1-punch1": {
+       "zone": "deck-p1",
+       "index": 10,
+       "faceUp": false
+      },
+      "a-p2-floor1": {
+       "zone": "deck-p2",
+       "index": 0,
+       "faceUp": false
+      },
+      "a-p2-move1": {
+       "zone": "deck-p2",
+       "index": 1,
+       "faceUp": false
+      },
+      "a-p2-punch1": {
+       "zone": "deck-p2",
+       "index": 3,
+       "faceUp": false
+      },
+      "nb-7": {
+       "zone": "deck-p2",
+       "index": 4,
+       "faceUp": false
+      },
+      "nb-8": {
+       "zone": "deck-p2",
+       "index": 5,
+       "faceUp": false
+      },
+      "a-p2-floor2": {
+       "zone": "deck-p2",
+       "index": 6,
+       "faceUp": false
+      },
+      "a-p2-rob1": {
+       "zone": "deck-p2",
+       "index": 7,
+       "faceUp": false
+      },
+      "a-p2-fire2": {
+       "zone": "deck-p2",
+       "index": 8,
+       "faceUp": false
+      },
+      "a-p2-rob2": {
+       "zone": "deck-p2",
+       "index": 9,
+       "faceUp": false
+      },
+      "a-p2-marshal1": {
+       "zone": "deck-p2",
+       "index": 10,
+       "faceUp": false
+      },
+      "a-p2-fire1": {
+       "zone": "deck-p2",
+       "index": 11,
+       "faceUp": false
+      },
+      "a-p3-floor1": {
+       "zone": "deck-p3",
+       "index": 0,
+       "faceUp": false
+      },
+      "a-p3-move1": {
+       "zone": "deck-p3",
+       "index": 1,
+       "faceUp": false
+      },
+      "a-p3-punch1": {
+       "zone": "deck-p3",
+       "index": 3,
+       "faceUp": false
+      },
+      "a-p3-move2": {
+       "zone": "deck-p3",
+       "index": 5,
+       "faceUp": false
+      },
+      "a-p3-marshal1": {
+       "zone": "deck-p3",
+       "index": 6,
+       "faceUp": false
+      },
+      "a-p3-fire1": {
+       "zone": "deck-p3",
+       "index": 7,
+       "faceUp": false
+      },
+      "a-p3-rob1": {
+       "zone": "deck-p3",
+       "index": 8,
+       "faceUp": false
+      },
+      "a-p3-fire2": {
+       "zone": "deck-p3",
+       "index": 9,
+       "faceUp": false
+      }
+     },
+     "highlight": [
+      {
+       "target": "dom-p2"
+      },
+      {
+       "target": "first"
+      },
+      {
+       "target": "fp-p2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Le joueur à gauche",
+      "en": "The player to Alice's"
+     },
+     "end": true,
+     "delta": {
+      "first": {
+       "zone": "fp-p2",
+       "x": 0,
+       "y": 0
+      }
+     },
+     "highlight": [
+      {
+       "target": "dom-p2"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p3"
+   ]
+  },
+  {
+   "id": "special-speed",
+   "chapter": "special",
+   "section": "turns",
+   "title": {
+    "fr": "Accélération",
+    "en": "Speeding-Up"
+   },
+   "narration": {
+    "fr": "Sur certaines cartes Manche, une case double annonce une Accélération. À ce tour de table, chaque joueur joue deux fois de suite. Il peut poser deux cartes, piocher deux fois trois cartes, ou faire l'un puis l'autre.",
+    "en": "Some Round cards show a double box for a Speeding-Up turn. On that turn, each player plays twice in a row. They may place two cards, draw three cards twice, or do one then the other."
+   },
+   "delta": {
+    "cat-bg": {
+     "zone": "cat",
+     "x": 0,
+     "y": 0
+    },
+    "cat-rc": {
+     "zone": "cat",
+     "x": 250,
+     "y": 180,
+     "scale": 2
+    }
+   },
+   "highlight": [
+    {
+     "target": "cat-rc:t2"
+    }
+   ],
+   "callouts": [
+    {
+     "target": "cat-rc:t2",
+     "text": {
+      "fr": "Accélération",
+      "en": "Speeding-Up"
+     },
+     "position": "top",
+     "offset": [
+      0,
+      -10
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p5"
+   ]
+  },
+  {
+   "id": "special-los",
+   "chapter": "special",
+   "section": "fire",
+   "title": {
+    "fr": "Ligne de vue",
+    "en": "Line of sight"
+   },
+   "narration": {
+    "fr": "Sur les toits, un bandit bloque la ligne de vue. Alice ne peut pas tirer sur Bruno, car Chloé est entre eux. Elle ne peut viser que Chloé. Chloé, au milieu, peut viser Alice ou Bruno.",
+    "en": "On the roofs, a bandit blocks the line of sight. Alice can't shoot Bruno, because Chloé is in the way. She can only target Chloé. Chloé, in the middle, can target either Alice or Bruno."
+   },
+   "delta": {
+    "b-p1": {
+     "zone": "roof-0",
+     "x": 12,
+     "y": 30
+    },
+    "cat-bg": null,
+    "cat-rc": null
+   },
+   "highlight": [
+    {
+     "target": "roof-0"
+    },
+    {
+     "target": "roof-1"
+    },
+    {
+     "target": "roof-2"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Alice ne peut pas",
+      "en": "Alice can't"
+     },
+     "highlight": [
+      {
+       "target": "b-p1"
+      },
+      {
+       "target": "b-p2",
+       "style": "danger"
+      },
+      {
+       "target": "b-p3"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "b-p2",
+       "text": {
+        "fr": "Caché par Chloé ✗",
+        "en": "Blocked by Chloé ✗"
+       },
+       "position": "bottom",
+       "offset": [
+        0,
+        20
+       ]
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Elle ne peut viser",
+      "en": "She can only"
+     },
+     "highlight": [
+      {
+       "target": "b-p1"
+      },
+      {
+       "target": "b-p3"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "b-p3",
+       "text": {
+        "fr": "Cible possible ✓",
+        "en": "Possible target ✓"
+       },
+       "position": "bottom",
+       "offset": [
+        0,
+        20
+       ]
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Chloé, au milieu",
+      "en": "Chloé, in the middle"
+     },
+     "highlight": [
+      {
+       "target": "b-p3"
+      },
+      {
+       "target": "b-p1"
+      },
+      {
+       "target": "b-p2"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "b-p3",
+       "text": {
+        "fr": "Vise Alice ou Bruno",
+        "en": "Can target Alice or Bruno"
+       },
+       "position": "bottom",
+       "offset": [
+        0,
+        20
+       ]
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p4"
+   ]
+  },
+  {
+   "id": "special-events",
+   "chapter": "special",
+   "section": "events",
+   "title": {
+    "fr": "Événements",
+    "en": "Events"
+   },
+   "narration": {
+    "fr": "Chaque carte Manche finit par un événement, joué après l'Action. Le Marshal en colère et la Rébellion des passagers distribuent des Balles neutres. La Potence tournante et le Freinage déplacent les bandits des toits. L'événement Prenez tout ajoute la deuxième Cagnotte.",
+    "en": "Each Round card ends with an event, carried out after Stealin'. Angry Marshal and Passengers' Rebellion hand out Neutral Bullets. Swivel Arm and Braking move the bandits on the roofs. The Take It All event adds the second Strongbox."
+   },
+   "delta": {
+    "cat-bg": {
+     "zone": "cat",
+     "x": 0,
+     "y": 0
+    },
+    "cat-e-angry": {
+     "zone": "cat",
+     "x": 300,
+     "y": 60
+    },
+    "cat-e-swivel": {
+     "zone": "cat",
+     "x": 300,
+     "y": 190
+    },
+    "cat-e-braking": {
+     "zone": "cat",
+     "x": 300,
+     "y": 320
+    },
+    "cat-e-takeall": {
+     "zone": "cat",
+     "x": 300,
+     "y": 450
+    },
+    "cat-e-rebellion": {
+     "zone": "cat",
+     "x": 300,
+     "y": 580
+    }
+   },
+   "highlight": [
+    {
+     "target": "cat-e-angry"
+    },
+    {
+     "target": "cat-e-swivel"
+    },
+    {
+     "target": "cat-e-braking"
+    },
+    {
+     "target": "cat-e-takeall"
+    },
+    {
+     "target": "cat-e-rebellion"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Le Marshal en colère",
+      "en": "Angry Marshal"
+     },
+     "highlight": [
+      {
+       "target": "cat-e-angry"
+      },
+      {
+       "target": "cat-e-rebellion"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "La Potence tournante",
+      "en": "Swivel Arm"
+     },
+     "highlight": [
+      {
+       "target": "cat-e-swivel"
+      },
+      {
+       "target": "cat-e-braking"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "L'événement Prenez tout",
+      "en": "The Take It All event"
+     },
+     "highlight": [
+      {
+       "target": "cat-e-takeall"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p5",
+    "s3#p9"
+   ]
+  },
+  {
+   "id": "special-station",
+   "chapter": "special",
+   "section": "events",
+   "title": {
+    "fr": "Arrivée en gare",
+    "en": "Train Station"
+   },
+   "narration": {
+    "fr": "L'Arrivée en gare a ses propres événements. Avec le Vol à la tire, un bandit seul sur sa position peut y prendre une Bourse. La Vengeance du Marshal fait perdre leur Bourse la moins chère aux bandits sur le toit de son wagon. La Prise d'otage rapporte deux cent cinquante dollars à ceux dans ou sur la Locomotive.",
+    "en": "Train Station cards have their own events. With Pickpocketing, a bandit alone on their spot may take a Purse there. Marshal's Revenge makes bandits on the roof of his car lose their lowest-value Purse. Hostage-Taking gives two hundred and fifty dollars to everyone in or on the locomotive."
+   },
+   "delta": {
+    "cat-e-pickpocket": {
+     "zone": "cat",
+     "x": 300,
+     "y": 160
+    },
+    "cat-e-revenge": {
+     "zone": "cat",
+     "x": 300,
+     "y": 310
+    },
+    "cat-e-hostage": {
+     "zone": "cat",
+     "x": 300,
+     "y": 460
+    },
+    "cat-e-angry": null,
+    "cat-e-swivel": null,
+    "cat-e-braking": null,
+    "cat-e-takeall": null,
+    "cat-e-rebellion": null
+   },
+   "highlight": [
+    {
+     "target": "cat-e-pickpocket"
+    },
+    {
+     "target": "cat-e-revenge"
+    },
+    {
+     "target": "cat-e-hostage"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Avec le Vol",
+      "en": "With Pickpocketing"
+     },
+     "highlight": [
+      {
+       "target": "cat-e-pickpocket"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "La Vengeance du Marshal",
+      "en": "Marshal's Revenge makes"
+     },
+     "highlight": [
+      {
+       "target": "cat-e-revenge"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "La Prise d'otage",
+      "en": "Hostage-Taking gives"
+     },
+     "highlight": [
+      {
+       "target": "cat-e-hostage"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p5"
+   ]
+  },
+  {
+   "id": "special-powers",
+   "chapter": "special",
+   "section": "powers",
+   "title": {
+    "fr": "Pouvoirs",
+    "en": "Powers"
+   },
+   "narration": {
+    "fr": "Chaque bandit a un pouvoir, écrit sur sa carte Personnage. Doc prend une carte de plus en main, Ghost peut cacher sa première carte et Cheyenne peut garder une Bourse qu'elle fait tomber. Tuco tire à travers le toit, Django repousse sa cible et Belle se fait oublier.",
+    "en": "Each bandit has a power, shown on their Character card. Doc draws an extra card, Ghost can hide his first card and Cheyenne can keep a Purse she knocks loose. Tuco fires through the roof, Django pushes his target away and Belle is hard to target."
+   },
+   "delta": {
+    "cat-pw-doc": {
+     "zone": "cat",
+     "x": 35,
+     "y": 140
+    },
+    "cat-pw-ghost": {
+     "zone": "cat",
+     "x": 35,
+     "y": 310
+    },
+    "cat-pw-cheyenne": {
+     "zone": "cat",
+     "x": 35,
+     "y": 480
+    },
+    "cat-pw-tuco": {
+     "zone": "cat",
+     "x": 565,
+     "y": 140
+    },
+    "cat-pw-django": {
+     "zone": "cat",
+     "x": 565,
+     "y": 310
+    },
+    "cat-pw-belle": {
+     "zone": "cat",
+     "x": 565,
+     "y": 480
+    },
+    "cat-e-pickpocket": null,
+    "cat-e-revenge": null,
+    "cat-e-hostage": null
+   },
+   "highlight": [
+    {
+     "target": "cat-pw-doc"
+    },
+    {
+     "target": "cat-pw-ghost"
+    },
+    {
+     "target": "cat-pw-cheyenne"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Doc prend",
+      "en": "Doc draws"
+     },
+     "highlight": [
+      {
+       "target": "cat-pw-doc"
+      },
+      {
+       "target": "cat-pw-ghost"
+      },
+      {
+       "target": "cat-pw-cheyenne"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Tuco tire",
+      "en": "Tuco fires"
+     },
+     "highlight": [
+      {
+       "target": "cat-pw-tuco"
+      },
+      {
+       "target": "cat-pw-django"
+      },
+      {
+       "target": "cat-pw-belle"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p5"
+   ]
+  },
+  {
+   "id": "special-limits",
+   "chapter": "special",
+   "section": "limits",
+   "title": {
+    "fr": "Limites",
+    "en": "Limits"
+   },
+   "narration": {
+    "fr": "Un bandit dont le barillet est vide ne fait plus rien avec ses Tirs. Quand la réserve de Balles neutres est vide, le Marshal et les événements n'en donnent plus. Enfin, personne ne quitte jamais le train, donc un recul qui en sortirait n'a pas d'effet.",
+    "en": "A bandit whose cylinder is empty can no longer do anything with Fire. When the supply of Neutral Bullets runs out, the Marshal and events stop handing them out. Finally, nobody ever leaves the train, so a push that would go off the end has no effect."
+   },
+   "delta": {
+    "b-p1": {
+     "zone": "in-3",
+     "x": 12,
+     "y": 28
+    },
+    "cat-bg": null,
+    "cat-pw-doc": null,
+    "cat-pw-ghost": null,
+    "cat-pw-cheyenne": null,
+    "cat-pw-tuco": null,
+    "cat-pw-django": null,
+    "cat-pw-belle": null
+   },
+   "highlight": [
+    {
+     "target": "barrel-p1"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Quand la réserve",
+      "en": "When the supply"
+     },
+     "highlight": [
+      {
+       "target": "reserve"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Enfin, personne",
+      "en": "Finally, nobody"
+     },
+     "highlight": [
+      {
+       "target": "car-0"
+      },
+      {
+       "target": "car-3"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p4",
+    "s1#p6"
+   ]
+  },
+  {
+   "id": "special-2p",
+   "chapter": "special",
+   "section": "limits",
+   "title": {
+    "fr": "À deux joueurs",
+    "en": "Two players"
+   },
+   "narration": {
+    "fr": "À deux joueurs, le train a quatre wagons et chaque joueur mène une équipe de deux bandits. On joue alors avec la variante Experts, et l'équipe la plus riche gagne, sans As de la gâchette.",
+    "en": "With two players, the train has four cars and each player leads a team of two bandits. The rules then use the Expert Variant, and the richest team wins, with no Gunslinger."
+   },
+   "highlight": [
+    {
+     "target": "car-0"
+    },
+    {
+     "target": "car-1"
+    },
+    {
+     "target": "car-2"
+    },
+    {
+     "target": "car-3"
+    }
+   ],
+   "callouts": [
+    {
+     "target": "car-1",
+     "text": {
+      "fr": "À 2 joueurs : un wagon de plus",
+      "en": "With 2 players: one more car"
+     },
+     "position": "bottom",
+     "offset": [
+      0,
+      10
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p6"
+   ]
+  },
+  {
+   "id": "end-station",
+   "chapter": "end",
+   "title": {
+    "fr": "Arrivée en gare",
+    "en": "Train Station"
+   },
+   "narration": {
+    "fr": "Passons à la fin de la partie, quatre manches plus tard. La cinquième manche se joue avec l'Arrivée en gare. Son événement, la Vengeance du Marshal, ne touche personne, car aucun bandit n'est sur le toit du Marshal. La partie est finie.",
+    "en": "Let's skip ahead to the end of the game, four rounds later. The fifth round is played with the Train Station card. Its event, Marshal's Revenge, hits nobody, since no bandit is on the Marshal's roof. The game is over."
+   },
+   "delta": {
+    "b-p1": {
+     "zone": "roof-1",
+     "x": 12,
+     "y": 30
+    },
+    "b-p3": {
+     "zone": "roof-2",
+     "x": 12,
+     "y": 30
+    },
+    "pu-5": {
+     "zone": "in-2",
+     "x": 12,
+     "y": 84,
+     "faceUp": false
+    },
+    "b-p2": {
+     "zone": "in-3",
+     "x": 12,
+     "y": 28
+    },
+    "marshal": {
+     "zone": "in-0",
+     "x": 192,
+     "y": 28
+    },
+    "pu-4": {
+     "zone": "loot-p1",
+     "x": 91,
+     "y": 30,
+     "faceUp": false
+    },
+    "j-2": {
+     "zone": "loot-p1",
+     "x": 120,
+     "y": 30
+    },
+    "a-p1-rob2": {
+     "zone": "deck-p1",
+     "index": 0,
+     "faceUp": false
+    },
+    "a-p1-fire2": {
+     "zone": "deck-p1",
+     "index": 1,
+     "faceUp": false
+    },
+    "bl-p3-5": {
+     "zone": "deck-p1",
+     "index": 2,
+     "faceUp": false
+    },
+    "a-p1-marshal1": {
+     "zone": "deck-p1",
+     "index": 3,
+     "faceUp": false
+    },
+    "bl-p3-6": {
+     "zone": "deck-p1",
+     "index": 4,
+     "faceUp": false
+    },
+    "bl-p2-6": {
+     "zone": "deck-p1",
+     "index": 5,
+     "faceUp": false
+    },
+    "a-p1-move2": {
+     "zone": "deck-p1",
+     "index": 6,
+     "faceUp": false
+    },
+    "a-p1-rob1": {
+     "zone": "deck-p1",
+     "index": 7,
+     "faceUp": false
+    },
+    "a-p1-fire1": {
+     "zone": "deck-p1",
+     "index": 8,
+     "faceUp": false
+    },
+    "a-p1-floor1": {
+     "zone": "deck-p1",
+     "index": 9,
+     "faceUp": false
+    },
+    "nb-8": {
+     "zone": "deck-p1",
+     "index": 11,
+     "faceUp": false
+    },
+    "a-p1-floor2": {
+     "zone": "deck-p1",
+     "index": 12,
+     "faceUp": false
+    },
+    "a-p1-move1": {
+     "zone": "deck-p1",
+     "index": 13,
+     "faceUp": false
+    },
+    "pu-1": {
+     "zone": "loot-p2",
+     "x": 91,
+     "y": 30,
+     "faceUp": false
+    },
+    "j-1": {
+     "zone": "loot-p2",
+     "x": 120,
+     "y": 30
+    },
+    "sb-1": {
+     "zone": "loot-p2",
+     "x": 62,
+     "y": 62
+    },
+    "bl-p1-4": {
+     "zone": "deck-p2",
+     "index": 0,
+     "faceUp": false
+    },
+    "a-p2-floor1": {
+     "zone": "deck-p2",
+     "index": 1,
+     "faceUp": false
+    },
+    "bl-p1-6": {
+     "zone": "deck-p2",
+     "index": 2,
+     "faceUp": false
+    },
+    "nb-6": {
+     "zone": "deck-p2",
+     "index": 3,
+     "faceUp": false
+    },
+    "a-p2-fire1": {
+     "zone": "deck-p2",
+     "index": 4,
+     "faceUp": false
+    },
+    "nb-7": {
+     "zone": "deck-p2",
+     "index": 5,
+     "faceUp": false
+    },
+    "a-p2-rob2": {
+     "zone": "deck-p2",
+     "index": 6,
+     "faceUp": false
+    },
+    "nb-5": {
+     "zone": "deck-p2",
+     "index": 7,
+     "faceUp": false
+    },
+    "a-p2-move1": {
+     "zone": "deck-p2",
+     "index": 8,
+     "faceUp": false
+    },
+    "a-p2-marshal1": {
+     "zone": "deck-p2",
+     "index": 9,
+     "faceUp": false
+    },
+    "bl-p3-4": {
+     "zone": "deck-p2",
+     "index": 10,
+     "faceUp": false
+    },
+    "bl-p1-5": {
+     "zone": "deck-p2",
+     "index": 11,
+     "faceUp": false
+    },
+    "a-p2-punch1": {
+     "zone": "deck-p2",
+     "index": 12,
+     "faceUp": false
+    },
+    "a-p2-move2": {
+     "zone": "deck-p2",
+     "index": 13,
+     "faceUp": false
+    },
+    "a-p2-fire2": {
+     "zone": "deck-p2",
+     "index": 14,
+     "faceUp": false
+    },
+    "a-p2-rob1": {
+     "zone": "deck-p2",
+     "index": 15,
+     "faceUp": false
+    },
+    "a-p2-floor2": {
+     "zone": "deck-p2",
+     "index": 16,
+     "faceUp": false
+    },
+    "pu-2": {
+     "zone": "loot-p3",
+     "x": 91,
+     "y": 30,
+     "faceUp": false
+    },
+    "pu-3": {
+     "zone": "loot-p3",
+     "x": 120,
+     "y": 30,
+     "faceUp": false
+    },
+    "pu-6": {
+     "zone": "loot-p3",
+     "x": 62,
+     "y": 62,
+     "faceUp": false
+    },
+    "a-p3-rob1": {
+     "zone": "deck-p3",
+     "index": 0,
+     "faceUp": false
+    },
+    "bl-p2-5": {
+     "zone": "deck-p3",
+     "index": 1,
+     "faceUp": false
+    },
+    "a-p3-move2": {
+     "zone": "deck-p3",
+     "index": 2,
+     "faceUp": false
+    },
+    "nb-4": {
+     "zone": "deck-p3",
+     "index": 3,
+     "faceUp": false
+    },
+    "a-p3-punch1": {
+     "zone": "deck-p3",
+     "index": 4,
+     "faceUp": false
+    },
+    "bl-p1-3": {
+     "zone": "deck-p3",
+     "index": 5,
+     "faceUp": false
+    },
+    "a-p3-move1": {
+     "zone": "deck-p3",
+     "index": 6,
+     "faceUp": false
+    },
+    "nb-3": {
+     "zone": "deck-p3",
+     "index": 7,
+     "faceUp": false
+    },
+    "a-p3-floor1": {
+     "zone": "deck-p3",
+     "index": 8,
+     "faceUp": false
+    },
+    "a-p3-floor2": {
+     "zone": "deck-p3",
+     "index": 9,
+     "faceUp": false
+    },
+    "a-p3-fire1": {
+     "zone": "deck-p3",
+     "index": 10,
+     "faceUp": false
+    },
+    "a-p3-fire2": {
+     "zone": "deck-p3",
+     "index": 11,
+     "faceUp": false
+    },
+    "a-p3-rob2": {
+     "zone": "deck-p3",
+     "index": 12,
+     "faceUp": false
+    },
+    "a-p3-marshal1": {
+     "zone": "deck-p3",
+     "index": 13,
+     "faceUp": false
+    },
+    "rc-st": {
+     "zone": "round",
+     "x": 15,
+     "y": 33
+    },
+    "rc-4": null,
+    "rc-3": null,
+    "rc-2": null,
+    "rc-1": null
+   },
+   "highlight": [
+    {
+     "target": "round"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Son événement",
+      "en": "Its event"
+     },
+     "highlight": [
+      {
+       "target": "rc-st:event"
+      },
+      {
+       "target": "rc-st:event2"
+      },
+      {
+       "target": "roof-0"
+      },
+      {
+       "target": "marshal"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p3",
+    "s1#p5"
+   ]
+  },
+  {
+   "id": "end-reveal",
+   "chapter": "end",
+   "title": {
+    "fr": "Le butin",
+    "en": "Loot"
+   },
+   "narration": {
+    "fr": "Chacun retourne ses Bourses et compte son butin. Alice a mille cent dollars, Bruno deux mille cent cinquante, et Chloé mille cinq cents.",
+    "en": "Everyone turns over their Purses and adds up their loot. Alice has eleven hundred dollars, Bruno twenty-one hundred and fifty, and Chloé fifteen hundred."
+   },
+   "highlight": [
+    {
+     "target": "loot-p1"
+    },
+    {
+     "target": "loot-p2"
+    },
+    {
+     "target": "loot-p3"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Chacun retourne",
+      "en": "Everyone turns over"
+     },
+     "end": true,
+     "delta": {
+      "pu-5": {
+       "zone": "in-2",
+       "x": 12,
+       "y": 84,
+       "faceUp": true
+      },
+      "s-p1": {
+       "zone": "loot-p1",
+       "x": 62,
+       "y": 30,
+       "faceUp": true
+      },
+      "pu-4": {
+       "zone": "loot-p1",
+       "x": 91,
+       "y": 30,
+       "faceUp": true
+      },
+      "s-p2": {
+       "zone": "loot-p2",
+       "x": 62,
+       "y": 30,
+       "faceUp": true
+      },
+      "pu-1": {
+       "zone": "loot-p2",
+       "x": 91,
+       "y": 30,
+       "faceUp": true
+      },
+      "s-p3": {
+       "zone": "loot-p3",
+       "x": 62,
+       "y": 30,
+       "faceUp": true
+      },
+      "pu-2": {
+       "zone": "loot-p3",
+       "x": 91,
+       "y": 30,
+       "faceUp": true
+      },
+      "pu-3": {
+       "zone": "loot-p3",
+       "x": 120,
+       "y": 30,
+       "faceUp": true
+      },
+      "pu-6": {
+       "zone": "loot-p3",
+       "x": 62,
+       "y": 62,
+       "faceUp": true
+      }
+     },
+     "highlight": [
+      {
+       "target": "loot-p1"
+      },
+      {
+       "target": "loot-p2"
+      },
+      {
+       "target": "loot-p3"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "loot-p1",
+       "text": {
+        "fr": "1100 $",
+        "en": "$1100"
+       },
+       "position": "top"
+      },
+      {
+       "target": "loot-p2",
+       "text": {
+        "fr": "2150 $",
+        "en": "$2150"
+       },
+       "position": "top"
+      },
+      {
+       "target": "loot-p3",
+       "text": {
+        "fr": "1500 $",
+        "en": "$1500"
+       },
+       "position": "top"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p3"
+   ]
+  },
+  {
+   "id": "end-gunslinger",
+   "chapter": "end",
+   "title": {
+    "fr": "As de la gâchette",
+    "en": "Gunslinger"
+   },
+   "narration": {
+    "fr": "L'As de la gâchette est le joueur à qui il reste le moins de balles dans son barillet. Il en reste deux à Alice, quatre à Bruno et trois à Chloé. Alice retourne sa carte Personnage et gagne mille dollars.",
+    "en": "The Gunslinger is the player with the fewest bullets left in their cylinder. Alice has two left, Bruno four and Chloé three. Alice turns over her Character card and earns a thousand dollars."
+   },
+   "highlight": [
+    {
+     "target": "barrel-p1"
+    },
+    {
+     "target": "barrel-p2"
+    },
+    {
+     "target": "barrel-p3"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Il en reste deux",
+      "en": "Alice has two"
+     },
+     "highlight": [
+      {
+       "target": "barrel-p1"
+      },
+      {
+       "target": "barrel-p2"
+      },
+      {
+       "target": "barrel-p3"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "barrel-p1",
+       "text": {
+        "fr": "2 balles",
+        "en": "2 bullets"
+       },
+       "position": "top"
+      },
+      {
+       "target": "barrel-p2",
+       "text": {
+        "fr": "4 balles",
+        "en": "4 bullets"
+       },
+       "position": "top"
+      },
+      {
+       "target": "barrel-p3",
+       "text": {
+        "fr": "3 balles",
+        "en": "3 bullets"
+       },
+       "position": "top"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Alice retourne",
+      "en": "Alice turns over"
+     },
+     "highlight": [
+      {
+       "target": "ch-p1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Alice retourne",
+      "en": "Alice turns over"
+     },
+     "end": true,
+     "delta": {
+      "ch-p1": {
+       "zone": "loot-p1",
+       "x": 8,
+       "y": 32,
+       "faceUp": false
+      }
+     },
+     "highlight": [
+      {
+       "target": "ch-p1"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p3"
+   ]
+  },
+  {
+   "id": "end-winner",
+   "chapter": "end",
+   "title": {
+    "fr": "Le gagnant",
+    "en": "The winner"
+   },
+   "narration": {
+    "fr": "Avec ce titre, Alice arrive à deux mille cent dollars, mais Bruno en a deux mille cent cinquante. Bruno gagne la partie. En cas d'égalité, le gagnant est celui qui a été touché par le moins de balles pendant la partie.",
+    "en": "With that title, Alice reaches twenty-one hundred dollars, but Bruno has twenty-one hundred and fifty. Bruno wins the game. In case of a tie, the winner is whoever was hit by the fewest bullets during the game."
+   },
+   "highlight": [
+    {
+     "target": "loot-p1"
+    }
+   ],
+   "callouts": [
+    {
+     "target": "loot-p1",
+     "text": {
+      "fr": "1100 + 1000 = 2100 $",
+      "en": "1100 + 1000 = $2100"
+     },
+     "position": "top"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Bruno gagne",
+      "en": "Bruno wins"
+     },
+     "highlight": [
+      {
+       "target": "dom-p2"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "loot-p2",
+       "text": {
+        "fr": "2150 $ : gagnant !",
+        "en": "$2150: winner!"
+       },
+       "position": "top"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "En cas d'égalité",
+      "en": "In case of a tie"
+     },
+     "highlight": [
+      {
+       "target": "deck-p1"
+      },
+      {
+       "target": "deck-p2"
+      },
+      {
+       "target": "deck-p3"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p3"
+   ]
+  }
+ ]
+}

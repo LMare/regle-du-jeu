@@ -1,0 +1,822 @@
+{
+  "fr": {
+    "goal-loot": {
+      "file": "fr/goal-loot.mp3",
+      "hash": "4778fdcda866"
+    },
+    "goal-gunslinger": {
+      "file": "fr/goal-gunslinger.mp3",
+      "hash": "7e08a6c653a3"
+    },
+    "comp-train": {
+      "file": "fr/comp-train.mp3",
+      "hash": "a906b6a0fd0a",
+      "marks": [
+        6.499,
+        10.49
+      ]
+    },
+    "comp-loot": {
+      "file": "fr/comp-loot.mp3",
+      "hash": "60a8ead64af5",
+      "marks": [
+        2.342,
+        7.334,
+        9.48
+      ]
+    },
+    "comp-domain": {
+      "file": "fr/comp-domain.mp3",
+      "hash": "879403cdeede",
+      "marks": [
+        4.225,
+        10.951
+      ]
+    },
+    "comp-actions-move": {
+      "file": "fr/comp-actions-move.mp3",
+      "hash": "d7a7d2a3728e",
+      "marks": [
+        3.018,
+        5.306,
+        9.958
+      ]
+    },
+    "comp-actions-fight": {
+      "file": "fr/comp-actions-fight.mp3",
+      "hash": "4142b3733891",
+      "marks": [
+        3.034,
+        5.432
+      ]
+    },
+    "comp-round": {
+      "file": "fr/comp-round.mp3",
+      "hash": "c4b397684941"
+    },
+    "comp-marshal": {
+      "file": "fr/comp-marshal.mp3",
+      "hash": "a7a4a0cbbecc",
+      "marks": [
+        4.009,
+        9.823
+      ]
+    },
+    "setup-train": {
+      "file": "fr/setup-train.mp3",
+      "hash": "0bb58ee2f832",
+      "marks": [
+        9.496,
+        13.819
+      ]
+    },
+    "setup-loco": {
+      "file": "fr/setup-loco.mp3",
+      "hash": "cbb1b0de94bd",
+      "marks": [
+        3.651,
+        7.236
+      ]
+    },
+    "setup-players": {
+      "file": "fr/setup-players.mp3",
+      "hash": "eef8718f738d",
+      "marks": [
+        7.3,
+        10.71
+      ]
+    },
+    "setup-bandits": {
+      "file": "fr/setup-bandits.mp3",
+      "hash": "e4033958cf96",
+      "marks": [
+        4.88,
+        8.77,
+        12.93
+      ]
+    },
+    "setup-rounds": {
+      "file": "fr/setup-rounds.mp3",
+      "hash": "823cbab348eb",
+      "marks": [
+        4.295,
+        8.856
+      ]
+    },
+    "setup-start": {
+      "file": "fr/setup-start.mp3",
+      "hash": "c12713727fa9",
+      "marks": [
+        3.411,
+        8.408,
+        10.893
+      ]
+    },
+    "turn-structure": {
+      "file": "fr/turn-structure.mp3",
+      "hash": "52e079f48db9",
+      "marks": [
+        5.62,
+        10.597
+      ]
+    },
+    "turn-deal": {
+      "file": "fr/turn-deal.mp3",
+      "hash": "18baa3e01cbf",
+      "marks": [
+        5.137,
+        8.038
+      ]
+    },
+    "turn-reveal": {
+      "file": "fr/turn-reveal.mp3",
+      "hash": "212f0ea36784",
+      "marks": [
+        2.065,
+        4.18
+      ]
+    },
+    "plan-types": {
+      "file": "fr/plan-types.mp3",
+      "hash": "48e78fa8f606",
+      "marks": [
+        3.496,
+        7.794,
+        11.825
+      ]
+    },
+    "plan-choice": {
+      "file": "fr/plan-choice.mp3",
+      "hash": "8c8171dd822b",
+      "marks": [
+        4.514,
+        9.271
+      ]
+    },
+    "plan-t1": {
+      "file": "fr/plan-t1.mp3",
+      "hash": "8b35dd2688c8",
+      "marks": [
+        2.644,
+        4.882,
+        6.948,
+        9.169
+      ]
+    },
+    "plan-t2": {
+      "file": "fr/plan-t2.mp3",
+      "hash": "e4ef104e19cf",
+      "marks": [
+        3.294,
+        5.176,
+        7.569,
+        11.468
+      ]
+    },
+    "plan-t3": {
+      "file": "fr/plan-t3.mp3",
+      "hash": "f24fd09be4fc",
+      "marks": [
+        4.876,
+        7.129,
+        10.971
+      ]
+    },
+    "plan-t4": {
+      "file": "fr/plan-t4.mp3",
+      "hash": "9a269d65a511",
+      "marks": [
+        8.105,
+        10.341,
+        12.103,
+        14.132
+      ]
+    },
+    "plan-end": {
+      "file": "fr/plan-end.mp3",
+      "hash": "517003634cc4",
+      "marks": [
+        1.731,
+        5.003
+      ]
+    },
+    "action-flip": {
+      "file": "fr/action-flip.mp3",
+      "hash": "d2aebc3e31f8",
+      "marks": [
+        4.137,
+        7.43
+      ]
+    },
+    "action-1": {
+      "file": "fr/action-1.mp3",
+      "hash": "9ddefbd05e0a",
+      "marks": [
+        4.194,
+        5.982
+      ]
+    },
+    "action-2": {
+      "file": "fr/action-2.mp3",
+      "hash": "a977a99d55ec",
+      "marks": [
+        2.742,
+        7.004,
+        10.005
+      ]
+    },
+    "action-3": {
+      "file": "fr/action-3.mp3",
+      "hash": "190dfece79fb",
+      "marks": [
+        2.533,
+        5.851
+      ]
+    },
+    "action-4": {
+      "file": "fr/action-4.mp3",
+      "hash": "2a4989b697ec",
+      "marks": [
+        2.575,
+        8.706,
+        12.278
+      ]
+    },
+    "action-5": {
+      "file": "fr/action-5.mp3",
+      "hash": "2307ed60dc8e",
+      "marks": [
+        2.761,
+        4.545
+      ]
+    },
+    "action-6": {
+      "file": "fr/action-6.mp3",
+      "hash": "d824c3e08b2c",
+      "marks": [
+        4.986,
+        12.016
+      ]
+    },
+    "action-7": {
+      "file": "fr/action-7.mp3",
+      "hash": "1e63b5071cc8",
+      "marks": [
+        3.458,
+        8.618
+      ]
+    },
+    "action-7b": {
+      "file": "fr/action-7b.mp3",
+      "hash": "a3df0b4ec5a4",
+      "marks": [
+        5.092,
+        10.606
+      ]
+    },
+    "action-8": {
+      "file": "fr/action-8.mp3",
+      "hash": "5024bf84bb02",
+      "marks": [
+        4.348,
+        7.419
+      ]
+    },
+    "action-9": {
+      "file": "fr/action-9.mp3",
+      "hash": "a821e7a2a719",
+      "marks": [
+        2.804,
+        7.523
+      ]
+    },
+    "action-10": {
+      "file": "fr/action-10.mp3",
+      "hash": "7550643853f7",
+      "marks": [
+        5.313,
+        8.728,
+        12.251
+      ]
+    },
+    "action-11": {
+      "file": "fr/action-11.mp3",
+      "hash": "d7af6df7ae0e",
+      "marks": [
+        3.559,
+        5.632,
+        10.684
+      ]
+    },
+    "roundend-event": {
+      "file": "fr/roundend-event.mp3",
+      "hash": "729d418422b9",
+      "marks": [
+        3.871,
+        9.607,
+        12.669
+      ]
+    },
+    "roundend-next": {
+      "file": "fr/roundend-next.mp3",
+      "hash": "93bfb8c2b181",
+      "marks": [
+        1.715,
+        7.429,
+        11.86
+      ]
+    },
+    "special-speed": {
+      "file": "fr/special-speed.mp3",
+      "hash": "d0e5c751e1e6"
+    },
+    "special-los": {
+      "file": "fr/special-los.mp3",
+      "hash": "794cba2df7fb",
+      "marks": [
+        3.441,
+        7.097,
+        8.988
+      ]
+    },
+    "special-events": {
+      "file": "fr/special-events.mp3",
+      "hash": "3587be9a6e67",
+      "marks": [
+        4.003,
+        8.627,
+        12.86
+      ]
+    },
+    "special-station": {
+      "file": "fr/special-station.mp3",
+      "hash": "601f8ec4d4f4",
+      "marks": [
+        2.692,
+        7.465,
+        12.81
+      ]
+    },
+    "special-powers": {
+      "file": "fr/special-powers.mp3",
+      "hash": "848f0402b7c6",
+      "marks": [
+        4.421,
+        11.221
+      ]
+    },
+    "special-limits": {
+      "file": "fr/special-limits.mp3",
+      "hash": "30e62ef48f1c",
+      "marks": [
+        4.595,
+        9.84
+      ]
+    },
+    "special-2p": {
+      "file": "fr/special-2p.mp3",
+      "hash": "dd29b462512a"
+    },
+    "end-station": {
+      "file": "fr/end-station.mp3",
+      "hash": "cf5c1cc7cfb3",
+      "marks": [
+        8.144
+      ]
+    },
+    "end-reveal": {
+      "file": "fr/end-reveal.mp3",
+      "hash": "ddd2e775e070",
+      "marks": [
+        3.375
+      ]
+    },
+    "end-gunslinger": {
+      "file": "fr/end-gunslinger.mp3",
+      "hash": "10605c13cc22",
+      "marks": [
+        4.693,
+        8.736,
+        12.251
+      ]
+    },
+    "end-winner": {
+      "file": "fr/end-winner.mp3",
+      "hash": "91e2726a5e1a",
+      "marks": [
+        6.194,
+        8.08
+      ]
+    }
+  },
+  "en": {
+    "goal-loot": {
+      "file": "en/goal-loot.mp3",
+      "hash": "281df81b7f04"
+    },
+    "goal-gunslinger": {
+      "file": "en/goal-gunslinger.mp3",
+      "hash": "13591c4a29f5"
+    },
+    "comp-train": {
+      "file": "en/comp-train.mp3",
+      "hash": "a53c59aaf5b7",
+      "marks": [
+        5.809,
+        9.045
+      ]
+    },
+    "comp-loot": {
+      "file": "en/comp-loot.mp3",
+      "hash": "881bc2b0700b",
+      "marks": [
+        2.026,
+        7.414,
+        9.77
+      ]
+    },
+    "comp-domain": {
+      "file": "en/comp-domain.mp3",
+      "hash": "5d771e3b7db2",
+      "marks": [
+        4.096,
+        9.361
+      ]
+    },
+    "comp-actions-move": {
+      "file": "en/comp-actions-move.mp3",
+      "hash": "c10b8575343e",
+      "marks": [
+        2.315,
+        5.075,
+        9.4
+      ]
+    },
+    "comp-actions-fight": {
+      "file": "en/comp-actions-fight.mp3",
+      "hash": "3e52c4b9bdab",
+      "marks": [
+        2.642,
+        5.894
+      ]
+    },
+    "comp-round": {
+      "file": "en/comp-round.mp3",
+      "hash": "80cb24c866bb"
+    },
+    "comp-marshal": {
+      "file": "en/comp-marshal.mp3",
+      "hash": "db25c5165d64",
+      "marks": [
+        3.839,
+        9.784
+      ]
+    },
+    "setup-train": {
+      "file": "en/setup-train.mp3",
+      "hash": "339274d9f636",
+      "marks": [
+        9.116,
+        13.087
+      ]
+    },
+    "setup-loco": {
+      "file": "en/setup-loco.mp3",
+      "hash": "734b5d709190",
+      "marks": [
+        3.262,
+        6.635
+      ]
+    },
+    "setup-players": {
+      "file": "en/setup-players.mp3",
+      "hash": "f7b02ab9cd54",
+      "marks": [
+        7.247,
+        10.527
+      ]
+    },
+    "setup-bandits": {
+      "file": "en/setup-bandits.mp3",
+      "hash": "76b009c74c2c",
+      "marks": [
+        4.577,
+        8.206,
+        13.206
+      ]
+    },
+    "setup-rounds": {
+      "file": "en/setup-rounds.mp3",
+      "hash": "0d589b8ce74f",
+      "marks": [
+        3.899,
+        8.699
+      ]
+    },
+    "setup-start": {
+      "file": "en/setup-start.mp3",
+      "hash": "f5b2bb441ac4",
+      "marks": [
+        3.353,
+        7.86,
+        10.606
+      ]
+    },
+    "turn-structure": {
+      "file": "en/turn-structure.mp3",
+      "hash": "21f75b8583e8",
+      "marks": [
+        5.044,
+        10.207
+      ]
+    },
+    "turn-deal": {
+      "file": "en/turn-deal.mp3",
+      "hash": "ac35b55e0ec5",
+      "marks": [
+        4.434,
+        7.284
+      ]
+    },
+    "turn-reveal": {
+      "file": "en/turn-reveal.mp3",
+      "hash": "fa8640a5ce2b",
+      "marks": [
+        1.917,
+        3.944
+      ]
+    },
+    "plan-types": {
+      "file": "en/plan-types.mp3",
+      "hash": "b2738500d131",
+      "marks": [
+        2.693,
+        5.539,
+        9.108
+      ]
+    },
+    "plan-choice": {
+      "file": "en/plan-choice.mp3",
+      "hash": "13a090774113",
+      "marks": [
+        3.902,
+        9.714
+      ]
+    },
+    "plan-t1": {
+      "file": "en/plan-t1.mp3",
+      "hash": "a45bae58d515",
+      "marks": [
+        2.181,
+        4.599,
+        6.719,
+        9.247
+      ]
+    },
+    "plan-t2": {
+      "file": "en/plan-t2.mp3",
+      "hash": "aa5b62690d56",
+      "marks": [
+        2.275,
+        4.243,
+        6.41,
+        10.397
+      ]
+    },
+    "plan-t3": {
+      "file": "en/plan-t3.mp3",
+      "hash": "8f3577c335e2",
+      "marks": [
+        3.598,
+        5.766,
+        8.934
+      ]
+    },
+    "plan-t4": {
+      "file": "en/plan-t4.mp3",
+      "hash": "817734771b61",
+      "marks": [
+        7.584,
+        9.907,
+        11.88,
+        13.923
+      ]
+    },
+    "plan-end": {
+      "file": "en/plan-end.mp3",
+      "hash": "4935f6885947",
+      "marks": [
+        1.367,
+        5.336
+      ]
+    },
+    "action-flip": {
+      "file": "en/action-flip.mp3",
+      "hash": "301d156a0a5b",
+      "marks": [
+        4.331,
+        6.823
+      ]
+    },
+    "action-1": {
+      "file": "en/action-1.mp3",
+      "hash": "20521888665e",
+      "marks": [
+        3.208,
+        5.433
+      ]
+    },
+    "action-2": {
+      "file": "en/action-2.mp3",
+      "hash": "8a1984c669b9",
+      "marks": [
+        2.046,
+        5.688,
+        8.751
+      ]
+    },
+    "action-3": {
+      "file": "en/action-3.mp3",
+      "hash": "f061dbe845f1",
+      "marks": [
+        2.022,
+        5.381
+      ]
+    },
+    "action-4": {
+      "file": "en/action-4.mp3",
+      "hash": "678ad35d04d2",
+      "marks": [
+        1.898,
+        7.708,
+        11.259
+      ]
+    },
+    "action-5": {
+      "file": "en/action-5.mp3",
+      "hash": "e3526ed8518b",
+      "marks": [
+        2.512,
+        4.676
+      ]
+    },
+    "action-6": {
+      "file": "en/action-6.mp3",
+      "hash": "f03cdd8abda2",
+      "marks": [
+        4.692,
+        12.173
+      ]
+    },
+    "action-7": {
+      "file": "en/action-7.mp3",
+      "hash": "a4305c92b715",
+      "marks": [
+        4.472,
+        9.878
+      ]
+    },
+    "action-7b": {
+      "file": "en/action-7b.mp3",
+      "hash": "fb89ee7bc446",
+      "marks": [
+        4.233,
+        10.527
+      ]
+    },
+    "action-8": {
+      "file": "en/action-8.mp3",
+      "hash": "3b499e4203b4",
+      "marks": [
+        3.724,
+        7.236
+      ]
+    },
+    "action-9": {
+      "file": "en/action-9.mp3",
+      "hash": "f30b15d98c27",
+      "marks": [
+        2.214,
+        7.889
+      ]
+    },
+    "action-10": {
+      "file": "en/action-10.mp3",
+      "hash": "8fc8a4a5ea75",
+      "marks": [
+        4.787,
+        8.449,
+        12.069
+      ]
+    },
+    "action-11": {
+      "file": "en/action-11.mp3",
+      "hash": "9e3f54379067",
+      "marks": [
+        2.56,
+        4.795,
+        9.927
+      ]
+    },
+    "roundend-event": {
+      "file": "en/roundend-event.mp3",
+      "hash": "a3553f5c5461",
+      "marks": [
+        2.924,
+        8.507,
+        10.684
+      ]
+    },
+    "roundend-next": {
+      "file": "en/roundend-next.mp3",
+      "hash": "a2d4eba5568f",
+      "marks": [
+        1.382,
+        7.948,
+        12.278
+      ]
+    },
+    "special-speed": {
+      "file": "en/special-speed.mp3",
+      "hash": "f9bdddfeed2b"
+    },
+    "special-los": {
+      "file": "en/special-los.mp3",
+      "hash": "de9ac1c94118",
+      "marks": [
+        3.001,
+        6.449,
+        8.32
+      ]
+    },
+    "special-events": {
+      "file": "en/special-events.mp3",
+      "hash": "7736b0f74db2",
+      "marks": [
+        4.073,
+        8.163,
+        11.17
+      ]
+    },
+    "special-station": {
+      "file": "en/special-station.mp3",
+      "hash": "11de1caac46a",
+      "marks": [
+        2.592,
+        6.861,
+        11.806
+      ]
+    },
+    "special-powers": {
+      "file": "en/special-powers.mp3",
+      "hash": "f0b38397b5f4",
+      "marks": [
+        3.668,
+        9.716
+      ]
+    },
+    "special-limits": {
+      "file": "en/special-limits.mp3",
+      "hash": "41a66e717884",
+      "marks": [
+        4.05,
+        9.263
+      ]
+    },
+    "special-2p": {
+      "file": "en/special-2p.mp3",
+      "hash": "3e034f482a4e"
+    },
+    "end-station": {
+      "file": "en/end-station.mp3",
+      "hash": "14e673ab3b1c",
+      "marks": [
+        8.588
+      ]
+    },
+    "end-reveal": {
+      "file": "en/end-reveal.mp3",
+      "hash": "434e2e0ed572",
+      "marks": [
+        3.654
+      ]
+    },
+    "end-gunslinger": {
+      "file": "en/end-gunslinger.mp3",
+      "hash": "5bfcc5d145f1",
+      "marks": [
+        3.923,
+        7.192,
+        11.076
+      ]
+    },
+    "end-winner": {
+      "file": "en/end-winner.mp3",
+      "hash": "a8001eecaab1",
+      "marks": [
+        5.952,
+        7.429
+      ]
+    }
+  }
+}
