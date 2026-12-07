@@ -39,7 +39,11 @@
 - end : arrivée en gare ; butin révélé ; As de la gâchette ; vainqueur et égalité.
 
 ## Besoins moteur
-Aucun : le train est une grille de zones (toit / intérieur) ; la programmation est une rangée de cartes.
+Faits à la demande de l'utilisateur (2026-12-07), voir `gen.py` pour l'état à jour :
+- pions `shape: "meeple"` (bandits et Marshal) ;
+- train en volume : intérieurs `relief` (`wagon` ouvert avec `bridge`, `locomotive` avec `nose`), toits en zones cachées au-dessus, décor `backdrop` (désert, voie en perspective) ;
+- `step.motion` : le train roule pendant l'Action et file pendant l'Accélération ; en pause ailleurs.
+La programmation est une pile (`stack`, seule la carte du dessus visible), retournée d'un bloc pour l'Action ; chaque carte passe par la zone « Carte jouée ».
 
 ## Vérification
 `gen.py` rejoue la manche : positions, Marshal (balle + montée), ciblage des Tirs (même étage, intérieur adjacent, ligne de vue sur les toits), Braquage à sa position, Coup de poing (même position, butin au sol, poussée adjacente), comptes de cartes en main/pioche, totaux finaux et As de la gâchette.

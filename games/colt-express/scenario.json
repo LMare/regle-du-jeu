@@ -55,7 +55,7 @@
  },
  "board": {
   "width": 1100,
-  "height": 760,
+  "height": 800,
   "cardSize": [
    44,
    62
@@ -90,195 +90,239 @@
  ],
  "zones": [
   {
+   "id": "train",
+   "kind": "group",
+   "rect": [
+    10,
+    8,
+    1080,
+    302
+   ],
+   "backdrop": {
+    "scene": "desert",
+    "horizon": 0.36,
+    "rails": 258,
+    "gauge": 19.200000000000003
+   }
+  },
+  {
    "id": "car-0",
    "kind": "group",
    "rect": [
-    15,
-    10,
-    255,
-    252
+    24,
+    88,
+    251,
+    170
    ],
    "label": {
     "fr": "Wagon de queue",
     "en": "Caboose"
-   }
+   },
+   "hidden": true
   },
   {
    "id": "roof-0",
    "kind": "area",
    "rect": [
-    25,
-    38,
-    235,
-    82
+    26,
+    88,
+    233,
+    44
    ],
    "label": {
     "fr": "Toit",
     "en": "Roof"
    },
    "group": "car-0",
-   "layout": "free"
+   "layout": "free",
+   "hidden": true
   },
   {
    "id": "in-0",
    "kind": "area",
    "rect": [
-    25,
-    130,
-    235,
-    122
+    30,
+    144,
+    205,
+    84
    ],
    "label": {
-    "fr": "Intérieur",
-    "en": "Inside"
+    "fr": "Wagon de queue",
+    "en": "Caboose"
    },
    "group": "car-0",
-   "layout": "free"
+   "layout": "free",
+   "relief": {
+    "depth": 24,
+    "look": "wagon",
+    "bridge": 40
+   }
   },
   {
    "id": "car-1",
    "kind": "group",
    "rect": [
-    285,
-    10,
-    255,
-    252
+    269,
+    88,
+    251,
+    170
    ],
    "label": {
     "fr": "Wagon 2",
     "en": "Car 2"
-   }
+   },
+   "hidden": true
   },
   {
    "id": "roof-1",
    "kind": "area",
    "rect": [
-    295,
-    38,
-    235,
-    82
+    271,
+    88,
+    233,
+    44
    ],
    "label": {
     "fr": "Toit",
     "en": "Roof"
    },
    "group": "car-1",
-   "layout": "free"
+   "layout": "free",
+   "hidden": true
   },
   {
    "id": "in-1",
    "kind": "area",
    "rect": [
-    295,
-    130,
-    235,
-    122
+    275,
+    144,
+    205,
+    84
    ],
    "label": {
-    "fr": "Intérieur",
-    "en": "Inside"
+    "fr": "Wagon 2",
+    "en": "Car 2"
    },
    "group": "car-1",
-   "layout": "free"
+   "layout": "free",
+   "relief": {
+    "depth": 24,
+    "look": "wagon",
+    "bridge": 40
+   }
   },
   {
    "id": "car-2",
    "kind": "group",
    "rect": [
-    555,
-    10,
-    255,
-    252
+    514,
+    88,
+    251,
+    170
    ],
    "label": {
     "fr": "Wagon 3",
     "en": "Car 3"
-   }
+   },
+   "hidden": true
   },
   {
    "id": "roof-2",
    "kind": "area",
    "rect": [
-    565,
-    38,
-    235,
-    82
+    516,
+    88,
+    233,
+    44
    ],
    "label": {
     "fr": "Toit",
     "en": "Roof"
    },
    "group": "car-2",
-   "layout": "free"
+   "layout": "free",
+   "hidden": true
   },
   {
    "id": "in-2",
    "kind": "area",
    "rect": [
-    565,
-    130,
-    235,
-    122
+    520,
+    144,
+    205,
+    84
    ],
    "label": {
-    "fr": "Intérieur",
-    "en": "Inside"
+    "fr": "Wagon 3",
+    "en": "Car 3"
    },
    "group": "car-2",
-   "layout": "free"
+   "layout": "free",
+   "relief": {
+    "depth": 24,
+    "look": "wagon",
+    "bridge": 40
+   }
   },
   {
    "id": "car-3",
    "kind": "group",
    "rect": [
-    825,
-    10,
-    255,
-    252
+    759,
+    88,
+    281,
+    170
    ],
    "label": {
     "fr": "Locomotive",
     "en": "Locomotive"
-   }
+   },
+   "hidden": true
   },
   {
    "id": "roof-3",
    "kind": "area",
    "rect": [
-    835,
-    38,
-    235,
-    82
+    761,
+    88,
+    133,
+    44
    ],
    "label": {
     "fr": "Toit",
     "en": "Roof"
    },
    "group": "car-3",
-   "layout": "free"
+   "layout": "free",
+   "hidden": true
   },
   {
    "id": "in-3",
    "kind": "area",
    "rect": [
-    835,
-    130,
-    235,
-    122
+    765,
+    144,
+    105,
+    84
    ],
    "label": {
-    "fr": "Intérieur",
-    "en": "Inside"
+    "fr": "Locomotive",
+    "en": "Locomotive"
    },
    "group": "car-3",
-   "layout": "free"
+   "layout": "free",
+   "relief": {
+    "depth": 24,
+    "look": "locomotive",
+    "nose": 150
+   }
   },
   {
    "id": "rounds",
    "kind": "deck",
    "rect": [
     15,
-    275,
+    315,
     120,
     165
    ],
@@ -292,7 +336,7 @@
    "kind": "area",
    "rect": [
     150,
-    275,
+    315,
     330,
     165
    ],
@@ -307,7 +351,7 @@
    "kind": "pile",
    "rect": [
     495,
-    275,
+    315,
     230,
     165
    ],
@@ -322,7 +366,7 @@
    "kind": "slot",
    "rect": [
     740,
-    275,
+    315,
     235,
     165
    ],
@@ -344,7 +388,7 @@
    "kind": "area",
    "rect": [
     990,
-    275,
+    315,
     95,
     165
    ],
@@ -360,7 +404,7 @@
    "kind": "group",
    "rect": [
     15,
-    455,
+    495,
     350,
     295
    ],
@@ -375,7 +419,7 @@
    "kind": "hand",
    "rect": [
     25,
-    483,
+    523,
     330,
     102
    ],
@@ -393,7 +437,7 @@
    "kind": "pile",
    "rect": [
     25,
-    597,
+    637,
     80,
     143
    ],
@@ -411,7 +455,7 @@
    "kind": "area",
    "rect": [
     115,
-    597,
+    637,
     150,
     143
    ],
@@ -428,7 +472,7 @@
    "kind": "deck",
    "rect": [
     275,
-    597,
+    637,
     80,
     143
    ],
@@ -445,7 +489,7 @@
    "kind": "slot",
    "rect": [
     333,
-    458,
+    498,
     26,
     26
    ],
@@ -457,7 +501,7 @@
    "kind": "group",
    "rect": [
     375,
-    455,
+    495,
     350,
     295
    ],
@@ -472,7 +516,7 @@
    "kind": "hand",
    "rect": [
     385,
-    483,
+    523,
     330,
     102
    ],
@@ -490,7 +534,7 @@
    "kind": "pile",
    "rect": [
     385,
-    597,
+    637,
     80,
     143
    ],
@@ -508,7 +552,7 @@
    "kind": "area",
    "rect": [
     475,
-    597,
+    637,
     150,
     143
    ],
@@ -525,7 +569,7 @@
    "kind": "deck",
    "rect": [
     635,
-    597,
+    637,
     80,
     143
    ],
@@ -542,7 +586,7 @@
    "kind": "slot",
    "rect": [
     693,
-    458,
+    498,
     26,
     26
    ],
@@ -554,7 +598,7 @@
    "kind": "group",
    "rect": [
     735,
-    455,
+    495,
     350,
     295
    ],
@@ -569,7 +613,7 @@
    "kind": "hand",
    "rect": [
     745,
-    483,
+    523,
     330,
     102
    ],
@@ -587,7 +631,7 @@
    "kind": "pile",
    "rect": [
     745,
-    597,
+    637,
     80,
     143
    ],
@@ -605,7 +649,7 @@
    "kind": "area",
    "rect": [
     835,
-    597,
+    637,
     150,
     143
    ],
@@ -622,7 +666,7 @@
    "kind": "deck",
    "rect": [
     995,
-    597,
+    637,
     80,
     143
    ],
@@ -639,7 +683,7 @@
    "kind": "slot",
    "rect": [
     1053,
-    458,
+    498,
     26,
     26
    ],
@@ -653,7 +697,7 @@
     0,
     0,
     1100,
-    760
+    800
    ],
    "hidden": true,
    "layout": "free"
@@ -904,7 +948,7 @@
     30,
     24
    ],
-   "color": "#8a5a2b",
+   "color": "#e8b830",
    "value": "💼",
    "label": {
     "fr": "Cagnotte",
@@ -919,7 +963,7 @@
     30,
     24
    ],
-   "color": "#8a5a2b",
+   "color": "#e8b830",
    "value": "💼",
    "label": {
     "fr": "Cagnotte",
@@ -4082,7 +4126,26 @@
    "kind": "tile",
    "size": [
     1100,
-    760
+    800
+   ],
+   "fields": [
+    {
+     "id": "bg",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "fill": "#1f2433"
+    }
+   ],
+   "image": null
+  },
+  {
+   "id": "cat-band",
+   "kind": "tile",
+   "size": [
+    1100,
+    488
    ],
    "fields": [
     {
@@ -5353,73 +5416,73 @@
     "b-p1": {
      "zone": "in-0",
      "x": 12,
-     "y": 28
+     "y": 41
     },
     "b-p3": {
      "zone": "in-0",
-     "x": 56,
-     "y": 28
+     "x": 52,
+     "y": 41
     },
     "pu-1": {
      "zone": "in-0",
-     "x": 12,
-     "y": 84,
+     "x": 30,
+     "y": 58,
      "faceUp": false
     },
     "j-1": {
      "zone": "in-0",
-     "x": 46,
-     "y": 84
+     "x": 66,
+     "y": 58
     },
     "b-p2": {
      "zone": "in-1",
      "x": 12,
-     "y": 28
+     "y": 41
     },
     "pu-2": {
      "zone": "in-1",
-     "x": 12,
-     "y": 84,
+     "x": 30,
+     "y": 58,
      "faceUp": false
     },
     "pu-3": {
      "zone": "in-1",
-     "x": 46,
-     "y": 84,
+     "x": 66,
+     "y": 58,
      "faceUp": false
     },
     "j-2": {
      "zone": "in-1",
-     "x": 80,
-     "y": 84
+     "x": 102,
+     "y": 58
     },
     "pu-4": {
      "zone": "in-2",
-     "x": 12,
-     "y": 84,
+     "x": 30,
+     "y": 58,
      "faceUp": false
     },
     "pu-5": {
      "zone": "in-2",
-     "x": 46,
-     "y": 84,
+     "x": 66,
+     "y": 58,
      "faceUp": false
     },
     "pu-6": {
      "zone": "in-2",
-     "x": 80,
-     "y": 84,
+     "x": 102,
+     "y": 58,
      "faceUp": false
     },
     "sb-1": {
      "zone": "in-3",
-     "x": 12,
-     "y": 84
+     "x": 30,
+     "y": 58
     },
     "marshal": {
      "zone": "in-3",
-     "x": 192,
-     "y": 28
+     "x": 65,
+     "y": 41
     },
     "s-p1": {
      "zone": "loot-p1",
@@ -6390,48 +6453,48 @@
      "delta": {
       "pu-1": {
        "zone": "in-0",
-       "x": 12,
-       "y": 84,
+       "x": 30,
+       "y": 58,
        "faceUp": false
       },
       "j-1": {
        "zone": "in-0",
-       "x": 46,
-       "y": 84
+       "x": 66,
+       "y": 58
       },
       "pu-2": {
        "zone": "in-1",
-       "x": 12,
-       "y": 84,
+       "x": 30,
+       "y": 58,
        "faceUp": false
       },
       "pu-3": {
        "zone": "in-1",
-       "x": 46,
-       "y": 84,
+       "x": 66,
+       "y": 58,
        "faceUp": false
       },
       "j-2": {
        "zone": "in-1",
-       "x": 80,
-       "y": 84
+       "x": 102,
+       "y": 58
       },
       "pu-4": {
        "zone": "in-2",
-       "x": 12,
-       "y": 84,
+       "x": 30,
+       "y": 58,
        "faceUp": false
       },
       "pu-5": {
        "zone": "in-2",
-       "x": 46,
-       "y": 84,
+       "x": 66,
+       "y": 58,
        "faceUp": false
       },
       "pu-6": {
        "zone": "in-2",
-       "x": 80,
-       "y": 84,
+       "x": 102,
+       "y": 58,
        "faceUp": false
       }
      },
@@ -6478,13 +6541,13 @@
      "delta": {
       "marshal": {
        "zone": "in-3",
-       "x": 192,
-       "y": 28
+       "x": 65,
+       "y": 41
       },
       "sb-1": {
        "zone": "in-3",
-       "x": 12,
-       "y": 84
+       "x": 30,
+       "y": 58
       }
      },
      "highlight": [
@@ -7085,12 +7148,12 @@
       "b-p1": {
        "zone": "in-0",
        "x": 12,
-       "y": 28
+       "y": 41
       },
       "b-p3": {
        "zone": "in-0",
-       "x": 56,
-       "y": 28
+       "x": 52,
+       "y": 41
       }
      },
      "highlight": [
@@ -7109,7 +7172,7 @@
       "b-p2": {
        "zone": "in-1",
        "x": 12,
-       "y": 28
+       "y": 41
       }
      },
      "highlight": [
@@ -8125,6 +8188,9 @@
     "fr": "Au début de l'Action, Alice retourne la pile commune d'un bloc. La première carte posée se retrouve ainsi sur le dessus. On retourne les cartes une par une, et chaque action est obligatoire si elle est possible.",
     "en": "At the start of Stealin', Alice flips the common deck over in one go. The first card placed is now on top. Cards are turned over one by one, and every action must be carried out if possible."
    },
+   "motion": {
+    "train": 1
+   },
    "highlight": [
     {
      "target": "pile"
@@ -8276,8 +8342,8 @@
      "delta": {
       "b-p1": {
        "zone": "roof-0",
-       "x": 12,
-       "y": 30
+       "x": 30,
+       "y": 2
       },
       "a-p1-floor1": {
        "zone": "deck-p1",
@@ -8458,8 +8524,8 @@
      "delta": {
       "b-p3": {
        "zone": "roof-0",
-       "x": 56,
-       "y": 30
+       "x": 70,
+       "y": 2
       },
       "a-p3-floor1": {
        "zone": "deck-p3",
@@ -8564,8 +8630,8 @@
      "delta": {
       "b-p1": {
        "zone": "roof-2",
-       "x": 12,
-       "y": 30
+       "x": 30,
+       "y": 2
       },
       "a-p1-move1": {
        "zone": "deck-p1",
@@ -8649,8 +8715,8 @@
      "delta": {
       "b-p2": {
        "zone": "roof-1",
-       "x": 12,
-       "y": 30
+       "x": 30,
+       "y": 2
       },
       "a-p2-floor1": {
        "zone": "deck-p2",
@@ -8735,8 +8801,8 @@
      "delta": {
       "marshal": {
        "zone": "in-2",
-       "x": 192,
-       "y": 28
+       "x": 165,
+       "y": 41
       },
       "a-p1-marshal1": {
        "zone": "deck-p1",
@@ -8835,10 +8901,10 @@
         "fr": "Belle : protégée",
         "en": "Belle: protected"
        },
-       "position": "bottom",
+       "position": "top",
        "offset": [
         0,
-        14
+        -4
        ]
       }
      ]
@@ -8913,8 +8979,8 @@
      "delta": {
       "b-p1": {
        "zone": "roof-3",
-       "x": 12,
-       "y": 30
+       "x": 30,
+       "y": 2
       },
       "a-p2-fire1": {
        "zone": "deck-p2",
@@ -8999,8 +9065,8 @@
      "delta": {
       "b-p3": {
        "zone": "roof-1",
-       "x": 56,
-       "y": 30
+       "x": 70,
+       "y": 2
       },
       "a-p3-move1": {
        "zone": "deck-p3",
@@ -9086,7 +9152,7 @@
       "b-p1": {
        "zone": "in-3",
        "x": 12,
-       "y": 28
+       "y": 41
       },
       "a-p1-floor2": {
        "zone": "deck-p1",
@@ -9165,8 +9231,8 @@
      "delta": {
       "j-2": {
        "zone": "roof-1",
-       "x": 150,
-       "y": 36
+       "x": 175,
+       "y": 12
       }
      },
      "highlight": [
@@ -9193,8 +9259,8 @@
      "delta": {
       "b-p2": {
        "zone": "roof-2",
-       "x": 12,
-       "y": 30
+       "x": 30,
+       "y": 2
       },
       "a-p3-punch1": {
        "zone": "deck-p3",
@@ -9273,7 +9339,7 @@
       "b-p2": {
        "zone": "in-2",
        "x": 12,
-       "y": 28
+       "y": 41
       }
      },
      "highlight": [
@@ -9306,8 +9372,8 @@
      "delta": {
       "b-p2": {
        "zone": "roof-2",
-       "x": 12,
-       "y": 30
+       "x": 30,
+       "y": 2
       },
       "nb-8": {
        "zone": "deck-p2",
@@ -9415,8 +9481,8 @@
      "delta": {
       "marshal": {
        "zone": "in-1",
-       "x": 192,
-       "y": 28
+       "x": 165,
+       "y": 41
       }
      },
      "highlight": [
@@ -9441,6 +9507,9 @@
    "narration": {
     "fr": "La manche est finie. Chacun mélange toute sa pioche, Balles reçues comprises, qui y resteront jusqu'à la fin de la partie. Le joueur à gauche d'Alice, Bruno, devient Premier Joueur pour la manche suivante.",
     "en": "The round is over. Everyone shuffles their whole deck, including any bullets they received, which stay there until the end of the game. The player to Alice's left, Bruno, becomes First Player for the next round."
+   },
+   "motion": {
+    "train": 0
    },
    "highlight": [
     {
@@ -9672,17 +9741,20 @@
     "en": "Some Round cards show a double box for a Speeding-Up turn. On that turn, each player plays twice in a row. They may place two cards, draw three cards twice, or do one then the other."
    },
    "delta": {
-    "cat-bg": {
+    "cat-band": {
      "zone": "cat",
      "x": 0,
-     "y": 0
+     "y": 312
     },
     "cat-rc": {
      "zone": "cat",
      "x": 250,
-     "y": 180,
+     "y": 436,
      "scale": 2
     }
+   },
+   "motion": {
+    "train": 2.5
    },
    "highlight": [
     {
@@ -9722,11 +9794,14 @@
    "delta": {
     "b-p1": {
      "zone": "roof-0",
-     "x": 12,
-     "y": 30
+     "x": 30,
+     "y": 2
     },
-    "cat-bg": null,
+    "cat-band": null,
     "cat-rc": null
+   },
+   "motion": {
+    "train": 0
    },
    "highlight": [
     {
@@ -9764,10 +9839,10 @@
         "fr": "Caché par Chloé ✗",
         "en": "Blocked by Chloé ✗"
        },
-       "position": "bottom",
+       "position": "top",
        "offset": [
         0,
-        20
+        -4
        ]
       }
      ]
@@ -9792,10 +9867,10 @@
         "fr": "Cible possible ✓",
         "en": "Possible target ✓"
        },
-       "position": "bottom",
+       "position": "top",
        "offset": [
         0,
-        20
+        -4
        ]
       }
      ]
@@ -9823,10 +9898,10 @@
         "fr": "Vise Alice ou Bruno",
         "en": "Can target Alice or Bruno"
        },
-       "position": "bottom",
+       "position": "top",
        "offset": [
         0,
-        20
+        -4
        ]
       }
      ]
@@ -10141,7 +10216,7 @@
     "b-p1": {
      "zone": "in-3",
      "x": 12,
-     "y": 28
+     "y": 41
     },
     "cat-bg": null,
     "cat-pw-doc": null,
@@ -10246,29 +10321,29 @@
    "delta": {
     "b-p1": {
      "zone": "roof-1",
-     "x": 12,
-     "y": 30
+     "x": 30,
+     "y": 2
     },
     "b-p3": {
      "zone": "roof-2",
-     "x": 12,
-     "y": 30
+     "x": 30,
+     "y": 2
     },
     "pu-5": {
      "zone": "in-2",
-     "x": 12,
-     "y": 84,
+     "x": 30,
+     "y": 58,
      "faceUp": false
     },
     "b-p2": {
      "zone": "in-3",
      "x": 12,
-     "y": 28
+     "y": 41
     },
     "marshal": {
      "zone": "in-0",
-     "x": 192,
-     "y": 28
+     "x": 165,
+     "y": 41
     },
     "pu-4": {
      "zone": "loot-p1",
@@ -10609,8 +10684,8 @@
      "delta": {
       "pu-5": {
        "zone": "in-2",
-       "x": 12,
-       "y": 84,
+       "x": 30,
+       "y": 58,
        "faceUp": true
       },
       "s-p1": {

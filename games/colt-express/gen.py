@@ -3,11 +3,13 @@
 
 On modifie ce script, jamais scenario.json (il serait écrasé). Lancer : python3 games/colt-express/gen.py
 """
-import json, copy, os, re
+import copy, os, re, sys
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scenario.json')
-def T(fr, en): return {'fr': fr, 'en': en}
-def nz(t): return {k: v or ' ' for k, v in t.items()}   # champ vide dans une langue
+# Briques communes à tous les générateurs (texte bilingue, étapes et temps, écriture du scénario) : scripts/rdjgen.py
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'scripts'))
+from rdjgen import Builder, T, nz, H, D, CO, diff
+
+B = Builder(__file__, default_refs=['s1#p3'])
 
 # ================================================================ mécanique (règles)
 P = ['p1', 'p2', 'p3']
@@ -143,11 +145,12 @@ class Game:
             for lvl in ('roof', 'in'):
                 z = f'{lvl}-{car}'
                 bs = self.bandits_at(car, lvl); sl = self.assign(z + '#b', bs)
-                for b in bs: st[f'b-{b}'] = {'zone': z, 'x': 12 + sl[b] * 44, 'y': 30 if lvl == 'roof' else 28}
+                # Pions debout au fond du toit ou du plancher : leur ombre (vers l'avant et la gauche) reste dessus. Le butin est posé devant.
+                for b in bs: st[f'b-{b}'] = {'zone': z, 'x': (30 if lvl == 'roof' else 12) + sl[b] * 40, 'y': 2 if lvl == 'roof' else 41}
                 ls = self.loot_at(car, lvl); sl = self.assign(z + '#l', ls)
                 for l in ls:
-                    st[l] = {'zone': z, 'x': (12 + sl[l] * 34) if lvl == 'in' else (150 + sl[l] * 30), 'y': 84 if lvl == 'in' else 36}
-        if self.marshal is not None: st['marshal'] = {'zone': f'in-{self.marshal}', 'x': 192, 'y': 28}
+                    st[l] = {'zone': z, 'x': (30 + sl[l] * 36) if lvl == 'in' else (CW[car] - 30 - sl[l] * 30), 'y': 58 if lvl == 'in' else 12}
+        if self.marshal is not None: st['marshal'] = {'zone': f'in-{self.marshal}', 'x': CW[self.marshal] - 40, 'y': 41}
         for p in P:
             mine = [l for l, v in self.loot.items() if v == ('p', p)]
             sl = self.assign(f'loot-{p}', mine)
@@ -171,40 +174,46 @@ class Game:
 
 
 # ================================================================ plateau
-BOARD_W, BOARD_H = 1100, 760
+BOARD_W, BOARD_H = 1100, 800
 CARD, PAWN, LOOT = [44, 62], 32, 24
-zones = []
-def Z(id, kind, rect, label=None, **kw):
-    z = {'id': id, 'kind': kind, 'rect': rect}
-    if label: z['label'] = label
-    z.update(kw); zones.append(z); return z
+Z, zones = B.Z, B.zones
 
-CX = [15 + c * 270 for c in range(CARS)]
+# Train vu de côté, wagons ouverts (comme les wagons en carton de la boîte) : le rectangle de la zone « intérieur » est la caisse ;
+# le toit, le plancher, les roues, les passerelles et la chaudière sont dessinés autour (relief), dans un décor de désert.
+IN_Y, IN_H, CAR_W, LOCO_W, GAP, NOSE, DEPTH = 144, 84, 205, 105, 40, 150, 24
+CX = [30 + c * (CAR_W + GAP) for c in range(CARS)]
+CW = [LOCO_W if c == LOCO else CAR_W for c in range(CARS)]
+RAILS = IN_Y + IN_H + 8 + 6 + 2 * 10 - 4       # dessous des roues (plancher, châssis, roues : RELIEF_DIM du lecteur)
+ROOF_Y, ROOF_H = 88, 44                          # au-dessus du toit : les pions se tiennent dessus
 CAR_LABEL = [T('Wagon de queue', 'Caboose'), T('Wagon 2', 'Car 2'), T('Wagon 3', 'Car 3'), T('Locomotive', 'Locomotive')]
+Z('train', 'group', [10, 8, 1080, 302], None, backdrop={'scene': 'desert', 'horizon': 0.36, 'rails': RAILS, 'gauge': DEPTH * 0.8})
 for c in range(CARS):
-    Z(f'car-{c}', 'group', [CX[c], 10, 255, 252], CAR_LABEL[c])
-    Z(f'roof-{c}', 'area', [CX[c] + 10, 38, 235, 82], T('Toit', 'Roof'), group=f'car-{c}', layout='free')
-    Z(f'in-{c}', 'area', [CX[c] + 10, 130, 235, 122], T('Intérieur', 'Inside'), group=f'car-{c}', layout='free')
-Z('rounds', 'deck', [15, 275, 120, 165], T('Cartes Manche', 'Round cards'))
-Z('round', 'area', [150, 275, 330, 165], T('Manche en cours', 'Current round'), layout='free')
-Z('pile', 'pile', [495, 275, 230, 165], T('Pile commune', 'Common deck'), layout='stack')
-Z('played', 'slot', [740, 275, 235, 165], T('Carte jouée', 'Card being played'), slots=True, places={'count': 1, 'size': CARD})
-Z('reserve', 'area', [990, 275, 95, 165], T('Réserve', 'Supply'), layout='free', labelAlign='middle')
+    loco = c == LOCO
+    right = NOSE + 20 if loco else GAP
+    # Wagon entier (toit compris), invisible : sert aux mises en valeur « tout le wagon ».
+    Z(f'car-{c}', 'group', [CX[c] - 6, ROOF_Y, CW[c] + right + 6, RAILS - ROOF_Y], CAR_LABEL[c], hidden=True)
+    Z(f'roof-{c}', 'area', [CX[c] - 4, ROOF_Y, CW[c] + 28, ROOF_H], T('Toit', 'Roof'), group=f'car-{c}', layout='free', hidden=True)
+    rel = {'depth': DEPTH, 'look': 'locomotive', 'nose': NOSE} if loco else {'depth': DEPTH, 'look': 'wagon', 'bridge': GAP}
+    Z(f'in-{c}', 'area', [CX[c], IN_Y, CW[c], IN_H], CAR_LABEL[c], group=f'car-{c}', layout='free', relief=rel)
+Z('rounds', 'deck', [15, 315, 120, 165], T('Cartes Manche', 'Round cards'))
+Z('round', 'area', [150, 315, 330, 165], T('Manche en cours', 'Current round'), layout='free')
+Z('pile', 'pile', [495, 315, 230, 165], T('Pile commune', 'Common deck'), layout='stack')
+Z('played', 'slot', [740, 315, 235, 165], T('Carte jouée', 'Card being played'), slots=True, places={'count': 1, 'size': CARD})
+Z('reserve', 'area', [990, 315, 95, 165], T('Réserve', 'Supply'), layout='free', labelAlign='middle')
 PX = [15 + k * 360 for k in range(3)]
 for k, p in enumerate(P):
     x = PX[k]
-    Z(f'dom-{p}', 'group', [x, 455, 350, 295], T(f'{NAME[p]} joue {CHAR[p]}', f'{NAME[p]} plays {CHAR[p]}'), owner=p)
-    Z(f'hand-{p}', 'hand', [x + 10, 483, 330, 102], T('Main', 'Hand'), group=f'dom-{p}', layout='fan', secret=True, owner=p)
-    Z(f'barrel-{p}', 'pile', [x + 10, 597, 80, 143], T('Barillet', 'Cylinder'), group=f'dom-{p}', layout='stack', owner=p, labelAlign='middle')
-    Z(f'loot-{p}', 'area', [x + 100, 597, 150, 143], T('Butin', 'Loot'), group=f'dom-{p}', layout='free', owner=p)
-    Z(f'deck-{p}', 'deck', [x + 260, 597, 80, 143], T('Pioche', 'Deck'), group=f'dom-{p}', owner=p, labelAlign='middle')
-    Z(f'fp-{p}', 'slot', [x + 318, 458, 26, 26], hidden=True, layout='free')
+    Z(f'dom-{p}', 'group', [x, 495, 350, 295], T(f'{NAME[p]} joue {CHAR[p]}', f'{NAME[p]} plays {CHAR[p]}'), owner=p)
+    Z(f'hand-{p}', 'hand', [x + 10, 523, 330, 102], T('Main', 'Hand'), group=f'dom-{p}', layout='fan', secret=True, owner=p)
+    Z(f'barrel-{p}', 'pile', [x + 10, 637, 80, 143], T('Barillet', 'Cylinder'), group=f'dom-{p}', layout='stack', owner=p, labelAlign='middle')
+    Z(f'loot-{p}', 'area', [x + 100, 637, 150, 143], T('Butin', 'Loot'), group=f'dom-{p}', layout='free', owner=p)
+    Z(f'deck-{p}', 'deck', [x + 260, 637, 80, 143], T('Pioche', 'Deck'), group=f'dom-{p}', owner=p, labelAlign='middle')
+    Z(f'fp-{p}', 'slot', [x + 318, 498, 26, 26], hidden=True, layout='free')
 Z('cat', 'area', [0, 0, BOARD_W, BOARD_H], hidden=True, layout='free')   # vitrine plein plateau (déclarée en dernier)
 ZONE = {z['id']: z for z in zones}
 
 # ================================================================ composants
-components = []
-def C(c): c.setdefault('image', None); components.append(c); return c
+C, components = B.C, B.components
 
 for p in P:
     C({'id': f'b-{p}', 'kind': 'pawn', 'shape': 'meeple', 'size': [28, 34], 'owner': p,
@@ -216,7 +225,7 @@ for l, v in PURSE.items():
 for l in ('j-1', 'j-2'):
     C({'id': l, 'kind': 'token', 'shape': 'diamond', 'size': [LOOT + 2, LOOT + 2], 'color': '#d23c3c', 'value': '💎', 'label': T('Bijou', 'Jewel')})
 for l in ('sb-1', 'sb-2'):
-    C({'id': l, 'kind': 'tile', 'size': [30, 24], 'color': '#8a5a2b', 'value': '💼', 'label': T('Cagnotte', 'Strongbox')})
+    C({'id': l, 'kind': 'tile', 'size': [30, 24], 'color': '#e8b830', 'value': '💼', 'label': T('Cagnotte', 'Strongbox')})
 
 def action_fields(kind, color, big=False):
     name, icon, _ = ACT[kind]
@@ -291,6 +300,8 @@ C({'id': 'rc-st', 'kind': 'tile', 'size': [RW, RH], 'back': '🚂', 'fields': ro
 
 # ---- vitrine
 C({'id': 'cat-bg', 'kind': 'tile', 'size': [BOARD_W, BOARD_H], 'fields': [{'id': 'bg', 'x': 0, 'y': 0, 'w': 1, 'h': 1, 'fill': '#1f2433'}]})
+# Vitrine sous le train seulement : le train reste visible au-dessus (Accélération).
+C({'id': 'cat-band', 'kind': 'tile', 'size': [BOARD_W, BOARD_H - 312], 'fields': [{'id': 'bg', 'x': 0, 'y': 0, 'w': 1, 'h': 1, 'fill': '#1f2433'}]})
 def info_tile(id, title, l1, l2, w=500, h=100, color='#f3ead2', head='#d8a31a', head_text='#1d1d1d'):
     return C({'id': id, 'kind': 'tile', 'size': [w, h], 'fields': [
         {'id': 'name', 'x': 0, 'y': 0, 'w': 1, 'h': 0.34, 'fill': head, 'color': head_text, 'text': title, 'size': 0.2, 'bold': True},
@@ -331,107 +342,10 @@ for k, (t, l1, l2) in PW_TXT.items():
     info_tile(f'cat-pw-{k.lower()}', t, l1, l2, head=CHAR_COLOR[k], head_text='#1d1d1d' if k == 'Ghost' else '#ffffff')
 
 # ================================================================ étapes
-steps = []
-cur = {}
-def diff(before, after):
-    d = {}
-    for k, v in after.items():
-        if before.get(k) != v: d[k] = copy.deepcopy(v)
-    for k in before:
-        if k not in after: d[k] = None
-    return d
-
-def dedupe(hl, state):
-    """Pas deux contours au même endroit : une pièce dont la zone est déjà allumée ne l'est pas en plus."""
-    keys = [h['target'] if isinstance(h, dict) else h for h in hl]
-    zones_lit = {k for k in keys if k in ZONE}
-    return [h for h, k in zip(hl, keys) if not (k in state and state[k].get('zone') in zones_lit)]
-
-def H(items): return [h if isinstance(h, dict) else {'target': h} for h in items]
-def D(t): return {'target': t, 'style': 'danger'}
-
-def step(id, chapter, fr, en, refs=None, section=None, title=None, state=None, beats=(), hl=(), camera=None,
-         callouts=(), arrows=(), sequence=None):
-    """state : état complet du temps 0 ; beats : [(phrase fr, phrase en, état complet ou None, mises en valeur, end, sequence, bulles)]."""
-    global cur
-    s = {'id': id, 'chapter': chapter}
-    if section: s['section'] = section
-    if title: s['title'] = title
-    s['narration'] = T(fr, en)
-    before = cur
-    if state is not None:
-        cur = copy.deepcopy(state)
-        if not steps: s['state'] = copy.deepcopy(state)
-        else:
-            d = diff(before, cur)
-            if d: s['delta'] = d
-    if sequence: s['sequence'] = sequence
-    if hl: s['highlight'] = H(hl)
-    if camera: s['camera'] = camera
-    if callouts: s['callouts'] = list(callouts)
-    if arrows: s['arrows'] = list(arrows)
-    bs = []
-    for b in beats:
-        bfr, ben, ch, bhl = b[:4]
-        end = b[4] if len(b) > 4 else True
-        seq = b[5] if len(b) > 5 else None
-        bco = b[6] if len(b) > 6 else None
-        assert bfr in fr and ben in en, (id, bfr, ben)
-        prev = cur
-        if ch is not None: cur = copy.deepcopy(ch)
-        moved = list(diff(prev, cur))
-        lead = bs[-1] if bs else None
-        # Geste en fin de phrase : on allume d'abord, au début de la même phrase, la pièce, son origine et sa destination.
-        if end and moved and fr.index(bfr) > 0 and en.index(ben) > 0 and not (lead and lead['at'] == T(bfr, ben) and not lead.get('end')):
-            changed_zone = [k for k in moved if (prev.get(k) or {}).get('zone') != (cur.get(k) or {}).get('zone')]
-            lit = [k for k in (moved if len(moved) <= 4 else []) if k in prev]
-            origins = {prev[k]['zone'] for k in lit if prev[k].get('zone')}
-            dests = [cur[k]['zone'] for k in changed_zone if k in cur]
-            pre = [h for h in (bhl or []) if (h['target'] if isinstance(h, dict) else h) not in origins - set(dests)]
-            pre += lit
-            pre += dests if lit else [z for k in changed_zone for z in
-                                      [z for z in {(prev.get(k) or {}).get('zone'), (cur.get(k) or {}).get('zone')} if z]]
-            seen = []
-            for h in pre:
-                key = h['target'] if isinstance(h, dict) else h
-                if key not in [x['target'] if isinstance(x, dict) else x for x in seen]: seen.append(h)
-            pre_hl = H(seen)
-            def sent_end(text, i):
-                m = re.compile(r'[.!?…]["»”]?\s+').search(text, i)
-                return m.end() if m else len(text)
-            if lead and lead.get('end') and all(sent_end(tx, tx.index(lead['at'][l])) == tx.index(x) for tx, x, l in ((fr, bfr, 'fr'), (en, ben, 'en'))):
-                lead['highlight'] = dedupe(pre_hl, prev)
-                lead.pop('callouts', None)
-            else:
-                bs.append({'at': T(bfr, ben), 'highlight': dedupe(pre_hl, prev)})
-        def sent_end2(text, i):
-            m = re.compile(r'[.!?…]["»”]?\s+').search(text, i)
-            return m.end() if m else len(text)
-        # Mise en valeur au début d'une phrase qui commence quand le geste précédent finit : même instant, on la met dans ce geste.
-        if not (end and moved) and lead and lead.get('end') and all(
-                sent_end2(tx, tx.index(lead['at'][l])) == tx.index(x) for tx, x, l in ((fr, bfr, 'fr'), (en, ben, 'en'))):
-            if bhl is not None: lead['highlight'] = dedupe(H(bhl), cur)
-            if bco: lead['callouts'] = bco
-            continue
-        bb = {'at': T(bfr, ben)}
-        if end and moved: bb['end'] = True
-        d = diff(prev, cur)
-        if d: bb['delta'] = d
-        if seq: bb['sequence'] = seq
-        if bhl is not None: bb['highlight'] = dedupe(H(bhl), cur)
-        if bco: bb['callouts'] = bco
-        bs.append(bb)
-    if bs: s['beats'] = bs
-    if chapter != 'goal': s['sourceRefs'] = refs or ['s1#p3']
-    assert len(fr) < 320 and len(en) < 320, (id, len(fr), len(en))
-    assert ':' not in fr and ':' not in en, (id, 'deux-points dans la narration')
-    steps.append(s)
-    return s
-
-def CO(target, fr, en, position='bottom', offset=None):
-    c = {'target': target, 'text': T(fr, en), 'position': position}
-    if offset: c['offset'] = offset
-    return c
+def step(*args, motion=None, **kw):
+    """Étape (voir rdjgen.Builder.step) ; motion : vitesse du train, le décor qui défile (0 = en pause)."""
+    if motion is not None: kw['motion'] = {'train': motion}
+    return B.step(*args, **kw)
 
 # ================================================================ mise en place (rejouée)
 G = Game()
@@ -533,7 +447,7 @@ step('setup-loco', 'setup',
      "Le Marshal et une Cagnotte vont dans la Locomotive. La deuxième Cagnotte et les Balles neutres restent dans la réserve.",
      "The Marshal and one Strongbox go into the locomotive. The second Strongbox and the Neutral Bullets stay in the supply.",
      title=T('Le Marshal', 'The Marshal'), refs=['s1#p2'], hl=['in-3'],
-     beats=[("Le Marshal et une", "The Marshal and one", {**cur, 'marshal': g.state()['marshal'], 'sb-1': g.state()['sb-1']}, ['in-3']),
+     beats=[("Le Marshal et une", "The Marshal and one", {**B.cur, 'marshal': g.state()['marshal'], 'sb-1': g.state()['sb-1']}, ['in-3']),
             ("La deuxième Cagnotte", "The second Strongbox", g.state(), ['reserve'])])
 setup_players(g)
 step('setup-players', 'setup',
@@ -561,8 +475,8 @@ step('setup-start', 'setup',
      "Le Premier Joueur est tiré au hasard, ici Alice. Les joueurs impairs, en comptant à partir d'Alice, partent de l'intérieur du Wagon de queue. Les joueurs pairs partent du wagon juste devant.",
      "The First Player is chosen at random, here Alice. Odd-numbered players, counting Alice as first, start inside the caboose. Even-numbered players start in the car just ahead.",
      title=T('Départ', 'Starting spots'), refs=['s1#p2'], hl=['dom-p1'],
-     beats=[("Le Premier Joueur est", "The First Player is", {**cur, 'first': START['first']}, ['dom-p1']),
-            ("Les joueurs impairs", "Odd-numbered players", {**cur, 'first': START['first'], 'b-p1': START['b-p1'], 'b-p3': START['b-p3']}, ['in-0']),
+     beats=[("Le Premier Joueur est", "The First Player is", {**B.cur, 'first': START['first']}, ['dom-p1']),
+            ("Les joueurs impairs", "Odd-numbered players", {**B.cur, 'first': START['first'], 'b-p1': START['b-p1'], 'b-p3': START['b-p3']}, ['in-0']),
             ("Les joueurs pairs", "Even-numbered players", START, ['in-1'])])
 
 # ================================================================ chapitre turn
@@ -652,7 +566,7 @@ g.turned = True
 step('action-flip', 'turn',
      "Au début de l'Action, Alice retourne la pile commune d'un bloc. La première carte posée se retrouve ainsi sur le dessus. On retourne les cartes une par une, et chaque action est obligatoire si elle est possible.",
      "At the start of Stealin', Alice flips the common deck over in one go. The first card placed is now on top. Cards are turned over one by one, and every action must be carried out if possible.",
-     title=T("L'Action", "Stealin'"), section='action', refs=['s1#p3'], hl=['pile'],
+     title=T("L'Action", "Stealin'"), section='action', refs=['s1#p3'], hl=['pile'], motion=1,
      beats=[("Au début de l'Action", "At the start of Stealin'", g.state(), ['pile']),
             ("On retourne les cartes", "Cards are turned", None, ['pile', 'played'], False)])
 
@@ -714,7 +628,7 @@ act('action-7', T('Bruno vise', 'Bruno takes aim'),
     "Voici le Tir", "Next comes Bruno's", [
         ("Sur les toits", "On the roofs", None, ['b-p2', 'roof-0', 'roof-2', 'roof-3']),
         ("Bruno voit", "Bruno can see", None, ['b-p2', D('b-p3'), 'b-p1'],
-         [CO('b-p3', 'Belle : protégée', 'Belle: protected', 'bottom', [0, 14])])], back=False, refs=['s1#p4', 's1#p5'])
+         [CO('b-p3', 'Belle : protégée', 'Belle: protected', 'top', [0, -4])])], back=False, refs=['s1#p4', 's1#p5'])
 act('action-7b', T('Django tire', 'Django fires'),
     "Bruno tire donc sur Alice, et Alice reçoit la carte du dessus du barillet de Bruno. Bruno joue Django, alors son Tir repousse aussi Alice d'un wagon, jusqu'au toit de la Locomotive.",
     "So Bruno fires at Alice, and gives her the top card of his cylinder. Bruno plays Django, so his shot also pushes Alice one car further, onto the roof of the locomotive.",
@@ -771,18 +685,18 @@ g.first = 'p2'
 step('roundend-next', 'turn',
      "La manche est finie. Chacun mélange toute sa pioche, Balles reçues comprises, qui y resteront jusqu'à la fin de la partie. Le joueur à gauche d'Alice, Bruno, devient Premier Joueur pour la manche suivante.",
      "The round is over. Everyone shuffles their whole deck, including any bullets they received, which stay there until the end of the game. The player to Alice's left, Bruno, becomes First Player for the next round.",
-     title=T('Manche suivante', 'Next round'), section='roundend', refs=['s1#p3'], hl=['deck-p2'],
+     title=T('Manche suivante', 'Next round'), section='roundend', refs=['s1#p3'], hl=['deck-p2'], motion=0,
      beats=[("Chacun mélange", "Everyone shuffles", s_shuf, ['deck-p1', 'deck-p2', 'deck-p3']),
             ("Le joueur à gauche", "The player to Alice's", g.state(), ['dom-p2'])])
 assert len(g.deck['p2']) == 12 and len(g.deck['p1']) == 11 and len(g.deck['p3']) == 10 and len(g.barrel['p2']) == 5
 
 # ================================================================ chapitre special
 ROUND_STATE = g.state()
-cat_rc = {**ROUND_STATE, 'cat-bg': {'zone': 'cat', 'x': 0, 'y': 0}, 'cat-rc': {'zone': 'cat', 'x': 250, 'y': 180, 'scale': 2}}
+cat_rc = {**ROUND_STATE, 'cat-band': {'zone': 'cat', 'x': 0, 'y': 312}, 'cat-rc': {'zone': 'cat', 'x': 250, 'y': 436, 'scale': 2}}
 step('special-speed', 'special',
      "Sur certaines cartes Manche, une case double annonce une Accélération. À ce tour de table, chaque joueur joue deux fois de suite. Il peut poser deux cartes, piocher deux fois trois cartes, ou faire l'un puis l'autre.",
      "Some Round cards show a double box for a Speeding-Up turn. On that turn, each player plays twice in a row. They may place two cards, draw three cards twice, or do one then the other.",
-     title=T('Accélération', 'Speeding-Up'), section='turns', refs=['s1#p5'], state=cat_rc, hl=['cat-rc:t2'],
+     title=T('Accélération', 'Speeding-Up'), section='turns', refs=['s1#p5'], state=cat_rc, hl=['cat-rc:t2'], motion=2.5,
      callouts=[CO('cat-rc:t2', 'Accélération', 'Speeding-Up', 'top', [0, -10])])
 # Ligne de vue
 gl = copy.deepcopy(g); gl.pos = {'p1': [0, 'roof'], 'p3': [1, 'roof'], 'p2': [2, 'roof']}
@@ -791,13 +705,13 @@ LOS = gl.state()
 step('special-los', 'special',
      "Sur les toits, un bandit bloque la ligne de vue. Alice ne peut pas tirer sur Bruno, car Chloé est entre eux. Elle ne peut viser que Chloé. Chloé, au milieu, peut viser Alice ou Bruno.",
      "On the roofs, a bandit blocks the line of sight. Alice can't shoot Bruno, because Chloé is in the way. She can only target Chloé. Chloé, in the middle, can target either Alice or Bruno.",
-     title=T('Ligne de vue', 'Line of sight'), section='fire', refs=['s1#p4'], state=LOS, hl=['roof-0', 'roof-1', 'roof-2'],
+     title=T('Ligne de vue', 'Line of sight'), section='fire', refs=['s1#p4'], state=LOS, hl=['roof-0', 'roof-1', 'roof-2'], motion=0,
      beats=[("Alice ne peut pas", "Alice can't", None, ['b-p1', D('b-p2'), 'b-p3'], False, None,
-             [CO('b-p2', 'Caché par Chloé ✗', 'Blocked by Chloé ✗', 'bottom', [0, 20])]),
+             [CO('b-p2', 'Caché par Chloé ✗', 'Blocked by Chloé ✗', 'top', [0, -4])]),
             ("Elle ne peut viser", "She can only", None, ['b-p1', 'b-p3'], False, None,
-             [CO('b-p3', 'Cible possible ✓', 'Possible target ✓', 'bottom', [0, 20])]),
+             [CO('b-p3', 'Cible possible ✓', 'Possible target ✓', 'top', [0, -4])]),
             ("Chloé, au milieu", "Chloé, in the middle", None, ['b-p3', 'b-p1', 'b-p2'], False, None,
-             [CO('b-p3', 'Vise Alice ou Bruno', 'Can target Alice or Bruno', 'bottom', [0, 20])])])
+             [CO('b-p3', 'Vise Alice ou Bruno', 'Can target Alice or Bruno', 'top', [0, -4])])])
 cat_e = {**LOS, 'cat-bg': {'zone': 'cat', 'x': 0, 'y': 0}}
 for i, k in enumerate(['angry', 'swivel', 'braking', 'takeall', 'rebellion']):
     cat_e[f'cat-e-{k}'] = {'zone': 'cat', 'x': 300, 'y': 60 + i * 130}
@@ -902,10 +816,8 @@ step('end-winner', 'end',
             ("En cas d'égalité", "In case of a tie", None, ['deck-p1', 'deck-p2', 'deck-p3'], False)])
 
 # ================================================================ scénario
-scenario = {
-    '$schema': '../../schema/scenario.schema.json',
-    'schemaVersion': '0.1',
-    'game': {
+B.write(
+    game={
         'slug': 'colt-express',
         'title': T('Colt Express', 'Colt Express'),
         'tagline': T("Des bandits programment leurs actions pour dévaliser un train, en se tirant dessus sous l'œil du Marshal.",
@@ -919,11 +831,9 @@ scenario = {
             {'id': 's5', 'label': 'Colt Express — Résumé des cartes Manche (Ludonaute)', 'url': 'https://www.data.ludonaute.fr/Colt_Express/EXTRA/Colt_Express_Round_Cards_Summary_FR_EN_DE.pdf', 'accessed': '2026-12-07'},
         ],
     },
-    'board': {'width': BOARD_W, 'height': BOARD_H, 'cardSize': CARD, 'tokenSize': PAWN},
-    'players': [{'id': p, 'name': T(NAME[p], NAME[p]), 'color': COLOR[p]} for p in P],
-    'zones': zones,
-    'components': components,
-    'chapters': [
+    board={'width': BOARD_W, 'height': BOARD_H, 'cardSize': CARD, 'tokenSize': PAWN},
+    players=[{'id': p, 'name': T(NAME[p], NAME[p]), 'color': COLOR[p]} for p in P],
+    chapters=[
         {'id': 'goal', 'title': T('But du jeu', 'Goal')},
         {'id': 'components', 'title': T('Matériel', 'Components')},
         {'id': 'setup', 'title': T('Mise en place', 'Setup')},
@@ -940,9 +850,4 @@ scenario = {
             {'id': 'limits', 'title': T('Limites et variante', 'Limits and variant')}]},
         {'id': 'end', 'title': T('Fin de partie', 'End of the game')},
     ],
-    'steps': steps,
-}
-with open(OUT, 'w', encoding='utf-8') as f:
-    json.dump(scenario, f, ensure_ascii=False, indent=1)
-    f.write('\n')
-print(f'{OUT} : {len(steps)} étapes, {len(components)} composants')
+)
