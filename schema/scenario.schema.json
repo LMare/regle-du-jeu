@@ -62,7 +62,12 @@
         "height": { "type": "number", "exclusiveMinimum": 0 },
         "cardSize": { "$ref": "#/$defs/size", "description": "Taille par défaut des cartes. Défaut [64, 92]." },
         "tokenSize": { "type": "number", "exclusiveMinimum": 0, "description": "Diamètre par défaut des jetons. Défaut 36." },
-        "image": { "$ref": "#/$defs/image", "description": "Image de fond de tout le plateau (sous les zones)." }
+        "image": { "$ref": "#/$defs/image", "description": "Image de fond de tout le plateau (sous les zones)." },
+        "relief": {
+          "type": "object", "additionalProperties": false,
+          "description": "Réglage commun des zones en relief (zone.relief).",
+          "properties": { "angle": { "type": "number", "minimum": 10, "maximum": 80, "description": "Direction de la profondeur, en degrés au-dessus de l'horizontale, vers la droite. Défaut 30." } }
+        }
       }
     },
 
@@ -111,6 +116,27 @@
           },
           "label": { "$ref": "#/$defs/text" },
           "owner": { "$ref": "#/$defs/id", "description": "Id de joueur propriétaire (couleur de la zone)." },
+          "relief": {
+            "type": "object", "additionalProperties": false, "required": ["depth"],
+            "description": "Zone dessinée comme une boîte en carton vue en légère perspective : épaisseur visible en haut et à droite (direction board.relief.angle). Les pions et jetons posés dans la zone (ou dans une zone de son groupe) reçoivent une ombre au sol. Le contour de mise en valeur reste sur la face avant.",
+            "properties": {
+              "depth": { "type": "number", "exclusiveMinimum": 0, "maximum": 60, "description": "Épaisseur de la boîte (unités du plateau). 15 à 20 pour un volume, 4 à 8 pour une marche (toit au-dessus d'un intérieur)." },
+              "look": { "enum": ["box", "wagon", "locomotive"], "description": "box (défaut) : boîte fermée, le rectangle est la face avant. wagon : caisse ouverte vue en coupe ; le rectangle de la zone est l'intérieur (paroi du fond à fenêtres, plancher, porte à chaque bout), avec le toit au-dessus, puis châssis et roues à rayons dessous. locomotive : cabine ouverte (le rectangle), chaudière, cheminée, dôme et chasse-pierres à droite sur nose unités, grandes roues motrices." },
+              "color": { "type": "string", "description": "Couleur de la caisse (montants, parois extérieures ; toit plus sombre). Défaut : brun-rouge pour wagon, gris-noir pour locomotive, blanc translucide pour box." },
+              "bridge": { "type": "number", "minimum": 0, "description": "wagon, locomotive : longueur de la passerelle (plate-forme, garde-corps, attelage) à droite de la caisse, jusqu'à la zone voisine." },
+              "nose": { "type": "number", "exclusiveMinimum": 0, "description": "locomotive : longueur de la chaudière à droite de la cabine. Défaut : largeur de la cabine." }
+            }
+          },
+          "backdrop": {
+            "type": "object", "additionalProperties": false, "required": ["scene"],
+            "description": "Décor dessiné dans la zone (souvent un group autour de zones en relief) : ciel, soleil, nuages, horizon, sol. Les pions posés dans une zone qu'il contient ont une ombre.",
+            "properties": {
+              "scene": { "enum": ["desert", "meadow"], "description": "desert : ciel bleu, mesas, sable. meadow : ciel bleu, collines, herbe." },
+              "horizon": { "type": "number", "minimum": 0.1, "maximum": 0.9, "description": "Hauteur de l'horizon, en fraction de la zone depuis le haut. Défaut 0.45." },
+              "rails": { "type": "number", "description": "Ordonnée (repère du plateau) d'une voie ferrée dessinée sur toute la largeur : le dessous des roues de devant." },
+              "gauge": { "type": "number", "minimum": 0, "description": "Écartement de la voie en perspective (unités de profondeur, direction board.relief.angle) : 0,8 × depth des caisses qui roulent dessus, pour que leurs roues de l'autre côté tombent sur le rail du fond. Défaut 0 (un seul rail)." }
+            }
+          },
           "labelAlign": { "enum": ["start", "middle"], "description": "Position de l'étiquette : à gauche (défaut, centrée d'office si la place à droite serait plus petite que la marge de gauche) ou toujours centrée (colonne de jetons ou de cartes)." },
           "image": { "$ref": "#/$defs/image", "description": "Image de fond de la zone (couvre son rectangle, sous l'étiquette et les pièces)." },
           "imageRect": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4, "description": "[x, y, largeur, hauteur] de l'image de fond dans le repère du plateau, quand elle doit déborder de la zone (ex. plateau imprimé avec un portrait à gauche des cases : les cases de l'image tombent sur celles du quadrillage). Défaut : le rectangle de la zone." },
@@ -285,6 +311,11 @@
           "camera": {
             "type": "array", "items": { "$ref": "#/$defs/target" }, "minItems": 1,
             "description": "Zoom de la caméra sur ces cibles pendant l'étape, sur tous les écrans (zoom ×3 au plus). Pour regarder de près une zone ou un groupe de composants."
+          },
+          "motion": {
+            "description": "Vitesse des décors (zones à backdrop) à partir de cette étape (persiste ensuite) : 0 en pause (défaut : tout se fige, fumée comprise), 1 normal, 2 à 3 rapide. Le décor défile en plusieurs plans (nuages, reliefs, cactus lointains, voie, premier plan) à des vitesses différentes, les roues des caisses posées dessus tournent et la fumée de la locomotive se couche avec la vitesse. Le changement de vitesse est progressif.",
+            "type": "object",
+            "additionalProperties": { "type": "number", "minimum": 0, "maximum": 4 }
           },
           "views": {
             "description": "Vues des zones groupe à partir de cette étape (persiste ensuite) ; null rend la vue par défaut. Le passage est animé : sert à basculer au premier plan le plateau d'un autre joueur.",

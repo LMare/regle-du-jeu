@@ -9,8 +9,8 @@ Rendre les règles de jeux de société accessibles : un **scénario JSON** par 
 - `skills/video-rdj/` — skill pour exporter un tutoriel en vidéo mp4 (YouTube, Shorts), via `scripts/video.ts`.
 - `skills/moteur-rdj/` — skill pour étendre le lecteur (`player/`, schéma, validateur) quand un storyboard liste des besoins moteur ; carte du code dans `references/architecture.md`.
 - `schema/scenario.schema.json` — source de vérité du format. Types miroirs : `player/src/scenario.ts` (garder synchronisés).
-- `player/` — Vite + TypeScript sans framework. `render/board.ts` (zones, composants, tuiles hexagonales, animations WAAPI, caméra mobile) ; géométrie du plateau d'hexagones (`layout: "hex"`, intersections, côtés) dans `scenario.ts`, `render/design.ts` (cartes dessinées : terrains, quarts/diagonales, clôtures, moutons), `render/highlight.ts` (anneaux, parties de carte, flèches, bulles), `audio.ts` (mp3 du manifest sinon Web Speech).
-- `scripts/` — `validate.ts` (schéma + sémantique, rythme des temps d'après l'audio), `snapshot.ts` (Playwright ; liste aussi les bulles sans place libre), `beats.ts` (tableau des temps, pour relire les mises en valeur), `video.ts` (enregistrement mp4 en temps réel : capture CDP du lecteur en `?video=1` + mp3 posés à leur instant, montage ffmpeg), `art-tools.py` (visuels officiels sans IA, Pillow + poppler : images d'un PDF, planches contact, redressement, mesure des empreintes `slots`, webp), `tts.ts` (audio incrémental et parallèle, fournisseur via `TTS_PROVIDER`, défaut `piper` servi par `piper-server.py`).
+- `player/` — Vite + TypeScript sans framework. `render/board.ts` (zones, composants, tuiles hexagonales, animations WAAPI, caméra mobile) ; géométrie du plateau d'hexagones (`layout: "hex"`, intersections, côtés) dans `scenario.ts`, `render/design.ts` (cartes dessinées : terrains, quarts/diagonales, clôtures, moutons), `render/highlight.ts` (anneaux, parties de carte, flèches, bulles), `render/scenery.ts` (zones en relief, décor de fond, décor qui roule), `audio.ts` (mp3 du manifest sinon Web Speech).
+- `scripts/` — `validate.ts` (schéma + sémantique, rythme des temps d'après l'audio), `snapshot.ts` (Playwright ; liste aussi les bulles sans place libre), `beats.ts` (tableau des temps, pour relire les mises en valeur), `video.ts` (enregistrement mp4 en temps réel : capture CDP du lecteur en `?video=1` + mp3 posés à leur instant, montage ffmpeg), `art-tools.py` (visuels officiels sans IA, Pillow + poppler : images d'un PDF, planches contact, redressement, mesure des empreintes `slots`, webp), `rdjgen.py` (briques communes des `gen.py` : `Builder`, étapes et temps, écriture du scénario ; utilisé par Colt Express), `tts.ts` (audio incrémental et parallèle, fournisseur via `TTS_PROVIDER`, défaut `piper` servi par `piper-server.py`).
 - `games/demo/` — mini-scénario de référence pour développer le lecteur.
 
 ## Commandes
@@ -22,11 +22,11 @@ bin/rdj npm install
 bin/rdj npm run validate [-- games/<slug>]
 bin/rdj npm run typecheck
 RDJ_PORT=5173 bin/rdj npm run dev          # http://localhost:5173/?game=demo
-RDJ_IMAGE=playwright bin/rdj npm run snapshot -- <slug> [--mobile] [--lang en]
+RDJ_IMAGE=playwright bin/rdj npm run snapshot -- <slug> [--mobile] [--lang en] [--scale 3]   # --scale : haute définition pour un détail de dessin
 bin/rdj npm run -s beats -- <slug> [--lang en] [--steps a,b]   # tableau des temps : phrase ↔ mises en valeur, à relire
 bin/rdj npm run -s texts -- <slug>          # tous les textes FR/EN, pour le sous-agent relecteur-langue
 bin/rdj npm run build                      # dist/ statique (games/ copié)
-python3 games/<slug>/gen.py                # réécrit scenario.json (jeux avec générateur : puerto-rico, wingspan, catan, la-guerre-des-moutons)
+python3 games/<slug>/gen.py                # réécrit scenario.json (jeux avec générateur : puerto-rico, wingspan, catan, la-guerre-des-moutons, pepper-carrot…, les-aventuriers-du-rail, colt-express)
 RDJ_IMAGE=tts bin/rdj npm run tts -- <slug>  # audio Piper (image docker/tts.Dockerfile, voix dans .cache/piper-voices)
 RDJ_IMAGE=tts bin/rdj npm run tts -- --sample fr "Texte"   # comparer des voix (TTS_VOICE_FR=…)
 RDJ_IMAGE=video bin/rdj npm run video -- <slug> [--lang fr|en|all] [--portrait] [--from id --to id]  # videos/<slug>-<lang>.mp4 + .txt (chapitres YouTube)

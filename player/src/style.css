@@ -216,6 +216,8 @@ body.fs .credits { padding: 8px 18px; border-top: 1px solid var(--line); }
 /* Assombrir sans transparence : les cartes superposées ne doivent pas se voir au travers. */
 .comp { transition: opacity .3s, filter .3s; }
 .board.has-focus .comp:not(.is-focus) { filter: brightness(.55) saturate(.6); }
+/* Pions : petits et reconnus à leur couleur, on les assombrit moins. */
+.board.has-focus .comp[data-kind="pawn"]:not(.is-focus) { filter: brightness(.88) saturate(.9); }
 
 .hl-ring { fill: none; stroke: var(--accent); stroke-width: 4; filter: drop-shadow(0 0 8px rgb(244 166 42 / .9)); }
 .hl-ring[data-style="pulse"] { animation: fade-in .3s ease both var(--overlay-delay, .35s), hl-pulse 1.4s ease-in-out var(--overlay-delay, .35s) infinite; }
@@ -282,6 +284,27 @@ body.snap *, body.snap *::before, body.snap *::after { animation: none !importan
 
 /* Zone groupe : cadre du plateau complet d'un joueur, sous ses zones. */
 .zone[data-kind="group"] .zone-bg { fill: rgb(255 255 255 / .03); stroke-width: 3; }
+/* Zones en relief (boîtes, wagons ouverts, locomotives) et décors ; ombre des pions posés dessus. */
+.relief-top, .relief-side, .relief-face, .relief-door { stroke: rgb(0 0 0 / .35); stroke-width: .8; stroke-linejoin: round; }
+.relief-window { stroke: rgb(0 0 0 / .4); stroke-width: .8; }
+.relief-plank { stroke: rgb(0 0 0 / .16); stroke-width: 1; }
+.relief-rail { stroke: #3b2c22; stroke-width: 2; stroke-linecap: round; }
+.relief-rod { stroke: #b9b9bf; stroke-width: 3; stroke-linecap: round; }
+.relief-band { stroke: none; }
+.relief-shine { stroke: none; opacity: .35; }
+.relief-lamp { fill: #ffe27a; }
+.wheel-tyre { fill: #1d1d20; }
+.wheel-far { filter: brightness(.55); }
+.relief-under { stroke: none; }
+.wheel-rim { fill: #b8452f; stroke: #1d1d20; stroke-width: 1; }
+.wheel-spoke { stroke: #1d1d20; stroke-width: 1.4; }
+.wheel-hub { fill: #c9a24a; }
+.zone[data-relief="wagon"] > .zone-label, .zone[data-relief="locomotive"] > .zone-label { fill: #fff; paint-order: stroke; stroke: rgb(0 0 0 / .65); stroke-width: 3px; }
+.board.has-focus .zone:not(.is-focus) .zone-relief, .board.has-focus .zone:not(.is-focus) .zone-backdrop { filter: brightness(.72) saturate(.8); }
+.relief-shadow { fill: rgb(20 10 0 / .45); display: none; }
+.comp[data-relief="sun"] .relief-shadow { display: inline; }
+.comp[data-relief="soft"] .relief-shadow { display: inline; opacity: .45; }
+.smoke-puff { fill: rgb(244 244 244 / .95); stroke: rgb(110 110 110 / .45); stroke-width: 1; }
 .board.has-focus .zone[data-kind="group"]:not(.is-focus) .zone-bg { opacity: .6; }
 /* Carte détaillée : champs. */
 .field-text { fill: #2b2b2b; font-weight: 600; }

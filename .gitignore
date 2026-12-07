@@ -4,3 +4,4 @@ dist/
 games/*/.snapshots/
 .env
 videos/
+__pycache__/

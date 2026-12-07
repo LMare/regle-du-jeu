@@ -54,6 +54,25 @@ Une zone `hidden: true` n'est pas dessinée (emplacement invisible, ex. « carte
 
 **Emplacements vides (`places`)**, avec `slots` : `"places": { "count": 4, "size": [30, 30] }` dessine en pointillé les `count` places de la zone, à la position exacte où une pièce de taille `size` s'y pose (`"shape": "circle"` pour des ronds). Utilise-le dès qu'une zone a une **capacité** que la règle compte : navire de 4 places, maison de commerce à 4 cases, rangée de cartes, cases d'un plateau. Le joueur voit ce qui reste de libre, comme sur le vrai plateau, et le validateur refuse une pièce posée au-delà de la capacité (`index` ≥ `count`). Donne à `size` la taille des pièces qui viennent s'y poser. Dans une rangée (`layout: "row"`), le bloc des `count` places est **centré** dans la zone, et chaque pièce est centrée sur sa place : une carte seule dans une zone à une place est au milieu.
 
+**Relief (`relief`) et décor (`backdrop`)** : pour le matériel en volume (train en carton, bâtiments, boîte). Le reste du plateau reste à plat.
+```json
+"board": { "width": 1100, "height": 760, "relief": { "angle": 30 } },
+{ "id": "train", "kind": "group", "rect": [10, 8, 1080, 262], "backdrop": { "scene": "desert", "horizon": 0.36, "rails": 258, "gauge": 19.2 } },
+{ "id": "in-1", "kind": "area", "rect": [275, 144, 205, 84], "label": {"fr": "Wagon 2", "en": "Car 2"}, "layout": "free",
+  "relief": { "depth": 24, "look": "wagon", "bridge": 40 } },
+{ "id": "in-3", "kind": "area", "rect": [765, 144, 130, 84], "relief": { "depth": 24, "look": "locomotive", "nose": 150 } }
+```
+- `look: "box"` (défaut) : boîte fermée, le rectangle est la face avant, épaisseur `depth` en haut et à droite.
+- `look: "wagon"` : caisse **ouverte**, vue en coupe. Le rectangle de la zone est l'intérieur (paroi du fond à planches et fenêtres, plancher, porte à chaque bout). Le toit est dessiné au-dessus du rectangle, le châssis et les roues à rayons dessous, et la passerelle (`bridge`, plate-forme, garde-corps, attelage) à droite jusqu'au wagon suivant. Pour un toit où l'on pose des pions, déclare une zone `hidden` juste au-dessus : les pions s'y tiennent debout sur le toit.
+- `look: "locomotive"` : cabine ouverte (le rectangle, plus petite qu'un wagon), chaudière, dôme, cheminée, lanterne et chasse-pierres sur `nose` unités à droite, grandes roues motrices avec bielle. Couleur sombre par défaut.
+- `color` remplace la couleur de la caisse.
+- `backdrop` dessine un décor dans la zone (souvent un `group` autour du train) : ciel, soleil, nuages, reliefs, sol (`desert` ou `meadow`), et une voie ferrée à l'ordonnée `rails`, qui doit être le dessous des roues de devant : `y + h + 8 + 6 + 2 × 10 − 4` pour une caisse en `[x, y, w, h]`. `gauge` donne l'écartement de la voie en perspective : `0,8 × depth`, pour que les roues de l'autre côté (dessinées en retrait, quatre paires par wagon) tombent sur le rail du fond. Sous la voie, s'il reste de la place dans la zone (une quarantaine d'unités), le décor pose des cailloux, des buissons et des cactus (ou des fleurs au pré). Le soleil est en haut, à droite et au fond : les ombres partent vers la gauche et vers l'avant. Elles sont plus douces dans une caisse en relief. Pose les pions **au fond** d'un toit ou d'un plancher, pour que leur ombre reste dessus. Des cactus lointains dépassent au-dessus des toits.
+- **Le décor roule (`motion`, par étape, persiste ensuite)** : `"motion": { "train": 1 }`. Le décor défile en cinq plans à des vitesses différentes (nuages, reliefs, lointain, voie, premier plan), les roues tournent, et la fumée de la locomotive se couche avec la vitesse (presque horizontale vers 2,5). Le changement de vitesse est progressif (1,5 s). `0`, le défaut, met le décor **en pause** : tout se fige, y compris la fumée, qui reste couchée (le train roule toujours dans l'histoire, l'image est juste arrêtée). Le premier plan reste clairsemé, parce que ce qui défile attire l'œil. L'animation est désactivée si le système demande de réduire les animations. Usage : faire rouler le train pendant la phase où il « avance » (Colt Express : l'Action), l'accélérer pour une règle de vitesse, l'arrêter en gare.
+- Les pions et jetons posés dans une zone en relief ou dans un décor ont une ombre au sol. Le contour de mise en valeur suit le rectangle de la zone. Pour allumer « tout le wagon », ajoute une zone `group` cachée qui couvre le toit et la caisse.
+- **Place à prévoir** : avec `depth` 24 à 30°, il faut 22 unités au-dessus de la caisse (toit), 21 + `bridge` à droite, 30 en dessous (plancher, châssis, roues), et `nose` + 20 à droite d'une locomotive, plus 0,72 × h au-dessus de sa chaudière pour la cheminée. Le validateur refuse un relief qui sort du plateau et signale celui qui passe sous une autre zone visible.
+
+Exemple : `games/colt-express`.
+
 ### Composants
 
 - `kind` : `card`, `tile` (rectangles) ; `token`, `pawn`, `marker` (rond par défaut) ; `die` (carré).
@@ -303,6 +322,7 @@ Ces recettes ne valent **que si le jeu s'y prête** : choisis celles qui servent
 | Si le jeu… | alors | exemples |
 |---|---|---|
 | a des **informations cachées** (mains, objectifs secrets) | zones `secret: true` ; une seule convention pour tout le tutoriel (voir ci-dessous) | demo, Les Aventuriers du Rail |
+| a du **matériel en volume** qui compte pour la règle (étages, train, bâtiments) | zone `relief` (boîte en carton en perspective, ombre sous les pions) ; seulement sur ces zones | Colt Express |
 | a un **plateau personnel** par joueur | zone `group` par joueur ; plateaux au même rectangle d'origine, celui qui ne joue pas réduit dans un coin (`view`), bascule par `views` | Wingspan |
 | se joue **à tour de rôle** avec des effets entre joueurs | alterne les tours des joueurs (sauter des tours complets est permis si l'état reste cohérent : pièces, ressources, cartes restantes) | Wingspan, Catan |
 | se joue **en simultané** | une étape pour la révélation commune, puis la résolution dans l'ordre de la règle | 6 qui prend |

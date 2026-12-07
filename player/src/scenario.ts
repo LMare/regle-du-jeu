@@ -24,7 +24,52 @@ export interface Game {
   sources: Source[];
 }
 
-export interface Board { width: number; height: number; cardSize?: [number, number]; tokenSize?: number; image?: string }
+export interface Board { width: number; height: number; cardSize?: [number, number]; tokenSize?: number; image?: string; relief?: { angle?: number } }
+
+/** Zone en relief : boîte en carton vue en légère perspective. wagon/locomotive : caisse ouverte vue en coupe (le rectangle de la zone
+ * est l'intérieur), toit au-dessus, plancher, châssis et roues dessous ; bridge = passerelle vers la droite, nose = chaudière à droite. */
+export interface Relief { depth: number; look?: 'box' | 'wagon' | 'locomotive'; color?: string; bridge?: number; nose?: number }
+
+/** Décor de fond d'une zone : ciel, horizon, sol (et rails à l'ordonnée rails). */
+export interface Backdrop { scene: 'desert' | 'meadow'; horizon?: number; rails?: number; gauge?: number }
+
+/** Épaisseurs des caisses ouvertes : toit, plancher, châssis, rayon des roues. */
+export const RELIEF_DIM = { roof: 10, floor: 8, chassis: 6, wheel: 10 };
+
+/** Les roues de l'autre côté d'une caisse sont à cette fraction de sa profondeur : écartement des rails = RAIL_GAUGE × depth. */
+export const RAIL_GAUGE = 0.8;
+
+/** Ce que dessine une zone en relief, hors de son rectangle compris : [x0, y0, x1, y1]. */
+export function reliefExtent(sc: Scenario, z: Zone): [number, number, number, number] {
+  const r = z.relief!, [x, y, w, h] = z.rect, [dx, dy] = reliefOffset(sc, r), look = r.look ?? 'box';
+  if (look === 'box') return [x, y + dy, x + w + dx, y + h];
+  const D = RELIEF_DIM, bottom = y + h + D.floor + D.chassis + 2 * D.wheel - 4;
+  let top = y - D.roof + dy, right = x + w + Math.max(dx + 6, r.bridge ?? 0);
+  if (look === 'locomotive') {
+    const nose = r.nose ?? w;
+    right = Math.max(right, x + w + nose + 20);
+    top = Math.min(top, y + h - 2 - h * 0.6 - h * 0.72);
+  }
+  return [x - 6, top, right, bottom];
+}
+
+/** Décalage de la profondeur d'une zone en relief (vers la droite et le haut). */
+export function reliefOffset(sc: Scenario, r: Relief): [number, number] {
+  const a = ((sc.board.relief?.angle ?? 30) * Math.PI) / 180;
+  return [r.depth * Math.cos(a), -r.depth * Math.sin(a)];
+}
+
+/** Ombre au sol d'une pièce posée dans cette zone : 'soft' dans une caisse en relief (lumière des fenêtres),
+ * 'sun' sur un décor ou sur une zone d'un groupe en relief, '0' sinon. */
+export function hasGround(sc: Scenario, zoneId: string): '0' | 'soft' | 'sun' {
+  const z = sc.zones.find((q) => q.id === zoneId);
+  if (!z) return '0';
+  if (z.relief) return 'soft';
+  if (z.group && sc.zones.find((q) => q.id === z.group)?.relief) return 'sun';
+  const [x, y, w, h] = z.rect;
+  return sc.zones.some((b) => b.backdrop && b !== z && x >= b.rect[0] && y >= b.rect[1] && x + w <= b.rect[0] + b.rect[2] && y + h <= b.rect[1] + b.rect[3]) ? 'sun' : '0';
+}
+
 export interface Player { id: string; name: Text; color: string }
 
 /** group : cadre qui entoure d'autres zones (le plateau complet d'un joueur), dessiné dessous, sans composant. */
@@ -59,6 +104,10 @@ export interface Zone {
   owner?: string;
   /** Étiquette à gauche (défaut) ou centrée. */
   labelAlign?: 'start' | 'middle';
+  /** Boîte en carton en perspective (épaisseur en haut et à droite). */
+  relief?: Relief;
+  /** Décor dessiné dans la zone (ciel, horizon, sol, rails), sous les autres zones. */
+  backdrop?: Backdrop;
   /** Image de fond (chemin relatif au dossier du jeu). */
   image?: string;
   /** Rectangle de l'image de fond s'il déborde de la zone (repère du plateau). */
@@ -200,6 +249,8 @@ export interface Step {
   zoneText?: Record<string, Text>;
   /** Vues des groupes à partir de cette étape (null : vue par défaut du groupe). Ex. passer au premier plan le plateau d'un autre joueur. */
   views?: Record<string, View | null>;
+  /** Vitesse des décors (zones à backdrop) à partir de cette étape (persiste ensuite) : 0 en pause, 1 normal, 2-3 rapide. */
+  motion?: Record<string, number>;
   /** Ordre des mouvements : chaque groupe bouge après le précédent ; les composants non listés bougent avec le premier. */
   sequence?: string[][];
   /** Zoom de la caméra sur ces cibles pendant l'étape (sur tous les écrans). */
@@ -249,6 +300,8 @@ export interface ResolvedStep {
   zoneText: Record<string, Text>;
   /** Vue courante de chaque groupe qui en a une (hors vue identité). */
   views: Record<string, View>;
+  /** Vitesse courante de chaque décor qui roule. */
+  motion: Record<string, number>;
   /** Étape à temps : sous-états, du temps 0 (début de l'étape) au dernier (= cet état final). */
   beats?: ResolvedStep[];
 }
@@ -347,6 +400,7 @@ export function resolveSteps(sc: Scenario): ResolvedStep[] {
   for (const z of sc.zones) if (z.text) zoneText[z.id] = z.text;
   const defaults = defaultViews(sc);
   let views: Record<string, View> = { ...defaults };
+  let motion: Record<string, number> = {};
 
   for (const step of sc.steps) {
     if (step.state) {
@@ -367,7 +421,8 @@ export function resolveSteps(sc: Scenario): ResolvedStep[] {
         else delete views[g];
       }
     }
-    const rs: ResolvedStep = { placements, zoneText, views };
+    if (step.motion) motion = { ...motion, ...step.motion };
+    const rs: ResolvedStep = { placements, zoneText, views, motion };
     if (step.beats?.length) {
       const subs: ResolvedStep[] = [rs];
       for (const b of step.beats) {
@@ -376,7 +431,7 @@ export function resolveSteps(sc: Scenario): ResolvedStep[] {
           if (p === null) delete placements[id];
           else placements[id] = p;
         }
-        subs.push({ placements, zoneText, views });
+        subs.push({ placements, zoneText, views, motion });
       }
       out.push({ ...subs[subs.length - 1], beats: subs });
     } else out.push(rs);

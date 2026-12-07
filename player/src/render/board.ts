@@ -5,8 +5,9 @@ import {
   layoutPositions, componentSize, t, LABEL_BAND, parseTarget, quarterPolygon, linkPolygon, HUB_RADIUS, gridRects, toBoard,
   parseHexTarget, hexTargetPolygon, componentOutline, fieldPolygon, type CardField,
   type View, zoneMap, zoneRect, defaultViews, placeRects,
-  trackGeometry, trackWaypoints, parseTrackTarget, trackTargetPolygon,
+  trackGeometry, trackWaypoints, parseTrackTarget, trackTargetPolygon, hasGround,
 } from '../scenario.ts';
+import { drawRelief, drawBackdrop, type Moving, TRACK_SPEED } from './scenery.ts';
 import { drawDesign, terrainPatterns } from './design.ts';
 import { type Art, NO_ART, artImage } from './art.ts';
 import { renderOverlay, type BBox, type Shape } from './highlight.ts';
@@ -72,6 +73,7 @@ export class BoardView {
     for (const z of sc.zones) this.buildZone(z);
     for (const c of sc.components) this.buildComponent(c);
     this.views = defaultViews(sc);
+    this.buildMotion();
   }
 
   private defs() {
@@ -92,7 +94,14 @@ export class BoardView {
     this.zoneEls.set(z.id, g);
     if (z.hidden) return;
     const [x, y, w, h] = z.rect;
-    const bg = svgEl('rect', { class: 'zone-bg', x, y, width: w, height: h, rx: 12 }, g);
+    if (z.backdrop) this.movers.set(z.id, drawBackdrop(this.sc, z, g));
+    if (z.relief) this.reliefMovers.set(z.id, drawRelief(this.sc, z, g));
+    const open = !!z.relief && (z.relief.look ?? 'box') !== 'box';
+    const bg = svgEl('rect', { class: 'zone-bg', x, y, width: w, height: h, rx: z.relief ? 3 : 12 }, g);
+    if (z.relief) g.dataset.relief = z.relief.look ?? 'box';
+    // Caisse ouverte : la paroi du fond tient lieu de fond. Décor : seul le cadre reste.
+    if (open || z.backdrop) bg.style.fill = 'none';
+    if (open) bg.style.stroke = 'none';
     const owner = z.owner ? this.ownerColor.get(z.owner) : undefined;
     if (owner) {
       bg.style.stroke = owner;
@@ -144,6 +153,12 @@ export class BoardView {
   private buildComponent(c: Component) {
     const [w, h] = componentSize(c, this.sc.board);
     const g = svgEl('g', { class: 'comp', 'data-id': c.id, 'data-kind': c.kind }, this.compsLayer);
+    // Ombre au sol, visible seulement dans une zone en relief (data-relief).
+    // Le soleil du décor est en haut, à droite et au fond : l'ombre part vers la gauche et vers l'avant.
+    if (c.kind === 'pawn' || c.kind === 'token') {
+      const sx = w * 0.18, sy = h + 1;
+      svgEl('ellipse', { class: 'relief-shadow', cx: sx, cy: sy, rx: w * 0.6, ry: Math.max(2.6, h * 0.08), transform: `rotate(-14 ${sx} ${sy})` }, g);
+    }
     g.style.display = 'none';
     g.style.opacity = '0';
     const color = c.color ?? (c.tone ? TONES[c.tone] : undefined) ?? (c.owner ? this.ownerColor.get(c.owner) : undefined);
@@ -421,6 +436,7 @@ export class BoardView {
     const oldViews = this.views;
     this.views = state.views;
     this.applyViews(animate, oldViews);
+    for (const id of this.motion.keys()) this.setSpeed(id, state.motion[id] ?? 0, animate);
 
     // Allers-retours avec la source (pile de la banque) : position de la source, visible avant et après.
     const sourceTf = (id: string) => {
@@ -527,6 +543,7 @@ export class BoardView {
       } else this.compsLayer.appendChild(el);
       el.style.display = '';
       el.dataset.face = state.placements[id].faceUp === false ? 'down' : 'up';
+      el.dataset.relief = hasGround(this.sc, state.placements[id].zone);
       el.style.transform = tf;
       el.style.opacity = '';
       el.getAnimations().forEach((a) => a.cancel());
@@ -615,6 +632,70 @@ export class BoardView {
   }
 
   private views: Record<string, View> = {};
+
+  // ---- Décors qui roulent (zone.backdrop + step.motion) : plans qui défilent, roues qui tournent, fumée.
+  private movers = new Map<string, Moving>();
+  private reliefMovers = new Map<string, Moving>();
+  private motion = new Map<string, { layers: Animation[]; wheels: Animation[]; puffs: Animation[]; smoke: Moving['smoke']; speed: number; raf: number }>();
+  private static still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /** Animations en boucle, créées à l'arrêt (vitesse 0) ; render() règle leur vitesse. */
+  private buildMotion() {
+    for (const [id, mv] of this.movers) {
+      const [bx, by, bw, bh] = this.zones.get(id)!.rect;
+      // Les caisses posées dans le décor roulent avec lui.
+      for (const [rid, rm] of this.reliefMovers) {
+        const [x, y, w, h] = this.zones.get(rid)!.rect;
+        if (x >= bx && y >= by && x + w <= bx + bw && y + h <= by + bh) { mv.wheels.push(...rm.wheels); mv.smoke.push(...rm.smoke); }
+      }
+      const loop = { iterations: Infinity, easing: 'linear' };
+      const layers = mv.layers.map((l) => l.el.animate([{ transform: 'translateX(0px)' }, { transform: `translateX(${-l.width}px)` }],
+        { ...loop, duration: (l.width / (TRACK_SPEED * l.factor)) * 1000 }));
+      const wheels = mv.wheels.map((wh) => {
+        wh.el.style.transformBox = 'fill-box';
+        wh.el.style.transformOrigin = 'center';
+        return wh.el.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { ...loop, duration: ((2 * Math.PI * wh.r) / TRACK_SPEED) * 1000 });
+      });
+      const puffs: Animation[] = [];
+      for (const sm of mv.smoke) sm.puffs.forEach((pf, k, all) => {
+        const T = 2600;
+        puffs.push(pf.animate([
+          { transform: 'translate(0px, 0px) scale(.6)', opacity: 0.95 },
+          { transform: 'translate(0px, -55px) scale(1.7)', opacity: 0.8, offset: 0.45 },
+          { transform: 'translate(0px, -125px) scale(2.8)', opacity: 0 },
+        ], { iterations: Infinity, duration: T, delay: -(k * T) / all.length, easing: 'linear' }));
+      });
+      for (const a of [...layers, ...wheels, ...puffs]) a.playbackRate = 0;
+      this.motion.set(id, { layers, wheels, puffs, smoke: mv.smoke, speed: 0, raf: 0 });
+      this.applySpeed(id, 0);
+    }
+  }
+
+  /** Vitesse du décor : les plans, les roues et le rythme des bouffées suivent ; la fumée se couche vers l'arrière. */
+  private applySpeed(id: string, v: number) {
+    const m = this.motion.get(id)!;
+    m.speed = v;
+    for (const a of [...m.layers, ...m.wheels]) a.playbackRate = v;
+    // Vitesse 0 = pause (le train roule toujours dans l'histoire) : la fumée se fige, encore couchée par la vitesse.
+    for (const a of m.puffs) a.playbackRate = v > 0 ? 0.6 + 0.5 * v : 0;
+    const tilt = Math.min(82, 50 + 13 * Math.max(1, v));
+    for (const sm of m.smoke) sm.wrap.setAttribute('transform', `translate(${sm.x},${sm.y}) rotate(${-tilt})`);
+  }
+
+  /** Changement de vitesse progressif (environ 1,5 s), sauf sans animation. 0 met le décor en pause. */
+  private setSpeed(id: string, target: number, animate: boolean) {
+    const m = this.motion.get(id)!;
+    if (BoardView.still) target = 0;
+    cancelAnimationFrame(m.raf);
+    if (!animate || m.speed === target) { this.applySpeed(id, target); return; }
+    const from = m.speed, t0 = performance.now(), T = 1500;
+    const tick = (now: number) => {
+      const f = Math.min(1, (now - t0) / T), e = f * f * (3 - 2 * f);
+      this.applySpeed(id, from + (target - from) * e);
+      if (f < 1) m.raf = requestAnimationFrame(tick);
+    };
+    m.raf = requestAnimationFrame(tick);
+  }
   /** Défauts de mise en scène vus au dernier rendu (bulle sans place libre…), lus par le script de captures. */
   overlayIssues: string[] = [];
 

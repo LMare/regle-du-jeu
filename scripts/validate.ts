@@ -11,6 +11,7 @@ import {
   type Scenario, type Text, type Side, type Part, type Placement, resolveSteps, layoutPositions, componentSize, placedSize, zoneRect, defaultViews,
   DIVIDERS, SIDES, gridRects, beatOffsets, beatView, parseTarget, partAt, partsMatch, unrotateSide, parseHexTarget, hexGeometry,
   parseTrackTarget, trackGeometry, scenarioImages, type ResolvedStep, type Step,
+  reliefExtent,
 } from '../player/src/scenario.ts';
 import { settleMs } from '../player/src/timing.ts';
 
@@ -220,6 +221,7 @@ function check(file: string): Report {
   sc.steps.forEach((s, i) => {
     const where = `étape ${s.id}`;
     if (!chapterIds.has(s.chapter)) err(`${where} : chapitre « ${s.chapter} » inconnu`);
+    for (const zid of Object.keys(s.motion ?? {})) if (!sc.zones.some((z) => z.id === zid && z.backdrop)) err(`${where} : motion « ${zid} » n'est pas une zone à décor (backdrop)`);
     usedChapters.add(s.chapter);
     texts(`${where}.title`, s.title);
     texts(`${where}.narration`, s.narration);
@@ -681,6 +683,20 @@ function check(file: string): Report {
     const [ix, iy, iw, ih] = z.imageRect;
     if (ix < 0 || iy < 0 || ix + iw > sc.board.width || iy + ih > sc.board.height) warn(`zone ${z.id} : "imageRect" déborde du plateau`);
   }
+  // Zones en relief : ce qu'elles dessinent hors de leur rectangle (toit, roues, passerelle, chaudière) reste sur le plateau
+  // et ne passe pas sous une zone visible voisine (les groupes et décors qui les entourent ne comptent pas).
+  for (const z of sc.zones) {
+    if (!z.relief) continue;
+    if (z.relief.look !== 'locomotive' && z.relief.nose !== undefined) warn(`zone ${z.id} : "nose" ne sert qu'à look « locomotive »`);
+    const [x0, y0, x1, y1] = reliefExtent(sc, z);
+    if (x0 < 0 || y0 < 0 || x1 > sc.board.width || y1 > sc.board.height) err(`zone ${z.id} : son relief (toit, roues, passerelle) sort du plateau`);
+    for (const o of sc.zones) {
+      if (o === z || o.hidden || o.kind === 'group' || o.backdrop) continue;
+      const [ox, oy, ow, oh] = o.rect;
+      if (ox < x1 && ox + ow > x0 && oy < y1 && oy + oh > y0) warn(`zone ${z.id} : son relief (toit, roues, passerelle) passe sous la zone ${o.id}`);
+    }
+  }
+  for (const z of sc.zones) if (z.backdrop && z.backdrop.rails !== undefined && (z.backdrop.rails < z.rect[1] || z.backdrop.rails > z.rect[1] + z.rect[3])) warn(`zone ${z.id} : "rails" hors de la zone`);
   if (images.length && !sc.game.artRights) warn('images utilisées sans game.artRights (licence, accord ou test)');
   if (images.length && sc.game.artRights === 'test') warn('visuels en test privé (game.artRights = "test") : ni le build ni la vidéo ne les publient');
   if (images.length && !sc.game.credits) err('images utilisées sans game.credits : la licence ou l\'accord éditeur impose de créditer les auteurs');

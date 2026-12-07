@@ -11,18 +11,20 @@ import { chromium } from 'playwright';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
-const slug = args.find((a) => !a.startsWith('--') && !args[args.indexOf(a) - 1]?.match(/^--(lang|steps)$/));
+const slug = args.find((a) => !a.startsWith('--') && !args[args.indexOf(a) - 1]?.match(/^--(lang|steps|scale)$/));
 const opt = (name: string) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : undefined; };
 const lang = opt('lang') ?? 'fr';
 const only = opt('steps')?.split(',');
 const withBeats = args.includes('--beats');
+// --scale 2 : captures en haute définition, pour regarder un détail de dessin.
+const scale = Number(opt('scale') ?? 1);
 const viewports = [
   { name: 'desktop', width: 1280, height: 800, full: false },
   ...(args.includes('--mobile') ? [{ name: 'mobile', width: 390, height: 844, full: true }] : []),
 ];
 
 if (!slug || !existsSync(join(ROOT, 'games', slug, 'scenario.json'))) {
-  console.error(`Usage : npm run snapshot -- <slug> [--lang fr|en] [--mobile] [--steps id1,id2]`);
+  console.error(`Usage : npm run snapshot -- <slug> [--lang fr|en] [--mobile] [--steps id1,id2] [--scale 2]`);
   process.exit(1);
 }
 
@@ -39,7 +41,7 @@ let count = 0;
 
 try {
   for (const vp of viewports) {
-    const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 1 });
+    const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: scale });
     page.on('console', (m) => { if (m.type() === 'error') problems.push(`[console] ${m.text()}`); });
     page.on('pageerror', (e) => problems.push(`[page] ${e.message}`));
     await page.goto(`http://127.0.0.1:5199/?game=${slug}&lang=${lang}&snap=1`);
