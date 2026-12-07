@@ -1,0 +1,9212 @@
+{
+ "$schema": "../../schema/scenario.schema.json",
+ "schemaVersion": "0.1",
+ "game": {
+  "slug": "pepper-carrot-the-potion-contest",
+  "title": {
+   "fr": "Pepper&Carrot: The Potion Contest",
+   "en": "Pepper&Carrot: The Potion Contest"
+  },
+  "tagline": {
+   "fr": "Chaque sorcière fait pivoter, échange et pousse ses ingrédients pour relier les trois recettes du concours avant les autres.",
+   "en": "Each witch rotates, trades and pushes her ingredients to link the three contest recipes before the others."
+  },
+  "languages": [
+   "fr",
+   "en"
+  ],
+  "players": [
+   1,
+   4
+  ],
+  "durationMin": 30,
+  "age": 8,
+  "year": 2018,
+  "publisher": "Loyalist Games",
+  "designers": [
+   "Guillermo H. Nuñez"
+  ],
+  "artRights": "licence",
+  "credits": {
+   "fr": "Visuels : Pepper&Carrot: The Potion Contest, jeu de Guillermo H. Nuñez (Loyalist Games) ; ingrédients de Julieta García ; plateaux personnels d'Antti Hakosaari ; univers Pepper&Carrot de David Revoy. Licence CC BY 4.0. Images tirées de la règle officielle et d'une photo du matériel.",
+   "en": "Artwork: Pepper&Carrot: The Potion Contest, a game by Guillermo H. Nuñez (Loyalist Games); ingredients by Julieta García; personal mats by Antti Hakosaari; Pepper&Carrot universe by David Revoy. Licensed CC BY 4.0. Images taken from the official rulebook and a photo of the components."
+  },
+  "sources": [
+   {
+    "id": "s1",
+    "label": "Pepper&Carrot: The Potion Contest — Rules (Loyalist Games, 2017, CC-BY 4.0)",
+    "url": "https://www.dropbox.com/s/g3fh9lslx7btcav/Rules_EN_small.pdf",
+    "accessed": "2026-12-06"
+   },
+   {
+    "id": "s2",
+    "label": "Pepper&Carrot: The Potion Contest — Reglas (Loyalist Games, 2017)",
+    "url": "https://www.dropbox.com/s/n9japuhhwmm6s25/Reglas_ES_small.pdf",
+    "accessed": "2026-12-06"
+   },
+   {
+    "id": "s4",
+    "label": "Kickstarter — Pepper and Carrot Board Game (Loyalist Games, 2017)",
+    "url": "https://www.kickstarter.com/projects/1898956467/pepper-and-carrot-board-game",
+    "accessed": "2026-12-06"
+   },
+   {
+    "id": "s7",
+    "label": "David Revoy — Pepper&Carrot derivation: a Board Game by Loyalist Games",
+    "url": "https://www.davidrevoy.com/article617/board-game-on-kickstarter-by-loyalist-game",
+    "accessed": "2026-12-06"
+   }
+  ]
+ },
+ "terrains": [
+  {
+   "id": "bois",
+   "label": {
+    "fr": "Bois",
+    "en": "Wood"
+   },
+   "color": "#8a6239",
+   "pattern": "none",
+   "fence": false
+  },
+  {
+   "id": "ing-m",
+   "label": {
+    "fr": "Champignons",
+    "en": "Mushrooms"
+   },
+   "color": "#d8453b",
+   "pattern": "none",
+   "fence": false
+  },
+  {
+   "id": "ing-f",
+   "label": {
+    "fr": "Fiole de cristaux",
+    "en": "Crystal vial"
+   },
+   "color": "#c23b9b",
+   "pattern": "none",
+   "fence": false
+  },
+  {
+   "id": "ing-p",
+   "label": {
+    "fr": "Potion verte",
+    "en": "Green potion"
+   },
+   "color": "#3f9a45",
+   "pattern": "none",
+   "fence": false
+  },
+  {
+   "id": "ing-o",
+   "label": {
+    "fr": "Œil",
+    "en": "Eye"
+   },
+   "color": "#25a7a4",
+   "pattern": "none",
+   "fence": false
+  },
+  {
+   "id": "ing-c",
+   "label": {
+    "fr": "Corne d'ogre",
+    "en": "Ogre horn"
+   },
+   "color": "#3567c8",
+   "pattern": "none",
+   "fence": false
+  },
+  {
+   "id": "ing-a",
+   "label": {
+    "fr": "Ailes de vampire nain",
+    "en": "Dwarf vampire wings"
+   },
+   "color": "#a9c23a",
+   "pattern": "none",
+   "fence": false
+  }
+ ],
+ "board": {
+  "width": 1145,
+  "height": 680,
+  "cardSize": [
+   64,
+   92
+  ],
+  "tokenSize": 30
+ },
+ "players": [
+  {
+   "id": "p1",
+   "name": {
+    "fr": "Alice",
+    "en": "Alice"
+   },
+   "color": "#d64545"
+  },
+  {
+   "id": "p2",
+   "name": {
+    "fr": "Bruno",
+    "en": "Bruno"
+   },
+   "color": "#3b6fd1"
+  }
+ ],
+ "zones": [
+  {
+   "id": "main",
+   "kind": "group",
+   "rect": [
+    15,
+    15,
+    350,
+    330
+   ],
+   "label": {
+    "fr": "Plateau principal",
+    "en": "Main board"
+   }
+  },
+  {
+   "id": "rec1",
+   "kind": "row",
+   "rect": [
+    25,
+    45,
+    330,
+    86
+   ],
+   "label": {
+    "fr": "Recette 1",
+    "en": "Recipe 1"
+   },
+   "group": "main",
+   "slots": true,
+   "gap": 6
+  },
+  {
+   "id": "rec2",
+   "kind": "row",
+   "rect": [
+    25,
+    140,
+    330,
+    86
+   ],
+   "label": {
+    "fr": "Recette 2",
+    "en": "Recipe 2"
+   },
+   "group": "main",
+   "slots": true,
+   "gap": 6
+  },
+  {
+   "id": "rec3",
+   "kind": "row",
+   "rect": [
+    25,
+    235,
+    330,
+    86
+   ],
+   "label": {
+    "fr": "Recette 3",
+    "en": "Recipe 3"
+   },
+   "group": "main",
+   "slots": true,
+   "gap": 6
+  },
+  {
+   "id": "orders",
+   "kind": "group",
+   "rect": [
+    15,
+    360,
+    350,
+    310
+   ],
+   "label": {
+    "fr": "Actions",
+    "en": "Orders"
+   }
+  },
+  {
+   "id": "q-next",
+   "kind": "row",
+   "rect": [
+    25,
+    390,
+    156,
+    130
+   ],
+   "label": {
+    "fr": "Tours suivants",
+    "en": "Next turns"
+   },
+   "group": "orders",
+   "slots": true,
+   "places": {
+    "count": 2,
+    "size": [
+     64,
+     92
+    ]
+   }
+  },
+  {
+   "id": "q-cur",
+   "kind": "row",
+   "rect": [
+    196,
+    390,
+    104,
+    130
+   ],
+   "label": {
+    "fr": "Action du tour",
+    "en": "Current order"
+   },
+   "group": "orders",
+   "slots": true,
+   "places": {
+    "count": 1,
+    "size": [
+     64,
+     92
+    ]
+   }
+  },
+  {
+   "id": "deck",
+   "kind": "deck",
+   "rect": [
+    25,
+    532,
+    110,
+    130
+   ],
+   "label": {
+    "fr": "Pioche",
+    "en": "Draw pile"
+   },
+   "group": "orders"
+  },
+  {
+   "id": "discard",
+   "kind": "discard",
+   "rect": [
+    150,
+    532,
+    110,
+    130
+   ],
+   "label": {
+    "fr": "Défausse",
+    "en": "Discard"
+   },
+   "group": "orders"
+  },
+  {
+   "id": "tok-supply",
+   "kind": "area",
+   "rect": [
+    275,
+    532,
+    80,
+    130
+   ],
+   "label": {
+    "fr": "Jetons",
+    "en": "Tokens"
+   },
+   "group": "orders",
+   "layout": "free"
+  },
+  {
+   "id": "mat-p1",
+   "kind": "group",
+   "rect": [
+    380,
+    15,
+    750,
+    300
+   ],
+   "label": {
+    "fr": "Plateau d'Alice",
+    "en": "Alice's mat"
+   },
+   "owner": "p1"
+  },
+  {
+   "id": "grid-p1",
+   "kind": "area",
+   "rect": [
+    475,
+    45,
+    491,
+    245
+   ],
+   "layout": "cells",
+   "group": "mat-p1",
+   "gap": 21,
+   "grid": {
+    "cols": 6,
+    "rows": 3,
+    "size": [
+     61,
+     61
+    ]
+   },
+   "image": "images/plateau-perso-1.webp",
+   "imageRect": [
+    391,
+    42,
+    588,
+    251
+   ]
+  },
+  {
+   "id": "tok-p1",
+   "kind": "slot",
+   "rect": [
+    990,
+    45,
+    56,
+    150
+   ],
+   "label": {
+    "fr": "Jetons",
+    "en": "Tokens"
+   },
+   "group": "mat-p1",
+   "layout": "column",
+   "slots": true,
+   "gap": 12,
+   "labelAlign": "middle",
+   "places": {
+    "count": 3,
+    "size": [
+     30,
+     30
+    ],
+    "shape": "circle"
+   }
+  },
+  {
+   "id": "perso-p1",
+   "kind": "slot",
+   "rect": [
+    1060,
+    45,
+    62,
+    250
+   ],
+   "label": {
+    "fr": "Perso",
+    "en": "Personal"
+   },
+   "group": "mat-p1",
+   "layout": "column",
+   "slots": true,
+   "labelAlign": "middle",
+   "places": {
+    "count": 3,
+    "size": [
+     44,
+     62
+    ]
+   }
+  },
+  {
+   "id": "pile-p1",
+   "kind": "pile",
+   "rect": [
+    813,
+    137,
+    143,
+    65
+   ],
+   "hidden": true
+  },
+  {
+   "id": "mat-p2",
+   "kind": "group",
+   "rect": [
+    380,
+    345,
+    750,
+    300
+   ],
+   "label": {
+    "fr": "Plateau de Bruno",
+    "en": "Bruno's mat"
+   },
+   "owner": "p2"
+  },
+  {
+   "id": "grid-p2",
+   "kind": "area",
+   "rect": [
+    475,
+    375,
+    491,
+    245
+   ],
+   "layout": "cells",
+   "group": "mat-p2",
+   "gap": 21,
+   "grid": {
+    "cols": 6,
+    "rows": 3,
+    "size": [
+     61,
+     61
+    ]
+   },
+   "image": "images/plateau-perso-2.webp",
+   "imageRect": [
+    394,
+    373,
+    583,
+    249
+   ]
+  },
+  {
+   "id": "tok-p2",
+   "kind": "slot",
+   "rect": [
+    990,
+    375,
+    56,
+    150
+   ],
+   "label": {
+    "fr": "Jetons",
+    "en": "Tokens"
+   },
+   "group": "mat-p2",
+   "layout": "column",
+   "slots": true,
+   "gap": 12,
+   "labelAlign": "middle",
+   "places": {
+    "count": 3,
+    "size": [
+     30,
+     30
+    ],
+    "shape": "circle"
+   }
+  },
+  {
+   "id": "perso-p2",
+   "kind": "slot",
+   "rect": [
+    1060,
+    375,
+    62,
+    250
+   ],
+   "label": {
+    "fr": "Perso",
+    "en": "Personal"
+   },
+   "group": "mat-p2",
+   "layout": "column",
+   "slots": true,
+   "labelAlign": "middle",
+   "places": {
+    "count": 3,
+    "size": [
+     44,
+     62
+    ]
+   }
+  },
+  {
+   "id": "pile-p2",
+   "kind": "pile",
+   "rect": [
+    813,
+    467,
+    143,
+    65
+   ],
+   "hidden": true
+  },
+  {
+   "id": "pile-rec",
+   "kind": "pile",
+   "rect": [
+    262,
+    140,
+    70,
+    86
+   ],
+   "hidden": true
+  },
+  {
+   "id": "cat",
+   "kind": "area",
+   "rect": [
+    0,
+    0,
+    1145,
+    680
+   ],
+   "hidden": true,
+   "layout": "free"
+  }
+ ],
+ "components": [
+  {
+   "id": "a-m1",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p1",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#d8453b",
+     "icon": "🍄",
+     "image": "images/champignons.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "a-m2",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p1",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#d8453b",
+     "icon": "🍄",
+     "image": "images/champignons.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "a-m3",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p1",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#d8453b",
+     "icon": "🍄",
+     "image": "images/champignons.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "a-f1",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p1",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#c23b9b",
+     "icon": "💎",
+     "image": "images/fiole.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "a-f2",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p1",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#c23b9b",
+     "icon": "💎",
+     "image": "images/fiole.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "a-f3",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p1",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#c23b9b",
+     "icon": "💎",
+     "image": "images/fiole.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "a-o1",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p1",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#25a7a4",
+     "icon": "👁️",
+     "image": "images/oeil.webp"
+    },
+    "links": [
+     "n",
+     "e",
+     "w"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "a-o2",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p1",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#25a7a4",
+     "icon": "👁️",
+     "image": "images/oeil.webp"
+    },
+    "links": [
+     "n",
+     "e",
+     "w"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "a-o3",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p1",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#25a7a4",
+     "icon": "👁️",
+     "image": "images/oeil.webp"
+    },
+    "links": [
+     "n",
+     "e",
+     "w"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "a-p1",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p1",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#3f9a45",
+     "icon": "🧪",
+     "image": "images/potion.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "a-p2",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p1",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#3f9a45",
+     "icon": "🧪",
+     "image": "images/potion.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "a-p3",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p1",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#3f9a45",
+     "icon": "🧪",
+     "image": "images/potion.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "a-c1",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p1",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#3567c8",
+     "icon": "📯",
+     "image": "images/corne.webp"
+    },
+    "links": [
+     "n",
+     "e",
+     "w"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "a-c2",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p1",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#3567c8",
+     "icon": "📯",
+     "image": "images/corne.webp"
+    },
+    "links": [
+     "n",
+     "e",
+     "w"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "a-c3",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p1",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#3567c8",
+     "icon": "📯",
+     "image": "images/corne.webp"
+    },
+    "links": [
+     "n",
+     "e",
+     "w"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "b-m1",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p2",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#d8453b",
+     "icon": "🍄",
+     "image": "images/champignons.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "b-m2",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p2",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#d8453b",
+     "icon": "🍄",
+     "image": "images/champignons.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "b-m3",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p2",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#d8453b",
+     "icon": "🍄",
+     "image": "images/champignons.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "b-f1",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p2",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#c23b9b",
+     "icon": "💎",
+     "image": "images/fiole.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "b-f2",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p2",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#c23b9b",
+     "icon": "💎",
+     "image": "images/fiole.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "b-f3",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p2",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#c23b9b",
+     "icon": "💎",
+     "image": "images/fiole.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "b-o1",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p2",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#25a7a4",
+     "icon": "👁️",
+     "image": "images/oeil.webp"
+    },
+    "links": [
+     "n",
+     "e",
+     "w"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "b-o2",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p2",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#25a7a4",
+     "icon": "👁️",
+     "image": "images/oeil.webp"
+    },
+    "links": [
+     "n",
+     "e",
+     "w"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "b-o3",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p2",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#25a7a4",
+     "icon": "👁️",
+     "image": "images/oeil.webp"
+    },
+    "links": [
+     "n",
+     "e",
+     "w"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "b-p1",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p2",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#3f9a45",
+     "icon": "🧪",
+     "image": "images/potion.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "b-p2",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p2",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#3f9a45",
+     "icon": "🧪",
+     "image": "images/potion.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "b-p3",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p2",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#3f9a45",
+     "icon": "🧪",
+     "image": "images/potion.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "b-c1",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p2",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#3567c8",
+     "icon": "📯",
+     "image": "images/corne.webp"
+    },
+    "links": [
+     "n",
+     "e",
+     "w"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "b-c2",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p2",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#3567c8",
+     "icon": "📯",
+     "image": "images/corne.webp"
+    },
+    "links": [
+     "n",
+     "e",
+     "w"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "b-c3",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "owner": "p2",
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#3567c8",
+     "icon": "📯",
+     "image": "images/corne.webp"
+    },
+    "links": [
+     "n",
+     "e",
+     "w"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "r-m1",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-m",
+     "icon": "🍄",
+     "image": "images/champignons.webp"
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "r-m2",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-m",
+     "icon": "🍄",
+     "image": "images/champignons.webp"
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "r-m3",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-m",
+     "icon": "🍄",
+     "image": "images/champignons.webp"
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "r-f1",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-f",
+     "icon": "💎",
+     "image": "images/fiole.webp"
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "r-f2",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-f",
+     "icon": "💎",
+     "image": "images/fiole.webp"
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "r-f3",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-f",
+     "icon": "💎",
+     "image": "images/fiole.webp"
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "r-o1",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-o",
+     "icon": "👁️",
+     "image": "images/oeil.webp"
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "r-o2",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-o",
+     "icon": "👁️",
+     "image": "images/oeil.webp"
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "r-o3",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-o",
+     "icon": "👁️",
+     "image": "images/oeil.webp"
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "r-p1",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-p",
+     "icon": "🧪",
+     "image": "images/potion.webp"
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "r-p2",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-p",
+     "icon": "🧪",
+     "image": "images/potion.webp"
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "r-p3",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-p",
+     "icon": "🧪",
+     "image": "images/potion.webp"
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "r-c1",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-c",
+     "icon": "📯",
+     "image": "images/corne.webp"
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "r-c2",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-c",
+     "icon": "📯",
+     "image": "images/corne.webp"
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "r-c3",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "back": "✦",
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-c",
+     "icon": "📯",
+     "image": "images/corne.webp"
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "o-r1",
+   "kind": "card",
+   "size": [
+    64,
+    92
+   ],
+   "back": "⚗",
+   "fields": [
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.06,
+     "w": 0.84,
+     "h": 0.52,
+     "fill": "#c7dc7a",
+     "color": "#1d1d1d",
+     "text": "⟳",
+     "size": 0.36,
+     "bold": true
+    },
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.24,
+     "text": {
+      "fr": "Pivoter",
+      "en": "Rotate"
+     },
+     "size": 0.14,
+     "bold": true
+    }
+   ],
+   "image": "images/ordre-rotate.webp"
+  },
+  {
+   "id": "o-r2",
+   "kind": "card",
+   "size": [
+    64,
+    92
+   ],
+   "back": "⚗",
+   "fields": [
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.06,
+     "w": 0.84,
+     "h": 0.52,
+     "fill": "#c7dc7a",
+     "color": "#1d1d1d",
+     "text": "⟳",
+     "size": 0.36,
+     "bold": true
+    },
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.24,
+     "text": {
+      "fr": "Pivoter",
+      "en": "Rotate"
+     },
+     "size": 0.14,
+     "bold": true
+    }
+   ],
+   "image": "images/ordre-rotate.webp"
+  },
+  {
+   "id": "o-r3",
+   "kind": "card",
+   "size": [
+    64,
+    92
+   ],
+   "back": "⚗",
+   "fields": [
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.06,
+     "w": 0.84,
+     "h": 0.52,
+     "fill": "#c7dc7a",
+     "color": "#1d1d1d",
+     "text": "⟳",
+     "size": 0.36,
+     "bold": true
+    },
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.24,
+     "text": {
+      "fr": "Pivoter",
+      "en": "Rotate"
+     },
+     "size": 0.14,
+     "bold": true
+    }
+   ],
+   "image": "images/ordre-rotate.webp"
+  },
+  {
+   "id": "o-r4",
+   "kind": "card",
+   "size": [
+    64,
+    92
+   ],
+   "back": "⚗",
+   "fields": [
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.06,
+     "w": 0.84,
+     "h": 0.52,
+     "fill": "#c7dc7a",
+     "color": "#1d1d1d",
+     "text": "⟳",
+     "size": 0.36,
+     "bold": true
+    },
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.24,
+     "text": {
+      "fr": "Pivoter",
+      "en": "Rotate"
+     },
+     "size": 0.14,
+     "bold": true
+    }
+   ],
+   "image": "images/ordre-rotate.webp"
+  },
+  {
+   "id": "o-r5",
+   "kind": "card",
+   "size": [
+    64,
+    92
+   ],
+   "back": "⚗",
+   "fields": [
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.06,
+     "w": 0.84,
+     "h": 0.52,
+     "fill": "#c7dc7a",
+     "color": "#1d1d1d",
+     "text": "⟳",
+     "size": 0.36,
+     "bold": true
+    },
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.24,
+     "text": {
+      "fr": "Pivoter",
+      "en": "Rotate"
+     },
+     "size": 0.14,
+     "bold": true
+    }
+   ],
+   "image": "images/ordre-rotate.webp"
+  },
+  {
+   "id": "o-t1",
+   "kind": "card",
+   "size": [
+    64,
+    92
+   ],
+   "back": "⚗",
+   "fields": [
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.06,
+     "w": 0.84,
+     "h": 0.52,
+     "fill": "#f0d25a",
+     "color": "#1d1d1d",
+     "text": "⇄",
+     "size": 0.36,
+     "bold": true
+    },
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.24,
+     "text": {
+      "fr": "Échanger",
+      "en": "Trade"
+     },
+     "size": 0.14,
+     "bold": true
+    }
+   ],
+   "image": "images/ordre-swap.webp"
+  },
+  {
+   "id": "o-t2",
+   "kind": "card",
+   "size": [
+    64,
+    92
+   ],
+   "back": "⚗",
+   "fields": [
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.06,
+     "w": 0.84,
+     "h": 0.52,
+     "fill": "#f0d25a",
+     "color": "#1d1d1d",
+     "text": "⇄",
+     "size": 0.36,
+     "bold": true
+    },
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.24,
+     "text": {
+      "fr": "Échanger",
+      "en": "Trade"
+     },
+     "size": 0.14,
+     "bold": true
+    }
+   ],
+   "image": "images/ordre-swap.webp"
+  },
+  {
+   "id": "o-t3",
+   "kind": "card",
+   "size": [
+    64,
+    92
+   ],
+   "back": "⚗",
+   "fields": [
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.06,
+     "w": 0.84,
+     "h": 0.52,
+     "fill": "#f0d25a",
+     "color": "#1d1d1d",
+     "text": "⇄",
+     "size": 0.36,
+     "bold": true
+    },
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.24,
+     "text": {
+      "fr": "Échanger",
+      "en": "Trade"
+     },
+     "size": 0.14,
+     "bold": true
+    }
+   ],
+   "image": "images/ordre-swap.webp"
+  },
+  {
+   "id": "o-t4",
+   "kind": "card",
+   "size": [
+    64,
+    92
+   ],
+   "back": "⚗",
+   "fields": [
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.06,
+     "w": 0.84,
+     "h": 0.52,
+     "fill": "#f0d25a",
+     "color": "#1d1d1d",
+     "text": "⇄",
+     "size": 0.36,
+     "bold": true
+    },
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.24,
+     "text": {
+      "fr": "Échanger",
+      "en": "Trade"
+     },
+     "size": 0.14,
+     "bold": true
+    }
+   ],
+   "image": "images/ordre-swap.webp"
+  },
+  {
+   "id": "o-p1",
+   "kind": "card",
+   "size": [
+    64,
+    92
+   ],
+   "back": "⚗",
+   "fields": [
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.06,
+     "w": 0.84,
+     "h": 0.52,
+     "fill": "#b9b3e6",
+     "color": "#1d1d1d",
+     "text": "⇉",
+     "size": 0.36,
+     "bold": true
+    },
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.24,
+     "text": {
+      "fr": "Pousser",
+      "en": "Push"
+     },
+     "size": 0.14,
+     "bold": true
+    }
+   ],
+   "image": "images/ordre-push.webp"
+  },
+  {
+   "id": "o-p2",
+   "kind": "card",
+   "size": [
+    64,
+    92
+   ],
+   "back": "⚗",
+   "fields": [
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.06,
+     "w": 0.84,
+     "h": 0.52,
+     "fill": "#b9b3e6",
+     "color": "#1d1d1d",
+     "text": "⇉",
+     "size": 0.36,
+     "bold": true
+    },
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.24,
+     "text": {
+      "fr": "Pousser",
+      "en": "Push"
+     },
+     "size": 0.14,
+     "bold": true
+    }
+   ],
+   "image": "images/ordre-push.webp"
+  },
+  {
+   "id": "o-p3",
+   "kind": "card",
+   "size": [
+    64,
+    92
+   ],
+   "back": "⚗",
+   "fields": [
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.06,
+     "w": 0.84,
+     "h": 0.52,
+     "fill": "#b9b3e6",
+     "color": "#1d1d1d",
+     "text": "⇉",
+     "size": 0.36,
+     "bold": true
+    },
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.24,
+     "text": {
+      "fr": "Pousser",
+      "en": "Push"
+     },
+     "size": 0.14,
+     "bold": true
+    }
+   ],
+   "image": "images/ordre-push.webp"
+  },
+  {
+   "id": "o-p4",
+   "kind": "card",
+   "size": [
+    64,
+    92
+   ],
+   "back": "⚗",
+   "fields": [
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.06,
+     "w": 0.84,
+     "h": 0.52,
+     "fill": "#b9b3e6",
+     "color": "#1d1d1d",
+     "text": "⇉",
+     "size": 0.36,
+     "bold": true
+    },
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.24,
+     "text": {
+      "fr": "Pousser",
+      "en": "Push"
+     },
+     "size": 0.14,
+     "bold": true
+    }
+   ],
+   "image": "images/ordre-push.webp"
+  },
+  {
+   "id": "po-a-r",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p1",
+   "back": "✦",
+   "fields": [
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.06,
+     "w": 0.84,
+     "h": 0.52,
+     "fill": "#c7dc7a",
+     "color": "#1d1d1d",
+     "text": "⟳",
+     "size": 0.36,
+     "bold": true
+    },
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.24,
+     "text": {
+      "fr": "Pivoter",
+      "en": "Rotate"
+     },
+     "size": 0.15,
+     "bold": true
+    }
+   ],
+   "image": "images/ordre-rotate.webp"
+  },
+  {
+   "id": "po-a-t",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p1",
+   "back": "✦",
+   "fields": [
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.06,
+     "w": 0.84,
+     "h": 0.52,
+     "fill": "#f0d25a",
+     "color": "#1d1d1d",
+     "text": "⇄",
+     "size": 0.36,
+     "bold": true
+    },
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.24,
+     "text": {
+      "fr": "Échanger",
+      "en": "Trade"
+     },
+     "size": 0.15,
+     "bold": true
+    }
+   ],
+   "image": "images/ordre-swap.webp"
+  },
+  {
+   "id": "po-a-p",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p1",
+   "back": "✦",
+   "fields": [
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.06,
+     "w": 0.84,
+     "h": 0.52,
+     "fill": "#b9b3e6",
+     "color": "#1d1d1d",
+     "text": "⇉",
+     "size": 0.36,
+     "bold": true
+    },
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.24,
+     "text": {
+      "fr": "Pousser",
+      "en": "Push"
+     },
+     "size": 0.15,
+     "bold": true
+    }
+   ],
+   "image": "images/ordre-push.webp"
+  },
+  {
+   "id": "po-b-r",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p2",
+   "back": "✦",
+   "fields": [
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.06,
+     "w": 0.84,
+     "h": 0.52,
+     "fill": "#c7dc7a",
+     "color": "#1d1d1d",
+     "text": "⟳",
+     "size": 0.36,
+     "bold": true
+    },
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.24,
+     "text": {
+      "fr": "Pivoter",
+      "en": "Rotate"
+     },
+     "size": 0.15,
+     "bold": true
+    }
+   ],
+   "image": "images/ordre-rotate.webp"
+  },
+  {
+   "id": "po-b-t",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p2",
+   "back": "✦",
+   "fields": [
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.06,
+     "w": 0.84,
+     "h": 0.52,
+     "fill": "#f0d25a",
+     "color": "#1d1d1d",
+     "text": "⇄",
+     "size": 0.36,
+     "bold": true
+    },
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.24,
+     "text": {
+      "fr": "Échanger",
+      "en": "Trade"
+     },
+     "size": 0.15,
+     "bold": true
+    }
+   ],
+   "image": "images/ordre-swap.webp"
+  },
+  {
+   "id": "po-b-p",
+   "kind": "card",
+   "size": [
+    44,
+    62
+   ],
+   "owner": "p2",
+   "back": "✦",
+   "fields": [
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.06,
+     "w": 0.84,
+     "h": 0.52,
+     "fill": "#b9b3e6",
+     "color": "#1d1d1d",
+     "text": "⇉",
+     "size": 0.36,
+     "bold": true
+    },
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.24,
+     "text": {
+      "fr": "Pousser",
+      "en": "Push"
+     },
+     "size": 0.15,
+     "bold": true
+    }
+   ],
+   "image": "images/ordre-push.webp"
+  },
+  {
+   "id": "t-a1",
+   "kind": "token",
+   "size": [
+    30,
+    30
+   ],
+   "owner": "p1",
+   "value": "1",
+   "image": null
+  },
+  {
+   "id": "t-a2",
+   "kind": "token",
+   "size": [
+    30,
+    30
+   ],
+   "owner": "p1",
+   "value": "2",
+   "image": null
+  },
+  {
+   "id": "t-a3",
+   "kind": "token",
+   "size": [
+    30,
+    30
+   ],
+   "owner": "p1",
+   "value": "3",
+   "image": null
+  },
+  {
+   "id": "t-b1",
+   "kind": "token",
+   "size": [
+    30,
+    30
+   ],
+   "owner": "p2",
+   "value": "1",
+   "image": null
+  },
+  {
+   "id": "t-b2",
+   "kind": "token",
+   "size": [
+    30,
+    30
+   ],
+   "owner": "p2",
+   "value": "2",
+   "image": null
+  },
+  {
+   "id": "t-b3",
+   "kind": "token",
+   "size": [
+    30,
+    30
+   ],
+   "owner": "p2",
+   "value": "3",
+   "image": null
+  },
+  {
+   "id": "cat-bg",
+   "kind": "tile",
+   "size": [
+    1145,
+    680
+   ],
+   "fields": [
+    {
+     "id": "bg",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "fill": "#1f2433"
+    }
+   ],
+   "image": null
+  },
+  {
+   "id": "cat-h-rec",
+   "kind": "tile",
+   "size": [
+    200,
+    30
+   ],
+   "fields": [
+    {
+     "id": "txt",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "fill": "#1f2433",
+     "color": "#f3ead2",
+     "text": {
+      "fr": "Tuile recette",
+      "en": "Recipe tile"
+     },
+     "size": 0.5,
+     "bold": true
+    }
+   ],
+   "image": null
+  },
+  {
+   "id": "cat-h-pl",
+   "kind": "tile",
+   "size": [
+    200,
+    30
+   ],
+   "fields": [
+    {
+     "id": "txt",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "fill": "#1f2433",
+     "color": "#f3ead2",
+     "text": {
+      "fr": "Tuile du joueur",
+      "en": "Player's tile"
+     },
+     "size": 0.5,
+     "bold": true
+    }
+   ],
+   "image": null
+  },
+  {
+   "id": "cat-r-m",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-m",
+     "icon": "🍄",
+     "image": "images/champignons.webp"
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "cat-t-m",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#d8453b",
+     "icon": "🍄",
+     "image": "images/champignons.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "cat-n-m",
+   "kind": "tile",
+   "size": [
+    165,
+    30
+   ],
+   "fields": [
+    {
+     "id": "txt",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "fill": "#1f2433",
+     "color": "#f3ead2",
+     "text": {
+      "fr": "Champignons",
+      "en": "Mushrooms"
+     },
+     "size": 0.5,
+     "bold": true
+    }
+   ],
+   "image": null
+  },
+  {
+   "id": "cat-r-f",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-f",
+     "icon": "💎",
+     "image": "images/fiole.webp"
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "cat-t-f",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#c23b9b",
+     "icon": "💎",
+     "image": "images/fiole.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "cat-n-f",
+   "kind": "tile",
+   "size": [
+    165,
+    30
+   ],
+   "fields": [
+    {
+     "id": "txt",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "fill": "#1f2433",
+     "color": "#f3ead2",
+     "text": {
+      "fr": "Fiole de cristaux",
+      "en": "Crystal vial"
+     },
+     "size": 0.5,
+     "bold": true
+    }
+   ],
+   "image": null
+  },
+  {
+   "id": "cat-r-o",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-o",
+     "icon": "👁️",
+     "image": "images/oeil.webp"
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "cat-t-o",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#25a7a4",
+     "icon": "👁️",
+     "image": "images/oeil.webp"
+    },
+    "links": [
+     "n",
+     "e",
+     "w"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "cat-n-o",
+   "kind": "tile",
+   "size": [
+    165,
+    30
+   ],
+   "fields": [
+    {
+     "id": "txt",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "fill": "#1f2433",
+     "color": "#f3ead2",
+     "text": {
+      "fr": "Œil",
+      "en": "Eye"
+     },
+     "size": 0.5,
+     "bold": true
+    }
+   ],
+   "image": null
+  },
+  {
+   "id": "cat-r-p",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-p",
+     "icon": "🧪",
+     "image": "images/potion.webp"
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "cat-t-p",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#3f9a45",
+     "icon": "🧪",
+     "image": "images/potion.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "cat-n-p",
+   "kind": "tile",
+   "size": [
+    165,
+    30
+   ],
+   "fields": [
+    {
+     "id": "txt",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "fill": "#1f2433",
+     "color": "#f3ead2",
+     "text": {
+      "fr": "Potion verte",
+      "en": "Green potion"
+     },
+     "size": 0.5,
+     "bold": true
+    }
+   ],
+   "image": null
+  },
+  {
+   "id": "cat-r-c",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-c",
+     "icon": "📯",
+     "image": "images/corne.webp"
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "cat-t-c",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#3567c8",
+     "icon": "📯",
+     "image": "images/corne.webp"
+    },
+    "links": [
+     "n",
+     "e",
+     "w"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "cat-n-c",
+   "kind": "tile",
+   "size": [
+    165,
+    30
+   ],
+   "fields": [
+    {
+     "id": "txt",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "fill": "#1f2433",
+     "color": "#f3ead2",
+     "text": {
+      "fr": "Corne d'ogre",
+      "en": "Ogre horn"
+     },
+     "size": 0.5,
+     "bold": true
+    }
+   ],
+   "image": null
+  },
+  {
+   "id": "cat-r-a",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-a",
+     "icon": "🦇",
+     "image": "images/ailes.webp"
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "cat-t-a",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#a9c23a",
+     "icon": "🦇",
+     "image": "images/ailes.webp"
+    },
+    "links": [
+     "n",
+     "e",
+     "w"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "cat-n-a",
+   "kind": "tile",
+   "size": [
+    165,
+    30
+   ],
+   "fields": [
+    {
+     "id": "txt",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1,
+     "fill": "#1f2433",
+     "color": "#f3ead2",
+     "text": {
+      "fr": "Ailes de vampire nain",
+      "en": "Dwarf vampire wings"
+     },
+     "size": 0.5,
+     "bold": true
+    }
+   ],
+   "image": null
+  },
+  {
+   "id": "cat-o-r",
+   "kind": "card",
+   "size": [
+    64,
+    92
+   ],
+   "fields": [
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.06,
+     "w": 0.84,
+     "h": 0.52,
+     "fill": "#c7dc7a",
+     "color": "#1d1d1d",
+     "text": "⟳",
+     "size": 0.36,
+     "bold": true
+    },
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.24,
+     "text": {
+      "fr": "Pivoter",
+      "en": "Rotate"
+     },
+     "size": 0.14,
+     "bold": true
+    }
+   ],
+   "image": "images/ordre-rotate.webp"
+  },
+  {
+   "id": "cat-o-t",
+   "kind": "card",
+   "size": [
+    64,
+    92
+   ],
+   "fields": [
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.06,
+     "w": 0.84,
+     "h": 0.52,
+     "fill": "#f0d25a",
+     "color": "#1d1d1d",
+     "text": "⇄",
+     "size": 0.36,
+     "bold": true
+    },
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.24,
+     "text": {
+      "fr": "Échanger",
+      "en": "Trade"
+     },
+     "size": 0.14,
+     "bold": true
+    }
+   ],
+   "image": "images/ordre-swap.webp"
+  },
+  {
+   "id": "cat-o-p",
+   "kind": "card",
+   "size": [
+    64,
+    92
+   ],
+   "fields": [
+    {
+     "id": "icon",
+     "x": 0.08,
+     "y": 0.06,
+     "w": 0.84,
+     "h": 0.52,
+     "fill": "#b9b3e6",
+     "color": "#1d1d1d",
+     "text": "⇉",
+     "size": 0.36,
+     "bold": true
+    },
+    {
+     "id": "name",
+     "x": 0,
+     "y": 0.64,
+     "w": 1,
+     "h": 0.24,
+     "text": {
+      "fr": "Pousser",
+      "en": "Push"
+     },
+     "size": 0.14,
+     "bold": true
+    }
+   ],
+   "image": "images/ordre-push.webp"
+  },
+  {
+   "id": "lk-a1",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#d8453b",
+     "icon": "🍄",
+     "image": "images/champignons.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "lk-a2",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#25a7a4",
+     "icon": "👁️",
+     "image": "images/oeil.webp"
+    },
+    "links": [
+     "n",
+     "e",
+     "w"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "lk-b1",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#d8453b",
+     "icon": "🍄",
+     "image": "images/champignons.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "lk-b2",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#c23b9b",
+     "icon": "💎",
+     "image": "images/fiole.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "fcx-m",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#d8453b",
+     "icon": "🍄",
+     "image": "images/champignons.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "fcx-f",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#c23b9b",
+     "icon": "💎",
+     "image": "images/fiole.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "fcx-o",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#25a7a4",
+     "icon": "👁️",
+     "image": "images/oeil.webp"
+    },
+    "links": [
+     "n",
+     "e",
+     "w"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "fcx-p",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#3f9a45",
+     "icon": "🧪",
+     "image": "images/potion.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "fcy-m",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#d8453b",
+     "icon": "🍄",
+     "image": "images/champignons.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "fcy-f",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#c23b9b",
+     "icon": "💎",
+     "image": "images/fiole.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "fcy-o",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#25a7a4",
+     "icon": "👁️",
+     "image": "images/oeil.webp"
+    },
+    "links": [
+     "n",
+     "e",
+     "w"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "fcy-p",
+   "kind": "tile",
+   "size": [
+    61,
+    61
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "bois"
+    },
+    "hub": {
+     "color": "#3f9a45",
+     "icon": "🧪",
+     "image": "images/potion.webp"
+    },
+    "links": [
+     "n",
+     "e"
+    ]
+   },
+   "image": null
+  },
+  {
+   "id": "fcrx-m",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-m",
+     "icon": "🍄",
+     "image": "images/champignons.webp"
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "fcrx-f",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-f",
+     "icon": "💎",
+     "image": "images/fiole.webp"
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "fcrx-o",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-o",
+     "icon": "👁️",
+     "image": "images/oeil.webp"
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "fcrx-p",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-p",
+     "icon": "🧪",
+     "image": "images/potion.webp"
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "fcry-m",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-m",
+     "icon": "🍄",
+     "image": "images/champignons.webp"
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "fcry-f",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-f",
+     "icon": "💎",
+     "image": "images/fiole.webp"
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "fcry-o",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-o",
+     "icon": "👁️",
+     "image": "images/oeil.webp"
+    }
+   },
+   "image": null
+  },
+  {
+   "id": "fcry-p",
+   "kind": "tile",
+   "size": [
+    44,
+    44
+   ],
+   "design": {
+    "split": "none",
+    "fill": {
+     "terrain": "ing-p",
+     "icon": "🧪",
+     "image": "images/potion.webp"
+    }
+   },
+   "image": null
+  }
+ ],
+ "chapters": [
+  {
+   "id": "goal",
+   "title": {
+    "fr": "But du jeu",
+    "en": "Goal"
+   }
+  },
+  {
+   "id": "components",
+   "title": {
+    "fr": "Matériel",
+    "en": "Components"
+   }
+  },
+  {
+   "id": "setup",
+   "title": {
+    "fr": "Mise en place",
+    "en": "Setup"
+   }
+  },
+  {
+   "id": "turn",
+   "title": {
+    "fr": "Tour de jeu",
+    "en": "Playing a turn"
+   },
+   "sections": [
+    {
+     "id": "intro",
+     "title": {
+      "fr": "Un tour",
+      "en": "A turn"
+     }
+    },
+    {
+     "id": "t1",
+     "title": {
+      "fr": "Tour 1 : Pivoter",
+      "en": "Turn 1: Rotate"
+     }
+    },
+    {
+     "id": "t2",
+     "title": {
+      "fr": "Tour 2 : Échanger",
+      "en": "Turn 2: Trade"
+     }
+    },
+    {
+     "id": "t3",
+     "title": {
+      "fr": "Tour 3 : Pousser",
+      "en": "Turn 3: Push"
+     }
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": {
+    "fr": "Cas particuliers",
+    "en": "Special cases"
+   },
+   "sections": [
+    {
+     "id": "links",
+     "title": {
+      "fr": "Relier les tuiles",
+      "en": "Linking tiles"
+     }
+    },
+    {
+     "id": "deck",
+     "title": {
+      "fr": "Pioche vide",
+      "en": "Empty draw pile"
+     }
+    },
+    {
+     "id": "levels",
+     "title": {
+      "fr": "Niveaux 2 et 3",
+      "en": "Levels 2 and 3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "title": {
+    "fr": "Fin de partie",
+    "en": "End of the game"
+   }
+  }
+ ],
+ "steps": [
+  {
+   "id": "goal-contest",
+   "chapter": "goal",
+   "title": {
+    "fr": "Le concours",
+    "en": "The contest"
+   },
+   "narration": {
+    "fr": "Chaque joueur incarne une jeune sorcière au concours de potions de Komona. Sur son plateau, il déplace ses ingrédients pour reproduire les trois recettes du plateau principal.",
+    "en": "Each player is a young witch at the Komona potion contest. On their own mat, they move their ingredients around to recreate the three recipes on the main board."
+   },
+   "state": {
+    "a-o2": {
+     "zone": "grid-p1",
+     "cell": [
+      0,
+      0
+     ],
+     "rotate": 90
+    },
+    "a-p3": {
+     "zone": "grid-p1",
+     "cell": [
+      1,
+      0
+     ],
+     "rotate": 0
+    },
+    "a-f1": {
+     "zone": "grid-p1",
+     "cell": [
+      2,
+      0
+     ],
+     "rotate": 0
+    },
+    "a-p2": {
+     "zone": "grid-p1",
+     "cell": [
+      3,
+      0
+     ],
+     "rotate": 270
+    },
+    "a-o3": {
+     "zone": "grid-p1",
+     "cell": [
+      0,
+      1
+     ],
+     "rotate": 270
+    },
+    "a-f2": {
+     "zone": "grid-p1",
+     "cell": [
+      1,
+      1
+     ],
+     "rotate": 0
+    },
+    "a-p1": {
+     "zone": "grid-p1",
+     "cell": [
+      2,
+      1
+     ],
+     "rotate": 90
+    },
+    "a-m2": {
+     "zone": "grid-p1",
+     "cell": [
+      3,
+      1
+     ],
+     "rotate": 0
+    },
+    "a-m1": {
+     "zone": "grid-p1",
+     "cell": [
+      0,
+      2
+     ],
+     "rotate": 270
+    },
+    "a-o1": {
+     "zone": "grid-p1",
+     "cell": [
+      1,
+      2
+     ],
+     "rotate": 0
+    },
+    "a-m3": {
+     "zone": "grid-p1",
+     "cell": [
+      2,
+      2
+     ],
+     "rotate": 0
+    },
+    "a-f3": {
+     "zone": "grid-p1",
+     "cell": [
+      3,
+      2
+     ],
+     "rotate": 90
+    },
+    "b-m2": {
+     "zone": "grid-p2",
+     "cell": [
+      0,
+      0
+     ],
+     "rotate": 0
+    },
+    "b-f3": {
+     "zone": "grid-p2",
+     "cell": [
+      1,
+      0
+     ],
+     "rotate": 180
+    },
+    "b-m1": {
+     "zone": "grid-p2",
+     "cell": [
+      2,
+      0
+     ],
+     "rotate": 180
+    },
+    "b-p2": {
+     "zone": "grid-p2",
+     "cell": [
+      3,
+      0
+     ],
+     "rotate": 270
+    },
+    "b-o1": {
+     "zone": "grid-p2",
+     "cell": [
+      0,
+      1
+     ],
+     "rotate": 90
+    },
+    "b-f2": {
+     "zone": "grid-p2",
+     "cell": [
+      1,
+      1
+     ],
+     "rotate": 180
+    },
+    "b-p1": {
+     "zone": "grid-p2",
+     "cell": [
+      2,
+      1
+     ],
+     "rotate": 90
+    },
+    "b-o3": {
+     "zone": "grid-p2",
+     "cell": [
+      3,
+      1
+     ],
+     "rotate": 180
+    },
+    "b-p3": {
+     "zone": "grid-p2",
+     "cell": [
+      0,
+      2
+     ],
+     "rotate": 180
+    },
+    "b-m3": {
+     "zone": "grid-p2",
+     "cell": [
+      1,
+      2
+     ],
+     "rotate": 0
+    },
+    "b-f1": {
+     "zone": "grid-p2",
+     "cell": [
+      2,
+      2
+     ],
+     "rotate": 90
+    },
+    "b-o2": {
+     "zone": "grid-p2",
+     "cell": [
+      3,
+      2
+     ],
+     "rotate": 180
+    },
+    "r-m1": {
+     "zone": "rec1",
+     "index": 0
+    },
+    "r-f1": {
+     "zone": "rec1",
+     "index": 1
+    },
+    "r-o1": {
+     "zone": "rec1",
+     "index": 2
+    },
+    "r-p1": {
+     "zone": "rec1",
+     "index": 3
+    },
+    "r-o2": {
+     "zone": "rec2",
+     "index": 0
+    },
+    "r-p2": {
+     "zone": "rec2",
+     "index": 1
+    },
+    "r-m2": {
+     "zone": "rec2",
+     "index": 2
+    },
+    "r-f2": {
+     "zone": "rec2",
+     "index": 3
+    },
+    "r-f3": {
+     "zone": "rec3",
+     "index": 0
+    },
+    "r-o3": {
+     "zone": "rec3",
+     "index": 1
+    },
+    "r-p3": {
+     "zone": "rec3",
+     "index": 2
+    },
+    "r-m3": {
+     "zone": "rec3",
+     "index": 3
+    },
+    "o-r1": {
+     "zone": "q-cur",
+     "index": 0
+    },
+    "o-t1": {
+     "zone": "q-next",
+     "index": 1
+    },
+    "o-p1": {
+     "zone": "q-next",
+     "index": 0
+    },
+    "o-r5": {
+     "zone": "deck",
+     "index": 0,
+     "faceUp": false
+    },
+    "o-p4": {
+     "zone": "deck",
+     "index": 1,
+     "faceUp": false
+    },
+    "o-t4": {
+     "zone": "deck",
+     "index": 2,
+     "faceUp": false
+    },
+    "o-r4": {
+     "zone": "deck",
+     "index": 3,
+     "faceUp": false
+    },
+    "o-p3": {
+     "zone": "deck",
+     "index": 4,
+     "faceUp": false
+    },
+    "o-t3": {
+     "zone": "deck",
+     "index": 5,
+     "faceUp": false
+    },
+    "o-r3": {
+     "zone": "deck",
+     "index": 6,
+     "faceUp": false
+    },
+    "o-p2": {
+     "zone": "deck",
+     "index": 7,
+     "faceUp": false
+    },
+    "o-t2": {
+     "zone": "deck",
+     "index": 8,
+     "faceUp": false
+    },
+    "o-r2": {
+     "zone": "deck",
+     "index": 9,
+     "faceUp": false
+    },
+    "t-a1": {
+     "zone": "tok-supply",
+     "x": 8,
+     "y": 26
+    },
+    "t-a2": {
+     "zone": "tok-supply",
+     "x": 8,
+     "y": 60
+    },
+    "t-a3": {
+     "zone": "tok-supply",
+     "x": 8,
+     "y": 94
+    },
+    "t-b1": {
+     "zone": "tok-supply",
+     "x": 42,
+     "y": 26
+    },
+    "t-b2": {
+     "zone": "tok-supply",
+     "x": 42,
+     "y": 60
+    },
+    "t-b3": {
+     "zone": "tok-supply",
+     "x": 42,
+     "y": 94
+    }
+   },
+   "highlight": [
+    {
+     "target": "main"
+    },
+    {
+     "target": "grid-p1"
+    }
+   ]
+  },
+  {
+   "id": "goal-win",
+   "chapter": "goal",
+   "title": {
+    "fr": "Gagner",
+    "en": "Winning"
+   },
+   "narration": {
+    "fr": "On joue de un à quatre joueurs, tous en même temps, et chacun applique la même action. Le premier à réaliser ses trois recettes remporte le concours.",
+    "en": "One to four players play at the same time, and everyone carries out the same order. The first witch to complete her three recipes wins the contest."
+   },
+   "highlight": [
+    {
+     "target": "q-cur"
+    },
+    {
+     "target": "tok-p1"
+    },
+    {
+     "target": "tok-p2"
+    }
+   ]
+  },
+  {
+   "id": "comp-mainboard",
+   "chapter": "components",
+   "title": {
+    "fr": "Plateau principal",
+    "en": "Main board"
+   },
+   "narration": {
+    "fr": "Le plateau principal montre trois recettes, une par rangée, numérotées de un à trois. Chaque recette est une suite d'ingrédients.",
+    "en": "The main board shows three recipes, one per row, numbered one to three. Each recipe is a sequence of ingredients."
+   },
+   "highlight": [
+    {
+     "target": "rec1"
+    },
+    {
+     "target": "rec2"
+    },
+    {
+     "target": "rec3"
+    }
+   ],
+   "camera": [
+    "main"
+   ],
+   "sourceRefs": [
+    "s1#p8"
+   ]
+  },
+  {
+   "id": "comp-ingredients",
+   "chapter": "components",
+   "title": {
+    "fr": "Ingrédients",
+    "en": "Ingredients"
+   },
+   "narration": {
+    "fr": "Chaque ingrédient a sa couleur et son dessin. Sur le plateau principal, la tuile recette dit seulement quel ingrédient il faut. Au niveau 1, on joue sans la corne d'ogre ni les ailes de vampire nain.",
+    "en": "Each ingredient has its own color and picture. On the main board, a recipe tile only says which ingredient is needed. At level 1, the game is played without the ogre horn and the dwarf vampire wings."
+   },
+   "delta": {
+    "cat-bg": {
+     "zone": "cat",
+     "x": 0,
+     "y": 0
+    },
+    "cat-h-rec": {
+     "zone": "cat",
+     "x": 472,
+     "y": 70
+    },
+    "cat-h-pl": {
+     "zone": "cat",
+     "x": 472,
+     "y": 250
+    },
+    "cat-r-m": {
+     "zone": "cat",
+     "x": 51,
+     "y": 115,
+     "scale": 2
+    },
+    "cat-t-m": {
+     "zone": "cat",
+     "x": 47,
+     "y": 295,
+     "scale": 1.6
+    },
+    "cat-n-m": {
+     "zone": "cat",
+     "x": 13,
+     "y": 430
+    },
+    "cat-r-f": {
+     "zone": "cat",
+     "x": 242,
+     "y": 115,
+     "scale": 2
+    },
+    "cat-t-f": {
+     "zone": "cat",
+     "x": 237,
+     "y": 295,
+     "scale": 1.6
+    },
+    "cat-n-f": {
+     "zone": "cat",
+     "x": 204,
+     "y": 430
+    },
+    "cat-r-o": {
+     "zone": "cat",
+     "x": 433,
+     "y": 115,
+     "scale": 2
+    },
+    "cat-t-o": {
+     "zone": "cat",
+     "x": 428,
+     "y": 295,
+     "scale": 1.6
+    },
+    "cat-n-o": {
+     "zone": "cat",
+     "x": 395,
+     "y": 430
+    },
+    "cat-r-p": {
+     "zone": "cat",
+     "x": 624,
+     "y": 115,
+     "scale": 2
+    },
+    "cat-t-p": {
+     "zone": "cat",
+     "x": 619,
+     "y": 295,
+     "scale": 1.6
+    },
+    "cat-n-p": {
+     "zone": "cat",
+     "x": 586,
+     "y": 430
+    },
+    "cat-r-c": {
+     "zone": "cat",
+     "x": 815,
+     "y": 115,
+     "scale": 2
+    },
+    "cat-t-c": {
+     "zone": "cat",
+     "x": 810,
+     "y": 295,
+     "scale": 1.6
+    },
+    "cat-n-c": {
+     "zone": "cat",
+     "x": 777,
+     "y": 430
+    },
+    "cat-r-a": {
+     "zone": "cat",
+     "x": 1006,
+     "y": 115,
+     "scale": 2
+    },
+    "cat-t-a": {
+     "zone": "cat",
+     "x": 1001,
+     "y": 295,
+     "scale": 1.6
+    },
+    "cat-n-a": {
+     "zone": "cat",
+     "x": 968,
+     "y": 430
+    }
+   },
+   "highlight": [
+    {
+     "target": "cat-h-pl"
+    },
+    {
+     "target": "cat-t-m"
+    },
+    {
+     "target": "cat-t-f"
+    },
+    {
+     "target": "cat-t-o"
+    },
+    {
+     "target": "cat-t-p"
+    },
+    {
+     "target": "cat-t-c"
+    },
+    {
+     "target": "cat-t-a"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Sur le plateau principal",
+      "en": "On the main board"
+     },
+     "highlight": [
+      {
+       "target": "cat-h-rec"
+      },
+      {
+       "target": "cat-r-m"
+      },
+      {
+       "target": "cat-r-f"
+      },
+      {
+       "target": "cat-r-o"
+      },
+      {
+       "target": "cat-r-p"
+      },
+      {
+       "target": "cat-r-c"
+      },
+      {
+       "target": "cat-r-a"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Au niveau 1",
+      "en": "At level 1"
+     },
+     "highlight": [
+      {
+       "target": "cat-t-c",
+       "style": "danger"
+      },
+      {
+       "target": "cat-t-a",
+       "style": "danger"
+      },
+      {
+       "target": "cat-r-c",
+       "style": "danger"
+      },
+      {
+       "target": "cat-r-a",
+       "style": "danger"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p3"
+   ]
+  },
+  {
+   "id": "comp-connectors",
+   "chapter": "components",
+   "title": {
+    "fr": "Connecteurs",
+    "en": "Connectors"
+   },
+   "narration": {
+    "fr": "Les tuiles ingrédient ont des connecteurs, ces barres qui vont jusqu'au bord. Le champignon, la fiole et la potion en ont deux, en coude. L'œil, la corne et les ailes en ont trois, en T.",
+    "en": "The ingredient tiles have connectors, the bars that run to the edge. The mushrooms, the vial and the potion have two, forming a corner. The eye, the horn and the wings have three, forming a T."
+   },
+   "highlight": [
+    {
+     "target": "cat-h-pl"
+    },
+    {
+     "target": "cat-t-m"
+    },
+    {
+     "target": "cat-t-f"
+    },
+    {
+     "target": "cat-t-o"
+    },
+    {
+     "target": "cat-t-p"
+    },
+    {
+     "target": "cat-t-c"
+    },
+    {
+     "target": "cat-t-a"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Le champignon, la fiole",
+      "en": "The mushrooms, the vial"
+     },
+     "highlight": [
+      {
+       "target": "cat-t-m:n"
+      },
+      {
+       "target": "cat-t-m:e"
+      },
+      {
+       "target": "cat-t-f:n"
+      },
+      {
+       "target": "cat-t-f:e"
+      },
+      {
+       "target": "cat-t-p:n"
+      },
+      {
+       "target": "cat-t-p:e"
+      },
+      {
+       "target": "cat-t-m"
+      },
+      {
+       "target": "cat-t-f"
+      },
+      {
+       "target": "cat-t-p"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "cat-t-f",
+       "text": {
+        "fr": "Coude : 2 connecteurs",
+        "en": "Corner: 2 connectors"
+       },
+       "position": "bottom"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "L'œil, la corne",
+      "en": "The eye, the horn"
+     },
+     "highlight": [
+      {
+       "target": "cat-t-o:n"
+      },
+      {
+       "target": "cat-t-o:e"
+      },
+      {
+       "target": "cat-t-o:w"
+      },
+      {
+       "target": "cat-t-c:n"
+      },
+      {
+       "target": "cat-t-c:e"
+      },
+      {
+       "target": "cat-t-c:w"
+      },
+      {
+       "target": "cat-t-a:n"
+      },
+      {
+       "target": "cat-t-a:e"
+      },
+      {
+       "target": "cat-t-a:w"
+      },
+      {
+       "target": "cat-t-o"
+      },
+      {
+       "target": "cat-t-c"
+      },
+      {
+       "target": "cat-t-a"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "cat-t-c",
+       "text": {
+        "fr": "T : 3 connecteurs",
+        "en": "T: 3 connectors"
+       },
+       "position": "bottom"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p8"
+   ]
+  },
+  {
+   "id": "comp-link",
+   "chapter": "components",
+   "title": {
+    "fr": "Tuiles reliées",
+    "en": "Linked tiles"
+   },
+   "narration": {
+    "fr": "Deux tuiles voisines sont reliées quand leurs connecteurs se touchent, un de chaque côté du bord. Ici, le champignon et l'œil sont reliés. Là, le champignon pointe bien vers la fiole, mais la fiole n'a pas de connecteur en face. Elles ne sont pas reliées.",
+    "en": "Two neighboring tiles are linked when their connectors meet, one on each side of the edge. Here, the mushrooms and the eye are linked. There, the mushrooms point toward the vial, but the vial has no connector facing them. They are not linked."
+   },
+   "delta": {
+    "lk-a1": {
+     "zone": "cat",
+     "x": 277,
+     "y": 230,
+     "rotate": 0,
+     "scale": 1.6
+    },
+    "lk-a2": {
+     "zone": "cat",
+     "x": 408,
+     "y": 230,
+     "rotate": 0,
+     "scale": 1.6
+    },
+    "lk-b1": {
+     "zone": "cat",
+     "x": 637,
+     "y": 230,
+     "rotate": 0,
+     "scale": 1.6
+    },
+    "lk-b2": {
+     "zone": "cat",
+     "x": 768,
+     "y": 230,
+     "rotate": 0,
+     "scale": 1.6
+    },
+    "cat-h-rec": null,
+    "cat-h-pl": null,
+    "cat-r-m": null,
+    "cat-t-m": null,
+    "cat-n-m": null,
+    "cat-r-f": null,
+    "cat-t-f": null,
+    "cat-n-f": null,
+    "cat-r-o": null,
+    "cat-t-o": null,
+    "cat-n-o": null,
+    "cat-r-p": null,
+    "cat-t-p": null,
+    "cat-n-p": null,
+    "cat-r-c": null,
+    "cat-t-c": null,
+    "cat-n-c": null,
+    "cat-r-a": null,
+    "cat-t-a": null,
+    "cat-n-a": null
+   },
+   "highlight": [
+    {
+     "target": "lk-a1"
+    },
+    {
+     "target": "lk-a2"
+    },
+    {
+     "target": "lk-b1"
+    },
+    {
+     "target": "lk-b2"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Ici, le champignon",
+      "en": "Here, the mushrooms"
+     },
+     "highlight": [
+      {
+       "target": "lk-a1:e"
+      },
+      {
+       "target": "lk-a2:w"
+      },
+      {
+       "target": "lk-a1"
+      },
+      {
+       "target": "lk-a2"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "lk-a1",
+       "text": {
+        "fr": "Reliées ✓",
+        "en": "Linked ✓"
+       },
+       "position": "top",
+       "offset": [
+        58,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Là, le champignon",
+      "en": "There, the mushrooms point"
+     },
+     "highlight": [
+      {
+       "target": "lk-b1:e",
+       "style": "danger"
+      },
+      {
+       "target": "lk-b1",
+       "style": "danger"
+      },
+      {
+       "target": "lk-b2",
+       "style": "danger"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "lk-b1",
+       "text": {
+        "fr": "Pas reliées ✗",
+        "en": "Not linked ✗"
+       },
+       "position": "top",
+       "offset": [
+        58,
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p8"
+   ]
+  },
+  {
+   "id": "comp-orders",
+   "chapter": "components",
+   "title": {
+    "fr": "Les trois actions",
+    "en": "The three orders"
+   },
+   "narration": {
+    "fr": "Il existe trois actions. Pivoter, c'est tourner une tuile d'un quart de tour, dans un sens ou dans l'autre. Échanger, c'est intervertir deux tuiles voisines sans les tourner. Pousser, c'est décaler une rangée ou une colonne d'une case, et la tuile qui sort revient de l'autre côté.",
+    "en": "There are three orders. Rotate turns one tile a quarter turn, in either direction. Trade swaps two neighboring tiles without turning them. Push slides a whole row or column by one space, and the tile that falls off comes back in at the other end."
+   },
+   "delta": {
+    "cat-o-r": {
+     "zone": "cat",
+     "x": 197,
+     "y": 150,
+     "scale": 2.2
+    },
+    "cat-o-t": {
+     "zone": "cat",
+     "x": 497,
+     "y": 150,
+     "scale": 2.2
+    },
+    "cat-o-p": {
+     "zone": "cat",
+     "x": 797,
+     "y": 150,
+     "scale": 2.2
+    },
+    "lk-a1": null,
+    "lk-a2": null,
+    "lk-b1": null,
+    "lk-b2": null
+   },
+   "highlight": [
+    {
+     "target": "cat-o-r"
+    },
+    {
+     "target": "cat-o-t"
+    },
+    {
+     "target": "cat-o-p"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Pivoter, c'est",
+      "en": "Rotate turns"
+     },
+     "highlight": [
+      {
+       "target": "cat-o-r"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "cat-o-r",
+       "text": {
+        "fr": "Un quart de tour, dans un sens ou l'autre",
+        "en": "A quarter turn, either way"
+       },
+       "position": "bottom"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Échanger, c'est",
+      "en": "Trade swaps"
+     },
+     "highlight": [
+      {
+       "target": "cat-o-t"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "cat-o-t",
+       "text": {
+        "fr": "Deux tuiles voisines",
+        "en": "Two neighboring tiles"
+       },
+       "position": "bottom"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Pousser, c'est",
+      "en": "Push slides"
+     },
+     "highlight": [
+      {
+       "target": "cat-o-p"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "cat-o-p",
+       "text": {
+        "fr": "Rangée ou colonne, en boucle",
+        "en": "Row or column, looping round"
+       },
+       "position": "bottom"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p5",
+    "s1#p6"
+   ]
+  },
+  {
+   "id": "comp-queue",
+   "chapter": "components",
+   "title": {
+    "fr": "File des actions",
+    "en": "Order row"
+   },
+   "narration": {
+    "fr": "Sous le plateau principal, la carte de droite est l'action du tour. Les deux autres annoncent les tours suivants. À côté se trouvent la pioche et la défausse.",
+    "en": "Below the main board, the card on the right is the current order. The other two show the orders for the next turns. Next to them are the draw pile and the discard pile."
+   },
+   "delta": {
+    "cat-bg": null,
+    "cat-o-r": null,
+    "cat-o-t": null,
+    "cat-o-p": null
+   },
+   "highlight": [
+    {
+     "target": "q-cur"
+    }
+   ],
+   "camera": [
+    "orders"
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Les deux autres",
+      "en": "The other two"
+     },
+     "highlight": [
+      {
+       "target": "q-next"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "À côté se trouvent",
+      "en": "Next to them are"
+     },
+     "highlight": [
+      {
+       "target": "deck"
+      },
+      {
+       "target": "discard"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p5"
+   ]
+  },
+  {
+   "id": "comp-mats",
+   "chapter": "components",
+   "title": {
+    "fr": "Plateaux et jetons",
+    "en": "Mats and tokens"
+   },
+   "narration": {
+    "fr": "Chaque joueur a son plateau personnel, une grille de six colonnes sur trois rangées. Au niveau 1, on n'utilise que quatre colonnes. Les jetons un, deux et trois attendent dans la réserve, et chacun gagne celui de la recette qu'il réalise.",
+    "en": "Each player has their own mat, a grid of six columns by three rows. At level 1, only four columns are used. Tokens one, two and three wait in the supply, and each player earns the token of each recipe they complete."
+   },
+   "highlight": [
+    {
+     "target": "grid-p1"
+    },
+    {
+     "target": "grid-p2"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Les jetons un",
+      "en": "Tokens one"
+     },
+     "highlight": [
+      {
+       "target": "tok-p1"
+      },
+      {
+       "target": "tok-p2"
+      },
+      {
+       "target": "tok-supply"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p2",
+    "s1#p8"
+   ]
+  },
+  {
+   "id": "setup-level",
+   "chapter": "setup",
+   "title": {
+    "fr": "Niveau",
+    "en": "Level"
+   },
+   "narration": {
+    "fr": "On choisit d'abord un niveau. Pour une première partie, on prend le niveau 1. Chaque joueur garde alors douze tuiles, trois de chacun des quatre ingrédients, et on joue sans actions personnelles.",
+    "en": "Players first choose a level, and level 1 for a first game. Each player then keeps twelve tiles, three of each of the four ingredients, and the game is played without personal orders."
+   },
+   "state": {
+    "a-f1": {
+     "zone": "pile-p1",
+     "index": 0,
+     "faceUp": false
+    },
+    "a-f2": {
+     "zone": "pile-p1",
+     "index": 1,
+     "faceUp": false
+    },
+    "a-f3": {
+     "zone": "pile-p1",
+     "index": 2,
+     "faceUp": false
+    },
+    "a-m1": {
+     "zone": "pile-p1",
+     "index": 3,
+     "faceUp": false
+    },
+    "a-m2": {
+     "zone": "pile-p1",
+     "index": 4,
+     "faceUp": false
+    },
+    "a-m3": {
+     "zone": "pile-p1",
+     "index": 5,
+     "faceUp": false
+    },
+    "a-o1": {
+     "zone": "pile-p1",
+     "index": 6,
+     "faceUp": false
+    },
+    "a-o2": {
+     "zone": "pile-p1",
+     "index": 7,
+     "faceUp": false
+    },
+    "a-o3": {
+     "zone": "pile-p1",
+     "index": 8,
+     "faceUp": false
+    },
+    "a-p1": {
+     "zone": "pile-p1",
+     "index": 9,
+     "faceUp": false
+    },
+    "a-p2": {
+     "zone": "pile-p1",
+     "index": 10,
+     "faceUp": false
+    },
+    "a-p3": {
+     "zone": "pile-p1",
+     "index": 11,
+     "faceUp": false
+    },
+    "b-f1": {
+     "zone": "pile-p2",
+     "index": 0,
+     "faceUp": false
+    },
+    "b-f2": {
+     "zone": "pile-p2",
+     "index": 1,
+     "faceUp": false
+    },
+    "b-f3": {
+     "zone": "pile-p2",
+     "index": 2,
+     "faceUp": false
+    },
+    "b-m1": {
+     "zone": "pile-p2",
+     "index": 3,
+     "faceUp": false
+    },
+    "b-m2": {
+     "zone": "pile-p2",
+     "index": 4,
+     "faceUp": false
+    },
+    "b-m3": {
+     "zone": "pile-p2",
+     "index": 5,
+     "faceUp": false
+    },
+    "b-o1": {
+     "zone": "pile-p2",
+     "index": 6,
+     "faceUp": false
+    },
+    "b-o2": {
+     "zone": "pile-p2",
+     "index": 7,
+     "faceUp": false
+    },
+    "b-o3": {
+     "zone": "pile-p2",
+     "index": 8,
+     "faceUp": false
+    },
+    "b-p1": {
+     "zone": "pile-p2",
+     "index": 9,
+     "faceUp": false
+    },
+    "b-p2": {
+     "zone": "pile-p2",
+     "index": 10,
+     "faceUp": false
+    },
+    "b-p3": {
+     "zone": "pile-p2",
+     "index": 11,
+     "faceUp": false
+    },
+    "r-f1": {
+     "zone": "pile-rec",
+     "index": 0,
+     "faceUp": false
+    },
+    "r-f2": {
+     "zone": "pile-rec",
+     "index": 1,
+     "faceUp": false
+    },
+    "r-f3": {
+     "zone": "pile-rec",
+     "index": 2,
+     "faceUp": false
+    },
+    "r-m1": {
+     "zone": "pile-rec",
+     "index": 3,
+     "faceUp": false
+    },
+    "r-m2": {
+     "zone": "pile-rec",
+     "index": 4,
+     "faceUp": false
+    },
+    "r-m3": {
+     "zone": "pile-rec",
+     "index": 5,
+     "faceUp": false
+    },
+    "r-o1": {
+     "zone": "pile-rec",
+     "index": 6,
+     "faceUp": false
+    },
+    "r-o2": {
+     "zone": "pile-rec",
+     "index": 7,
+     "faceUp": false
+    },
+    "r-o3": {
+     "zone": "pile-rec",
+     "index": 8,
+     "faceUp": false
+    },
+    "r-p1": {
+     "zone": "pile-rec",
+     "index": 9,
+     "faceUp": false
+    },
+    "r-p2": {
+     "zone": "pile-rec",
+     "index": 10,
+     "faceUp": false
+    },
+    "r-p3": {
+     "zone": "pile-rec",
+     "index": 11,
+     "faceUp": false
+    },
+    "o-r1": {
+     "zone": "deck",
+     "index": 0,
+     "faceUp": false
+    },
+    "o-r2": {
+     "zone": "deck",
+     "index": 1,
+     "faceUp": false
+    },
+    "o-r3": {
+     "zone": "deck",
+     "index": 2,
+     "faceUp": false
+    },
+    "o-r4": {
+     "zone": "deck",
+     "index": 3,
+     "faceUp": false
+    },
+    "o-r5": {
+     "zone": "deck",
+     "index": 4,
+     "faceUp": false
+    },
+    "o-t1": {
+     "zone": "deck",
+     "index": 5,
+     "faceUp": false
+    },
+    "o-t2": {
+     "zone": "deck",
+     "index": 6,
+     "faceUp": false
+    },
+    "o-t3": {
+     "zone": "deck",
+     "index": 7,
+     "faceUp": false
+    },
+    "o-t4": {
+     "zone": "deck",
+     "index": 8,
+     "faceUp": false
+    },
+    "o-p1": {
+     "zone": "deck",
+     "index": 9,
+     "faceUp": false
+    },
+    "o-p2": {
+     "zone": "deck",
+     "index": 10,
+     "faceUp": false
+    },
+    "o-p3": {
+     "zone": "deck",
+     "index": 11,
+     "faceUp": false
+    },
+    "o-p4": {
+     "zone": "deck",
+     "index": 12,
+     "faceUp": false
+    },
+    "t-a1": {
+     "zone": "tok-supply",
+     "x": 8,
+     "y": 26
+    },
+    "t-a2": {
+     "zone": "tok-supply",
+     "x": 8,
+     "y": 60
+    },
+    "t-a3": {
+     "zone": "tok-supply",
+     "x": 8,
+     "y": 94
+    },
+    "t-b1": {
+     "zone": "tok-supply",
+     "x": 42,
+     "y": 26
+    },
+    "t-b2": {
+     "zone": "tok-supply",
+     "x": 42,
+     "y": 60
+    },
+    "t-b3": {
+     "zone": "tok-supply",
+     "x": 42,
+     "y": 94
+    }
+   },
+   "highlight": [
+    {
+     "target": "pile-p1"
+    },
+    {
+     "target": "pile-p2"
+    }
+   ],
+   "sourceRefs": [
+    "s1#p3"
+   ]
+  },
+  {
+   "id": "setup-orders",
+   "chapter": "setup",
+   "title": {
+    "fr": "Cartes action",
+    "en": "Order cards"
+   },
+   "narration": {
+    "fr": "On mélange les treize cartes action. On en retourne trois sous le plateau principal, et le reste forme la pioche.",
+    "en": "The thirteen order cards are shuffled. Three of them are turned face up below the main board, and the rest form the draw pile."
+   },
+   "highlight": [
+    {
+     "target": "deck"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "On en retourne trois",
+      "en": "Three of them are turned"
+     },
+     "highlight": [
+      {
+       "target": "q-cur"
+      },
+      {
+       "target": "q-next"
+      },
+      {
+       "target": "deck"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "On en retourne trois",
+      "en": "Three of them are turned"
+     },
+     "end": true,
+     "delta": {
+      "o-r1": {
+       "zone": "q-cur",
+       "index": 0
+      },
+      "o-r2": {
+       "zone": "deck",
+       "index": 9,
+       "faceUp": false
+      },
+      "o-r3": {
+       "zone": "deck",
+       "index": 6,
+       "faceUp": false
+      },
+      "o-r5": {
+       "zone": "deck",
+       "index": 0,
+       "faceUp": false
+      },
+      "o-t1": {
+       "zone": "q-next",
+       "index": 1
+      },
+      "o-t2": {
+       "zone": "deck",
+       "index": 8,
+       "faceUp": false
+      },
+      "o-t3": {
+       "zone": "deck",
+       "index": 5,
+       "faceUp": false
+      },
+      "o-t4": {
+       "zone": "deck",
+       "index": 2,
+       "faceUp": false
+      },
+      "o-p1": {
+       "zone": "q-next",
+       "index": 0
+      },
+      "o-p2": {
+       "zone": "deck",
+       "index": 7,
+       "faceUp": false
+      },
+      "o-p3": {
+       "zone": "deck",
+       "index": 4,
+       "faceUp": false
+      },
+      "o-p4": {
+       "zone": "deck",
+       "index": 1,
+       "faceUp": false
+      }
+     },
+     "sequence": [
+      [
+       "o-r1"
+      ],
+      [
+       "o-t1"
+      ],
+      [
+       "o-p1"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "q-cur"
+      },
+      {
+       "target": "q-next"
+      },
+      {
+       "target": "deck"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p2"
+   ]
+  },
+  {
+   "id": "setup-neighbor",
+   "chapter": "setup",
+   "title": {
+    "fr": "Tuiles des joueurs",
+    "en": "Players' tiles"
+   },
+   "narration": {
+    "fr": "Personne ne prépare son propre plateau. Alice mélange face cachée les tuiles de Bruno, assis à sa droite, et les pose sur la grille de Bruno, quatre colonnes sur trois rangées. Bruno fait de même avec les tuiles d'Alice.",
+    "en": "Nobody sets up their own mat. Alice shuffles the tiles of Bruno, who sits on her right, face down, and lays them on Bruno's grid, four columns by three rows. Bruno does the same with Alice's tiles."
+   },
+   "highlight": [
+    {
+     "target": "pile-p1"
+    },
+    {
+     "target": "pile-p2"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Alice mélange",
+      "en": "Alice shuffles"
+     },
+     "highlight": [
+      {
+       "target": "grid-p2"
+      },
+      {
+       "target": "pile-p2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Alice mélange",
+      "en": "Alice shuffles"
+     },
+     "end": true,
+     "delta": {
+      "b-f1": {
+       "zone": "grid-p2",
+       "cell": [
+        2,
+        2
+       ],
+       "rotate": 90,
+       "faceUp": false
+      },
+      "b-f2": {
+       "zone": "grid-p2",
+       "cell": [
+        1,
+        1
+       ],
+       "rotate": 180,
+       "faceUp": false
+      },
+      "b-f3": {
+       "zone": "grid-p2",
+       "cell": [
+        1,
+        0
+       ],
+       "rotate": 180,
+       "faceUp": false
+      },
+      "b-m1": {
+       "zone": "grid-p2",
+       "cell": [
+        2,
+        0
+       ],
+       "rotate": 180,
+       "faceUp": false
+      },
+      "b-m2": {
+       "zone": "grid-p2",
+       "cell": [
+        0,
+        0
+       ],
+       "rotate": 0,
+       "faceUp": false
+      },
+      "b-m3": {
+       "zone": "grid-p2",
+       "cell": [
+        1,
+        2
+       ],
+       "rotate": 0,
+       "faceUp": false
+      },
+      "b-o1": {
+       "zone": "grid-p2",
+       "cell": [
+        0,
+        1
+       ],
+       "rotate": 90,
+       "faceUp": false
+      },
+      "b-o2": {
+       "zone": "grid-p2",
+       "cell": [
+        3,
+        2
+       ],
+       "rotate": 180,
+       "faceUp": false
+      },
+      "b-o3": {
+       "zone": "grid-p2",
+       "cell": [
+        3,
+        1
+       ],
+       "rotate": 180,
+       "faceUp": false
+      },
+      "b-p1": {
+       "zone": "grid-p2",
+       "cell": [
+        2,
+        1
+       ],
+       "rotate": 90,
+       "faceUp": false
+      },
+      "b-p2": {
+       "zone": "grid-p2",
+       "cell": [
+        3,
+        0
+       ],
+       "rotate": 270,
+       "faceUp": false
+      },
+      "b-p3": {
+       "zone": "grid-p2",
+       "cell": [
+        0,
+        2
+       ],
+       "rotate": 180,
+       "faceUp": false
+      }
+     },
+     "highlight": [
+      {
+       "target": "grid-p1"
+      },
+      {
+       "target": "pile-p1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Bruno fait de même",
+      "en": "Bruno does the same"
+     },
+     "end": true,
+     "delta": {
+      "a-f1": {
+       "zone": "grid-p1",
+       "cell": [
+        2,
+        0
+       ],
+       "rotate": 0,
+       "faceUp": false
+      },
+      "a-f2": {
+       "zone": "grid-p1",
+       "cell": [
+        1,
+        1
+       ],
+       "rotate": 0,
+       "faceUp": false
+      },
+      "a-f3": {
+       "zone": "grid-p1",
+       "cell": [
+        3,
+        2
+       ],
+       "rotate": 90,
+       "faceUp": false
+      },
+      "a-m1": {
+       "zone": "grid-p1",
+       "cell": [
+        0,
+        2
+       ],
+       "rotate": 270,
+       "faceUp": false
+      },
+      "a-m2": {
+       "zone": "grid-p1",
+       "cell": [
+        3,
+        1
+       ],
+       "rotate": 0,
+       "faceUp": false
+      },
+      "a-m3": {
+       "zone": "grid-p1",
+       "cell": [
+        2,
+        2
+       ],
+       "rotate": 0,
+       "faceUp": false
+      },
+      "a-o1": {
+       "zone": "grid-p1",
+       "cell": [
+        1,
+        2
+       ],
+       "rotate": 0,
+       "faceUp": false
+      },
+      "a-o2": {
+       "zone": "grid-p1",
+       "cell": [
+        0,
+        0
+       ],
+       "rotate": 90,
+       "faceUp": false
+      },
+      "a-o3": {
+       "zone": "grid-p1",
+       "cell": [
+        0,
+        1
+       ],
+       "rotate": 270,
+       "faceUp": false
+      },
+      "a-p1": {
+       "zone": "grid-p1",
+       "cell": [
+        2,
+        1
+       ],
+       "rotate": 90,
+       "faceUp": false
+      },
+      "a-p2": {
+       "zone": "grid-p1",
+       "cell": [
+        3,
+        0
+       ],
+       "rotate": 270,
+       "faceUp": false
+      },
+      "a-p3": {
+       "zone": "grid-p1",
+       "cell": [
+        1,
+        0
+       ],
+       "rotate": 0,
+       "faceUp": false
+      }
+     },
+     "highlight": [
+      {
+       "target": "grid-p1"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p2"
+   ]
+  },
+  {
+   "id": "setup-recipes",
+   "chapter": "setup",
+   "title": {
+    "fr": "Recettes",
+    "en": "Recipes"
+   },
+   "narration": {
+    "fr": "Un joueur mélange aussi les douze tuiles recette face cachée et en pose quatre sur chaque rangée du plateau principal.",
+    "en": "One player also shuffles the twelve recipe tiles face down and lays four on each row of the main board."
+   },
+   "highlight": [
+    {
+     "target": "main"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Un joueur mélange",
+      "en": "One player also"
+     },
+     "end": true,
+     "delta": {
+      "r-f1": {
+       "zone": "rec1",
+       "index": 1,
+       "faceUp": false
+      },
+      "r-f2": {
+       "zone": "rec2",
+       "index": 3,
+       "faceUp": false
+      },
+      "r-f3": {
+       "zone": "rec3",
+       "index": 0,
+       "faceUp": false
+      },
+      "r-m1": {
+       "zone": "rec1",
+       "index": 0,
+       "faceUp": false
+      },
+      "r-m2": {
+       "zone": "rec2",
+       "index": 2,
+       "faceUp": false
+      },
+      "r-m3": {
+       "zone": "rec3",
+       "index": 3,
+       "faceUp": false
+      },
+      "r-o1": {
+       "zone": "rec1",
+       "index": 2,
+       "faceUp": false
+      },
+      "r-o2": {
+       "zone": "rec2",
+       "index": 0,
+       "faceUp": false
+      },
+      "r-o3": {
+       "zone": "rec3",
+       "index": 1,
+       "faceUp": false
+      },
+      "r-p1": {
+       "zone": "rec1",
+       "index": 3,
+       "faceUp": false
+      },
+      "r-p2": {
+       "zone": "rec2",
+       "index": 1,
+       "faceUp": false
+      },
+      "r-p3": {
+       "zone": "rec3",
+       "index": 2,
+       "faceUp": false
+      }
+     },
+     "highlight": [
+      {
+       "target": "rec1"
+      },
+      {
+       "target": "rec2"
+      },
+      {
+       "target": "rec3"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p2"
+   ]
+  },
+  {
+   "id": "setup-reveal",
+   "chapter": "setup",
+   "title": {
+    "fr": "Retourner les tuiles",
+    "en": "Flip the tiles"
+   },
+   "narration": {
+    "fr": "Chacun retourne ses tuiles sur place, de gauche à droite, sans les tourner, pour que leur orientation reste due au hasard. Puis on retourne les tuiles recette, et la partie commence.",
+    "en": "Each player flips their tiles in place, from left to right, without turning them, so their orientation stays random. Then the recipe tiles are flipped, and the game begins."
+   },
+   "highlight": [
+    {
+     "target": "grid-p1"
+    },
+    {
+     "target": "grid-p2"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Chacun retourne",
+      "en": "Each player flips"
+     },
+     "end": true,
+     "delta": {
+      "a-f1": {
+       "zone": "grid-p1",
+       "cell": [
+        2,
+        0
+       ],
+       "rotate": 0
+      },
+      "a-f2": {
+       "zone": "grid-p1",
+       "cell": [
+        1,
+        1
+       ],
+       "rotate": 0
+      },
+      "a-f3": {
+       "zone": "grid-p1",
+       "cell": [
+        3,
+        2
+       ],
+       "rotate": 90
+      },
+      "a-m1": {
+       "zone": "grid-p1",
+       "cell": [
+        0,
+        2
+       ],
+       "rotate": 270
+      },
+      "a-m2": {
+       "zone": "grid-p1",
+       "cell": [
+        3,
+        1
+       ],
+       "rotate": 0
+      },
+      "a-m3": {
+       "zone": "grid-p1",
+       "cell": [
+        2,
+        2
+       ],
+       "rotate": 0
+      },
+      "a-o1": {
+       "zone": "grid-p1",
+       "cell": [
+        1,
+        2
+       ],
+       "rotate": 0
+      },
+      "a-o2": {
+       "zone": "grid-p1",
+       "cell": [
+        0,
+        0
+       ],
+       "rotate": 90
+      },
+      "a-o3": {
+       "zone": "grid-p1",
+       "cell": [
+        0,
+        1
+       ],
+       "rotate": 270
+      },
+      "a-p1": {
+       "zone": "grid-p1",
+       "cell": [
+        2,
+        1
+       ],
+       "rotate": 90
+      },
+      "a-p2": {
+       "zone": "grid-p1",
+       "cell": [
+        3,
+        0
+       ],
+       "rotate": 270
+      },
+      "a-p3": {
+       "zone": "grid-p1",
+       "cell": [
+        1,
+        0
+       ],
+       "rotate": 0
+      },
+      "b-f1": {
+       "zone": "grid-p2",
+       "cell": [
+        2,
+        2
+       ],
+       "rotate": 90
+      },
+      "b-f2": {
+       "zone": "grid-p2",
+       "cell": [
+        1,
+        1
+       ],
+       "rotate": 180
+      },
+      "b-f3": {
+       "zone": "grid-p2",
+       "cell": [
+        1,
+        0
+       ],
+       "rotate": 180
+      },
+      "b-m1": {
+       "zone": "grid-p2",
+       "cell": [
+        2,
+        0
+       ],
+       "rotate": 180
+      },
+      "b-m2": {
+       "zone": "grid-p2",
+       "cell": [
+        0,
+        0
+       ],
+       "rotate": 0
+      },
+      "b-m3": {
+       "zone": "grid-p2",
+       "cell": [
+        1,
+        2
+       ],
+       "rotate": 0
+      },
+      "b-o1": {
+       "zone": "grid-p2",
+       "cell": [
+        0,
+        1
+       ],
+       "rotate": 90
+      },
+      "b-o2": {
+       "zone": "grid-p2",
+       "cell": [
+        3,
+        2
+       ],
+       "rotate": 180
+      },
+      "b-o3": {
+       "zone": "grid-p2",
+       "cell": [
+        3,
+        1
+       ],
+       "rotate": 180
+      },
+      "b-p1": {
+       "zone": "grid-p2",
+       "cell": [
+        2,
+        1
+       ],
+       "rotate": 90
+      },
+      "b-p2": {
+       "zone": "grid-p2",
+       "cell": [
+        3,
+        0
+       ],
+       "rotate": 270
+      },
+      "b-p3": {
+       "zone": "grid-p2",
+       "cell": [
+        0,
+        2
+       ],
+       "rotate": 180
+      }
+     },
+     "highlight": [
+      {
+       "target": "rec1"
+      },
+      {
+       "target": "rec2"
+      },
+      {
+       "target": "rec3"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Puis on retourne",
+      "en": "Then the recipe"
+     },
+     "end": true,
+     "delta": {
+      "r-f1": {
+       "zone": "rec1",
+       "index": 1
+      },
+      "r-f2": {
+       "zone": "rec2",
+       "index": 3
+      },
+      "r-f3": {
+       "zone": "rec3",
+       "index": 0
+      },
+      "r-m1": {
+       "zone": "rec1",
+       "index": 0
+      },
+      "r-m2": {
+       "zone": "rec2",
+       "index": 2
+      },
+      "r-m3": {
+       "zone": "rec3",
+       "index": 3
+      },
+      "r-o1": {
+       "zone": "rec1",
+       "index": 2
+      },
+      "r-o2": {
+       "zone": "rec2",
+       "index": 0
+      },
+      "r-o3": {
+       "zone": "rec3",
+       "index": 1
+      },
+      "r-p1": {
+       "zone": "rec1",
+       "index": 3
+      },
+      "r-p2": {
+       "zone": "rec2",
+       "index": 1
+      },
+      "r-p3": {
+       "zone": "rec3",
+       "index": 2
+      }
+     },
+     "highlight": [
+      {
+       "target": "rec1"
+      },
+      {
+       "target": "rec2"
+      },
+      {
+       "target": "rec3"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p2"
+   ]
+  },
+  {
+   "id": "turn-phases",
+   "chapter": "turn",
+   "section": "intro",
+   "title": {
+    "fr": "Trois phases",
+    "en": "Three phases"
+   },
+   "narration": {
+    "fr": "Un tour se joue en trois phases. D'abord l'action, que chacun applique sur son plateau. Puis la vérification des recettes. Enfin, la file des actions avance pour le tour suivant.",
+    "en": "A turn has three phases. First the order, which each player applies to their own mat. Then the recipes are checked. Finally the row of order cards is refreshed."
+   },
+   "highlight": [
+    {
+     "target": "q-cur"
+    }
+   ],
+   "callouts": [
+    {
+     "target": "q-cur",
+     "text": {
+      "fr": "1. Action",
+      "en": "1. Order"
+     },
+     "position": "right"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Puis la vérification",
+      "en": "Then the recipes"
+     },
+     "highlight": [
+      {
+       "target": "main"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "main",
+       "text": {
+        "fr": "2. Vérification",
+        "en": "2. Check"
+       },
+       "position": "right",
+       "offset": [
+        0,
+        -60
+       ]
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Enfin, la file",
+      "en": "Finally the row"
+     },
+     "highlight": [
+      {
+       "target": "q-cur"
+      },
+      {
+       "target": "q-next"
+      },
+      {
+       "target": "deck"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "deck",
+       "text": {
+        "fr": "3. Fin du tour",
+        "en": "3. Refresh"
+       },
+       "position": "right"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p5"
+   ]
+  },
+  {
+   "id": "t1-order",
+   "chapter": "turn",
+   "section": "t1",
+   "title": {
+    "fr": "L'action du tour",
+    "en": "The current order"
+   },
+   "narration": {
+    "fr": "Au premier tour, l'action du tour est Pivoter. Chacun peut l'appliquer une fois sur son propre plateau, ou passer. Les deux cartes suivantes, Échanger puis Pousser, sont connues d'avance, ce qui permet de préparer ses coups.",
+    "en": "On the first turn, the current order is Rotate. Each player may apply it once to their own mat, or pass. The next two cards, Trade then Push, are known in advance, so players can plan their moves."
+   },
+   "highlight": [
+    {
+     "target": "q-cur"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Les deux cartes suivantes",
+      "en": "The next two cards"
+     },
+     "highlight": [
+      {
+       "target": "q-next"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p5"
+   ]
+  },
+  {
+   "id": "t1-alice",
+   "chapter": "turn",
+   "section": "t1",
+   "title": {
+    "fr": "Alice pivote",
+    "en": "Alice rotates"
+   },
+   "narration": {
+    "fr": "Alice prépare la suite, car elle sait que les actions Échanger puis Pousser vont arriver. Elle fait pivoter sa potion du haut d'un quart de tour dans le sens des aiguilles d'une montre, pour qu'un connecteur pointe vers le bas.",
+    "en": "Alice plans ahead, since she knows the Trade and Push orders are coming next. She rotates her potion in the top row a quarter turn clockwise, so that a connector points down."
+   },
+   "highlight": [
+    {
+     "target": "q-next"
+    }
+   ],
+   "camera": [
+    "grid-p1",
+    "q-next"
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Elle fait pivoter",
+      "en": "She rotates"
+     },
+     "highlight": [
+      {
+       "target": "a-p3"
+      },
+      {
+       "target": "a-p3:e"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Elle fait pivoter",
+      "en": "She rotates"
+     },
+     "end": true,
+     "delta": {
+      "a-p3": {
+       "zone": "grid-p1",
+       "cell": [
+        1,
+        0
+       ],
+       "rotate": 90
+      }
+     },
+     "highlight": [
+      {
+       "target": "a-p3"
+      },
+      {
+       "target": "a-p3:e"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p5"
+   ]
+  },
+  {
+   "id": "t1-bruno",
+   "chapter": "turn",
+   "section": "t1",
+   "title": {
+    "fr": "Bruno pivote",
+    "en": "Bruno rotates"
+   },
+   "narration": {
+    "fr": "En même temps, Bruno applique la même action sur son plateau. Il fait pivoter son champignon du bas d'un quart de tour dans le sens inverse des aiguilles d'une montre.",
+    "en": "At the same time, Bruno applies the same order to his own mat. He rotates his mushrooms at the bottom a quarter turn counterclockwise."
+   },
+   "highlight": [
+    {
+     "target": "b-m3"
+    }
+   ],
+   "camera": [
+    "grid-p2"
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Il fait pivoter",
+      "en": "He rotates"
+     },
+     "highlight": [
+      {
+       "target": "b-m3"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Il fait pivoter",
+      "en": "He rotates"
+     },
+     "end": true,
+     "delta": {
+      "b-m3": {
+       "zone": "grid-p2",
+       "cell": [
+        1,
+        2
+       ],
+       "rotate": -90
+      }
+     },
+     "highlight": [
+      {
+       "target": "b-m3"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p5"
+   ]
+  },
+  {
+   "id": "t1-verif",
+   "chapter": "turn",
+   "section": "t1",
+   "title": {
+    "fr": "Vérification",
+    "en": "Check"
+   },
+   "narration": {
+    "fr": "Vérification. Chacun cherche sur son plateau une recette du plateau principal. Personne n'en a encore réalisé.",
+    "en": "Now comes the check phase. Each player looks for a recipe from the main board on their own mat. Nobody has completed one yet."
+   },
+   "highlight": [
+    {
+     "target": "rec1"
+    },
+    {
+     "target": "rec2"
+    },
+    {
+     "target": "rec3"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Personne",
+      "en": "Nobody"
+     },
+     "highlight": [
+      {
+       "target": "grid-p1"
+      },
+      {
+       "target": "grid-p2"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p8"
+   ]
+  },
+  {
+   "id": "t1-maint",
+   "chapter": "turn",
+   "section": "t1",
+   "title": {
+    "fr": "Fin du tour",
+    "en": "Refresh"
+   },
+   "narration": {
+    "fr": "Fin du tour. La carte jouée part à la défausse. Les deux autres cartes avancent d'une place vers la droite. On retourne la première carte de la pioche sur la place libérée.",
+    "en": "Refresh phase. The current order goes to the discard pile. The other two cards move one space to the right. Then the top card of the draw pile is turned face up in the empty space."
+   },
+   "highlight": [
+    {
+     "target": "q-cur"
+    }
+   ],
+   "camera": [
+    "orders"
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "La carte jouée part",
+      "en": "The current order goes"
+     },
+     "highlight": [
+      {
+       "target": "discard"
+      },
+      {
+       "target": "o-r1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "La carte jouée part",
+      "en": "The current order goes"
+     },
+     "end": true,
+     "delta": {
+      "o-r1": {
+       "zone": "discard",
+       "index": 0
+      }
+     },
+     "highlight": [
+      {
+       "target": "q-cur"
+      },
+      {
+       "target": "o-t1"
+      },
+      {
+       "target": "o-p1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Les deux autres",
+      "en": "The other two"
+     },
+     "end": true,
+     "delta": {
+      "o-t1": {
+       "zone": "q-cur",
+       "index": 0
+      },
+      "o-p1": {
+       "zone": "q-next",
+       "index": 1
+      }
+     },
+     "highlight": [
+      {
+       "target": "q-next"
+      },
+      {
+       "target": "o-r2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "On retourne",
+      "en": "Then the top card"
+     },
+     "end": true,
+     "delta": {
+      "o-r2": {
+       "zone": "q-next",
+       "index": 0
+      }
+     },
+     "highlight": [
+      {
+       "target": "q-next"
+      },
+      {
+       "target": "deck"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p8"
+   ]
+  },
+  {
+   "id": "t2-alice",
+   "chapter": "turn",
+   "section": "t2",
+   "title": {
+    "fr": "Alice échange",
+    "en": "Alice trades"
+   },
+   "narration": {
+    "fr": "Au deuxième tour, l'action est Échanger. Dans sa colonne de droite, Alice échange sa fiole et le champignon voisin. La fiole monte dans la rangée du milieu, et aucune tuile ne tourne.",
+    "en": "On the second turn, the order is Trade. In her right-hand column, Alice swaps her vial with the mushrooms next to it. The vial moves up into the middle row, and neither tile turns."
+   },
+   "highlight": [
+    {
+     "target": "q-cur"
+    },
+    {
+     "target": "a-f3"
+    },
+    {
+     "target": "a-m2"
+    }
+   ],
+   "camera": [
+    "grid-p1"
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Dans sa colonne",
+      "en": "In her right-hand"
+     },
+     "highlight": [
+      {
+       "target": "a-f3"
+      },
+      {
+       "target": "a-m2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Dans sa colonne",
+      "en": "In her right-hand"
+     },
+     "end": true,
+     "delta": {
+      "a-f3": {
+       "zone": "grid-p1",
+       "cell": [
+        3,
+        1
+       ],
+       "rotate": 90
+      },
+      "a-m2": {
+       "zone": "grid-p1",
+       "cell": [
+        3,
+        2
+       ],
+       "rotate": 0
+      }
+     },
+     "highlight": [
+      {
+       "target": "a-f3"
+      },
+      {
+       "target": "a-m2"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p6"
+   ]
+  },
+  {
+   "id": "t2-bruno",
+   "chapter": "turn",
+   "section": "t2",
+   "title": {
+    "fr": "Bruno échange",
+    "en": "Bruno trades"
+   },
+   "narration": {
+    "fr": "Bruno échange son champignon avec la fiole voisine, à droite.",
+    "en": "Bruno swaps his mushrooms with the vial next to them, on the right."
+   },
+   "highlight": [
+    {
+     "target": "b-m3"
+    },
+    {
+     "target": "b-f1"
+    }
+   ],
+   "camera": [
+    "grid-p2"
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Bruno échange",
+      "en": "Bruno swaps"
+     },
+     "end": true,
+     "delta": {
+      "b-f1": {
+       "zone": "grid-p2",
+       "cell": [
+        1,
+        2
+       ],
+       "rotate": 90
+      },
+      "b-m3": {
+       "zone": "grid-p2",
+       "cell": [
+        2,
+        2
+       ],
+       "rotate": -90
+      }
+     },
+     "highlight": [
+      {
+       "target": "b-m3"
+      },
+      {
+       "target": "b-f1"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p6"
+   ]
+  },
+  {
+   "id": "t2-verif",
+   "chapter": "turn",
+   "section": "t2",
+   "title": {
+    "fr": "Bruno réalise la recette 2",
+    "en": "Bruno completes recipe 2"
+   },
+   "narration": {
+    "fr": "Vérification. Chez Bruno, l'œil, la potion, le champignon et la fiole se suivent, reliés de proche en proche. C'est la recette 2, dans l'ordre de sa rangée. Bruno prend son jeton numéro deux.",
+    "en": "Now comes the check phase. On Bruno's mat, the eye, the potion, the mushrooms and the vial follow one another, each linked to the next. That is recipe 2, in the order of its row. Bruno takes his token for recipe 2."
+   },
+   "highlight": [
+    {
+     "target": "rec2"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Chez Bruno",
+      "en": "On Bruno's mat"
+     },
+     "highlight": [
+      {
+       "target": "rec2"
+      },
+      {
+       "target": "b-f1"
+      },
+      {
+       "target": "b-m3"
+      },
+      {
+       "target": "b-p1"
+      },
+      {
+       "target": "b-o3"
+      },
+      {
+       "target": "b-f1:n"
+      },
+      {
+       "target": "b-m3:n"
+      },
+      {
+       "target": "b-m3:e"
+      },
+      {
+       "target": "b-p1:e"
+      },
+      {
+       "target": "b-p1:n"
+      },
+      {
+       "target": "b-o3:e"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Bruno prend",
+      "en": "Bruno takes"
+     },
+     "highlight": [
+      {
+       "target": "tok-p2"
+      },
+      {
+       "target": "t-b2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Bruno prend",
+      "en": "Bruno takes"
+     },
+     "end": true,
+     "delta": {
+      "t-b2": {
+       "zone": "tok-p2",
+       "index": 1
+      }
+     },
+     "highlight": [
+      {
+       "target": "tok-p2"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p8"
+   ]
+  },
+  {
+   "id": "t2-path",
+   "chapter": "turn",
+   "section": "t2",
+   "title": {
+    "fr": "Un chemin relié",
+    "en": "A linked path"
+   },
+   "narration": {
+    "fr": "Une recette réalisée, c'est un chemin. Chaque ingrédient est relié au suivant par des connecteurs qui se touchent, dans l'ordre de la recette. Le chemin peut tourner, et il se lit dans un sens ou dans l'autre.",
+    "en": "A completed recipe is a path. Each ingredient is linked to the next by connectors that meet, in the order of the recipe. The path may turn, and it can be read in either direction."
+   },
+   "highlight": [
+    {
+     "target": "b-f1"
+    },
+    {
+     "target": "b-m3"
+    },
+    {
+     "target": "b-p1"
+    },
+    {
+     "target": "b-o3"
+    },
+    {
+     "target": "b-f1:n"
+    },
+    {
+     "target": "b-m3:n"
+    },
+    {
+     "target": "b-m3:e"
+    },
+    {
+     "target": "b-p1:e"
+    },
+    {
+     "target": "b-p1:n"
+    },
+    {
+     "target": "b-o3:e"
+    }
+   ],
+   "camera": [
+    "grid-p2"
+   ],
+   "sourceRefs": [
+    "s1#p8"
+   ]
+  },
+  {
+   "id": "t2-maint",
+   "chapter": "turn",
+   "section": "t2",
+   "title": {
+    "fr": "Fin du tour",
+    "en": "Refresh"
+   },
+   "narration": {
+    "fr": "Fin du tour. La carte jouée part à la défausse. Les deux autres cartes avancent d'une place vers la droite. On retourne la première carte de la pioche sur la place libérée.",
+    "en": "Refresh phase. The current order goes to the discard pile. The other two cards move one space to the right. Then the top card of the draw pile is turned face up in the empty space."
+   },
+   "highlight": [
+    {
+     "target": "q-cur"
+    }
+   ],
+   "camera": [
+    "orders"
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "La carte jouée part",
+      "en": "The current order goes"
+     },
+     "highlight": [
+      {
+       "target": "discard"
+      },
+      {
+       "target": "o-t1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "La carte jouée part",
+      "en": "The current order goes"
+     },
+     "end": true,
+     "delta": {
+      "o-t1": {
+       "zone": "discard",
+       "index": 1
+      }
+     },
+     "highlight": [
+      {
+       "target": "q-cur"
+      },
+      {
+       "target": "o-r2"
+      },
+      {
+       "target": "o-p1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Les deux autres",
+      "en": "The other two"
+     },
+     "end": true,
+     "delta": {
+      "o-r2": {
+       "zone": "q-next",
+       "index": 1
+      },
+      "o-p1": {
+       "zone": "q-cur",
+       "index": 0
+      }
+     },
+     "highlight": [
+      {
+       "target": "q-next"
+      },
+      {
+       "target": "o-t2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "On retourne",
+      "en": "Then the top card"
+     },
+     "end": true,
+     "delta": {
+      "o-t2": {
+       "zone": "q-next",
+       "index": 0
+      }
+     },
+     "highlight": [
+      {
+       "target": "q-next"
+      },
+      {
+       "target": "deck"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p8"
+   ]
+  },
+  {
+   "id": "t3-alice",
+   "chapter": "turn",
+   "section": "t3",
+   "title": {
+    "fr": "Alice pousse",
+    "en": "Alice pushes"
+   },
+   "narration": {
+    "fr": "Au troisième tour, l'action est Pousser. Alice pousse la rangée du milieu d'une case vers la droite. La fiole sort au bout de la rangée, et Alice la remet dans la case libre, à gauche.",
+    "en": "On the third turn, the order is Push. Alice pushes the middle row one space to the right. The vial falls off the end of the row, and Alice puts it back in the empty space on the left."
+   },
+   "highlight": [
+    {
+     "target": "q-cur"
+    },
+    {
+     "target": "a-o3"
+    },
+    {
+     "target": "a-f2"
+    },
+    {
+     "target": "a-p1"
+    },
+    {
+     "target": "a-f3"
+    }
+   ],
+   "camera": [
+    "grid-p1"
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Alice pousse",
+      "en": "Alice pushes"
+     },
+     "highlight": [
+      {
+       "target": "a-o3"
+      },
+      {
+       "target": "a-f2"
+      },
+      {
+       "target": "a-p1"
+      },
+      {
+       "target": "a-f3"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Alice pousse",
+      "en": "Alice pushes"
+     },
+     "end": true,
+     "delta": {
+      "a-f2": {
+       "zone": "grid-p1",
+       "cell": [
+        2,
+        1
+       ],
+       "rotate": 0
+      },
+      "a-f3": {
+       "zone": "grid-p1",
+       "cell": [
+        4,
+        1
+       ],
+       "rotate": 90
+      },
+      "a-o3": {
+       "zone": "grid-p1",
+       "cell": [
+        1,
+        1
+       ],
+       "rotate": 270
+      },
+      "a-p1": {
+       "zone": "grid-p1",
+       "cell": [
+        3,
+        1
+       ],
+       "rotate": 90
+      }
+     },
+     "highlight": [
+      {
+       "target": "a-o3"
+      },
+      {
+       "target": "a-f2"
+      },
+      {
+       "target": "a-p1"
+      },
+      {
+       "target": "a-f3"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "La fiole sort",
+      "en": "The vial falls"
+     },
+     "end": true,
+     "delta": {
+      "a-f3": {
+       "zone": "grid-p1",
+       "cell": [
+        0,
+        1
+       ],
+       "rotate": 90
+      }
+     },
+     "highlight": [
+      {
+       "target": "a-o3"
+      },
+      {
+       "target": "a-f2"
+      },
+      {
+       "target": "a-p1"
+      },
+      {
+       "target": "a-f3"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p6"
+   ]
+  },
+  {
+   "id": "t3-bruno",
+   "chapter": "turn",
+   "section": "t3",
+   "title": {
+    "fr": "Bruno passe",
+    "en": "Bruno passes"
+   },
+   "narration": {
+    "fr": "Bruno, lui, ne veut pas déranger son plateau ce tour-ci. Il passe, et ne touche à rien.",
+    "en": "Bruno doesn't want to disturb his mat this turn. He passes and leaves everything as it is."
+   },
+   "highlight": [
+    {
+     "target": "grid-p2"
+    }
+   ],
+   "camera": [
+    "grid-p2"
+   ],
+   "sourceRefs": [
+    "s1#p5"
+   ]
+  },
+  {
+   "id": "t3-verif",
+   "chapter": "turn",
+   "section": "t3",
+   "title": {
+    "fr": "Alice réalise la recette 1",
+    "en": "Alice completes recipe 1"
+   },
+   "narration": {
+    "fr": "Vérification. Chez Alice, la potion, l'œil, la fiole et le champignon sont reliés. C'est la recette 1, prise par l'autre bout, et ça compte aussi. Alice prend son jeton numéro un.",
+    "en": "Now comes the check phase. On Alice's mat, the potion, the eye, the vial and the mushrooms are linked. That is recipe 1 taken from the other end, and it counts too. Alice takes her token for recipe 1."
+   },
+   "highlight": [
+    {
+     "target": "rec1"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Chez Alice",
+      "en": "On Alice's mat"
+     },
+     "highlight": [
+      {
+       "target": "rec1"
+      },
+      {
+       "target": "a-p3"
+      },
+      {
+       "target": "a-o3"
+      },
+      {
+       "target": "a-f3"
+      },
+      {
+       "target": "a-m1"
+      },
+      {
+       "target": "a-p3:e"
+      },
+      {
+       "target": "a-o3:e"
+      },
+      {
+       "target": "a-o3:n"
+      },
+      {
+       "target": "a-f3:n"
+      },
+      {
+       "target": "a-f3:e"
+      },
+      {
+       "target": "a-m1:e"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Alice prend",
+      "en": "Alice takes"
+     },
+     "highlight": [
+      {
+       "target": "tok-p1"
+      },
+      {
+       "target": "t-a1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Alice prend",
+      "en": "Alice takes"
+     },
+     "end": true,
+     "delta": {
+      "t-a1": {
+       "zone": "tok-p1",
+       "index": 0
+      }
+     },
+     "highlight": [
+      {
+       "target": "tok-p1"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p8"
+   ]
+  },
+  {
+   "id": "t3-maint",
+   "chapter": "turn",
+   "section": "t3",
+   "title": {
+    "fr": "Fin du tour",
+    "en": "Refresh"
+   },
+   "narration": {
+    "fr": "Fin du tour. La carte jouée part à la défausse. Les deux autres cartes avancent d'une place vers la droite. On retourne la première carte de la pioche sur la place libérée. Et un nouveau tour commence.",
+    "en": "Refresh phase. The current order goes to the discard pile. The other two cards move one space to the right. Then the top card of the draw pile is turned face up in the empty space. And a new turn begins."
+   },
+   "highlight": [
+    {
+     "target": "q-cur"
+    }
+   ],
+   "camera": [
+    "orders"
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "La carte jouée part",
+      "en": "The current order goes"
+     },
+     "highlight": [
+      {
+       "target": "discard"
+      },
+      {
+       "target": "o-p1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "La carte jouée part",
+      "en": "The current order goes"
+     },
+     "end": true,
+     "delta": {
+      "o-p1": {
+       "zone": "discard",
+       "index": 2
+      }
+     },
+     "highlight": [
+      {
+       "target": "q-cur"
+      },
+      {
+       "target": "o-r2"
+      },
+      {
+       "target": "o-t2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Les deux autres",
+      "en": "The other two"
+     },
+     "end": true,
+     "delta": {
+      "o-r2": {
+       "zone": "q-cur",
+       "index": 0
+      },
+      "o-t2": {
+       "zone": "q-next",
+       "index": 1
+      }
+     },
+     "highlight": [
+      {
+       "target": "q-next"
+      },
+      {
+       "target": "o-p2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "On retourne",
+      "en": "Then the top card"
+     },
+     "end": true,
+     "delta": {
+      "o-p2": {
+       "zone": "q-next",
+       "index": 0
+      }
+     },
+     "highlight": [
+      {
+       "target": "q-next"
+      },
+      {
+       "target": "deck"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p8"
+   ]
+  },
+  {
+   "id": "special-false",
+   "chapter": "special",
+   "section": "links",
+   "title": {
+    "fr": "Fausse connexion",
+    "en": "False connection"
+   },
+   "narration": {
+    "fr": "Une recette ne compte pas si deux de ses ingrédients sont reliés en dehors de l'ordre. À gauche, le champignon touche aussi la potion. C'est une fausse connexion. À droite, la potion est tournée autrement, et la recette 1 est réalisée.",
+    "en": "A recipe does not count if two of its ingredients are linked out of order. On the left, the mushrooms also touch the potion, which is a false connection. On the right, the potion is turned another way, and recipe 1 is complete."
+   },
+   "delta": {
+    "cat-bg": {
+     "zone": "cat",
+     "x": 0,
+     "y": 0
+    },
+    "fcx-m": {
+     "zone": "cat",
+     "x": 247,
+     "y": 250,
+     "rotate": 90,
+     "scale": 1.5
+    },
+    "fcx-f": {
+     "zone": "cat",
+     "x": 370,
+     "y": 250,
+     "rotate": 180,
+     "scale": 1.5
+    },
+    "fcx-o": {
+     "zone": "cat",
+     "x": 370,
+     "y": 373,
+     "rotate": 0,
+     "scale": 1.5
+    },
+    "fcx-p": {
+     "zone": "cat",
+     "x": 247,
+     "y": 373,
+     "rotate": 0,
+     "scale": 1.5
+    },
+    "fcrx-m": {
+     "zone": "cat",
+     "x": 251,
+     "y": 130
+    },
+    "fcrx-f": {
+     "zone": "cat",
+     "x": 303,
+     "y": 130
+    },
+    "fcrx-o": {
+     "zone": "cat",
+     "x": 355,
+     "y": 130
+    },
+    "fcrx-p": {
+     "zone": "cat",
+     "x": 407,
+     "y": 130
+    },
+    "fcy-m": {
+     "zone": "cat",
+     "x": 697,
+     "y": 250,
+     "rotate": 90,
+     "scale": 1.5
+    },
+    "fcy-f": {
+     "zone": "cat",
+     "x": 820,
+     "y": 250,
+     "rotate": 180,
+     "scale": 1.5
+    },
+    "fcy-o": {
+     "zone": "cat",
+     "x": 820,
+     "y": 373,
+     "rotate": 0,
+     "scale": 1.5
+    },
+    "fcy-p": {
+     "zone": "cat",
+     "x": 697,
+     "y": 373,
+     "rotate": 90,
+     "scale": 1.5
+    },
+    "fcry-m": {
+     "zone": "cat",
+     "x": 701,
+     "y": 130
+    },
+    "fcry-f": {
+     "zone": "cat",
+     "x": 753,
+     "y": 130
+    },
+    "fcry-o": {
+     "zone": "cat",
+     "x": 805,
+     "y": 130
+    },
+    "fcry-p": {
+     "zone": "cat",
+     "x": 857,
+     "y": 130
+    }
+   },
+   "highlight": [
+    {
+     "target": "fcx-m"
+    },
+    {
+     "target": "fcx-f"
+    },
+    {
+     "target": "fcx-o"
+    },
+    {
+     "target": "fcx-p"
+    },
+    {
+     "target": "fcrx-m"
+    },
+    {
+     "target": "fcrx-f"
+    },
+    {
+     "target": "fcrx-o"
+    },
+    {
+     "target": "fcrx-p"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "À gauche",
+      "en": "On the left"
+     },
+     "highlight": [
+      {
+       "target": "fcx-m:e",
+       "style": "danger"
+      },
+      {
+       "target": "fcx-p:n",
+       "style": "danger"
+      },
+      {
+       "target": "fcx-m",
+       "style": "danger"
+      },
+      {
+       "target": "fcx-p",
+       "style": "danger"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "fcx-p",
+       "text": {
+        "fr": "Fausse connexion ✗",
+        "en": "False connection ✗"
+       },
+       "position": "bottom",
+       "offset": [
+        54,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "À droite",
+      "en": "On the right"
+     },
+     "highlight": [
+      {
+       "target": "fcy-m"
+      },
+      {
+       "target": "fcy-f"
+      },
+      {
+       "target": "fcy-o"
+      },
+      {
+       "target": "fcy-p"
+      },
+      {
+       "target": "fcry-m"
+      },
+      {
+       "target": "fcry-f"
+      },
+      {
+       "target": "fcry-o"
+      },
+      {
+       "target": "fcry-p"
+      },
+      {
+       "target": "fcy-m:n"
+      },
+      {
+       "target": "fcy-f:e"
+      },
+      {
+       "target": "fcy-f:n"
+      },
+      {
+       "target": "fcy-o:n"
+      },
+      {
+       "target": "fcy-o:w"
+      },
+      {
+       "target": "fcy-p:n"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "fcy-p",
+       "text": {
+        "fr": "Recette réalisée ✓",
+        "en": "Recipe complete ✓"
+       },
+       "position": "bottom",
+       "offset": [
+        54,
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p8"
+   ]
+  },
+  {
+   "id": "special-kept",
+   "chapter": "special",
+   "section": "links",
+   "title": {
+    "fr": "Recette acquise",
+    "en": "Recipe kept"
+   },
+   "narration": {
+    "fr": "Une recette réalisée est acquise pour de bon. Ensuite, on peut déplacer ses tuiles pour préparer une autre recette. On peut aussi réaliser deux recettes au même tour et prendre les deux jetons.",
+    "en": "A completed recipe is kept for good. Afterwards, a player may move its tiles to work on another recipe. A player may also complete two recipes in the same turn and take both tokens."
+   },
+   "delta": {
+    "cat-bg": null,
+    "fcx-m": null,
+    "fcx-f": null,
+    "fcx-o": null,
+    "fcx-p": null,
+    "fcrx-m": null,
+    "fcrx-f": null,
+    "fcrx-o": null,
+    "fcrx-p": null,
+    "fcy-m": null,
+    "fcy-f": null,
+    "fcy-o": null,
+    "fcy-p": null,
+    "fcry-m": null,
+    "fcry-f": null,
+    "fcry-o": null,
+    "fcry-p": null
+   },
+   "highlight": [
+    {
+     "target": "tok-p1"
+    },
+    {
+     "target": "tok-p2"
+    }
+   ],
+   "sourceRefs": [
+    "s1#p8"
+   ]
+  },
+  {
+   "id": "special-empty",
+   "chapter": "special",
+   "section": "deck",
+   "title": {
+    "fr": "Pioche vide",
+    "en": "Empty draw pile"
+   },
+   "narration": {
+    "fr": "Plus tard dans la partie, la pioche est vide en fin de tour. On défausse l'action du tour, et les deux autres cartes avancent comme d'habitude.",
+    "en": "Later in the game, the draw pile is empty during the refresh phase. The current order is discarded and the other two cards move up as usual."
+   },
+   "state": {
+    "a-f1": {
+     "zone": "grid-p1",
+     "cell": [
+      0,
+      0
+     ],
+     "rotate": 270
+    },
+    "a-f2": {
+     "zone": "grid-p1",
+     "cell": [
+      1,
+      0
+     ],
+     "rotate": 180
+    },
+    "a-f3": {
+     "zone": "grid-p1",
+     "cell": [
+      2,
+      0
+     ],
+     "rotate": 180
+    },
+    "a-m1": {
+     "zone": "grid-p1",
+     "cell": [
+      3,
+      0
+     ],
+     "rotate": 180
+    },
+    "a-o1": {
+     "zone": "grid-p1",
+     "cell": [
+      0,
+      1
+     ],
+     "rotate": 90
+    },
+    "a-p2": {
+     "zone": "grid-p1",
+     "cell": [
+      1,
+      1
+     ],
+     "rotate": 180
+    },
+    "a-m3": {
+     "zone": "grid-p1",
+     "cell": [
+      2,
+      1
+     ],
+     "rotate": 270
+    },
+    "a-o2": {
+     "zone": "grid-p1",
+     "cell": [
+      3,
+      1
+     ],
+     "rotate": 0
+    },
+    "a-p1": {
+     "zone": "grid-p1",
+     "cell": [
+      0,
+      2
+     ],
+     "rotate": 90
+    },
+    "a-o3": {
+     "zone": "grid-p1",
+     "cell": [
+      1,
+      2
+     ],
+     "rotate": 0
+    },
+    "a-m2": {
+     "zone": "grid-p1",
+     "cell": [
+      2,
+      2
+     ],
+     "rotate": 270
+    },
+    "a-p3": {
+     "zone": "grid-p1",
+     "cell": [
+      3,
+      2
+     ],
+     "rotate": 0
+    },
+    "b-m2": {
+     "zone": "grid-p2",
+     "cell": [
+      0,
+      0
+     ],
+     "rotate": 270
+    },
+    "b-p3": {
+     "zone": "grid-p2",
+     "cell": [
+      1,
+      0
+     ],
+     "rotate": 0
+    },
+    "b-p2": {
+     "zone": "grid-p2",
+     "cell": [
+      2,
+      0
+     ],
+     "rotate": 180
+    },
+    "b-f1": {
+     "zone": "grid-p2",
+     "cell": [
+      3,
+      0
+     ],
+     "rotate": 270
+    },
+    "b-o1": {
+     "zone": "grid-p2",
+     "cell": [
+      0,
+      1
+     ],
+     "rotate": 180
+    },
+    "b-o3": {
+     "zone": "grid-p2",
+     "cell": [
+      1,
+      1
+     ],
+     "rotate": 270
+    },
+    "b-f2": {
+     "zone": "grid-p2",
+     "cell": [
+      2,
+      1
+     ],
+     "rotate": 270
+    },
+    "b-o2": {
+     "zone": "grid-p2",
+     "cell": [
+      3,
+      1
+     ],
+     "rotate": 270
+    },
+    "b-f3": {
+     "zone": "grid-p2",
+     "cell": [
+      0,
+      2
+     ],
+     "rotate": 0
+    },
+    "b-m1": {
+     "zone": "grid-p2",
+     "cell": [
+      1,
+      2
+     ],
+     "rotate": 90
+    },
+    "b-m3": {
+     "zone": "grid-p2",
+     "cell": [
+      2,
+      2
+     ],
+     "rotate": 90
+    },
+    "b-p1": {
+     "zone": "grid-p2",
+     "cell": [
+      3,
+      2
+     ],
+     "rotate": 180
+    },
+    "r-m1": {
+     "zone": "rec1",
+     "index": 0
+    },
+    "r-f1": {
+     "zone": "rec1",
+     "index": 1
+    },
+    "r-o1": {
+     "zone": "rec1",
+     "index": 2
+    },
+    "r-p1": {
+     "zone": "rec1",
+     "index": 3
+    },
+    "r-o2": {
+     "zone": "rec2",
+     "index": 0
+    },
+    "r-p2": {
+     "zone": "rec2",
+     "index": 1
+    },
+    "r-m2": {
+     "zone": "rec2",
+     "index": 2
+    },
+    "r-f2": {
+     "zone": "rec2",
+     "index": 3
+    },
+    "r-f3": {
+     "zone": "rec3",
+     "index": 0
+    },
+    "r-o3": {
+     "zone": "rec3",
+     "index": 1
+    },
+    "r-p3": {
+     "zone": "rec3",
+     "index": 2
+    },
+    "r-m3": {
+     "zone": "rec3",
+     "index": 3
+    },
+    "o-t4": {
+     "zone": "q-cur",
+     "index": 0
+    },
+    "o-r5": {
+     "zone": "q-next",
+     "index": 1
+    },
+    "o-p4": {
+     "zone": "q-next",
+     "index": 0
+    },
+    "o-r1": {
+     "zone": "discard",
+     "index": 0
+    },
+    "o-t1": {
+     "zone": "discard",
+     "index": 1
+    },
+    "o-p1": {
+     "zone": "discard",
+     "index": 2
+    },
+    "o-r2": {
+     "zone": "discard",
+     "index": 3
+    },
+    "o-t2": {
+     "zone": "discard",
+     "index": 4
+    },
+    "o-p2": {
+     "zone": "discard",
+     "index": 5
+    },
+    "o-r3": {
+     "zone": "discard",
+     "index": 6
+    },
+    "o-t3": {
+     "zone": "discard",
+     "index": 7
+    },
+    "o-p3": {
+     "zone": "discard",
+     "index": 8
+    },
+    "o-r4": {
+     "zone": "discard",
+     "index": 9
+    },
+    "t-a1": {
+     "zone": "tok-p1",
+     "index": 0
+    },
+    "t-a2": {
+     "zone": "tok-supply",
+     "x": 8,
+     "y": 60
+    },
+    "t-a3": {
+     "zone": "tok-p1",
+     "index": 2
+    },
+    "t-b1": {
+     "zone": "tok-p2",
+     "index": 0
+    },
+    "t-b2": {
+     "zone": "tok-p2",
+     "index": 1
+    },
+    "t-b3": {
+     "zone": "tok-supply",
+     "x": 42,
+     "y": 94
+    }
+   },
+   "highlight": [
+    {
+     "target": "deck"
+    }
+   ],
+   "camera": [
+    "orders"
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "On défausse",
+      "en": "The current order"
+     },
+     "highlight": [
+      {
+       "target": "q-cur"
+      },
+      {
+       "target": "discard"
+      },
+      {
+       "target": "o-r5"
+      },
+      {
+       "target": "o-p4"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "On défausse",
+      "en": "The current order"
+     },
+     "end": true,
+     "delta": {
+      "o-t4": {
+       "zone": "discard",
+       "index": 10
+      },
+      "o-r5": {
+       "zone": "q-cur",
+       "index": 0
+      },
+      "o-p4": {
+       "zone": "q-next",
+       "index": 1
+      }
+     },
+     "sequence": [
+      [
+       "o-t4"
+      ],
+      [
+       "o-r5",
+       "o-p4"
+      ]
+     ],
+     "highlight": [
+      {
+       "target": "q-cur"
+      },
+      {
+       "target": "q-next"
+      },
+      {
+       "target": "discard"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p8"
+   ]
+  },
+  {
+   "id": "special-reshuffle",
+   "chapter": "special",
+   "section": "deck",
+   "title": {
+    "fr": "On remélange",
+    "en": "Reshuffle"
+   },
+   "narration": {
+    "fr": "On mélange alors la défausse face cachée, et elle devient la nouvelle pioche. Puis on retourne sa première carte sur la place libre.",
+    "en": "The discard pile is then shuffled face down and becomes the new draw pile. Its top card is turned face up in the empty space."
+   },
+   "highlight": [
+    {
+     "target": "discard"
+    },
+    {
+     "target": "deck"
+    }
+   ],
+   "camera": [
+    "orders"
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "On mélange",
+      "en": "The discard pile is then"
+     },
+     "end": true,
+     "delta": {
+      "o-t4": {
+       "zone": "deck",
+       "index": 3,
+       "faceUp": false
+      },
+      "o-r1": {
+       "zone": "deck",
+       "index": 10,
+       "faceUp": false
+      },
+      "o-t1": {
+       "zone": "deck",
+       "index": 6,
+       "faceUp": false
+      },
+      "o-p1": {
+       "zone": "deck",
+       "index": 2,
+       "faceUp": false
+      },
+      "o-r2": {
+       "zone": "deck",
+       "index": 4,
+       "faceUp": false
+      },
+      "o-t2": {
+       "zone": "deck",
+       "index": 0,
+       "faceUp": false
+      },
+      "o-p2": {
+       "zone": "deck",
+       "index": 9,
+       "faceUp": false
+      },
+      "o-r3": {
+       "zone": "deck",
+       "index": 1,
+       "faceUp": false
+      },
+      "o-t3": {
+       "zone": "deck",
+       "index": 8,
+       "faceUp": false
+      },
+      "o-p3": {
+       "zone": "deck",
+       "index": 5,
+       "faceUp": false
+      },
+      "o-r4": {
+       "zone": "deck",
+       "index": 7,
+       "faceUp": false
+      }
+     },
+     "highlight": [
+      {
+       "target": "q-next"
+      },
+      {
+       "target": "o-r1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Puis on retourne",
+      "en": "Its top card"
+     },
+     "end": true,
+     "delta": {
+      "o-r1": {
+       "zone": "q-next",
+       "index": 0
+      }
+     },
+     "highlight": [
+      {
+       "target": "deck"
+      },
+      {
+       "target": "q-next"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p8"
+   ]
+  },
+  {
+   "id": "special-level2",
+   "chapter": "special",
+   "section": "levels",
+   "title": {
+    "fr": "Niveau 2",
+    "en": "Level 2"
+   },
+   "narration": {
+    "fr": "Au niveau 2, on ajoute la corne d'ogre. Chaque joueur a quinze tuiles sur une grille de cinq colonnes. Les recettes ont quatre, cinq et six ingrédients.",
+    "en": "At level 2, the ogre horn is added. Each player has fifteen tiles on a grid of five columns. The recipes have four, five and six ingredients."
+   },
+   "state": {
+    "a-o1": {
+     "zone": "grid-p1",
+     "cell": [
+      0,
+      0
+     ],
+     "rotate": 270
+    },
+    "a-c1": {
+     "zone": "grid-p1",
+     "cell": [
+      1,
+      0
+     ],
+     "rotate": 270
+    },
+    "a-f1": {
+     "zone": "grid-p1",
+     "cell": [
+      2,
+      0
+     ],
+     "rotate": 180
+    },
+    "a-p3": {
+     "zone": "grid-p1",
+     "cell": [
+      3,
+      0
+     ],
+     "rotate": 90
+    },
+    "a-p2": {
+     "zone": "grid-p1",
+     "cell": [
+      4,
+      0
+     ],
+     "rotate": 180
+    },
+    "a-m1": {
+     "zone": "grid-p1",
+     "cell": [
+      0,
+      1
+     ],
+     "rotate": 270
+    },
+    "a-p1": {
+     "zone": "grid-p1",
+     "cell": [
+      1,
+      1
+     ],
+     "rotate": 270
+    },
+    "a-c2": {
+     "zone": "grid-p1",
+     "cell": [
+      2,
+      1
+     ],
+     "rotate": 180
+    },
+    "a-m2": {
+     "zone": "grid-p1",
+     "cell": [
+      3,
+      1
+     ],
+     "rotate": 180
+    },
+    "a-f2": {
+     "zone": "grid-p1",
+     "cell": [
+      4,
+      1
+     ],
+     "rotate": 0
+    },
+    "a-c3": {
+     "zone": "grid-p1",
+     "cell": [
+      0,
+      2
+     ],
+     "rotate": 0
+    },
+    "a-o2": {
+     "zone": "grid-p1",
+     "cell": [
+      1,
+      2
+     ],
+     "rotate": 90
+    },
+    "a-m3": {
+     "zone": "grid-p1",
+     "cell": [
+      2,
+      2
+     ],
+     "rotate": 90
+    },
+    "a-o3": {
+     "zone": "grid-p1",
+     "cell": [
+      3,
+      2
+     ],
+     "rotate": 180
+    },
+    "a-f3": {
+     "zone": "grid-p1",
+     "cell": [
+      4,
+      2
+     ],
+     "rotate": 0
+    },
+    "b-p1": {
+     "zone": "grid-p2",
+     "cell": [
+      0,
+      0
+     ],
+     "rotate": 90
+    },
+    "b-c2": {
+     "zone": "grid-p2",
+     "cell": [
+      1,
+      0
+     ],
+     "rotate": 180
+    },
+    "b-m3": {
+     "zone": "grid-p2",
+     "cell": [
+      2,
+      0
+     ],
+     "rotate": 0
+    },
+    "b-o2": {
+     "zone": "grid-p2",
+     "cell": [
+      3,
+      0
+     ],
+     "rotate": 90
+    },
+    "b-p3": {
+     "zone": "grid-p2",
+     "cell": [
+      4,
+      0
+     ],
+     "rotate": 270
+    },
+    "b-o1": {
+     "zone": "grid-p2",
+     "cell": [
+      0,
+      1
+     ],
+     "rotate": 180
+    },
+    "b-p2": {
+     "zone": "grid-p2",
+     "cell": [
+      1,
+      1
+     ],
+     "rotate": 0
+    },
+    "b-f2": {
+     "zone": "grid-p2",
+     "cell": [
+      2,
+      1
+     ],
+     "rotate": 90
+    },
+    "b-c1": {
+     "zone": "grid-p2",
+     "cell": [
+      3,
+      1
+     ],
+     "rotate": 90
+    },
+    "b-o3": {
+     "zone": "grid-p2",
+     "cell": [
+      4,
+      1
+     ],
+     "rotate": 270
+    },
+    "b-m2": {
+     "zone": "grid-p2",
+     "cell": [
+      0,
+      2
+     ],
+     "rotate": 0
+    },
+    "b-c3": {
+     "zone": "grid-p2",
+     "cell": [
+      1,
+      2
+     ],
+     "rotate": 90
+    },
+    "b-m1": {
+     "zone": "grid-p2",
+     "cell": [
+      2,
+      2
+     ],
+     "rotate": 180
+    },
+    "b-f3": {
+     "zone": "grid-p2",
+     "cell": [
+      3,
+      2
+     ],
+     "rotate": 270
+    },
+    "b-f1": {
+     "zone": "grid-p2",
+     "cell": [
+      4,
+      2
+     ],
+     "rotate": 180
+    },
+    "r-c1": {
+     "zone": "rec1",
+     "index": 0
+    },
+    "r-m1": {
+     "zone": "rec1",
+     "index": 1
+    },
+    "r-f1": {
+     "zone": "rec1",
+     "index": 2
+    },
+    "r-o1": {
+     "zone": "rec1",
+     "index": 3
+    },
+    "r-p1": {
+     "zone": "rec2",
+     "index": 0
+    },
+    "r-o2": {
+     "zone": "rec2",
+     "index": 1
+    },
+    "r-c2": {
+     "zone": "rec2",
+     "index": 2
+    },
+    "r-m2": {
+     "zone": "rec2",
+     "index": 3
+    },
+    "r-f2": {
+     "zone": "rec2",
+     "index": 4
+    },
+    "r-f3": {
+     "zone": "rec3",
+     "index": 0
+    },
+    "r-p2": {
+     "zone": "rec3",
+     "index": 1
+    },
+    "r-o3": {
+     "zone": "rec3",
+     "index": 2
+    },
+    "r-c3": {
+     "zone": "rec3",
+     "index": 3
+    },
+    "r-m3": {
+     "zone": "rec3",
+     "index": 4
+    },
+    "r-p3": {
+     "zone": "rec3",
+     "index": 5
+    },
+    "o-r4": {
+     "zone": "q-cur",
+     "index": 0
+    },
+    "o-t3": {
+     "zone": "q-next",
+     "index": 1
+    },
+    "o-p2": {
+     "zone": "q-next",
+     "index": 0
+    },
+    "o-r3": {
+     "zone": "deck",
+     "index": 0,
+     "faceUp": false
+    },
+    "o-p3": {
+     "zone": "deck",
+     "index": 1,
+     "faceUp": false
+    },
+    "o-t2": {
+     "zone": "deck",
+     "index": 2,
+     "faceUp": false
+    },
+    "o-r2": {
+     "zone": "deck",
+     "index": 3,
+     "faceUp": false
+    },
+    "o-p1": {
+     "zone": "deck",
+     "index": 4,
+     "faceUp": false
+    },
+    "o-t1": {
+     "zone": "deck",
+     "index": 5,
+     "faceUp": false
+    },
+    "o-r1": {
+     "zone": "deck",
+     "index": 6,
+     "faceUp": false
+    },
+    "o-p4": {
+     "zone": "deck",
+     "index": 7,
+     "faceUp": false
+    },
+    "o-t4": {
+     "zone": "deck",
+     "index": 8,
+     "faceUp": false
+    },
+    "o-r5": {
+     "zone": "deck",
+     "index": 9,
+     "faceUp": false
+    },
+    "t-a1": {
+     "zone": "tok-supply",
+     "x": 8,
+     "y": 26
+    },
+    "t-a2": {
+     "zone": "tok-supply",
+     "x": 8,
+     "y": 60
+    },
+    "t-a3": {
+     "zone": "tok-supply",
+     "x": 8,
+     "y": 94
+    },
+    "t-b1": {
+     "zone": "tok-supply",
+     "x": 42,
+     "y": 26
+    },
+    "t-b2": {
+     "zone": "tok-supply",
+     "x": 42,
+     "y": 60
+    },
+    "t-b3": {
+     "zone": "tok-supply",
+     "x": 42,
+     "y": 94
+    },
+    "po-a-r": {
+     "zone": "perso-p1",
+     "index": 0
+    },
+    "po-a-t": {
+     "zone": "perso-p1",
+     "index": 1
+    },
+    "po-a-p": {
+     "zone": "perso-p1",
+     "index": 2
+    },
+    "po-b-r": {
+     "zone": "perso-p2",
+     "index": 0
+    },
+    "po-b-t": {
+     "zone": "perso-p2",
+     "index": 1
+    },
+    "po-b-p": {
+     "zone": "perso-p2",
+     "index": 2
+    }
+   },
+   "highlight": [
+    {
+     "target": "a-c1"
+    },
+    {
+     "target": "a-c2"
+    },
+    {
+     "target": "a-c3"
+    },
+    {
+     "target": "b-c2"
+    },
+    {
+     "target": "b-c1"
+    },
+    {
+     "target": "b-c3"
+    },
+    {
+     "target": "r-c1"
+    },
+    {
+     "target": "r-c2"
+    },
+    {
+     "target": "r-c3"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Chaque joueur",
+      "en": "Each player"
+     },
+     "highlight": [
+      {
+       "target": "grid-p1"
+      },
+      {
+       "target": "grid-p2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Les recettes",
+      "en": "The recipes"
+     },
+     "highlight": [
+      {
+       "target": "rec1"
+      },
+      {
+       "target": "rec2"
+      },
+      {
+       "target": "rec3"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p4"
+   ]
+  },
+  {
+   "id": "special-level3",
+   "chapter": "special",
+   "section": "levels",
+   "title": {
+    "fr": "Niveau 3",
+    "en": "Level 3"
+   },
+   "narration": {
+    "fr": "Au niveau 3, que l'on ne montre pas ici, on ajoute aussi les ailes de vampire nain. La dernière colonne de la grille se remplit, et les recettes ont cinq, six et sept ingrédients.",
+    "en": "At level 3, not shown here, the dwarf vampire wings are added too. The last column of the grid fills up, and the recipes have five, six and seven ingredients."
+   },
+   "highlight": [
+    {
+     "target": "grid-p1"
+    }
+   ],
+   "callouts": [
+    {
+     "target": "grid-p1",
+     "text": {
+      "fr": "Niveau 3 : 6 colonnes × 3 rangées",
+      "en": "Level 3: 6 columns × 3 rows"
+     },
+     "position": "bottom"
+    }
+   ],
+   "sourceRefs": [
+    "s1#p4"
+   ]
+  },
+  {
+   "id": "special-personal",
+   "chapter": "special",
+   "section": "levels",
+   "title": {
+    "fr": "Actions personnelles",
+    "en": "Personal orders"
+   },
+   "narration": {
+    "fr": "Aux niveaux 2 et 3, chaque joueur a aussi trois actions personnelles, Pivoter, Échanger et Pousser. Pendant la phase action, à n'importe quel tour, il peut en jouer une au lieu de l'action du tour. Chacune ne sert qu'une fois dans la partie, mieux vaut donc la garder pour un tour où l'action du tour ne l'aide pas.",
+    "en": "At levels 2 and 3, each player also has three personal orders, Rotate, Trade and Push. During the order phase of any turn, a player may play one instead of the current order. Each one can be used only once per game, so it is best kept for a turn when the current order does not help."
+   },
+   "highlight": [
+    {
+     "target": "perso-p1"
+    },
+    {
+     "target": "perso-p2"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Pendant la phase action",
+      "en": "During the order phase"
+     },
+     "highlight": [
+      {
+       "target": "perso-p1"
+      },
+      {
+       "target": "q-cur"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p7"
+   ]
+  },
+  {
+   "id": "special-personal-play",
+   "chapter": "special",
+   "section": "levels",
+   "title": {
+    "fr": "Alice joue une action personnelle",
+    "en": "Alice plays a personal order"
+   },
+   "narration": {
+    "fr": "Phase action, au niveau 2. L'action du tour est Pivoter, mais elle n'aide pas Alice. Elle joue à la place sa propre action Pousser, puis la retourne face cachée. Elle pousse la rangée du milieu vers la droite. La fiole sort au bout et revient à gauche.",
+    "en": "Order phase, at level 2. The current order is Rotate, but it does not help Alice. Instead, she plays her personal Push order and turns it face down. She pushes the middle row to the right. The vial falls off the end and comes back in on the left."
+   },
+   "highlight": [
+    {
+     "target": "q-cur"
+    }
+   ],
+   "camera": [
+    "grid-p1",
+    "perso-p1",
+    "q-cur"
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Elle joue à la place",
+      "en": "Instead, she plays"
+     },
+     "highlight": [
+      {
+       "target": "po-a-p"
+      },
+      {
+       "target": "q-cur"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Elle joue à la place",
+      "en": "Instead, she plays"
+     },
+     "end": true,
+     "delta": {
+      "po-a-p": {
+       "zone": "perso-p1",
+       "index": 2,
+       "faceUp": false
+      }
+     },
+     "highlight": [
+      {
+       "target": "a-m1"
+      },
+      {
+       "target": "a-p1"
+      },
+      {
+       "target": "a-c2"
+      },
+      {
+       "target": "a-m2"
+      },
+      {
+       "target": "a-f2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Elle pousse",
+      "en": "She pushes"
+     },
+     "end": true,
+     "delta": {
+      "a-m1": {
+       "zone": "grid-p1",
+       "cell": [
+        1,
+        1
+       ],
+       "rotate": 270
+      },
+      "a-p1": {
+       "zone": "grid-p1",
+       "cell": [
+        2,
+        1
+       ],
+       "rotate": 270
+      },
+      "a-c2": {
+       "zone": "grid-p1",
+       "cell": [
+        3,
+        1
+       ],
+       "rotate": 180
+      },
+      "a-m2": {
+       "zone": "grid-p1",
+       "cell": [
+        4,
+        1
+       ],
+       "rotate": 180
+      },
+      "a-f2": {
+       "zone": "grid-p1",
+       "cell": [
+        5,
+        1
+       ],
+       "rotate": 0
+      }
+     },
+     "highlight": [
+      {
+       "target": "a-m1"
+      },
+      {
+       "target": "a-p1"
+      },
+      {
+       "target": "a-c2"
+      },
+      {
+       "target": "a-m2"
+      },
+      {
+       "target": "a-f2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "La fiole sort",
+      "en": "The vial falls"
+     },
+     "end": true,
+     "delta": {
+      "a-f2": {
+       "zone": "grid-p1",
+       "cell": [
+        0,
+        1
+       ],
+       "rotate": 0
+      }
+     },
+     "highlight": [
+      {
+       "target": "a-m1"
+      },
+      {
+       "target": "a-p1"
+      },
+      {
+       "target": "a-c2"
+      },
+      {
+       "target": "a-m2"
+      },
+      {
+       "target": "a-f2"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p7"
+   ]
+  },
+  {
+   "id": "special-personal-check",
+   "chapter": "special",
+   "section": "levels",
+   "title": {
+    "fr": "Seulement pour elle",
+    "en": "Only for her"
+   },
+   "narration": {
+    "fr": "Son action Pousser remplace l'action du tour pour elle seule. Bruno, lui, applique Pivoter. Et Alice réalise la recette 1, qu'elle n'aurait pas eue en pivotant.",
+    "en": "Her Push order replaces the current order for her alone. Bruno applies Rotate. And Alice completes recipe 1, which she could not have done by rotating."
+   },
+   "highlight": [
+    {
+     "target": "po-a-p"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Bruno, lui",
+      "en": "Bruno applies"
+     },
+     "highlight": [
+      {
+       "target": "b-p1"
+      },
+      {
+       "target": "q-cur"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Bruno, lui",
+      "en": "Bruno applies"
+     },
+     "end": true,
+     "delta": {
+      "b-p1": {
+       "zone": "grid-p2",
+       "cell": [
+        0,
+        0
+       ],
+       "rotate": 180
+      }
+     },
+     "highlight": [
+      {
+       "target": "rec1"
+      },
+      {
+       "target": "a-o1"
+      },
+      {
+       "target": "a-f2"
+      },
+      {
+       "target": "a-m1"
+      },
+      {
+       "target": "a-c1"
+      },
+      {
+       "target": "a-o1:w"
+      },
+      {
+       "target": "a-f2:n"
+      },
+      {
+       "target": "a-f2:e"
+      },
+      {
+       "target": "a-m1:n"
+      },
+      {
+       "target": "a-m1:e"
+      },
+      {
+       "target": "a-c1:w"
+      },
+      {
+       "target": "tok-p1"
+      },
+      {
+       "target": "b-p1"
+      },
+      {
+       "target": "t-a1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Et Alice",
+      "en": "And Alice"
+     },
+     "end": true,
+     "delta": {
+      "t-a1": {
+       "zone": "tok-p1",
+       "index": 0
+      }
+     },
+     "highlight": [
+      {
+       "target": "rec1"
+      },
+      {
+       "target": "a-o1"
+      },
+      {
+       "target": "a-f2"
+      },
+      {
+       "target": "a-m1"
+      },
+      {
+       "target": "a-c1"
+      },
+      {
+       "target": "a-o1:w"
+      },
+      {
+       "target": "a-f2:n"
+      },
+      {
+       "target": "a-f2:e"
+      },
+      {
+       "target": "a-m1:n"
+      },
+      {
+       "target": "a-m1:e"
+      },
+      {
+       "target": "a-c1:w"
+      },
+      {
+       "target": "tok-p1"
+      },
+      {
+       "target": "b-p1"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p7",
+    "s1#p8"
+   ]
+  },
+  {
+   "id": "end-later",
+   "chapter": "end",
+   "title": {
+    "fr": "Quelques tours plus tard",
+    "en": "A few turns later"
+   },
+   "narration": {
+    "fr": "Revenons à la partie de niveau 1, quelques tours plus tard. Alice a déjà les recettes 1 et 3. Bruno a les recettes 1 et 2. L'action du tour est Pivoter.",
+    "en": "Back to the level 1 game, a few turns later. Alice already has recipes 1 and 3. Bruno has recipes 1 and 2. The current order is Rotate."
+   },
+   "state": {
+    "a-f1": {
+     "zone": "grid-p1",
+     "cell": [
+      0,
+      0
+     ],
+     "rotate": 270
+    },
+    "a-f2": {
+     "zone": "grid-p1",
+     "cell": [
+      1,
+      0
+     ],
+     "rotate": 180
+    },
+    "a-f3": {
+     "zone": "grid-p1",
+     "cell": [
+      2,
+      0
+     ],
+     "rotate": 180
+    },
+    "a-m1": {
+     "zone": "grid-p1",
+     "cell": [
+      3,
+      0
+     ],
+     "rotate": 180
+    },
+    "a-o1": {
+     "zone": "grid-p1",
+     "cell": [
+      0,
+      1
+     ],
+     "rotate": 90
+    },
+    "a-p2": {
+     "zone": "grid-p1",
+     "cell": [
+      1,
+      1
+     ],
+     "rotate": 180
+    },
+    "a-m3": {
+     "zone": "grid-p1",
+     "cell": [
+      2,
+      1
+     ],
+     "rotate": 270
+    },
+    "a-o2": {
+     "zone": "grid-p1",
+     "cell": [
+      3,
+      1
+     ],
+     "rotate": 0
+    },
+    "a-p1": {
+     "zone": "grid-p1",
+     "cell": [
+      0,
+      2
+     ],
+     "rotate": 90
+    },
+    "a-o3": {
+     "zone": "grid-p1",
+     "cell": [
+      1,
+      2
+     ],
+     "rotate": 0
+    },
+    "a-m2": {
+     "zone": "grid-p1",
+     "cell": [
+      2,
+      2
+     ],
+     "rotate": 270
+    },
+    "a-p3": {
+     "zone": "grid-p1",
+     "cell": [
+      3,
+      2
+     ],
+     "rotate": 0
+    },
+    "b-m2": {
+     "zone": "grid-p2",
+     "cell": [
+      0,
+      0
+     ],
+     "rotate": 270
+    },
+    "b-p3": {
+     "zone": "grid-p2",
+     "cell": [
+      1,
+      0
+     ],
+     "rotate": 0
+    },
+    "b-p2": {
+     "zone": "grid-p2",
+     "cell": [
+      2,
+      0
+     ],
+     "rotate": 180
+    },
+    "b-f1": {
+     "zone": "grid-p2",
+     "cell": [
+      3,
+      0
+     ],
+     "rotate": 270
+    },
+    "b-o1": {
+     "zone": "grid-p2",
+     "cell": [
+      0,
+      1
+     ],
+     "rotate": 180
+    },
+    "b-o3": {
+     "zone": "grid-p2",
+     "cell": [
+      1,
+      1
+     ],
+     "rotate": 270
+    },
+    "b-f2": {
+     "zone": "grid-p2",
+     "cell": [
+      2,
+      1
+     ],
+     "rotate": 270
+    },
+    "b-o2": {
+     "zone": "grid-p2",
+     "cell": [
+      3,
+      1
+     ],
+     "rotate": 270
+    },
+    "b-f3": {
+     "zone": "grid-p2",
+     "cell": [
+      0,
+      2
+     ],
+     "rotate": 0
+    },
+    "b-m1": {
+     "zone": "grid-p2",
+     "cell": [
+      1,
+      2
+     ],
+     "rotate": 90
+    },
+    "b-m3": {
+     "zone": "grid-p2",
+     "cell": [
+      2,
+      2
+     ],
+     "rotate": 90
+    },
+    "b-p1": {
+     "zone": "grid-p2",
+     "cell": [
+      3,
+      2
+     ],
+     "rotate": 180
+    },
+    "r-m1": {
+     "zone": "rec1",
+     "index": 0
+    },
+    "r-f1": {
+     "zone": "rec1",
+     "index": 1
+    },
+    "r-o1": {
+     "zone": "rec1",
+     "index": 2
+    },
+    "r-p1": {
+     "zone": "rec1",
+     "index": 3
+    },
+    "r-o2": {
+     "zone": "rec2",
+     "index": 0
+    },
+    "r-p2": {
+     "zone": "rec2",
+     "index": 1
+    },
+    "r-m2": {
+     "zone": "rec2",
+     "index": 2
+    },
+    "r-f2": {
+     "zone": "rec2",
+     "index": 3
+    },
+    "r-f3": {
+     "zone": "rec3",
+     "index": 0
+    },
+    "r-o3": {
+     "zone": "rec3",
+     "index": 1
+    },
+    "r-p3": {
+     "zone": "rec3",
+     "index": 2
+    },
+    "r-m3": {
+     "zone": "rec3",
+     "index": 3
+    },
+    "o-r1": {
+     "zone": "q-cur",
+     "index": 0
+    },
+    "o-p2": {
+     "zone": "q-next",
+     "index": 1
+    },
+    "o-t3": {
+     "zone": "q-next",
+     "index": 0
+    },
+    "o-t2": {
+     "zone": "deck",
+     "index": 0,
+     "faceUp": false
+    },
+    "o-r3": {
+     "zone": "deck",
+     "index": 1,
+     "faceUp": false
+    },
+    "o-p1": {
+     "zone": "deck",
+     "index": 2,
+     "faceUp": false
+    },
+    "o-t4": {
+     "zone": "deck",
+     "index": 3,
+     "faceUp": false
+    },
+    "o-r2": {
+     "zone": "deck",
+     "index": 4,
+     "faceUp": false
+    },
+    "o-p3": {
+     "zone": "deck",
+     "index": 5,
+     "faceUp": false
+    },
+    "o-t1": {
+     "zone": "deck",
+     "index": 6,
+     "faceUp": false
+    },
+    "o-r4": {
+     "zone": "deck",
+     "index": 7,
+     "faceUp": false
+    },
+    "o-r5": {
+     "zone": "discard",
+     "index": 0
+    },
+    "o-p4": {
+     "zone": "discard",
+     "index": 1
+    },
+    "t-a1": {
+     "zone": "tok-p1",
+     "index": 0
+    },
+    "t-a2": {
+     "zone": "tok-supply",
+     "x": 8,
+     "y": 60
+    },
+    "t-a3": {
+     "zone": "tok-p1",
+     "index": 2
+    },
+    "t-b1": {
+     "zone": "tok-p2",
+     "index": 0
+    },
+    "t-b2": {
+     "zone": "tok-p2",
+     "index": 1
+    },
+    "t-b3": {
+     "zone": "tok-supply",
+     "x": 42,
+     "y": 94
+    }
+   },
+   "highlight": [
+    {
+     "target": "tok-p1"
+    },
+    {
+     "target": "tok-p2"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "L'action du tour",
+      "en": "The current order"
+     },
+     "highlight": [
+      {
+       "target": "q-cur"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p9"
+   ]
+  },
+  {
+   "id": "end-win",
+   "chapter": "end",
+   "title": {
+    "fr": "Alice gagne",
+    "en": "Alice wins"
+   },
+   "narration": {
+    "fr": "Alice fait pivoter sa potion dans le sens inverse des aiguilles d'une montre. Sa fiole, son champignon, sa potion et son œil sont maintenant reliés, c'est la recette 2. Avec son troisième jeton, Alice remporte le concours de potions.",
+    "en": "Alice rotates her potion counterclockwise. Her vial, mushrooms, potion and eye are now linked, which is recipe 2. With her third token, Alice wins the potion contest."
+   },
+   "delta": {
+    "b-m2": {
+     "zone": "grid-p2",
+     "cell": [
+      0,
+      0
+     ],
+     "rotate": 360
+    }
+   },
+   "highlight": [
+    {
+     "target": "a-p2"
+    }
+   ],
+   "camera": [
+    "main",
+    "grid-p1",
+    "tok-p1"
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "Alice fait pivoter",
+      "en": "Alice rotates"
+     },
+     "end": true,
+     "delta": {
+      "a-p2": {
+       "zone": "grid-p1",
+       "cell": [
+        1,
+        1
+       ],
+       "rotate": 90
+      }
+     },
+     "highlight": [
+      {
+       "target": "rec2"
+      },
+      {
+       "target": "a-f3"
+      },
+      {
+       "target": "a-m3"
+      },
+      {
+       "target": "a-p2"
+      },
+      {
+       "target": "a-o3"
+      },
+      {
+       "target": "a-f3:n"
+      },
+      {
+       "target": "a-m3:e"
+      },
+      {
+       "target": "a-m3:n"
+      },
+      {
+       "target": "a-p2:n"
+      },
+      {
+       "target": "a-p2:e"
+      },
+      {
+       "target": "a-o3:n"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Avec son troisième jeton",
+      "en": "With her third token"
+     },
+     "highlight": [
+      {
+       "target": "tok-p1"
+      },
+      {
+       "target": "t-a2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Avec son troisième jeton",
+      "en": "With her third token"
+     },
+     "end": true,
+     "delta": {
+      "t-a2": {
+       "zone": "tok-p1",
+       "index": 1
+      }
+     },
+     "highlight": [
+      {
+       "target": "tok-p1"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p8",
+    "s1#p9"
+   ]
+  },
+  {
+   "id": "end-tie",
+   "chapter": "end",
+   "title": {
+    "fr": "Égalité",
+    "en": "Tie"
+   },
+   "narration": {
+    "fr": "Si plusieurs joueurs réalisent leur troisième recette au même tour, celui qui a utilisé le moins d'actions personnelles gagne. S'ils sont encore à égalité, ils forment au hasard une nouvelle recette de cinq ingrédients, et le premier à la réaliser gagne. Si l'égalité persiste, ils gagnent ensemble.",
+    "en": "If several players complete their third recipe in the same turn, the one who used the fewest personal orders wins. If they are still tied, they make a random new recipe of five ingredients, and the first to complete it wins. If the tie remains, they share the win."
+   },
+   "highlight": [
+    {
+     "target": "tok-p1"
+    },
+    {
+     "target": "perso-p1"
+    }
+   ],
+   "beats": [
+    {
+     "at": {
+      "fr": "S'ils sont encore",
+      "en": "If they are still"
+     },
+     "highlight": [
+      {
+       "target": "main"
+      }
+     ]
+    }
+   ],
+   "sourceRefs": [
+    "s1#p9"
+   ]
+  },
+  {
+   "id": "end-handicap",
+   "chapter": "end",
+   "title": {
+    "fr": "Handicap",
+    "en": "Handicap"
+   },
+   "narration": {
+    "fr": "Pour équilibrer une partie entre joueurs d'expérience différente, un joueur très expérimenté peut jouer sans actions personnelles, et un joueur expérimenté avec une seule.",
+    "en": "To balance a game between players with different experience, a very experienced player may play without personal orders, and an experienced player with only one."
+   },
+   "highlight": [
+    {
+     "target": "perso-p1"
+    },
+    {
+     "target": "perso-p2"
+    }
+   ],
+   "sourceRefs": [
+    "s1#p9"
+   ]
+  },
+  {
+   "id": "end-solo",
+   "chapter": "end",
+   "title": {
+    "fr": "Jeu solo",
+    "en": "Solo play"
+   },
+   "narration": {
+    "fr": "En solo, le joueur affronte la pioche. Il doit réaliser ses trois recettes avant qu'elle s'épuise pour la deuxième fois. Pour corser le jeu, on retire au hasard une carte action autre que Pivoter.",
+    "en": "In solo play, the player plays against the draw pile. They must complete their three recipes before it runs out for the second time. For a harder game, one random order card other than Rotate is removed."
+   },
+   "highlight": [
+    {
+     "target": "deck"
+    },
+    {
+     "target": "discard"
+    }
+   ],
+   "camera": [
+    "orders"
+   ],
+   "sourceRefs": [
+    "s1#p9"
+   ]
+  }
+ ]
+}

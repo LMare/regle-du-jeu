@@ -1,0 +1,61 @@
+{
+ "_note": "Mesuré avec scripts/art-tools.py slots (milieu des traits, en px de l'image). Case n° c centrée en first_center + c·pitch.",
+ "plateau-perso-1.webp": {
+  "image": "plateau-perso-1.webp",
+  "image_size": [
+   900,
+   384
+  ],
+  "cols": 6,
+  "rows": 3,
+  "size": [
+   92.8,
+   94.0
+  ],
+  "pitch": [
+   124.0,
+   128.0
+  ],
+  "first_center": [
+   194.9,
+   64.2
+  ],
+  "stroke": [
+   5.1,
+   5.5
+  ],
+  "max_error": [
+   2.8,
+   0.8
+  ]
+ },
+ "plateau-perso-2.webp": {
+  "image": "plateau-perso-2.webp",
+  "image_size": [
+   900,
+   384
+  ],
+  "cols": 6,
+  "rows": 3,
+  "size": [
+   93.2,
+   95.2
+  ],
+  "pitch": [
+   124.0,
+   128.0
+  ],
+  "first_center": [
+   193.9,
+   64.9
+  ],
+  "stroke": [
+   5.0,
+   4.8
+  ],
+  "max_error": [
+   2.5,
+   1.5
+  ]
+ }
+}
