@@ -70,7 +70,7 @@ ROLES = [  # id, fr, en, icône, action fr/en, privilège fr/en
 X0 = 655
 # --- Rôles choisis : sous les domaines, à côté des vignettes
 for i, (p, n, _) in enumerate(PLAYERS):
-    zone({"id": f"taken-{p}", "kind": "slot", "layout": "free", "owner": p, "label": T(f"Rôle de {n}", f"{n}'s role"),
+    zone({"id": f"taken-{p}", "kind": "slot", "layout": "free", "owner": p, "label": T((f"Rôle d'{n}" if n[0] in "AEIOUÉ" else f"Rôle de {n}"), f"{n}'s role"),
           "rect": [292 + i * 116, 694, 108, 160]})
 # --- Rôles disponibles
 zone({"id": "roles", "kind": "area", "layout": "free", "label": T("Rôles disponibles", "Available roles"), "rect": [X0, 8, 737, 158]})
@@ -136,7 +136,7 @@ def prod(fr, en, col, cost, vp, circ, good):
     pl = "s" if circ > 1 else ""
     return B(fr, en, col, cost, vp, circ, good,
              short=[(f"Transforme {gfr} {ic}", f"Processes {gen} {ic}")],
-             long=[(f"Transforme ta récolte {dfr} {ic} :", f"Processes your {gen} crop {ic}:"),
+             long=[(f"Transforme la récolte {dfr} {ic} :", f"Processes the {gen} crop {ic}:"),
                    (f"{circ} cercle{pl} → jusqu'à {circ} baril{pl}", f"{circ} circle{pl} → up to {circ} good{pl}")],)
 
 
@@ -146,46 +146,46 @@ BLD = {
     "ssugar": prod("Petite raffinerie", "Small sugar mill", 1, 2, 1, 1, "sugar"),
     "smarket": B("Petit marché", "Small market", 1, 1, 1, 1,
                  short=[("Marchand : +1 doublon", "Trader: +1 doubloon")],
-                 long=[("Marchand : quand tu vends,", "Trader: when you sell,"), ("+1 doublon de la banque", "+1 doubloon from the bank")]),
+                 long=[("Marchand : à chaque vente,", "Trader: on each sale,"), ("+1 doublon de la banque", "+1 doubloon from the bank")]),
     "hacienda": B("Hacienda", "Hacienda", 1, 2, 1, 1,
                   short=[("Paysan : +1 tuile cachée", "Settler: +1 hidden tile")],
-                  long=[("Paysan : prends en plus une", "Settler: also take one"), ("plantation de la pioche", "plantation from the draw pile")]),
+                  long=[("Paysan : on prend en plus une", "Settler: the owner also takes one"), ("plantation de la pioche", "plantation from the draw pile")]),
     "hut": B("Baraque de chantier", "Construction hut", 1, 2, 1, 1,
              short=[("Paysan : carrière permise", "Settler: quarry allowed")],
-             long=[("Paysan : tu peux prendre une", "Settler: you may take a"), ("carrière au lieu d'une plantation", "quarry instead of a plantation")]),
+             long=[("Paysan : on peut prendre une", "Settler: the owner may take a"), ("carrière au lieu d'une plantation", "quarry instead of a plantation")]),
     "swarehouse": B("Petit entrepôt", "Small warehouse", 1, 3, 1, 1,
                     short=[("Capitaine : garde 1 type", "Captain: store 1 kind")],
-                    long=[("Fin du Capitaine : garde tous", "End of captain: keep all"), ("tes barils d'un type, en plus", "your goods of one kind, too")]),
+                    long=[("Fin du Capitaine : on garde tous", "End of captain: the owner keeps all"), ("ses barils d'un type, en plus", "barrels of one kind, too")]),
     # colonne 2
     "lindigo": prod("Grande teinturerie", "Large indigo plant", 2, 3, 2, 3, "indigo"),
     "lsugar": prod("Grande raffinerie", "Large sugar mill", 2, 4, 2, 3, "sugar"),
     "hospice": B("Refuge", "Hospice", 2, 4, 2, 1,
                  short=[("Paysan : +1 colon sur la tuile", "Settler: +1 colonist on tile")],
-                 long=[("Paysan : un colon de la réserve", "Settler: a colonist from the"), ("sur le cercle de ta nouvelle tuile", "supply on your new tile's circle")]),
+                 long=[("Paysan : un colon de la réserve", "Settler: a colonist from the"), ("sur le cercle de la nouvelle tuile", "supply on the new tile's circle")]),
     "office": B("Comptoir", "Office", 2, 5, 2, 1,
                 short=[("Marchand : type déjà vendu OK", "Trader: repeat kinds OK")],
-                long=[("Marchand : tu peux vendre un type", "Trader: you may sell a kind"), ("déjà présent dans la maison", "already in the trading house")]),
+                long=[("Marchand : on peut vendre un type", "Trader: the owner may sell a kind"), ("déjà dans la maison de commerce", "already in the trading house")]),
     "lmarket": B("Grand marché", "Large market", 2, 5, 2, 1,
                  short=[("Marchand : +2 doublons", "Trader: +2 doubloons")],
-                 long=[("Marchand : quand tu vends,", "Trader: when you sell,"), ("+2 doublons de la banque", "+2 doubloons from the bank")]),
+                 long=[("Marchand : à chaque vente,", "Trader: on each sale,"), ("+2 doublons de la banque", "+2 doubloons from the bank")]),
     "lwarehouse": B("Grand entrepôt", "Large warehouse", 2, 6, 2, 1,
                     short=[("Capitaine : garde 2 types", "Captain: store 2 kinds")],
-                    long=[("Fin du Capitaine : garde tous", "End of captain: keep all"), ("tes barils de deux types, en plus", "your goods of two kinds, too")]),
+                    long=[("Fin du Capitaine : on garde tous", "End of captain: the owner keeps all"), ("ses barils de deux types, en plus", "barrels of two kinds, too")]),
     # colonne 3
     "tobacco": prod("Séchoir à tabac", "Tobacco storage", 3, 5, 3, 3, "tobacco"),
     "coffee": prod("Brûlerie de café", "Coffee roaster", 3, 6, 3, 2, "coffee"),
     "factory": B("Manufacture", "Factory", 3, 7, 3, 1,
-                 short=[("Producteur : doublons / types", "Craftsman: coins per kinds")],
+                 short=[("Producteur : doublons / types", "Craftsman: doubloons by kinds")],
                  long=[("Producteur : 2, 3, 4, 5 types produits", "Craftsman: 2, 3, 4, 5 kinds made"), ("→ 1, 2, 3, 5 doublons", "→ 1, 2, 3, 5 doubloons")]),
     "university": B("Université", "University", 3, 8, 3, 1,
                     short=[("Bâtisseur : +1 colon dessus", "Builder: +1 colonist on it")],
-                    long=[("Bâtisseur : un colon de la réserve", "Builder: a colonist from the supply"), ("sur le bâtiment que tu construis", "on the building you build")]),
+                    long=[("Bâtisseur : un colon de la réserve", "Builder: a colonist from the supply"), ("sur le bâtiment construit", "on the new building")]),
     "harbor": B("Port", "Harbor", 3, 8, 3, 1,
                 short=[("Capitaine : +1 point / charge", "Captain: +1 point per load")],
-                long=[("Capitaine : +1 point chaque fois", "Captain: +1 point each time"), ("que tu charges un navire", "you load a ship")]),
+                long=[("Capitaine : +1 point à chaque", "Captain: +1 point each time"), ("chargement d'un navire", "the owner loads a ship")]),
     "wharf": B("Quai", "Wharf", 3, 9, 3, 1,
                short=[("Capitaine : navire privé", "Captain: private ship")],
-               long=[("Capitaine : une fois, expédie tous tes", "Captain: once, ship all your goods"), ("barils d'un type sans navire", "of one kind without a ship")]),
+               long=[("Capitaine : une fois, on expédie tous ses", "Captain: once, the owner ships all goods"), ("barils d'un type sans navire", "of one kind without a ship")]),
     # colonne 4 : grands bâtiments
     "guild": B("Guilde", "Guild hall", 4, 10, 4, 1, large=True,
                short=[("Fin : +1 point par petit", "End: +1 point per small"), ("+2 par grand bât. de production", "+2 per large production bldg")],
@@ -195,13 +195,13 @@ BLD = {
                    long=[("Fin : cases d'île remplies", "End: filled island spaces"), ("9 ou moins → 4 · 10 → 5 · 11 → 6 · 12 → 7", "9 or less → 4 · 10 → 5 · 11 → 6 · 12 → 7")]),
     "fortress": B("Forteresse", "Fortress", 4, 10, 4, 1, large=True,
                   short=[("Fin : +1 point", "End: +1 point"), ("par 3 colons", "per 3 colonists")],
-                  long=[("Fin : +1 point par 3 colons", "End: +1 point per 3 colonists"), ("de ton domaine", "in your estate")]),
+                  long=[("Fin : +1 point par 3 colons", "End: +1 point per 3 colonists"), ("du domaine", "in the estate")]),
     "customs": B("Douane", "Customs house", 4, 10, 4, 1, large=True,
                  short=[("Fin : +1 point par", "End: +1 point per"), ("4 points en jetons", "4 points in chips")],
                  long=[("Fin : +1 point par 4 points", "End: +1 point per 4 points"), ("en jetons", "in chips")]),
     "cityhall": B("Hôtel de ville", "City hall", 4, 10, 4, 1, large=True,
                   short=[("Fin : +1 point par", "End: +1 point per"), ("bâtiment violet", "violet building")],
-                  long=[("Fin : +1 point par bâtiment", "End: +1 point per violet"), ("violet de ta cité", "building in your city")]),
+                  long=[("Fin : +1 point par bâtiment", "End: +1 point per violet"), ("violet de la cité", "building in the city")]),
 }
 BW, BH, BHL = 140, 70, 148
 CIRC_X = lambda i: 0.03 + i * 0.19   # cercles des tuiles de cité, sans chevauchement
@@ -772,9 +772,9 @@ a_smk = A.city[(2, 0)][0]
 
 step("goal-domain", "goal",
      "Dans Puerto Rico, chacun dirige une colonie dans les Caraïbes. En haut de son domaine, la cité accueille les bâtiments. En dessous, l'île accueille les plantations et les carrières.",
-     "In Puerto Rico, each player runs a colony in the Caribbean. The top of your estate is the city, where your buildings go. Below it lies the island, for plantations and quarries.",
-     title=("Ton domaine", "Your estate"), camera=["mat-p1"], highlight=hl("mat-p1"),
-     beats=[{"at": ("En haut de son domaine", "The top of your estate"), "highlight": hl("city-p1")},
+     "In Puerto Rico, each player runs a colony in the Caribbean. The top of each estate is the city, where buildings go. Below it lies the island, for plantations and quarries.",
+     title=("Le domaine", "The estate"), camera=["mat-p1"], highlight=hl("mat-p1"),
+     beats=[{"at": ("En haut de son domaine", "The top of each estate"), "highlight": hl("city-p1")},
             {"at": ("En dessous", "Below it"), "highlight": hl("island-p1")}])
 # Le cycle de l'économie, suivi sur un vrai baril d'Alice : champ → usine → baril → vente ou navire.
 a_sug_barrel = A.goods[0]
@@ -801,8 +801,8 @@ step("goal-win", "goal",
             {"at": ("À la fin de la partie", "At the end of the game"), "highlight": hl(f"{a_sind}:vp", f"{a_ssug}:vp", f"{a_smk}:vp", "vp-p1", "vp-p2", "vp-p3")}])
 
 step("components-plantation", "components",
-     "Chaque plantation est un champ, de la couleur de sa marchandise. Pour produire, il lui faut un colon sur son cercle, comme un paysan qui le cultive. Sans colon, le champ reste en friche. Les carrières grises fournissent la pierre, et une carrière exploitée fait baisser le prix des bâtiments.",
-     "Each plantation is a field, in the colour of its goods. To produce, it needs a colonist on its circle, like a farmer working the land. Without one, the field lies fallow. The grey quarries supply stone, and a worked quarry makes buildings cheaper.",
+     "Chaque plantation est un champ, de la couleur de sa marchandise. Pour produire, elle a besoin d'un colon sur son cercle, qui cultive le champ. Sans colon, le champ reste en friche. Les carrières grises fournissent la pierre, et une carrière exploitée fait baisser le prix des bâtiments.",
+     "Each plantation is a field, in the color of its goods. To produce, it needs a colonist on its circle, like a farmer working the land. Without one, the field lies fallow. The gray quarries supply stone, and a worked quarry makes buildings cheaper.",
      ["s1#p2", "s1#p8"], title=("Plantations et colons", "Plantations and colonists"),
      camera=["island-p1"], highlight=hl(a_ind1, a_tob, a_q1),
      callouts=[co(a_ind1, "Colon sur le cercle : la tuile fonctionne", "Colonist on the circle: the tile works", "bottom", [190, 10]),
@@ -843,8 +843,8 @@ PROD = [k for k, d in BLD.items() if d["good"]]
 SMALLV = [k for k, d in BLD.items() if not d["good"] and not d["large"]]
 LARGE = [k for k, d in BLD.items() if d["large"]]
 step("components-catalogue-prod", "components",
-     "Les bâtiments de production sont les usines de la cité. Chaque ouvrier qui y travaille transforme en baril la récolte d'une plantation cultivée du même type. Le maïs, lui, se récolte tel quel, sans usine.",
-     "Production buildings are the factories of the city. Each worker there turns the crop of a worked plantation of the same kind into a barrel. Corn needs no factory and is harvested as it is.",
+     "Les bâtiments de production sont les usines de la cité. Chaque colon qui y travaille transforme en baril la récolte d'une plantation cultivée du même type. Le maïs, lui, se récolte tel quel, sans usine.",
+     "Production buildings are the factories of the city. Each colonist working there turns the crop of a worked plantation of the same kind into a barrel. Corn needs no factory and is harvested as it is.",
      ["s1#p8"], title=("Bâtiments de production", "Production buildings"),
      highlight=hl(*[f"cat-{k}" for k in PROD]))
 step("components-catalogue-violet", "components",
@@ -854,7 +854,7 @@ step("components-catalogue-violet", "components",
      highlight=hl(*[f"cat-{k}" for k in SMALLV]))
 step("components-catalogue-large", "components",
      "Les cinq grands bâtiments coûtent dix doublons, valent quatre points et occupent deux cases de la cité. Si un colon y travaille, ils rapportent en plus un bonus en fin de partie.",
-     "The five large buildings cost ten doubloons, are worth four points and take two city spaces. If a colonist works there, they also give a bonus at the end of the game.",
+     "The five large buildings cost ten doubloons, are worth four points and take two city spaces. If a colonist works in one, it also gives a bonus at the end of the game.",
      ["s1#p10", "s1#p11"], title=("Grands bâtiments", "Large buildings"),
      highlight=hl(*[f"cat-{k}" for k in LARGE]))
 hide_catalogue()
@@ -895,13 +895,13 @@ for c in ship_cols:
 
 step("setup-players", "setup",
      "À trois joueurs, chacun reçoit deux doublons. Alice commence, elle prend donc la carte Gouverneur et une plantation d'indigo. Bruno reçoit aussi un indigo, et Chloé un maïs.",
-     "With three players, everyone gets two doubloons. Alice goes first, so she takes the governor card and an indigo plantation. Bruno also gets an indigo, and Chloé a corn.",
+     "With three players, everyone gets two doubloons. Alice goes first, so she takes the governor card and an indigo plantation. Bruno also gets an indigo plantation, and Chloé a corn plantation.",
      ["s1#p2"], full=True, title=("Chaque joueur", "Each player"),
      views={"mat-p1": None, "mat-p2": None, "mat-p3": None},
      highlight=hl(A1.island[(0, 0)][0], "gold-p1", "governor", B1.island[(0, 0)][0], C1.island[(0, 0)][0]))
 step("setup-supply", "setup",
-     "On retourne une plantation de plus qu'il y a de joueurs, ici quatre. Les autres forment la pioche, face cachée. Le bateau embarque un colon par joueur. À trois, la réserve garde cinquante-cinq colons et soixante-quinze points.",
-     "Turn face up one more plantation than there are players, here four. The rest form the face-down draw pile. The colonist ship takes one colonist per player. With three players, the supply keeps 55 colonists and 75 points.",
+     "On retourne autant de plantations que de joueurs, plus une, ici quatre. Les autres forment la pioche, face cachée. Le bateau embarque un colon par joueur. À trois, la réserve garde cinquante-cinq colons et soixante-quinze points en jetons.",
+     "One more plantation than there are players is turned face up, here four. The rest form the face-down draw pile. The colonist ship takes one colonist per player. With three players, the supply keeps 55 colonists and 75 points in chips.",
      ["s1#p2"], title=("Les réserves", "The supplies"),
      highlight=hl("plant-row", "plant-deck", "col-ship", "col-supply", "vp-supply"))
 step("setup-roles", "setup",
@@ -912,13 +912,13 @@ step("setup-roles", "setup",
 
 # ================================================================== tour 1
 step("turn-choose", "turn",
-     "Une partie dure une quinzaine de tours. Pendant un tour, chaque joueur choisit un rôle, l'un après l'autre. Le gouverneur choisit en premier, puis chaque joueur à sa gauche, parmi les rôles qui restent.",
-     "A game lasts about fifteen rounds. In a round, each player picks a role, one after another. The governor picks first, then each player to the left, from the roles still available.",
+     "Une partie dure une quinzaine de tours. Pendant un tour, chaque joueur choisit un rôle, l'un après l'autre. Le gouverneur choisit en premier, puis les autres à tour de rôle vers la gauche, parmi les rôles qui restent.",
+     "A game lasts about fifteen rounds. In a round, each player picks a role, one after another. The governor picks first, then each other player in turn to the left, from the roles still available.",
      ["s1#p3"], title=("Un tour de jeu", "A round"),
      highlight=hl("governor", "roles"))
 step("turn-phase", "turn",
-     "Un tour compte donc une phase par joueur. Une phase, c'est un rôle joué par tous, en commençant par celui qui l'a choisi. À la fin de sa phase, le rôle remet en place ce qui le concerne, comme les plantations, le bateau de colons, la maison de commerce ou les navires.",
-     "So a round has one phase per player. A phase is one role played by everyone, starting with whoever picked it. At the end of its phase, the role resets what it deals with, such as the plantations, the colonist ship, the trading house or the cargo ships.",
+     "Un tour compte donc une phase par joueur. Une phase, c'est un rôle joué par tous, en commençant par celui qui l'a choisi. À la fin de chaque phase, on remet en place ce que le rôle a utilisé, comme les plantations, le bateau de colons, la maison de commerce ou les navires.",
+     "So a round has one phase per player. A phase is one role played by everyone, starting with whoever picked it. At the end of each phase, whatever the role used is reset, such as the plantations, the colonist ship, the trading house or the cargo ships.",
      ["s1#p3"], title=("Une phase", "A phase"),
      highlight=hl("phase"))
 
@@ -933,7 +933,7 @@ def settler_quarry():
 
 
 step("turn-settler", "turn",
-     "Alice prend le Paysan, et sa phase commence. Chacun va défricher un nouveau champ en prenant une plantation visible. Grâce à son privilège, Alice peut prendre une carrière à la place. Elle la pose sur une case libre de son île.",
+     "Alice prend le Paysan, et la phase du Paysan commence. Chacun va défricher un nouveau champ en prenant une plantation visible. Grâce à son privilège, Alice peut prendre une carrière à la place. Elle la pose sur une case libre de son île.",
      "Alice takes the settler, and its phase begins. Everyone will clear a new field by taking a face-up plantation. Thanks to her privilege, Alice may take a quarry instead. She places it on a free space of her island.",
      ["s1#p3"], title=("Paysan", "Settler"),
      highlight=hl("r-settler", "plant-row"),
@@ -945,7 +945,7 @@ C1.island[(1, 0)] = (row1[1], "sugar")
 B1.place_all(); C1.place_all()
 step("turn-settler-others", "turn",
      "Puis, dans le sens des aiguilles d'une montre, Bruno prend un maïs et Chloé un sucre. Une tuile posée sur l'île n'en bouge plus jamais.",
-     "Then, clockwise, Bruno takes a corn and Chloé a sugar. A tile placed on the island never moves again.",
+     "Then, clockwise, Bruno takes a corn plantation and Chloé a sugar plantation. A tile placed on the island never moves again.",
      ["s1#p3"], highlight=hl(row1[0], row1[1], "plant-row"),
      beats=[{"at": ("Puis, dans le sens", "Then, clockwise"), "take": ["*"], "seq": [["@island-p2"], ["@island-p3"]]}])
 row2 = [plantation(new("t-tobacco"), "tobacco", "deck-1"), plantation(new("t-corn"), "corn", "deck-1"), plantation(new("t-indigo"), "indigo", "deck-1"), plantation(new("t-sugar"), "sugar", "deck-1")]
@@ -960,7 +960,7 @@ def settler_refill():
 
 step("turn-settler-refill", "turn",
      "Tout le monde a pris sa tuile, la phase du Paysan se termine. Les plantations restantes vont à la défausse, et on en retourne quatre nouvelles. Le tour, lui, continue, et c'est à Bruno de choisir un rôle.",
-     "Everyone has taken a tile, so the settler phase ends. The remaining plantations are discarded, and four new ones are turned up. The round goes on, and it is now Bruno's turn to pick a role.",
+     "Everyone has taken a tile, so the settler phase ends. The remaining plantations are discarded, and four new ones are turned face up. The round goes on, and it is now Bruno's turn to pick a role.",
      ["s1#p3"], title=("Fin de phase : Paysan", "End of phase: settler"), highlight=hl("plant-row"),
      beats=[{"at": ("Les plantations restantes", "The remaining plantations"), "do": settler_refill,
              "seq": [["@plant-discard"], ["@plant-row"]], "highlight": hl("plant-row", "plant-discard", "plant-deck")}])
@@ -988,7 +988,9 @@ step("turn-mayor", "turn",
      "Bruno takes the mayor. His privilege is one extra colonist from the supply. Then the ship is unloaded one colonist at a time, starting with Bruno. It always holds at least one per player. Here everyone gets one, but any extra ones go to the first players served.",
      ["s1#p4"], title=("Maire", "Mayor"),
      highlight=hl("r-mayor"),
-     beats=[{"at": ("Son privilège", "His privilege"), "do": mayor_priv, "highlight": hl("r-mayor:priv", "col-supply", "sanjuan-p2")},
+     beats=[{"at": ("Son privilège", "His privilege"), "highlight": hl("r-mayor:priv", "col-supply", "sanjuan-p2")},
+            # fin de la phrase du privilège = début du débarquement : on allume déjà le bateau et les San Juan
+            {"at": ("Son privilège", "His privilege"), "do": mayor_priv, "highlight": hl("col-ship", "sanjuan-p1", "sanjuan-p2", "sanjuan-p3")},
             {"at": ("Puis on débarque", "Then the ship is unloaded"), "do": mayor_ship,
              "seq": [[ship_cols[0]], [ship_cols[1]], [ship_cols[2]]],
              "highlight": hl("col-ship", "sanjuan-p1", "sanjuan-p2", "sanjuan-p3")}])
@@ -999,10 +1001,10 @@ C1.occ[C1.island[(0, 0)][0]] = C1.waiting; C1.waiting = []
 for pl in (A1, B1, C1):
     pl.place_all()
 step("turn-mayor-place", "turn",
-     "Chacun installe ses colons sur les cercles libres de ses plantations, carrières et bâtiments, et peut réorganiser les anciens. Alice met le sien sur sa carrière. Un colon n'attend à San Juan que si tous les cercles sont déjà pris. Ensuite, tout le monde reste en place jusqu'au prochain Maire.",
+     "Chacun installe ses colons sur les cercles libres de ses plantations, carrières et bâtiments, et peut déplacer ceux déjà en place. Alice met le sien sur sa carrière. Un colon n'attend à San Juan que si tous les cercles sont déjà pris. Ensuite, les colons ne bougent plus jusqu'au prochain Maire.",
      "Everyone puts their colonists on free circles of their plantations, quarries and buildings, and may rearrange the ones already there. Alice puts hers on her quarry. A colonist only waits in San Juan when every circle is taken. After that, they all stay put until the next mayor.",
-     ["s1#p4"], camera=["island-p1", "sanjuan-p1"], highlight=hl(q, "sanjuan-p1"),
-     beats=[{"at": ("Chacun installe", "Everyone puts"), "take": ["*"], "seq": [["@island-p2", "@city-p2"], ["@island-p3", "@city-p3"], ["@island-p1", "@city-p1"]]}])
+     ["s1#p4"], camera=["island-p1", "sanjuan-p1"], highlight=hl("sanjuan-p1", "sanjuan-p2", "sanjuan-p3"),
+     beats=[{"at": ("Chacun installe", "Everyone puts"), "take": ["*"], "highlight": hl(q, "sanjuan-p1"), "seq": [["@island-p2", "@city-p2"], ["@island-p3", "@city-p3"], ["@island-p1", "@city-p1"]]}])
 # remplissage : cercles vides des bâtiments = 0 -> minimum 3
 empty_circles = sum(BLD[k]["circ"] - len(pl.occ.get(b, [])) for pl in (A1, B1, C1) for b, k in pl.city.values())
 refill = max(empty_circles, 3)
@@ -1062,8 +1064,8 @@ assert [len(p.coins) for p in (A1, B1, C1)] == [2, 2, 1]
 end_coins = {r: [coin()] for r in ("craftsman", "trader", "captain")}
 roles_in_slots(end_coins, taken={"settler": "p1", "mayor": "p2", "builder": "p3"})
 step("turn-round-end", "turn",
-     "Chaque joueur a choisi un rôle et toutes les phases sont jouées, le tour est fini. On pose un doublon de la banque sur chacun des trois rôles que personne n'a pris. Celui qui les choisira plus tard empochera ces doublons.",
-     "Each player has picked a role and every phase has been played, so the round is over. One doubloon from the bank goes on each of the three roles nobody took. Whoever picks them later will pocket those doubloons.",
+     "Chaque joueur a choisi un rôle et toutes les phases sont jouées, le tour est fini. On pose un doublon de la banque sur chacun des trois rôles que personne n'a pris. Le joueur qui choisira l'un de ces rôles plus tard empochera ses doublons.",
+     "Each player has picked a role and every phase has been played, so the round is over. One doubloon from the bank goes on each of the three roles nobody took. Whoever picks one of them later will pocket its doubloons.",
      ["s1#p3", "s1#p7"], title=("Fin du tour", "End of the round"),
      highlight=hl("r-craftsman", "r-trader", "r-captain", "bank"),
      beats=[{"at": ("On pose un doublon", "One doubloon from"), "take": ["*"]}])
@@ -1093,12 +1095,13 @@ A.place_all()
 prodA = A.production()
 assert prodA == {"corn": 1, "indigo": 1, "sugar": 1, "tobacco": 0, "coffee": 0}, prodA
 step("turn-craft-rule", "turn",
-     "Alice prend le Producteur, avec le doublon posé dessus. Pour faire de l'indigo, il faut des paysans dans les champs d'indigo et des ouvriers à la teinturerie. Alice a deux champs cultivés, mais sa petite teinturerie n'a qu'une place. Elle ne traite qu'une récolte, et Alice ne produit qu'un baril d'indigo.",
-     "Alice takes the craftsman, along with the doubloon on it. Making indigo takes farmers in the indigo fields and workers in the indigo plant. Alice has two worked fields, but her small indigo plant has room for one worker. It processes only one crop, so Alice makes a single barrel of indigo.",
+     "Alice prend le Producteur, avec le doublon posé dessus. Pour faire de l'indigo, il faut des colons à la fois dans les champs d'indigo et dans la teinturerie. Alice a deux champs cultivés, mais sa petite teinturerie n'a qu'une place. Elle ne traite qu'une récolte, et Alice ne produit qu'un baril d'indigo.",
+     "Alice takes the craftsman, along with the doubloon on it. Making indigo takes colonists both in the indigo fields and in the indigo plant. Alice has two worked fields, but her small indigo plant has room for one colonist. It processes only one crop, so Alice makes a single barrel of indigo.",
      ["s1#p5", "s1#p8"], title=("Producteur", "Craftsman"),
-     camera=["mat-p1", "taken-p1"], highlight=hl("r-craftsman", a_ind1, a_ind2, a_sind),
-     callouts=[co(a_sind, "1 seul cercle → 1 indigo", "Only 1 circle → 1 indigo", "bottom", [0, 0])],
-     beats=[{"at": ("Alice prend le Producteur", "Alice takes the craftsman"), "take": ["*"], "seq": [["r-craftsman"], ["@gold-p1"]]}])
+     camera=["mat-p1", "taken-p1"], highlight=hl("r-craftsman", "gold-p1"),
+     beats=[{"at": ("Alice prend le Producteur", "Alice takes the craftsman"), "take": ["*"], "seq": [["r-craftsman"], ["@gold-p1"]],
+             "highlight": hl(a_ind1, a_ind2, a_sind),
+             "callouts": [co(a_sind, "1 seul cercle → 1 indigo", "Only 1 circle → 1 indigo", "bottom", [0, 0])]}])
 for g, n in prodA.items():
     for _ in range(n):
         A.goods.append(barrel(g))
@@ -1122,7 +1125,7 @@ def craft_others():
 
 step("turn-craft-produce", "turn",
      "Alice produit un maïs, un indigo et un sucre. Le maïs n'a pas besoin d'usine. Son privilège lui donne un baril de plus d'un type qu'elle vient de produire, et elle prend un sucre. Bruno et Chloé produisent aussi.",
-     "Alice produces one corn, one indigo and one sugar. Corn needs no factory. Her privilege gives her one more barrel of a kind she just produced, and she takes a sugar. Bruno and Chloé produce too.",
+     "Alice produces one corn, one indigo and one sugar. Corn needs no factory. Her privilege gives her one more barrel of a kind she just produced, and she takes one more sugar. Bruno and Chloé produce too.",
      ["s1#p5", "s1#p8"],
      highlight=hl("goods-p1", "supply"),
      beats=[{"at": ("Alice produit un maïs", "Alice produces one corn"), "take": ["*"], "highlight": hl("goods-p1", a_corn, a_sugar, a_ssug, "supply")},
@@ -1151,7 +1154,7 @@ def sell(pl, g, priv=False):
 roles_in_slots(coins_on, taken={"craftsman": "p1", "trader": "p2"})
 step("turn-trader-bruno", "turn",
      "Bruno prend le Marchand. La maison de commerce contient déjà un maïs, vendu lors d'un tour précédent. Bruno y vend un indigo, qui lui rapporte un doublon, plus un pour son privilège.",
-     "Bruno takes the trader. The trading house already holds a corn, sold in an earlier round. Bruno sells an indigo there, which earns him one doubloon, plus one for his privilege.",
+     "Bruno takes the trader. The trading house already holds one corn, sold in an earlier round. Bruno sells one indigo there, which earns him one doubloon, plus one for his privilege.",
      ["s1#p5"], title=("Marchand", "Trader"),
      highlight=hl("r-trader"),
      beats=[{"at": ("La maison de commerce contient", "The trading house already"), "highlight": hl("th")},
@@ -1161,14 +1164,14 @@ gc = sell(C, "tobacco")
 assert gc == 3
 step("turn-trader-chloe", "turn",
      "Chloé vend un tabac, pour trois doublons. Chacun ne vend qu'un baril par phase, et la maison de commerce n'a que quatre places.",
-     "Chloé sells a tobacco for three doubloons. Each player sells only one barrel per phase, and the trading house has just four spaces.",
+     "Chloé sells one tobacco for three doubloons. Each player sells only one barrel per phase, and the trading house has just four spaces.",
      ["s1#p5"], highlight=hl("th", "th-price:tobacco", "gold-p3"),
-     beats=[{"at": ("Chloé vend un tabac", "Chloé sells a tobacco"), "take": ["*"], "seq": [["@th", "@goods-p3"], ["@gold-p3"]]}])
+     beats=[{"at": ("Chloé vend un tabac", "Chloé sells one tobacco"), "take": ["*"], "seq": [["@th", "@goods-p3"], ["@gold-p3"]]}])
 a_indigo_barrel = A.goods_of("indigo")[0]
 assert "indigo" in th_types()
 step("turn-trader-alice", "turn",
-     "Alice voudrait vendre son indigo, mais la maison en a déjà un, et elle n'achète que des marchandises qu'elle n'a pas encore. Alice vend donc un sucre, pour deux doublons, plus un grâce au colon de son petit marché.",
-     "Alice would like to sell her indigo, but the house already has one, and it only buys goods it does not have yet. So Alice sells a sugar for two doubloons, plus one thanks to the colonist in her small market.",
+     "Alice voudrait vendre son indigo, mais la maison de commerce en a déjà un, et n'achète jamais deux fois la même marchandise. Alice vend donc un sucre, pour deux doublons, plus un grâce au colon de son petit marché.",
+     "Alice would like to sell her indigo, but the trading house already has one, and it only buys goods it does not have yet. So Alice sells one sugar for two doubloons, plus one thanks to the colonist in her small market.",
      ["s1#p5", "s1#p9"],
      highlight=hl(a_indigo_barrel, style="danger") + hl("th"),
      callouts=[co(a_indigo_barrel, "Indigo déjà vendu : refusé", "Indigo already there: refused", "bottom")],
@@ -1181,7 +1184,7 @@ for b in TH:
 TH.clear()
 step("turn-trader-end", "turn",
      "Tout le monde a vendu ou passé, la phase du Marchand se termine. La maison de commerce est pleine avec quatre barils, on la vide dans la réserve. Si elle n'était pas pleine, elle garderait ses barils pour la prochaine fois.",
-     "Everyone has sold or passed, so the trader phase ends. The trading house is full with four barrels, so it is emptied into the supply. Had it not been full, it would keep its barrels for next time.",
+     "Everyone has sold or passed, so the trader phase ends. The trading house is full with four barrels, so it is emptied into the supply. If it were not full, it would keep its barrels until next time.",
      ["s1#p5"], title=("Fin de phase : Marchand", "End of phase: trader"),
      camera=["trading", "supply"], highlight=hl("th", "supply"),
      beats=[{"at": ("La maison de commerce est pleine", "The trading house is full"), "take": ["*"]}])
@@ -1274,7 +1277,7 @@ assert not any(can_load(p) for p in (C, A, B))
 a_corn_b = A.goods_of("corn")[0]
 step("turn-captain-stuck", "turn",
      "On refait le tour tant que quelqu'un peut charger. Alice a encore un maïs et un indigo, mais le navire du maïs est plein et chaque navire transporte déjà un autre type. Le chargement s'arrête.",
-     "Players keep going round as long as someone can load. Alice still has a corn and an indigo, but the corn ship is full and every other ship already carries another kind. Loading stops.",
+     "Players keep going round as long as someone can load. Alice still has one corn and one indigo, but the corn ship is full and every other ship already carries another kind. Loading stops.",
      ["s1#p5"], camera=["goods-p1", "ship4", "ship6"], highlight=hl(a_corn_b, a_indigo_barrel, style="danger") + hl("ship4", "ship5", "ship6"),
      callouts=[co("ship4", "Maïs : navire plein", "Corn: ship is full", "bottom"),
                co("ship6", "Pas de navire vide pour l'indigo", "No empty ship for indigo", "bottom")])
@@ -1289,7 +1292,7 @@ def alice_store():
 
 step("turn-captain-store", "turn",
      "Plus personne ne peut charger, la phase se termine. Sans entrepôt, les marchandises s'abîment, et chacun ne garde qu'un seul baril. Alice garde son indigo et rend son maïs. Un entrepôt où travaille un colon permet d'en garder plus.",
-     "Nobody can load any more, so the phase ends. Without a warehouse, goods spoil, and each player keeps just one barrel. Alice keeps her indigo and returns her corn. A warehouse with a colonist working there lets you keep more.",
+     "Nobody can load any more, so the phase ends. Without a warehouse, goods spoil, and each player keeps just one barrel. Alice keeps her indigo and returns her corn. A warehouse with a colonist working there lets its owner keep more.",
      ["s1#p6"], title=("Fin de phase : Capitaine", "End of phase: captain"), highlight=hl("goods-p1"),
      beats=[{"at": ("Alice garde son indigo", "Alice keeps her indigo"), "do": alice_store,
              "highlight": hl("goods-p1", "supply", "b-swarehouse", "b-lwarehouse")}])
@@ -1313,7 +1316,7 @@ cost_hut = BLD["hut"]["cost"] - min(qa, BLD["hut"]["col"])
 cost_harbor = BLD["harbor"]["cost"] - min(qa, BLD["harbor"]["col"])
 assert (cost_hut, cost_harbor) == (1, 6)
 step("special-quarry-cap", "special",
-     "Les carrières font baisser le prix d'un bâtiment, dans une limite fixée par sa colonne sur le plateau. Une seule carrière compte dans la première colonne, deux dans la deuxième, et ainsi de suite. Avec ses deux carrières exploitées, Alice paierait donc la baraque de chantier un doublon, et le port six.",
+     "Les carrières font baisser le prix d'un bâtiment, dans une limite fixée par sa colonne sur le plateau. Une seule carrière compte dans la première colonne, deux dans la deuxième, et ainsi de suite. Avec ses deux carrières exploitées, Alice paierait donc la baraque de chantier un doublon, et le port six doublons.",
      "Quarries lower a building's price, up to a limit set by its column on the board. Only one quarry counts in the first column, two in the second, and so on. With her two worked quarries, Alice would therefore pay one doubloon for the construction hut, and six for the harbor.",
      ["s1#p4"], title=("Le plafond des carrières", "The quarry limit"), camera=["island-p1", "mkt3"],
      highlight=hl(a_q1, a_q2, b_hut, b_harbor),
@@ -1325,8 +1328,8 @@ step("special-buildings", "special",
      highlight=hl("city-p1"),
      beats=[{"at": ("Un grand bâtiment", "A large building"), "highlight": hl("mkt4", "city-p1")}])
 step("special-violet", "special",
-     "Un bâtiment violet n'agit que si un colon y travaille. Par exemple, le port rapporte un point de plus à chaque chargement. Le petit entrepôt, lui, protège tous les barils d'un type à la fin du Capitaine.",
-     "A violet building only works if a colonist works there. For example, the harbor earns one more point each time you load. The small warehouse protects all barrels of one kind at the end of the captain phase.",
+     "Un bâtiment violet n'agit que si un colon y travaille. Par exemple, le port rapporte un point de plus à chaque chargement. Le petit entrepôt, lui, protège tous les barils d'un type à la fin de la phase du Capitaine.",
+     "A violet building only takes effect if a colonist works there. For example, the harbor earns one more point each time its owner loads a ship. The small warehouse protects all barrels of one kind at the end of the captain phase.",
      ["s1#p9", "s1#p10"], title=("Bâtiments violets", "Violet buildings"),
      camera=["market", "supply"], highlight=hl("b-harbor", "b-swarehouse"),
      beats=[{"at": ("Par exemple, le port", "For example, the harbor"), "highlight": hl("b-harbor"),
@@ -1335,8 +1338,8 @@ step("special-violet", "special",
              "callouts": [co("b-swarehouse", "Petit entrepôt : garde 1 type", "Small warehouse: store 1 kind", "left")]}])
 S["r-prospector"] = {"zone": "showcase", "x": 320, "y": 40, "scale": 1.6}
 step("special-prospector", "special",
-     "Le Chercheur d'or est un rôle de plus, qui ne sert qu'à quatre ou cinq joueurs. On en ajoute un à quatre, et deux à cinq. Il n'a pas d'action, et rapporte simplement un doublon à qui le choisit.",
-     "The prospector is an extra role, used only with four or five players. Add one with four players, two with five. It has no action and simply gives one doubloon to whoever picks it.",
+     "Le Chercheur d'or est un rôle de plus, qui ne sert qu'à quatre ou cinq joueurs. On en ajoute un à quatre joueurs, et deux à cinq joueurs. Il n'a pas d'action, et rapporte simplement un doublon à qui le choisit.",
+     "The prospector is an extra role, used only with four or five players. One is added with four players, two with five. It has no action and simply gives one doubloon to whoever picks it.",
      ["s1#p2", "s1#p6"], title=("Chercheur d'or", "Prospector"),
      highlight=hl("r-prospector"))
 del S["r-prospector"]
@@ -1451,7 +1454,7 @@ def last_chip_taken():
 
 step("end-triggers", "end",
      "La partie s'arrête à la fin du tour où l'une de ces trois choses arrive. Le bateau de colons ne peut plus être rempli. Ou une cité remplit ses douze cases. Ou il n'y a plus de jetons de points. Ici, Chloé vient de prendre le dernier en chargeant un navire.",
-     "The game ends at the end of the round in which one of three things happens. The colonist ship can no longer be filled. Or a city fills its twelve spaces. Or the victory point tokens run out. Here, Chloé has just taken the last one by loading a ship.",
+     "The game ends at the end of the round in which one of three things happens. The colonist ship can no longer be filled. Or a city fills its twelve spaces. Or the victory point chips run out. Here, Chloé has just taken the last one by loading a ship.",
      ["s1#p7"], full=True, title=("Quand la partie s'arrête", "When the game ends"),
      highlight=hl("col-ship", "city-p1", "vp-supply"),
      beats=[{"at": ("Le bateau de colons", "The colonist ship"), "highlight": hl("col-ship", "col-supply"),
@@ -1461,21 +1464,21 @@ step("end-triggers", "end",
             {"at": ("Ou il n'y a plus", "Or the victory point"), "highlight": hl("vp-supply"),
              "callouts": [co("vp-supply", "Fin quand elle est vide", "Ends when it is empty", "top")]},
             {"at": ("Ici, Chloé", "Here, Chloé"), "do": last_chip_taken, "highlight": hl("vp-supply", "vp-p3", "mat-p3"),
-             "callouts": [co("vp-supply", "Plus de jetons : dernier tour", "No tokens left: last round", "top")]}])
+             "callouts": [co("vp-supply", "Plus de jetons : dernier tour", "No chips left: last round", "top")]}])
 S["sh-head"] = SH(0)
 S["sh-tok"] = SH(1)
 step("end-score-tokens", "end",
-     "Pour le décompte final, chacun compte d'abord les points gagnés en expédiant des marchandises. Alice a vingt et un points en jetons.",
-     "For the final scoring, everyone first counts the points earned by shipping goods. Alice has 21 points in tokens.",
+     "Pour le décompte final, chacun additionne d'abord les points gagnés en expédiant des marchandises. Alice a vingt et un points en jetons.",
+     "For the final scoring, everyone first counts the points earned by shipping goods. Alice has 21 points in chips.",
      ["s1#p7"], title=("Points des expéditions", "Shipping points"),
      highlight=hl("vp-p1", "sh-tok"),
      beats=[{"at": ("Pour le décompte final", "For the final scoring"), "take": ["*"]}])
 S["sh-bld"] = SH(2)
 step("end-score-buildings", "end",
      "On ajoute les points imprimés sur ses bâtiments, avec ou sans colon. Ceux d'Alice valent seize points.",
-     "Add the points printed on your buildings, with or without a colonist. Alice's are worth 16 points.",
+     "Each player then adds the points printed on their buildings, with or without a colonist. Alice's are worth 16 points.",
      ["s1#p7"], title=("Points des bâtiments", "Building points"), highlight=hl("city-p1", "sh-bld"),
-     beats=[{"at": ("On ajoute", "Add the points"), "take": ["*"]}])
+     beats=[{"at": ("On ajoute", "Each player then adds"), "take": ["*"]}])
 S["sh-bonus"] = SH(3)
 S["sh-total"] = SH(4)
 step("end-score-bonus", "end",
@@ -1560,8 +1563,8 @@ scenario = {
     "game": {
         "slug": "puerto-rico",
         "title": T("Puerto Rico", "Puerto Rico"),
-        "tagline": T("Développe ton domaine colonial, produis, vends et expédie tes marchandises pour marquer le plus de points.",
-                     "Develop your colonial estate, produce, sell and ship goods to score the most points."),
+        "tagline": T("Chaque joueur développe son domaine colonial, produit, vend et expédie ses marchandises pour marquer le plus de points.",
+                     "Each player develops a colonial estate, producing, selling and shipping goods to score the most points."),
         "languages": ["fr", "en"],
         "players": [3, 5],
         "durationMin": 120,

@@ -3,114 +3,456 @@
   "schemaVersion": "0.1",
   "game": {
     "slug": "demo",
-    "title": { "fr": "Démo du lecteur", "en": "Player demo" },
-    "tagline": { "fr": "Un mini-jeu fictif pour tester le moteur.", "en": "A tiny made-up game to test the engine." },
-    "languages": ["fr", "en"],
-    "players": [2, 2],
+    "title": {
+      "fr": "Démo du lecteur",
+      "en": "Player demo"
+    },
+    "tagline": {
+      "fr": "Un mini-jeu fictif pour tester le moteur.",
+      "en": "A tiny made-up game to test the engine."
+    },
+    "languages": [
+      "fr",
+      "en"
+    ],
+    "players": [
+      2,
+      2
+    ],
     "durationMin": 5,
     "age": 6,
-    "sources": [{ "id": "s1", "label": "Règle fictive (démo interne)" }]
+    "sources": [
+      {
+        "id": "s1",
+        "label": "Règle fictive (démo interne)"
+      }
+    ]
   },
-  "board": { "width": 1000, "height": 640 },
+  "board": {
+    "width": 1000,
+    "height": 640
+  },
   "players": [
-    { "id": "p1", "name": { "fr": "Alice", "en": "Alice" }, "color": "#e07a5f" },
-    { "id": "p2", "name": { "fr": "Bruno", "en": "Bruno" }, "color": "#3d85c6" }
+    {
+      "id": "p1",
+      "name": {
+        "fr": "Alice",
+        "en": "Alice"
+      },
+      "color": "#e07a5f"
+    },
+    {
+      "id": "p2",
+      "name": {
+        "fr": "Bruno",
+        "en": "Bruno"
+      },
+      "color": "#3d85c6"
+    }
   ],
   "zones": [
-    { "id": "deck", "kind": "deck", "label": { "fr": "Pioche", "en": "Deck" }, "rect": [20, 20, 130, 130] },
-    { "id": "row1", "kind": "row", "label": { "fr": "Rangée 1", "en": "Row 1" }, "rect": [170, 20, 810, 130] },
-    { "id": "row2", "kind": "row", "label": { "fr": "Rangée 2", "en": "Row 2" }, "rect": [170, 165, 810, 130] },
-    { "id": "score", "kind": "info", "label": { "fr": "Score", "en": "Score" }, "rect": [20, 310, 300, 140],
-      "text": { "fr": "Alice : 0\nBruno : 0", "en": "Alice: 0\nBruno: 0" } },
-    { "id": "penalty-p2", "kind": "pile", "owner": "p2", "label": { "fr": "Pénalités de Bruno", "en": "Bruno's penalties" }, "rect": [340, 310, 160, 140] },
-    { "id": "hand-p1", "secret": true, "kind": "hand", "owner": "p1", "label": { "fr": "Main d'Alice", "en": "Alice's hand" }, "rect": [20, 470, 470, 150], "layout": "fan" },
-    { "id": "hand-p2", "secret": true, "kind": "hand", "owner": "p2", "label": { "fr": "Main de Bruno", "en": "Bruno's hand" }, "rect": [510, 470, 470, 150], "layout": "fan" }
-  ],
-  "components": [
-    { "id": "c12", "kind": "card", "value": 12, "badge": "🐮1" },
-    { "id": "c27", "kind": "card", "value": 27, "badge": "🐮1" },
-    { "id": "c41", "kind": "card", "value": 41, "badge": "🐮1" },
-    { "id": "c55", "kind": "card", "value": 55, "badge": "🐮7", "tone": "danger" },
-    { "id": "c8", "kind": "card", "value": 8, "badge": "🐮1" },
-    { "id": "c90", "kind": "card", "value": 90, "badge": "🐮3", "tone": "warning" }
-  ],
-  "chapters": [
-    { "id": "goal", "title": { "fr": "But du jeu", "en": "Goal" } },
-    { "id": "setup", "title": { "fr": "Mise en place", "en": "Setup" } },
-    { "id": "turn", "title": { "fr": "Tour de jeu", "en": "Turn" } }
-  ],
-  "steps": [
     {
-      "id": "goal-1", "chapter": "goal",
-      "state": {
-        "c12": { "zone": "deck", "faceUp": false }, "c27": { "zone": "deck", "faceUp": false },
-        "c41": { "zone": "deck", "faceUp": false }, "c55": { "zone": "deck", "faceUp": false },
-        "c8": { "zone": "deck", "faceUp": false }, "c90": { "zone": "deck", "faceUp": false }
+      "id": "deck",
+      "kind": "deck",
+      "label": {
+        "fr": "Pioche",
+        "en": "Deck"
       },
-      "highlight": [{ "target": "deck", "style": "pulse" }],
-      "narration": {
-        "fr": "Bienvenue ! Dans ce mini-jeu, on cherche à éviter les cartes qui rapportent des têtes de bœuf.",
-        "en": "Welcome! In this tiny game, you try to avoid cards that carry bull heads."
+      "rect": [
+        20,
+        20,
+        130,
+        130
+      ]
+    },
+    {
+      "id": "row1",
+      "kind": "row",
+      "label": {
+        "fr": "Rangée 1",
+        "en": "Row 1"
+      },
+      "rect": [
+        170,
+        20,
+        810,
+        130
+      ]
+    },
+    {
+      "id": "row2",
+      "kind": "row",
+      "label": {
+        "fr": "Rangée 2",
+        "en": "Row 2"
+      },
+      "rect": [
+        170,
+        165,
+        810,
+        130
+      ]
+    },
+    {
+      "id": "score",
+      "kind": "info",
+      "label": {
+        "fr": "Score",
+        "en": "Score"
+      },
+      "rect": [
+        20,
+        310,
+        300,
+        140
+      ],
+      "text": {
+        "fr": "Alice : 0\nBruno : 0",
+        "en": "Alice: 0\nBruno: 0"
       }
     },
     {
-      "id": "setup-deal", "chapter": "setup",
-      "delta": {
-        "c41": { "zone": "hand-p1" }, "c55": { "zone": "hand-p1" },
-        "c8": { "zone": "hand-p2", "faceUp": false }, "c90": { "zone": "hand-p2", "faceUp": false }
+      "id": "penalty-p2",
+      "kind": "pile",
+      "owner": "p2",
+      "label": {
+        "fr": "Pénalités de Bruno",
+        "en": "Bruno's penalties"
       },
-      "arrows": [{ "from": "deck", "to": "hand-p1" }, { "from": "deck", "to": "hand-p2" }],
-      "highlight": [{ "target": "hand-p1" }, { "target": "hand-p2" }],
+      "rect": [
+        340,
+        310,
+        160,
+        140
+      ]
+    },
+    {
+      "id": "hand-p1",
+      "secret": true,
+      "kind": "hand",
+      "owner": "p1",
+      "label": {
+        "fr": "Main d'Alice",
+        "en": "Alice's hand"
+      },
+      "rect": [
+        20,
+        470,
+        470,
+        150
+      ],
+      "layout": "fan"
+    },
+    {
+      "id": "hand-p2",
+      "secret": true,
+      "kind": "hand",
+      "owner": "p2",
+      "label": {
+        "fr": "Main de Bruno",
+        "en": "Bruno's hand"
+      },
+      "rect": [
+        510,
+        470,
+        470,
+        150
+      ],
+      "layout": "fan"
+    }
+  ],
+  "components": [
+    {
+      "id": "c12",
+      "kind": "card",
+      "value": 12,
+      "badge": "🐮1"
+    },
+    {
+      "id": "c27",
+      "kind": "card",
+      "value": 27,
+      "badge": "🐮1"
+    },
+    {
+      "id": "c41",
+      "kind": "card",
+      "value": 41,
+      "badge": "🐮1"
+    },
+    {
+      "id": "c55",
+      "kind": "card",
+      "value": 55,
+      "badge": "🐮7",
+      "tone": "danger"
+    },
+    {
+      "id": "c8",
+      "kind": "card",
+      "value": 8,
+      "badge": "🐮1"
+    },
+    {
+      "id": "c90",
+      "kind": "card",
+      "value": 90,
+      "badge": "🐮3",
+      "tone": "warning"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "goal",
+      "title": {
+        "fr": "But du jeu",
+        "en": "Goal"
+      }
+    },
+    {
+      "id": "setup",
+      "title": {
+        "fr": "Mise en place",
+        "en": "Setup"
+      }
+    },
+    {
+      "id": "turn",
+      "title": {
+        "fr": "Tour de jeu",
+        "en": "Playing a Turn"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "goal-1",
+      "chapter": "goal",
+      "state": {
+        "c12": {
+          "zone": "deck",
+          "faceUp": false
+        },
+        "c27": {
+          "zone": "deck",
+          "faceUp": false
+        },
+        "c41": {
+          "zone": "deck",
+          "faceUp": false
+        },
+        "c55": {
+          "zone": "deck",
+          "faceUp": false
+        },
+        "c8": {
+          "zone": "deck",
+          "faceUp": false
+        },
+        "c90": {
+          "zone": "deck",
+          "faceUp": false
+        }
+      },
+      "highlight": [
+        {
+          "target": "deck",
+          "style": "pulse"
+        }
+      ],
+      "narration": {
+        "fr": "Bienvenue ! Dans ce mini-jeu, on cherche à éviter les cartes marquées de têtes de bœuf.",
+        "en": "Welcome! In this tiny game, players try to avoid cards that carry bull heads."
+      }
+    },
+    {
+      "id": "setup-deal",
+      "chapter": "setup",
+      "delta": {
+        "c41": {
+          "zone": "hand-p1"
+        },
+        "c55": {
+          "zone": "hand-p1"
+        },
+        "c8": {
+          "zone": "hand-p2",
+          "faceUp": false
+        },
+        "c90": {
+          "zone": "hand-p2",
+          "faceUp": false
+        }
+      },
+      "arrows": [
+        {
+          "from": "deck",
+          "to": "hand-p1"
+        },
+        {
+          "from": "deck",
+          "to": "hand-p2"
+        }
+      ],
+      "highlight": [
+        {
+          "target": "hand-p1"
+        },
+        {
+          "target": "hand-p2"
+        }
+      ],
       "narration": {
         "fr": "Chaque joueur reçoit deux cartes. On garde sa main secrète.",
-        "en": "Each player gets two cards. Keep your hand secret."
+        "en": "Each player gets two cards and keeps their hand secret."
       },
-      "sourceRefs": ["s1#1"]
+      "sourceRefs": [
+        "s1#1"
+      ]
     },
     {
-      "id": "setup-rows", "chapter": "setup",
-      "delta": { "c27": { "zone": "row1" }, "c12": { "zone": "row2" } },
-      "highlight": [{ "target": "row1" }, { "target": "row2" }],
+      "id": "setup-rows",
+      "chapter": "setup",
+      "delta": {
+        "c27": {
+          "zone": "row1"
+        },
+        "c12": {
+          "zone": "row2"
+        }
+      },
+      "highlight": [
+        {
+          "target": "row1"
+        },
+        {
+          "target": "row2"
+        }
+      ],
       "narration": {
         "fr": "On retourne une carte au début de chaque rangée.",
-        "en": "Flip one card to start each row."
+        "en": "One card is flipped face up to start each row."
       },
-      "sourceRefs": ["s1#1"]
+      "sourceRefs": [
+        "s1#1"
+      ]
     },
     {
-      "id": "turn-play", "chapter": "turn",
-      "delta": { "c41": { "zone": "row1" } },
-      "highlight": [{ "target": "c41", "style": "glow" }],
-      "arrows": [{ "from": "hand-p1", "to": "c41", "label": { "fr": "41 > 27", "en": "41 > 27" } }],
-      "callouts": [{ "target": "c41", "text": { "fr": "Plus grande que 27 : elle va ici", "en": "Higher than 27: it goes here" }, "position": "bottom" }],
-      "narration": {
-        "fr": "Alice joue le 41. Il se place après la carte la plus proche en dessous de lui : le 27.",
-        "en": "Alice plays 41. It goes after the closest lower card: 27."
+      "id": "turn-play",
+      "chapter": "turn",
+      "delta": {
+        "c41": {
+          "zone": "row1"
+        }
       },
-      "sourceRefs": ["s1#2"]
+      "highlight": [
+        {
+          "target": "c41",
+          "style": "glow"
+        }
+      ],
+      "arrows": [
+        {
+          "from": "hand-p1",
+          "to": "c41",
+          "label": {
+            "fr": "41 > 27",
+            "en": "41 > 27"
+          }
+        }
+      ],
+      "callouts": [
+        {
+          "target": "c41",
+          "text": {
+            "fr": "Plus grand que 27 : il va ici",
+            "en": "Higher than 27: it goes here"
+          },
+          "position": "bottom"
+        }
+      ],
+      "narration": {
+        "fr": "Alice joue le 41. Il va après le 27, la plus proche des cartes plus petites que lui.",
+        "en": "Alice plays the 41. It goes after the 27, the closest lower card."
+      },
+      "sourceRefs": [
+        "s1#2"
+      ]
     },
     {
-      "id": "turn-take", "chapter": "turn",
-      "delta": { "c8": { "zone": "row2" } },
-      "highlight": [{ "target": "c8", "style": "glow" }, { "target": "row2" }],
-      "callouts": [{ "target": "c8", "text": { "fr": "8 est plus petit que tout !", "en": "8 is lower than everything!" }, "position": "bottom" }],
-      "narration": {
-        "fr": "Bruno joue le 8, plus petit que toutes les rangées. Il doit en ramasser une : il prend la rangée 2.",
-        "en": "Bruno plays 8, lower than every row. He must pick up a row: he takes row 2."
+      "id": "turn-take",
+      "chapter": "turn",
+      "delta": {
+        "c8": {
+          "zone": "row2"
+        }
       },
-      "sourceRefs": ["s1#2"]
+      "highlight": [
+        {
+          "target": "c8",
+          "style": "glow"
+        },
+        {
+          "target": "row2"
+        }
+      ],
+      "callouts": [
+        {
+          "target": "c8",
+          "text": {
+            "fr": "Le 8 est plus petit que tout !",
+            "en": "The 8 is lower than everything!"
+          },
+          "position": "bottom"
+        }
+      ],
+      "narration": {
+        "fr": "Bruno joue le 8, plus petit que la dernière carte de chaque rangée. Il doit donc en ramasser une, et il prend la rangée 2.",
+        "en": "Bruno plays the 8, lower than the last card of every row. So he must pick up a row, and he takes row 2."
+      },
+      "sourceRefs": [
+        "s1#2"
+      ]
     },
     {
-      "id": "turn-score", "chapter": "turn",
-      "delta": { "c12": { "zone": "penalty-p2" }, "c8": { "zone": "row2" } },
-      "zoneText": { "score": { "fr": "Alice : 0\nBruno : 1 🐮", "en": "Alice: 0\nBruno: 1 🐮" } },
-      "arrows": [{ "from": "row2", "to": "penalty-p2" }],
-      "highlight": [{ "target": "score", "style": "pulse" }, { "target": "penalty-p2" }],
-      "narration": {
-        "fr": "Le 12 part dans ses pénalités, et le 8 démarre la nouvelle rangée. Bruno marque une tête de bœuf.",
-        "en": "The 12 goes to his penalty pile, and the 8 starts the new row. Bruno scores one bull head."
+      "id": "turn-score",
+      "chapter": "turn",
+      "delta": {
+        "c12": {
+          "zone": "penalty-p2"
+        },
+        "c8": {
+          "zone": "row2"
+        }
       },
-      "sourceRefs": ["s1#3"]
+      "zoneText": {
+        "score": {
+          "fr": "Alice : 0\nBruno : 1 🐮",
+          "en": "Alice: 0\nBruno: 1 🐮"
+        }
+      },
+      "arrows": [
+        {
+          "from": "row2",
+          "to": "penalty-p2"
+        }
+      ],
+      "highlight": [
+        {
+          "target": "score",
+          "style": "pulse"
+        },
+        {
+          "target": "penalty-p2"
+        }
+      ],
+      "narration": {
+        "fr": "Le 12 part dans les pénalités de Bruno, et le 8 démarre la nouvelle rangée. Il marque une tête de bœuf.",
+        "en": "The 12 goes to Bruno's penalties, and the 8 starts the new row. He scores one bull head."
+      },
+      "sourceRefs": [
+        "s1#3"
+      ]
     }
   ]
 }

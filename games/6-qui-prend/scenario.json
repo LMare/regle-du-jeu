@@ -4,12 +4,12 @@
  "game": {
   "slug": "6-qui-prend",
   "title": {
-   "fr": "6 qui prend!",
+   "fr": "6 qui prend !",
    "en": "Take 5 (6 nimmt!)"
   },
   "tagline": {
-   "fr": "Pose tes cartes dans les rangées… sans ramasser les têtes de bœuf !",
-   "en": "Add your cards to the rows… without picking up the bullheads!"
+   "fr": "Chaque joueur pose ses cartes dans les rangées… sans ramasser les têtes de bœuf !",
+   "en": "Players add their cards to the rows… without picking up the bullheads!"
   },
   "languages": [
    "fr",
@@ -263,7 +263,8 @@
     534,
     560,
     150
-   ]
+   ],
+   "secret": true
   },
   {
    "id": "hand-p2",
@@ -279,7 +280,8 @@
     534,
     180,
     150
-   ]
+   ],
+   "secret": true
   },
   {
    "id": "hand-p3",
@@ -295,7 +297,8 @@
     534,
     180,
     150
-   ]
+   ],
+   "secret": true
   }
  ],
  "components": [
@@ -617,8 +620,8 @@
     }
    ],
    "narration": {
-    "fr": "Dans 6 qui prend, chaque carte que tu ramasses te coûte des points. Le but : en ramasser le moins possible !",
-    "en": "In Take 5, every card you pick up costs you points. The goal: pick up as few as possible!"
+    "fr": "Dans 6 qui prend, chaque carte qu'un joueur ramasse lui coûte des points. Le but est donc d'en ramasser le moins possible !",
+    "en": "In Take 5, every card a player picks up costs them points. The goal is to pick up as few as possible!"
    }
   },
   {
@@ -649,8 +652,8 @@
     "s1#principe"
    ],
    "narration": {
-    "fr": "Ces points, ce sont les têtes de bœuf dessinées sur les cartes. Le 55 en porte sept : c'est la pire carte du jeu.",
-    "en": "Those points are the bullheads printed on the cards. The 55 carries seven of them: it's the worst card in the game."
+    "fr": "Ces points, ce sont les têtes de bœuf dessinées sur les cartes. Le 55 en porte sept, c'est la pire carte du jeu.",
+    "en": "Those points are the bullheads printed on the cards. The 55 carries seven of them, which makes it the worst card in the game."
    }
   },
   {
@@ -727,7 +730,7 @@
    "chapter": "components",
    "zoneText": {
     "memo": {
-     "fr": "1 : la plupart des cartes\n2 : finit par 5 (45…)\n3 : finit par 0 (30…)\n5 : doublé (22, 33…)\n7 : le 55",
+     "fr": "1 : la plupart des cartes\n2 : finit par 5 (45…)\n3 : finit par 0 (30…)\n5 : double (22, 33…)\n7 : le 55",
      "en": "1: most cards\n2: ends in 5 (45…)\n3: ends in 0 (30…)\n5: doubles (22, 33…)\n7: the 55"
     }
    },
@@ -745,8 +748,8 @@
     "s2"
    ],
    "narration": {
-    "fr": "Le nombre de têtes dépend du numéro : une seule pour la plupart des cartes, plus pour celles qui finissent par 5 ou par 0, et encore plus pour les doubles comme 22.",
-    "en": "The number of bullheads depends on the number: just one on most cards, more on cards ending in 5 or 0, and even more on doubles like 22."
+    "fr": "Le nombre de têtes dépend du numéro. La plupart des cartes n'en ont qu'une, celles qui finissent par 5 ou par 0 en ont plus, et les doubles comme 22 en ont encore plus.",
+    "en": "The number of bullheads depends on the card's value. Most cards have just one, cards ending in 5 or 0 have more, and doubles like 22 have even more."
    }
   },
   {
@@ -940,8 +943,8 @@
     "s1#preparation"
    ],
    "narration": {
-    "fr": "Prends un papier et un crayon pour noter les scores. Puis mélange bien les 104 cartes.",
-    "en": "Grab some paper and a pencil to keep score. Then shuffle all 104 cards."
+    "fr": "On prend un papier et un crayon pour noter les scores, puis on mélange bien les 104 cartes.",
+    "en": "The players grab some paper and a pencil to keep score, then shuffle all 104 cards thoroughly."
    }
   },
   {
@@ -1084,8 +1087,8 @@
     "s1#preparation"
    ],
    "narration": {
-    "fr": "Distribue 10 cartes à chaque joueur. Chacun regarde les siennes en secret et les range de la plus petite à la plus grande.",
-    "en": "Deal 10 cards to each player. Everyone looks at their own cards secretly and sorts them from lowest to highest."
+    "fr": "On distribue 10 cartes à chaque joueur. Chacun regarde les siennes en secret et les range de la plus petite à la plus grande.",
+    "en": "Each player is dealt 10 cards. Everyone looks at their cards in secret and sorts them from lowest to highest."
    }
   },
   {
@@ -1127,8 +1130,8 @@
     "s1#former-quatre-rangees"
    ],
    "narration": {
-    "fr": "Retourne ensuite 4 cartes de la pioche, l'une sous l'autre. Chacune commence une rangée.",
-    "en": "Next, flip 4 cards from the deck, one below the other. Each one starts a row."
+    "fr": "On retourne ensuite 4 cartes de la pioche, l'une sous l'autre. Chacune commence une rangée.",
+    "en": "Next, 4 cards from the deck are turned face up, one below the other. Each one starts a row."
    }
   },
   {
@@ -1158,7 +1161,7 @@
    ],
    "narration": {
     "fr": "Une rangée ne peut jamais avoir plus de 5 cartes. Le reste de la pioche ne sert plus pendant la manche.",
-    "en": "A row can never hold more than 5 cards. The rest of the deck is not used for the rest of the round."
+    "en": "A row can never hold more than 5 cards. The rest of the deck isn't used this round."
    }
   },
   {
@@ -1166,7 +1169,7 @@
    "chapter": "turn",
    "title": {
     "fr": "Choisir une carte",
-    "en": "Pick a card"
+    "en": "Choose a card"
    },
    "delta": {
     "c18": {
@@ -1207,7 +1210,7 @@
    ],
    "narration": {
     "fr": "À chaque tour, tout le monde choisit une carte de sa main et la pose face cachée. Ici, Alice choisit son 18.",
-    "en": "Each turn, everyone picks a card from their hand and places it face down. Here, Alice picks her 18."
+    "en": "Each turn, everyone chooses a card from their hand and places it face down. Here, Alice chooses her 18."
    }
   },
   {
@@ -1237,8 +1240,8 @@
     "s1#deroulement"
    ],
    "narration": {
-    "fr": "Quand tout le monde a choisi, on retourne les cartes ensemble : Alice a joué le 18, Bruno le 33 et Chloé le 55.",
-    "en": "Once everyone has chosen, flip the cards together: Alice played 18, Bruno 33 and Chloé 55."
+    "fr": "Quand tout le monde a choisi, on retourne les cartes ensemble. Alice a joué le 18, Bruno le 33 et Chloé le 55.",
+    "en": "Once everyone has chosen, all the cards are revealed together. Alice played the 18, Bruno the 33 and Chloé the 55."
    }
   },
   {
@@ -1306,7 +1309,7 @@
    ],
    "narration": {
     "fr": "Dans une rangée, les numéros montent toujours. Le 18 se pose juste après le 14, la seule fin de rangée plus petite que lui.",
-    "en": "In a row, the numbers always go up. The 18 goes right after the 14, the only row end lower than it."
+    "en": "In a row, the numbers always go up. The 18 goes right after the 14, since that's the only row ending with a lower card."
    }
   },
   {
@@ -1377,7 +1380,7 @@
     "s1#regle-2"
    ],
    "narration": {
-    "fr": "Reste le 55 de Chloé. Le 18, le 33 et le 52 sont tous plus petits que lui, mais c'est le 52 le plus proche. Le 81, lui, est trop grand.",
+    "fr": "Reste le 55 de Chloé. Le 18, le 33 et le 52 sont tous plus petits que lui, mais c'est le 52 qui est le plus proche. Le 81, lui, est trop grand.",
     "en": "Chloé's 55 is left. The 18, 33 and 52 are all lower, but 52 is the closest. The 81 is too high."
    }
   },
@@ -1405,8 +1408,8 @@
     "s3"
    ],
    "narration": {
-    "fr": "Le 55 va donc après le 52. Ce n'est jamais un choix : la place de chaque carte est imposée.",
-    "en": "So the 55 goes after the 52. It's never a choice: each card's spot is fixed by the rule."
+    "fr": "Le 55 va donc après le 52. Il n'y a jamais de choix, car la place de chaque carte est imposée.",
+    "en": "So the 55 goes after the 52. There's never a choice, because each card's spot is set by the rules."
    }
   },
   {
@@ -1462,8 +1465,8 @@
     "s1#deroulement"
    ],
    "narration": {
-    "fr": "Puis on recommence avec une nouvelle carte. Deux tours plus tard, la première rangée a déjà 5 cartes : elle est pleine !",
-    "en": "Then you start again with a new card. Two turns later, the first row already has 5 cards: it's full!"
+    "fr": "Puis on recommence avec une nouvelle carte. Deux tours plus tard, la première rangée a déjà 5 cartes, elle est pleine !",
+    "en": "Then everyone plays a new card. Two turns later, the first row already has 5 cards, so it's full!"
    }
   },
   {
@@ -1495,11 +1498,7 @@
    },
    "highlight": [
     {
-     "target": "c29",
-     "style": "glow"
-    },
-    {
-     "target": "row1"
+     "target": "played"
     }
    ],
    "arrows": [
@@ -1512,9 +1511,26 @@
     "s1#regle-3"
    ],
    "narration": {
-    "fr": "Nouveau tour : on retourne le 29 d'Alice, le 38 de Chloé et le 58 de Bruno. Le 29 doit aller après le 27… mais la rangée est pleine.",
-    "en": "New turn: Alice's 29, Chloé's 38 and Bruno's 58 are flipped. The 29 must go after the 27… but that row is full."
-   }
+    "fr": "Au tour suivant, on retourne le 29 d'Alice, le 38 de Chloé et le 58 de Bruno. Le 29 doit aller après le 27… mais cette rangée est pleine.",
+    "en": "On the next turn, Alice's 29, Chloé's 38 and Bruno's 58 are revealed. The 29 must go after the 27… but that row is full."
+   },
+   "beats": [
+    {
+     "at": {
+      "fr": "Le 29 doit",
+      "en": "The 29 must"
+     },
+     "highlight": [
+      {
+       "target": "c29",
+       "style": "glow"
+      },
+      {
+       "target": "row1"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "special-r3-take",
@@ -1571,8 +1587,8 @@
     "s1#regle-3"
    ],
    "narration": {
-    "fr": "Le 29 serait la sixième carte : Alice ramasse les 5 cartes de la rangée et les pose dans sa pile. Son 29 commence une nouvelle rangée.",
-    "en": "The 29 would be the sixth card: Alice takes the 5 cards of the row into her pile. Her 29 starts a new row."
+    "fr": "Le 29 serait la sixième carte, alors Alice ramasse les 5 cartes de la rangée et les pose dans sa pile. Son 29 commence une nouvelle rangée.",
+    "en": "The 29 would be the sixth card, so Alice picks up the row's 5 cards and puts them in her pile. Her 29 starts a new row."
    }
   },
   {
@@ -1609,8 +1625,8 @@
     "s1#tetes-de-boeuf"
    ],
    "narration": {
-    "fr": "Ces cartes coûtent 9 têtes de bœuf à Alice, à cause du 22. Ensuite, le tour continue : le 38 va après le 35 et le 58 après le 55.",
-    "en": "These cards cost Alice 9 bullheads, because of the 22. Then the turn goes on: the 38 goes after the 35 and the 58 after the 55."
+    "fr": "Ces cartes coûtent 9 têtes de bœuf à Alice, dont cinq rien que pour le 22. Le tour continue ensuite. Le 38 va après le 35, et le 58 après le 55.",
+    "en": "These cards cost Alice 9 bullheads, five of them from the 22 alone. The turn then carries on. The 38 goes after the 35, and the 58 after the 55."
    }
   },
   {
@@ -1637,32 +1653,45 @@
    "zoneText": {
     "memo": {
      "fr": "Règle 4 :\ntrop petite ?\nOn ramasse la rangée\nde son choix",
-     "en": "Rule 4:\ntoo low?\nTake the row\nof your choice"
+     "en": "Rule 4:\ntoo low?\nThe player takes\nany row they choose"
     }
    },
    "highlight": [
     {
-     "target": "c3",
-     "style": "glow"
-    }
-   ],
-   "callouts": [
-    {
-     "target": "c3",
-     "text": {
-      "fr": "Plus petit que 29, 38, 58 et 90",
-      "en": "Lower than 29, 38, 58 and 90"
-     },
-     "position": "bottom"
+     "target": "played"
     }
    ],
    "sourceRefs": [
     "s1#regle-4"
    ],
    "narration": {
-    "fr": "Tour suivant : Bruno joue le 3. Il est plus petit que la fin de toutes les rangées : il ne peut aller nulle part !",
-    "en": "Next turn: Bruno plays a 3. It is lower than the end of every row: it can't go anywhere!"
-   }
+    "fr": "Au tour suivant, Bruno joue le 3. Il est plus petit que la fin de chaque rangée, il ne peut donc aller nulle part !",
+    "en": "On the next turn, Bruno plays the 3. It's lower than the end of every row, so it can't go anywhere!"
+   },
+   "beats": [
+    {
+     "at": {
+      "fr": "Il est plus petit",
+      "en": "It's lower"
+     },
+     "highlight": [
+      {
+       "target": "c3",
+       "style": "glow"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "c3",
+       "text": {
+        "fr": "Plus petit que 29, 38, 58 et 90",
+        "en": "Lower than 29, 38, 58 and 90"
+       },
+       "position": "bottom"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "special-r4-choose",
@@ -1687,8 +1716,8 @@
     "s1#attention"
    ],
    "narration": {
-    "fr": "Dans ce cas, Bruno choisit la rangée qu'il ramasse. Il compte les têtes de bœuf et prend la moins chère : la rangée 1, avec une seule tête.",
-    "en": "In that case, Bruno chooses which row to take. He counts the bullheads and takes the cheapest: row 1, with just one bullhead."
+    "fr": "Dans ce cas, Bruno choisit la rangée qu'il ramasse. Il compte les têtes de bœuf et prend la rangée la moins chère, la rangée 1, qui n'a qu'une seule tête.",
+    "en": "In that case, Bruno chooses which row to take. He counts the bullheads and takes the cheapest one, row 1, with just one bullhead."
    }
   },
   {
@@ -1747,8 +1776,8 @@
    },
    "zoneText": {
     "memo": {
-     "fr": "Après la carte\nplus petite\nla plus proche",
-     "en": "After the closest\nlower card"
+     "fr": "Après la fin de rangée\nplus petite\net la plus proche",
+     "en": "After the lower\nrow end that is\nclosest"
     }
    },
    "highlight": [
@@ -1775,21 +1804,21 @@
     "s1#regle-2"
    ],
    "narration": {
-    "fr": "On continue avec le 45 : il va après le 38, plus proche que le 3. Puis le 60 se pose après le 58.",
-    "en": "We go on with the 45: it goes after the 38, which is closer than the 3. Then the 60 goes after the 58."
+    "fr": "On continue avec le 45, qui va après le 38, plus proche que le 3. Puis le 60 se pose après le 58.",
+    "en": "Play continues with the 45, which goes after the 38 because it's closer than the 3. Then the 60 goes after the 58."
    }
   },
   {
    "id": "special-pile",
    "chapter": "special",
    "title": {
-    "fr": "Ta pile de têtes de bœuf",
-    "en": "Your bull pile"
+    "fr": "La pile de têtes de bœuf",
+    "en": "The bullhead pile"
    },
    "zoneText": {
     "memo": {
      "fr": "Cartes ramassées :\njamais dans la main",
-     "en": "Cards picked up:\nnever in your hand"
+     "en": "Cards picked up:\nnever back in hand"
     }
    },
    "highlight": [
@@ -1804,8 +1833,8 @@
     "s1#tetes-de-boeuf"
    ],
    "narration": {
-    "fr": "Attention : les cartes ramassées restent dans ta pile, devant toi. Elles ne reviennent jamais dans ta main.",
-    "en": "Careful: the cards you pick up stay in your pile, in front of you. They never go back into your hand."
+    "fr": "Attention, les cartes ramassées restent dans la pile du joueur, devant lui. Elles ne reviennent jamais dans sa main.",
+    "en": "Careful, the cards a player picks up stay in their pile, in front of them. They never go back into their hand."
    }
   },
   {
@@ -1818,7 +1847,7 @@
    "zoneText": {
     "memo": {
      "fr": "Fin de manche :\non compte sa pile",
-     "en": "End of round:\ncount your pile"
+     "en": "End of round:\neveryone counts\ntheir pile"
     }
    },
    "highlight": [
@@ -1840,8 +1869,8 @@
     "s1#fin-de-manche"
    ],
    "narration": {
-    "fr": "On joue ainsi jusqu'à ce que les 10 cartes soient posées. La manche est finie : chacun compte les têtes de bœuf de sa pile et note son total.",
-    "en": "Keep playing until all 10 cards are down. The round is over: everyone counts the bullheads in their pile and writes down the total."
+    "fr": "On joue ainsi jusqu'à ce que chacun ait posé ses 10 cartes. La manche est alors finie, et chacun compte les têtes de bœuf de sa pile et note son total.",
+    "en": "Play continues until everyone has played all 10 cards. The round is then over, and everyone counts the bullheads in their pile and writes down the total."
    }
   },
   {
@@ -2027,8 +2056,8 @@
     "s1#fin-de-manche"
    ],
    "narration": {
-    "fr": "Puis on rassemble et on mélange toutes les cartes, et on commence une nouvelle manche. Les scores s'additionnent d'une manche à l'autre.",
-    "en": "Then gather and shuffle all the cards and start a new round. Scores add up from one round to the next."
+    "fr": "Puis on rassemble toutes les cartes, on les mélange et on commence une nouvelle manche. Les scores s'additionnent d'une manche à l'autre.",
+    "en": "Then all the cards are gathered and shuffled, and a new round begins. Scores add up from one round to the next."
    }
   },
   {
@@ -2070,8 +2099,8 @@
     "s3"
    ],
    "narration": {
-    "fr": "La partie s'arrête à la fin de la manche où un joueur atteint 66 têtes de bœuf ou plus. Celui qui en a le moins gagne : ici, c'est Alice !",
-    "en": "The game ends after the round in which someone reaches 66 bullheads or more. Whoever has the fewest wins: here, it's Alice!"
+    "fr": "La partie s'arrête à la fin de la manche où un joueur atteint 66 têtes de bœuf ou plus. Celui qui en a le moins gagne, et ici c'est Alice !",
+    "en": "The game ends after the round in which someone reaches 66 bullheads or more. Whoever has the fewest wins, and here that's Alice!"
    }
   }
  ]

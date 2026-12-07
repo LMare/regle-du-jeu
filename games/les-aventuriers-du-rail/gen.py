@@ -155,25 +155,25 @@ def switch(p):
 zones = [
     dict(id='track', kind='track', layout='track', label=T("Piste de score", "Scoring track"), rect=TRACK,
          track={'from': 0, 'to': 99, 'path': 'loop', 'start': 'sw', 'every': 5}),
-    dict(id='map', kind='area', layout='free', label=T("Carte", "Map"), rect=MAP),
+    dict(id='map', kind='area', layout='free', label=T("Plateau", "Map"), rect=MAP),
     dict(id='supply', kind='group', label=T("Réserve", "Supply"), rect=[820, 8, 452, 290]),
     dict(id='market', kind='row', group='supply', label=T("Cartes Wagon visibles", "Face-up Train cards"), rect=[830, 32, 432, 124],
          slots=True, places={'count': N_MARKET, 'size': CARD}),
     dict(id='deck', kind='deck', group='supply', label=T("Pioche", "Draw pile"), rect=[830, 166, 112, 124]),
-    dict(id='discard', kind='discard', group='supply', label=T("Défausse", "Discards"), rect=[950, 166, 112, 124]),
+    dict(id='discard', kind='discard', group='supply', label=T("Défausse", "Discard pile"), rect=[950, 166, 112, 124]),
     dict(id='tickets', kind='deck', group='supply', label=T("Billets Destination", "Destination Tickets"), rect=[1070, 166, 192, 124]),
     dict(id='aid', kind='area', layout='free', label=T("Points d'une route", "Route scoring"), rect=[820, 306, 452, 118]),
 ]
 for p in PLAYERS:
     pid, nm = p['id'], p['name']['fr']
     x, y = DOM[0], DOM[1]
-    g = dict(id=f'dom-{pid}', kind='group', owner=pid, label=T(f"Domaine de {nm}", f"{nm}'s area"), rect=DOM)
+    g = dict(id=f'dom-{pid}', kind='group', owner=pid, label=T((f"Domaine d'{nm}" if nm[0] in 'AEIOUÉ' else f"Domaine de {nm}"), f"{nm}'s area"), rect=DOM)
     if pid != 'p1': g['view'] = THUMB[pid]
     zones += [
         g,
-        dict(id=f'hand-{pid}', kind='hand', owner=pid, group=f'dom-{pid}', layout='fan', label=T("Cartes Wagon en main", "Train cards in hand"),
+        dict(id=f'hand-{pid}', kind='hand', secret=True, owner=pid, group=f'dom-{pid}', layout='fan', label=T("Cartes Wagon en main", "Train cards in hand"),
              rect=[x + 10, y + 24, 432, 124]),
-        dict(id=f'tick-{pid}', kind='area', owner=pid, group=f'dom-{pid}', label=T("Billets Destination", "Destination Tickets"),
+        dict(id=f'tick-{pid}', kind='area', secret=True, owner=pid, group=f'dom-{pid}', label=T("Billets Destination", "Destination Tickets"),
              rect=[x + 10, y + 156, 432, 182]),
         dict(id=f'wagz-{pid}', kind='pile', owner=pid, group=f'dom-{pid}', label=T("Wagons", "Trains"), rect=[x + 10, y + 346, 120, 70]),
         dict(id=f'wc-{pid}', kind='info', owner=pid, group=f'dom-{pid}', rect=[x + 140, y + 346, 302, 70]),
@@ -281,6 +281,36 @@ def beat(fr, en, do=None, hl=None, end=None, seq=None, callouts=None, arrows=Non
     return dict(at=(fr, en), do=do, hl=hl, end=do is not None if end is None else end, seq=seq,
                 callouts=callouts, arrows=arrows, camera=camera)
 
+def dedupe(hl, st):
+    """Pas deux contours au même endroit : une pièce dont la zone est déjà allumée ne l'est pas en plus."""
+    zids = {z['id'] for z in zones}
+    lit_zones = {h['target'] for h in hl if h['target'] in zids}
+    out, seen = [], set()
+    for h in hl:
+        t = h['target']
+        if t in seen or (t in st and isinstance(st[t], dict) and st[t].get('zone') in lit_zones): continue
+        seen.add(t); out.append(h)
+    return out
+def announce(hl, d, before, after, prev_lit=()):
+    """Mises en valeur qui annoncent un geste : la pièce (ou sa zone de départ si beaucoup bougent), et la zone
+    d'arrivée des pièces qui changent de zone ; plus ce que le geste allume déjà, s'il est là avant lui."""
+    zids = {z['id'] for z in zones}
+    moved = [k for k in d if k in before]
+    lit = moved if len(moved) <= 4 else []
+    zone_of = lambda st, k: (st.get(k) or {}).get('zone') if isinstance(st.get(k), dict) else None
+    changed = [k for k in d if zone_of(before, k) != zone_of(after, k)]
+    dests = [zone_of(after, k) for k in changed if zone_of(after, k)]
+    origins = [] if lit else [zone_of(before, k) for k in changed if zone_of(before, k)]
+    own = [h for h in H(*(hl or [])) if (h['target'].split(':')[0].split('@')[0] in zids or h['target'].split(':')[0] in before)
+           and h['target'] not in prev_lit]   # déjà allumé à la phrase d'avant : on n'accumule pas
+    if len(set(dests)) > 3:   # changement de scène (plateau reposé) : seulement ce que le geste allume déjà
+        return dedupe(own, before)
+    pre = own + H(*lit) + H(*dict.fromkeys(dests + origins))
+    if lit:   # la pièce allumée montre son départ : pas sa zone de départ en plus
+        start = {zone_of(before, k) for k in lit} - set(dests)
+        pre = [h for h in pre if h['target'] not in start]
+    return dedupe(pre, before)
+
 def step(id, chapter, fr, en, title=None, section=None, refs=None, hl=(), arrows=(), callouts=(), full=False,
          camera=None, beats=(), seq=None, zt=None, views=None):
     global prev
@@ -315,8 +345,6 @@ def step(id, chapter, fr, en, title=None, section=None, refs=None, hl=(), arrows
         return cid.split(':')[0] not in comp_ids or cid.split(':')[0] in state
     expanded = []
     for b in beats:
-        if b['do'] and b['end'] and b['hl'] and fr.index(b['at'][0]) > 0:
-            expanded.append(dict(b, do=None, end=False, seq=None, callouts=None, arrows=None, camera=None, pre=True))
         expanded.append(b)
     for b in expanded:
         assert b['at'][0] in fr and b['at'][1] in en, (id, b['at'])
@@ -325,12 +353,15 @@ def step(id, chapter, fr, en, title=None, section=None, refs=None, hl=(), arrows
             if not b['hl']: continue
         if out and not b['do'] and not b['end'] and out[-1].get('end') and \
                 all(follows(out[-1]['at'][l], b['at'][i], txt) for i, (l, txt) in enumerate((('fr', fr), ('en', en)))):
+            # La voix passe à la phrase suivante : ses mises en valeur remplacent celles du geste qui se termine.
             e = out[-1]
-            if b['hl']:
-                seen = {h['target'] for h in e.get('highlight', [])}
-                e['highlight'] = e.get('highlight', []) + [h for h in H(*b['hl']) if h['target'] not in seen]
-            for k in ('callouts', 'arrows', 'camera'):
-                if b[k]: e[k] = b[k]
+            if b['hl'] or b['callouts'] or b['arrows']:
+                e['highlight'] = dedupe(H(*(b['hl'] or [])), state)
+                for k in ('callouts', 'arrows'):
+                    if b[k]: e[k] = b[k]
+                    else: e.pop(k, None)
+                if not e['highlight']: e.pop('highlight')
+            if b['camera']: e['camera'] = b['camera']
             continue
         if b['do']: b['do']()
         e = {'at': T(*b['at'])}
@@ -343,6 +374,19 @@ def step(id, chapter, fr, en, title=None, section=None, refs=None, hl=(), arrows
         if b['hl']: e['highlight'] = H(*b['hl'])
         if b['arrows']: e['arrows'] = b['arrows']
         if b['callouts']: e['callouts'] = b['callouts']
+        if 'highlight' in e: e['highlight'] = dedupe(e['highlight'], state)
+        # Geste en fin de phrase pas encore annoncé : au début de sa phrase, on allume la pièce (son origine) et sa
+        # destination. Si la phrase précédente finit par un geste, c'est le même instant : on remplace ses mises
+        # en valeur (la voix est déjà passée à cette phrase).
+        if b['do'] and b['end'] and d and fr.index(b['at'][0]) > 0 and not (out and out[-1]['at'] == e['at'] and not out[-1].get('end')):
+            prev_lit = {h['target'] for h in (out[-1].get('highlight', []) if out else s.get('highlight', []))}
+            pre = announce(b['hl'], d, cur, state, prev_lit)
+            if pre:
+                if out and out[-1].get('end') and all(follows(out[-1]['at'][l], b['at'][i], txt) for i, (l, txt) in enumerate((('fr', fr), ('en', en)))):
+                    out[-1]['highlight'] = pre
+                    out[-1].pop('callouts', None); out[-1].pop('arrows', None)
+                else:
+                    out.append({'at': T(*b['at']), 'highlight': pre})
         out.append(e)
         cur = copy.deepcopy(state)
     if out: s['beats'] = out
@@ -494,34 +538,34 @@ REFS_MAT = ['s1#p2']
 
 # ================================================================ goal
 step('goal-intro', 'goal',
-     "Dans Les Aventuriers du Rail, tu construis des lignes de chemin de fer à travers l'Amérique du Nord. Tu poses tes wagons sur des routes pour relier entre elles les villes de tes billets.",
-     "In Ticket to Ride, you build railway lines across North America. You place your trains on routes to link the cities written on your tickets.",
+     "Dans Les Aventuriers du Rail, chaque joueur construit des lignes de chemin de fer à travers l'Amérique du Nord. Il pose ses wagons sur des routes pour relier entre elles les villes de ses billets.",
+     "In Ticket to Ride, players build railway lines across North America. They place their trains on routes to link the cities on their tickets.",
      hl=['map'], zt=ZT())
 step('goal-win', 'goal',
-     "Tu marques des points en prenant des routes, puis en fin de partie avec tes billets réussis et le plus long chemin. Celui qui a le plus de points gagne.",
-     "You score points by claiming routes, then at the end of the game for completed tickets and the longest path. The player with the most points wins.",
+     "Chaque joueur marque des points en prenant des routes, puis en fin de partie grâce à ses billets réussis et au plus long chemin. Celui qui a le plus de points gagne.",
+     "Players score points by claiming routes, then at the end of the game for completed tickets and the longest path. The player with the most points wins.",
      hl=['track', 'aid'])
 
 # ================================================================ components
 step('comp-map', 'components',
-     "La carte relie les villes par des routes. Chaque route est une rangée de cases colorées, longue d'une à six cases. Notre exemple ne montre que l'Ouest de la carte.",
+     "Le plateau relie les villes par des routes. Chaque route est une rangée de cases colorées, longue d'une à six cases. Notre exemple ne montre que l'ouest du plateau.",
      "The map links cities with routes. Each route is a row of colored spaces, one to six spaces long. Our example only shows the western part of the map.",
-     title=('La carte', 'The map'), refs=['s1#p2', 's1#p3'], hl=['map'],
+     title=('Le plateau', 'The map'), refs=['s1#p2', 's1#p3'], hl=['map'],
      beats=[beat("Chaque route est", "Each route is", hl=R('sea-hel', 'van-sea-a') + CITY('sea') + CITY('hel') + CITY('van'),
                  callouts=[CO('sp-sea-hel-4', "Six cases jaunes", "Six yellow spaces", 'bottom'),
                            CO('sp-van-sea-a-0', "Une case grise", "One gray space", 'left', [-20, -30])])])
 step('comp-gray', 'components',
-     "La couleur d'une route dit quelles cartes il faut pour la prendre. Seattle Helena est jaune, il faut six cartes jaunes. Les routes grises, comme Seattle Calgary, acceptent n'importe quelle couleur, du moment que toutes les cartes sont de la même couleur.",
-     "A route's color tells you which cards you need to claim it. Seattle to Helena is yellow, so you need six yellow cards. Gray routes, like Seattle to Calgary, accept any color, as long as all the cards are the same color.",
+     "La couleur d'une route indique les cartes qu'il faut pour la prendre. La route de Seattle à Helena est jaune, il faut donc six cartes jaunes. Les routes grises, comme celle de Seattle à Calgary, acceptent n'importe quelle couleur, du moment que toutes les cartes sont de la même couleur.",
+     "A route's color shows which cards are needed to claim it. Seattle to Helena is yellow, so it takes six yellow cards. Gray routes, like Seattle to Calgary, accept any color, as long as all the cards are the same color.",
      title=('Couleurs des routes', 'Route colors'), refs=['s1#p3'],
-     hl=R('sea-hel'),
-     beats=[beat("Seattle Helena", "Seattle to Helena", hl=R('sea-hel') + CITY('sea') + CITY('hel'),
+     hl=R('sea-hel') + CITY('sea') + CITY('hel'),
+     beats=[beat("La route de Seattle à Helena", "Seattle to Helena", hl=R('sea-hel') + CITY('sea') + CITY('hel'),
                  callouts=[CO('sp-sea-hel-4', "Jaune : six cartes jaunes", "Yellow: six yellow cards", 'bottom')]),
             beat("Les routes grises", "Gray routes", hl=R('sea-cal') + CITY('sea') + CITY('cal'),
                  callouts=[CO('sp-sea-cal-2', "Grise : une seule couleur, au choix", "Gray: any one color", 'top')])])
 step('comp-double', 'components',
-     "Entre certaines villes, deux routes côte à côte forment une route double. Portland et San Francisco sont reliées par une voie verte et une voie violette.",
-     "Between some cities, two routes side by side form a double route. Portland and San Francisco are linked by a green track and a purple track.",
+     "Entre certaines villes, deux voies côte à côte forment une route double. Portland et San Francisco sont reliées par une voie verte et une voie violette.",
+     "Between some cities, two tracks side by side form a double route. Portland and San Francisco are linked by a green track and a purple track.",
      title=('Routes doubles', 'Double routes'), refs=['s1#p3'],
      hl=R('por-sfo-g', 'por-sfo-p') + CITY('por') + CITY('sfo'),
      callouts=[CO('sp-por-sfo-p-2', "Route double", "Double route", 'right')])
@@ -537,8 +581,8 @@ def show_cards():
 def back_to_deck(): place_deck()
 show_cards()
 step('comp-cards', 'components',
-     "Les cartes Wagon existent en huit couleurs, les mêmes que les routes. Pour prendre une route rouge, il te faut des cartes rouges.",
-     "Train cards come in eight colors, the same as the routes. To claim a red route, you need red cards.",
+     "Les cartes Wagon existent en huit couleurs, les mêmes que les routes. Pour prendre une route rouge, il faut des cartes rouges.",
+     "Train cards come in eight colors, the same as the routes. To claim a red route, it takes red cards.",
      title=('Cartes Wagon', 'Train cards'), refs=['s1#p2'], hl=CAT[:8], seq=[[c] for c in CAT])
 step('comp-loco', 'components',
      "La Locomotive est multicolore. C'est un joker qui remplace une carte de n'importe quelle couleur.",
@@ -550,18 +594,18 @@ step('comp-loco', 'components',
 back_to_deck()
 put('tk-sea-lax', 'show', x=470, y=200, scale=1.6)
 step('comp-ticket', 'components',
-     "Un billet Destination indique deux villes et une valeur. Si tu relies Seattle et Los Angeles par tes propres routes avant la fin, tu gagnes neuf points. Sinon, tu perds neuf points.",
-     "A Destination Ticket shows two cities and a value. If you link Seattle and Los Angeles with your own routes before the end, you score nine points. If not, you lose nine points.",
+     "Un billet Destination indique deux villes et une valeur. Si un joueur relie Seattle et Los Angeles par ses propres routes avant la fin, il gagne neuf points. Sinon, il perd neuf points.",
+     "A Destination Ticket shows two cities and a value. If a player links Seattle and Los Angeles with their own routes before the end, they score nine points. If not, they lose nine points.",
      title=('Billets Destination', 'Destination Tickets'), refs=['s1#p2', 's1#p4', 's1#p4'],
      hl=['tk-sea-lax'], seq=[['k-*'], ['tk-sea-lax']],
-     beats=[beat("Si tu relies", "If you link", hl=['tk-sea-lax:a', 'tk-sea-lax:b'] + CITY('sea') + CITY('lax')),
-            beat("Sinon", "If not", hl=['tk-sea-lax:v'], callouts=[CO('tk-sea-lax:v', "+9 réussi, −9 raté", "+9 done, −9 missed", 'top')])])
+     beats=[beat("Si un joueur relie", "If a player links", hl=['tk-sea-lax:a', 'tk-sea-lax:b'] + CITY('sea') + CITY('lax')),
+            beat("Sinon", "If not", hl=['tk-sea-lax:v'], callouts=[CO('tk-sea-lax:v', "+9 réussi, −9 raté", "+9 completed, −9 failed", 'top')])])
 place_tickets_deck()
 step('comp-blocks', 'components',
-     "À droite, la réserve contient la pioche de cartes Wagon, les cartes visibles, la défausse et les billets. Autour de la carte, la piste de score. En bas, le domaine du joueur qui joue, avec ses cartes, ses billets et ses wagons. Les domaines des autres sont réduits à droite.",
-     "On the right, the supply holds the Train card draw pile, the face-up cards, the discards and the tickets. Around the map runs the scoring track. At the bottom is the active player's area, with their cards, tickets and trains. The other players' areas are shrunk on the right.",
+     "À droite, la réserve contient la pioche de cartes Wagon, les cartes visibles, la défausse et la pile des billets. Autour du plateau court la piste de score. En bas, le domaine du joueur dont c'est le tour, avec ses cartes, ses billets et ses wagons, et ceux des autres joueurs en petit à droite.",
+     "On the right, the supply holds the Train card draw pile, the face-up cards, the discard pile and the ticket pile. Around the map runs the scoring track. At the bottom is the active player's area, with their cards, tickets and trains, and the other players' areas are shown smaller on the right.",
      title=('Organisation', 'Layout'), refs=['s1#p2'], hl=['supply'],
-     beats=[beat("Autour de la carte", "Around the map", hl=['track']),
+     beats=[beat("Autour du plateau", "Around the map", hl=['track']),
             beat("En bas", "At the bottom", hl=['dom-p1', 'dom-p2', 'dom-p3'])])
 
 # ================================================================ setup
@@ -612,33 +656,33 @@ def return_ticket(p, k):
         tickets_of[p].remove(k); tickets_deck.insert(0, k); place_tickets(p); place_tickets_deck()
     return run
 step('setup-keep', 'setup',
-     "Alice garde Seattle Los Angeles et Helena Los Angeles, deux billets qui se ressemblent. Los Angeles Miami est trop loin pour elle, elle le remet sous la pile des billets. Bruno et Chloé rendent aussi un billet chacun.",
+     "Alice garde les billets de Seattle à Los Angeles et d'Helena à Los Angeles, qui vont bien ensemble. Celui de Los Angeles à Miami est trop loin pour elle, alors elle le remet sous la pile des billets. Bruno et Chloé rendent aussi un billet chacun.",
      "Alice keeps Seattle to Los Angeles and Helena to Los Angeles, two tickets that work well together. Los Angeles to Miami is too far for her, so she puts it under the ticket pile. Bruno and Chloé also return one ticket each.",
      title=('Garder ses billets', 'Keeping tickets'), refs=['s1#p2', 's1#p4'],
      hl=['tk-sea-lax', 'tk-hel-lax'],
-     beats=[beat("Los Angeles Miami", "Los Angeles to Miami", do=return_ticket('p1', 'tk-lax-mia'), hl=['tk-lax-mia', 'tickets']),
+     beats=[beat("Celui de Los Angeles", "Los Angeles to Miami", do=return_ticket('p1', 'tk-lax-mia'), hl=['tk-lax-mia', 'tickets']),
             beat("Bruno et Chloé", "Bruno and Chloé", do=do_all(return_ticket('p2', 'tk-sea-nyc'), return_ticket('p3', 'tk-por-nas')),
                  seq=[['tk-sea-nyc'], ['tk-por-nas']], hl=['tickets', 'dom-p2', 'dom-p3'])])
 for p in PIDS: assert len(tickets_of[p]) >= 2
 step('setup-first', 'setup',
-     "Les billets restent secrets jusqu'à la fin de la partie. Ici, on les montre pour suivre l'exemple. Le joueur qui a le plus voyagé commence, c'est Alice, puis on joue dans le sens des aiguilles d'une montre.",
-     "Tickets stay secret until the end of the game. Here we show them so you can follow the example. The most experienced traveler goes first, here Alice, then play continues clockwise.",
+     "Les billets restent secrets jusqu'à la fin de la partie. Ici, on les montre pour suivre l'exemple. Le joueur qui a le plus voyagé commence, ici Alice, puis on joue dans le sens des aiguilles d'une montre.",
+     "Tickets stay secret until the end of the game. Here they are shown so the example is easy to follow. The most experienced traveler goes first, here Alice, then play continues clockwise.",
      title=('Premier joueur', 'First player'), refs=['s1#p2'], hl=['tick-p1'],
      beats=[beat("Le joueur qui a", "The most experienced", hl=['dom-p1'])])
 
 # ================================================================ turn
 step('turn-actions', 'turn',
-     "À ton tour, tu fais une seule action parmi trois. Tu peux piocher des cartes Wagon. Tu peux prendre une route sur la carte. Ou tu peux piocher des billets Destination.",
-     "On your turn, you take exactly one of three actions. You can draw Train cards. You can claim a route on the map. Or you can draw Destination Tickets.",
+     "À son tour, chaque joueur fait une seule action parmi trois. Il peut piocher des cartes Wagon. Il peut aussi prendre une route sur le plateau. Ou bien il pioche des billets Destination.",
+     "On their turn, each player takes exactly one of three actions. They can draw Train cards. They can also claim a route on the map. Or they can draw Destination Tickets.",
      title=('Une action par tour', 'One action per turn'), section='actions', refs=['s1#p2'], hl=['market', 'deck', 'map', 'tickets'],
-     beats=[beat("Tu peux piocher des cartes", "You can draw Train", hl=['market', 'deck']),
-            beat("Tu peux prendre", "You can claim", hl=['market', 'deck', 'map']),
-            beat("Ou tu peux", "Or you can", hl=['market', 'deck', 'map', 'tickets'])])
+     beats=[beat("Il peut piocher des cartes", "They can draw Train", hl=['market', 'deck']),
+            beat("Il peut aussi prendre", "They can also claim", hl=['map']),
+            beat("Ou bien il pioche", "Or they can", hl=['tickets'])])
 
 # --- Alice pioche
 step('turn-draw-alice', 'turn',
-     "Pour piocher, tu prends deux cartes Wagon, visibles ou cachées. Alice choisit d'abord le violet visible. Sa place est aussitôt remplie avec la carte du dessus de la pioche. Puis Alice prend une carte cachée sur la pioche.",
-     "To draw, you take two Train cards, face up or from the pile. Alice first picks the face-up purple card. Its space is refilled at once with the top card of the draw pile. Then Alice takes a card from the top of the pile.",
+     "Pour piocher, on prend deux cartes Wagon, visibles ou cachées. Alice choisit d'abord la carte violette visible. Sa place est aussitôt remplie avec la carte du dessus de la pioche. Puis Alice prend une carte cachée sur la pioche.",
+     "To draw, a player takes two Train cards, face up or from the pile. Alice first picks the face-up purple card. Its space is refilled at once with the top card of the draw pile. Then Alice takes a card from the top of the pile.",
      title=('Alice pioche', 'Alice draws'), section='draw', refs=['s1#p3'],
      hl=['market', 'deck'],
      beats=[beat("Alice choisit", "Alice first picks", do=lambda: take_face_up('p1', 1), hl=['k-m1', 'hand-p1']),
@@ -653,8 +697,8 @@ step('turn-draw-alice-2', 'turn',
 # --- Bruno prend une Locomotive visible
 assert CARD_COLOR[market[3]] == 'loco'
 step('turn-draw-loco', 'turn',
-     "Passons au tour de Bruno. Une Locomotive visible est si précieuse qu'elle compte pour tes deux cartes. Bruno prend la Locomotive visible, et son tour s'arrête là. Sa place est remplie avec la pioche.",
-     "Now it's Bruno's turn. A face-up Locomotive is so valuable that it counts as both your cards. Bruno takes the face-up Locomotive, and his turn ends there. Its space is refilled from the pile.",
+     "Passons au tour de Bruno. Une Locomotive visible est si précieuse qu'elle compte pour les deux cartes du tour. Bruno prend la Locomotive visible, et son tour s'arrête là. Sa place est remplie avec la pioche.",
+     "Now it's Bruno's turn. A face-up Locomotive is so valuable that it counts as both cards of the turn. Bruno takes the face-up Locomotive, and his turn ends there. Its space is refilled from the pile.",
      title=('Locomotive visible', 'Face-up Locomotive'), section='draw', refs=['s1#p3', 's1#p3'],
      views=switch('p2'), hl=['dom-p2', 'k-m3'],
      beats=[beat("Bruno prend", "Bruno takes", do=lambda: take_face_up('p2', 3), hl=['k-m3', 'hand-p2']),
@@ -662,8 +706,8 @@ step('turn-draw-loco', 'turn',
 
 # --- Chloé : Locomotive cachée, puis une carte visible (pas une Locomotive)
 step('turn-draw-blind-loco', 'turn',
-     "Passons à Chloé. Elle prend d'abord une carte cachée sur la pioche. C'est une Locomotive, mais prise au hasard elle compte comme une carte normale.",
-     "On to Chloé. She first takes a card from the top of the pile. It is a Locomotive, but drawn blind it counts as a normal card.",
+     "Au tour de Chloé. Elle prend d'abord une carte cachée sur la pioche. C'est une Locomotive, mais, prise au hasard, elle compte comme une carte normale.",
+     "Now it's Chloé's turn. She first takes a card from the top of the pile. It is a Locomotive, but drawn blind it counts as a normal card.",
      title=('Locomotive cachée', 'Blind Locomotive'), section='draw', refs=['s1#p3', 's1#p3'],
      views=switch('p3'), hl=['dom-p3', 'deck'],
      beats=[beat("Elle prend", "She first", do=lambda: draw_blind('p3'), hl=['deck', 'hand-p3'])])
@@ -671,7 +715,7 @@ assert CARD_COLOR[hands['p3'][-1]] == 'loco' or 'loco' in [CARD_COLOR[c] for c i
 assert CARD_COLOR[market[1]] == 'loco' and CARD_COLOR[market[3]] == 'green'
 step('turn-draw-second', 'turn',
      "Chloé peut donc prendre une deuxième carte. En deuxième carte, une Locomotive visible est interdite. Chloé prend le vert visible, et sa place est remplie.",
-     "So Chloé can take a second card. A face-up Locomotive is not allowed as your second card. Chloé takes the face-up green, and its space is refilled.",
+     "So Chloé can take a second card. A face-up Locomotive is not allowed as the second card. Chloé takes the face-up green, and its space is refilled.",
      title=('Deuxième carte', 'Second card'), section='draw', refs=['s1#p3', 's1#p3'],
      hl=['market'],
      beats=[beat("En deuxième carte", "A face-up Locomotive", hl=['k-d0'], callouts=[CO('k-d0', "Interdite en 2e carte", "Not allowed as 2nd card", 'bottom')]),
@@ -682,8 +726,8 @@ step('turn-draw-second', 'turn',
 alice_pay = [c for c in hands['p1'] if CARD_COLOR[c] == 'pink'] + [c for c in hands['p1'] if CARD_COLOR[c] == 'loco']
 assert len(alice_pay) == 5
 step('turn-claim-cards', 'turn',
-     "Revenons à Alice. Pour prendre une route, tu défausses autant de cartes de sa couleur qu'elle a de cases. La route violette entre Portland et San Francisco a cinq cases. Alice défausse quatre violets et sa Locomotive, qui remplace le cinquième violet.",
-     "Back to Alice. To claim a route, you discard as many cards of its color as it has spaces. The purple route between Portland and San Francisco has five spaces. Alice discards four purples and her Locomotive, which stands in for the fifth purple.",
+     "Revenons à Alice. Pour prendre une route, on défausse autant de cartes de sa couleur qu'elle a de cases. La route violette entre Portland et San Francisco a cinq cases. Alice défausse quatre violets et sa Locomotive, qui remplace le cinquième violet.",
+     "Back to Alice. To claim a route, a player discards as many cards of its color as it has spaces. The purple route between Portland and San Francisco has five spaces. Alice discards four purples and her Locomotive, which stands in for the fifth purple.",
      title=('Défausser les cartes', 'Discarding cards'), section='claim', refs=['s1#p3', 's1#p3'],
      views=switch('p1'), hl=['dom-p1'],
      beats=[beat("La route violette", "The purple route", hl=R('por-sfo-p') + CITY('por') + CITY('sfo')),
@@ -697,7 +741,7 @@ step('turn-claim-wagons', 'turn',
      beats=[beat("Alice pose", "Alice then", do=lambda: claim_wagons('p1', 'por-sfo-p'), hl=W('p1', 'por-sfo-p'))])
 step('turn-claim-points', 'turn',
      "Une route rapporte des points dès qu'on la prend, et plus elle est longue, plus elle rapporte. Cinq cases valent dix points. Alice avance son marqueur de dix points, et il lui reste quarante wagons.",
-     "A route scores as soon as you claim it, and the longer it is, the more it is worth. Five spaces are worth ten points. Alice moves her marker ten points ahead, and she has forty trains left.",
+     "A route scores as soon as it is claimed, and the longer it is, the more it is worth. Five spaces are worth ten points. Alice moves her marker ten points ahead, and she has forty trains left.",
      title=('Marquer les points', 'Scoring'), section='claim', refs=['s1#p3', 's1#p4'],
      hl=W('p1', 'por-sfo-p') + AIDC(5), zt=ZT(),
      beats=[beat("Alice avance", "Alice moves", do=lambda: score_route('p1', 'por-sfo-p'), hl=['mk-p1', 'track@t10', 'wc-p1'])])
@@ -708,15 +752,15 @@ def bruno_draw_tickets():
     for _ in range(3): tickets_of['p2'].append(tickets_deck.pop())
     place_tickets('p2')
 step('turn-tickets-draw', 'turn',
-     "Au tour de Bruno, il pioche des billets Destination. Il prend les trois billets du dessus de la pile.",
+     "C'est au tour de Bruno, qui pioche des billets Destination. Il prend les trois billets du dessus de la pile.",
      "On his turn, Bruno draws Destination Tickets. He takes the top three tickets from the pile.",
      title=('Bruno pioche des billets', 'Bruno draws tickets'), section='tickets', refs=['s1#p4'],
      views=switch('p2'), hl=['dom-p2', 'tickets'],
      beats=[beat("Il prend", "He takes", do=bruno_draw_tickets, hl=['tickets', 'tick-p2'])])
 assert tickets_of['p2'][-3:] == TK_LATER
 step('turn-tickets-keep', 'turn',
-     "Il doit en garder au moins un. Bruno garde Vancouver Santa Fe et remet les deux autres sous la pile. Un billet gardé ne peut plus être rendu.",
-     "He must keep at least one. Bruno keeps Vancouver to Santa Fe and puts the other two under the pile. A ticket you keep can never be given back.",
+     "Il doit en garder au moins un. Bruno garde le billet de Vancouver à Santa Fe et remet les deux autres sous la pile. Un billet gardé ne peut plus être rendu.",
+     "He must keep at least one. Bruno keeps Vancouver to Santa Fe and puts the other two under the pile. A kept ticket can never be returned.",
      title=('Garder au moins un', 'Keep at least one'), section='tickets', refs=['s1#p4'],
      hl=['tk-van-sfe'],
      beats=[beat("Bruno garde", "Bruno keeps", do=do_all(return_ticket('p2', 'tk-van-mtl'), return_ticket('p2', 'tk-win-hou')),
@@ -725,8 +769,8 @@ step('turn-tickets-keep', 'turn',
 # --- Chloé prend une route grise
 chloe_pay = [c for c in hands['p3'] if CARD_COLOR[c] == 'green'][:4]
 step('turn-claim-gray', 'turn',
-     "Passons à Chloé. Elle veut la route grise de Calgary à Helena, longue de quatre cases. Une route grise se prend avec des cartes d'une seule couleur, au choix. Chloé défausse quatre verts.",
-     "Over to Chloé. She wants the gray route from Calgary to Helena, four spaces long. A gray route is claimed with cards all of one color, any color you like. Chloé discards four greens.",
+     "Au tour de Chloé. Elle veut la route grise de Calgary à Helena, longue de quatre cases. Une route grise se prend avec des cartes d'une seule couleur, au choix. Chloé défausse quatre verts.",
+     "Now it's Chloé's turn. She wants the gray route from Calgary to Helena, four spaces long. A gray route is claimed with cards all of one color, in any color. Chloé discards four greens.",
      title=('Une route grise', 'A gray route'), section='gray', refs=['s1#p3'],
      views=switch('p3'), hl=['dom-p3'],
      beats=[beat("Elle veut", "She wants", hl=R('hel-cal') + CITY('hel') + CITY('cal')),
@@ -739,8 +783,8 @@ step('turn-claim-gray-2', 'turn',
      beats=[beat("Chloé pose", "Chloé places", do=lambda: claim_wagons('p3', 'hel-cal'), hl=W('p3', 'hel-cal')),
             beat("Quatre cases", "Four spaces", do=lambda: score_route('p3', 'hel-cal'), hl=W('p3', 'hel-cal') + ['mk-p3'] + AIDC(4))])
 step('turn-claim-free', 'turn',
-     "Tu prends une seule route par tour, et elle n'a pas besoin de toucher tes autres routes. Tu dois la payer en entier, d'un seul coup.",
-     "You claim only one route per turn, and it does not have to touch your other routes. You must pay for all of it at once.",
+     "Chaque joueur ne prend qu'une seule route par tour, et elle n'a pas besoin de toucher ses autres routes. Il doit la payer en entier, d'un seul coup.",
+     "A player claims only one route per turn, and it does not have to connect to their other routes. They must pay for all of it at once.",
      title=('Une route par tour', 'One route per turn'), section='gray', refs=['s1#p3'],
      hl=W('p1', 'por-sfo-p') + W('p3', 'hel-cal'))
 
@@ -748,8 +792,8 @@ step('turn-claim-free', 'turn',
 # Route double à 3 joueurs
 tw = twin('por-sfo-p')
 step('special-double', 'special',
-     "Une route double relie les mêmes villes par deux voies. Un joueur ne peut jamais prendre les deux voies d'une même route double. À deux ou trois joueurs, une seule voie sert. Alice a pris la voie violette, la verte est donc fermée. À quatre ou cinq, deux joueurs différents peuvent prendre les deux voies.",
-     "A double route links the same cities with two tracks. One player can never claim both tracks of the same double route. With two or three players, only one track is used. Alice took the purple track, so the green one is closed. With four or five, two different players can take the two tracks.",
+     "Sur une route double, un joueur ne peut jamais prendre les deux voies. À deux ou trois joueurs, une seule voie sert, donc la voie verte est fermée puisqu'Alice a pris la violette. À quatre ou cinq joueurs, les deux voies peuvent être prises par deux joueurs différents.",
+     "On a double route, one player can never claim both tracks. With two or three players, only one track is used, so the green track is closed since Alice took the purple one. With four or five players, the two tracks can be claimed by two different players.",
      title=('Routes doubles', 'Double routes'), refs=['s1#p3'],
      hl=R('por-sfo-g') + W('p1', 'por-sfo-p'),
      beats=[beat("À deux ou trois", "With two or three", hl=W('p1', 'por-sfo-p') + H(*R(tw), style='danger'),
@@ -774,18 +818,18 @@ def wipe_market():
 def new_row():
     for i in range(N_MARKET): refill(i)
 step('special-three-locos-2', 'special',
-     "Dès que trois Locomotives sont visibles, on défausse les cinq cartes visibles. On en retourne cinq nouvelles depuis la pioche. Alice prend ensuite sa deuxième carte, le violet visible.",
-     "As soon as three Locomotives are face up, all five face-up cards are discarded. Five new cards are turned over from the pile. Alice then takes her second card, the face-up purple.",
+     "Dès que trois Locomotives sont visibles, on défausse les cinq cartes visibles. On en retourne cinq nouvelles depuis la pioche. Une fois les cinq nouvelles cartes en place, Alice prend sa deuxième carte, le violet visible.",
+     "As soon as three Locomotives are face up, all five face-up cards are discarded. Five new cards are turned over from the pile. Once the five new cards are in place, Alice takes her second card, the face-up purple.",
      title=('On renouvelle la rangée', 'Refreshing the row'), refs=['s1#p3'],
      hl=['market'],
      beats=[beat("Dès que", "As soon as", do=wipe_market, hl=['market', 'discard']),
             beat("On en retourne", "Five new cards", do=new_row, seq=[[f'k-d{6 + i}'] for i in range(5)], hl=['deck', 'market']),
-            beat("Alice prend", "Alice then", do=do_all(lambda: take_face_up('p1', 2), lambda: refill(2)),
+            beat("Une fois les cinq", "Once the five", do=do_all(lambda: take_face_up('p1', 2), lambda: refill(2)),
                  seq=[['k-d8'], ['k-d11']], hl=['market', 'hand-p1'])])
 assert locos_up() < 3 and CARD_COLOR['k-d8'] == 'pink'
 step('special-reshuffle', 'special',
-     "Quand la pioche est vide, on mélange la défausse pour former une nouvelle pioche. S'il n'y a plus de cartes du tout, tu ne peux plus piocher de cartes Wagon.",
-     "When the draw pile runs out, shuffle the discards to form a new draw pile. If there are no cards left at all, you cannot draw Train cards.",
+     "Quand la pioche est vide, on mélange la défausse pour former une nouvelle pioche. S'il n'y a plus de cartes du tout, on ne peut plus piocher de cartes Wagon.",
+     "When the draw pile runs out, the discard pile is shuffled to form a new draw pile. If there are no cards left at all, Train cards can no longer be drawn.",
      title=('Pioche vide', 'Empty draw pile'), refs=['s1#p3'],
      hl=['deck', 'discard'], arrows=[AR(discard_pile[-1], 'deck', bend=-1, label=("mélanger", "shuffle"))])
 
@@ -831,7 +875,7 @@ place_discard()
 
 bruno_last = [c for c in hands['p2'] if CARD_COLOR[c] == 'yellow']
 step('end-trigger', 'end',
-     "Plus tard dans la partie, la carte s'est remplie. Les autres routes des joueurs sont plus à l'est, hors de notre carte. Bruno prend la route grise de Santa Fe à El Paso avec deux jaunes.",
+     "Plus tard dans la partie, le plateau s'est rempli. Les autres routes des joueurs sont plus à l'est, hors de notre extrait. Bruno prend la route grise de Santa Fe à El Paso avec deux jaunes.",
      "Later in the game, the map has filled up. The players' other routes are further east, off our map. Bruno claims the gray route from Santa Fe to El Paso with two yellows.",
      title=('Plus tard', 'Later on'), section='trigger', refs=['s1#p4'],
      full=True, views=switch('p2'), zt=ZT, hl=['map'],
@@ -839,30 +883,30 @@ step('end-trigger', 'end',
                  seq=[['e-p2-*'], ['w-p2-*']], hl=R('sfe-elp') + CITY('sfe') + CITY('elp') + ['dom-p2'])])
 assert wagons['p2'] == 2
 step('end-last-round', 'end',
-     "Bruno n'a plus que deux wagons. Dès qu'un joueur a deux wagons ou moins à la fin de son tour, chaque joueur, lui compris, joue encore un dernier tour. Chloé, Alice puis Bruno jouent donc une dernière fois.",
-     "Bruno has only two trains left. As soon as a player has two or fewer trains at the end of their turn, every player, including them, plays one final turn. So Chloé, Alice and then Bruno each play once more.",
+     "Bruno n'a plus que deux wagons. Dès qu'un joueur a deux wagons ou moins à la fin de son tour, chaque joueur, lui compris, joue un dernier tour. Chloé, Alice puis Bruno jouent donc une dernière fois.",
+     "Bruno has only two trains left. As soon as a player has two or fewer trains at the end of their turn, every player, that player included, plays one final turn. So Chloé, Alice and then Bruno each play once more.",
      title=('Dernier tour', 'Final round'), section='trigger', refs=['s1#p4'], zt=ZT(),
      hl=['wc-p2', 'stock-p2'],
      beats=[beat("Chloé, Alice", "So Chloé", hl=['dom-p1', 'dom-p2', 'dom-p3'])])
 chloe_last = [c for c in hands['p3'] if CARD_COLOR[c] in ('white', 'loco')]
 step('end-last-chloe', 'end',
-     "Passons à Chloé. Elle défausse quatre blancs et deux Locomotives pour la longue route blanche de Calgary à Winnipeg. Elle y pose six wagons et marque quinze points.",
-     "Over to Chloé. She discards four whites and two Locomotives for the long white route from Calgary to Winnipeg. She places six trains there and scores fifteen points.",
+     "C'est maintenant au tour de Chloé. Elle défausse quatre blancs et deux Locomotives pour la longue route blanche de Calgary à Winnipeg. Elle y pose six wagons et marque quinze points.",
+     "Now it's Chloé's turn to play. She discards four whites and two Locomotives for the long white route from Calgary to Winnipeg. She places six trains there and scores fifteen points.",
      title=('Chloé', 'Chloé'), section='trigger', refs=['s1#p4', 's1#p3'], zt=ZT,
      views=switch('p3'), hl=['dom-p3'],
      beats=[beat("Elle défausse", "She discards", do=lambda: claim_cards('p3', 'cal-win', chloe_last), hl=R('cal-win') + ['discard']),
             beat("Elle y pose", "She places", do=lambda: (claim_wagons('p3', 'cal-win'), score_route('p3', 'cal-win')), hl=R('cal-win') + ['stock-p3'])])
 alice_last = [c for c in hands['p1'] if CARD_COLOR[c] == 'black']
 step('end-last-alice', 'end',
-     "Passons à Alice. Elle défausse six noirs pour la route de Los Angeles à El Paso. Elle y pose six wagons et marque quinze points.",
-     "Over to Alice. She discards six blacks for the route from Los Angeles to El Paso. She places six trains there and scores fifteen points.",
+     "Au tour d'Alice. Elle défausse six noirs pour la route de Los Angeles à El Paso. Elle y pose six wagons et marque quinze points.",
+     "Now it's Alice's turn to play. She discards six blacks for the route from Los Angeles to El Paso. She places six trains there and scores fifteen points.",
      title=('Alice', 'Alice'), section='trigger', refs=['s1#p4', 's1#p3'],
      views=switch('p1'), hl=['dom-p1'], zt=ZT,
      beats=[beat("Elle défausse", "She discards", do=lambda: claim_cards('p1', 'lax-elp', alice_last), hl=R('lax-elp') + ['discard']),
             beat("Elle y pose", "She places", do=lambda: (claim_wagons('p1', 'lax-elp'), score_route('p1', 'lax-elp')), hl=R('lax-elp') + ['stock-p1'])])
 step('end-last-bruno', 'end',
-     "Enfin Bruno joue son dernier tour. Avec deux wagons, il ne trouve plus de route utile et pioche deux cartes cachées. La partie s'arrête là.",
-     "Finally Bruno plays his last turn. With two trains, he finds no useful route and draws two cards from the pile. The game ends there.",
+     "Enfin, Bruno joue son dernier tour. Avec deux wagons, il ne trouve plus de route utile et pioche deux cartes cachées. La partie s'arrête là.",
+     "Finally, Bruno plays his last turn. With two trains, he finds no useful route and draws two cards from the pile. The game ends there.",
      title=('Bruno', 'Bruno'), section='trigger', refs=['s1#p4'],
      views=switch('p2'), hl=['dom-p2'], zt=ZT(),
      beats=[beat("Avec deux wagons", "With two trains", do=lambda: (draw_blind('p2'), draw_blind('p2')), hl=['deck', 'hand-p2'])])
@@ -903,15 +947,15 @@ def add_points(p, n):
 pa = path_routes('p1', 'sea', 'lax'); pb = path_routes('p1', 'hel', 'lax')
 step('end-tickets-alice', 'end',
      "On révèle maintenant les billets. Alice relie Seattle à Los Angeles, et Helena à Los Angeles. Ses deux billets sont réussis, elle gagne neuf plus huit, soit dix-sept points.",
-     "Now everyone reveals their tickets. Alice links Seattle to Los Angeles, and Helena to Los Angeles. Both her tickets are complete, so she scores nine plus eight, seventeen points.",
+     "Now everyone reveals their tickets. Alice links Seattle to Los Angeles, and Helena to Los Angeles. Both her tickets are complete, so she scores nine plus eight, for a total of seventeen points.",
      title=('Billets d\'Alice', "Alice's tickets"), section='count', refs=['s1#p4'],
      hl=['tick-p1'], zt=ZT(),
      beats=[beat("Alice relie", "Alice links", hl=['tk-sea-lax', 'tk-hel-lax'] + WS('p1', pa + pb) + CITY('sea') + CITY('hel') + CITY('lax')),
             beat("Ses deux billets", "Both her", do=lambda: add_points('p1', 17), hl=['tick-p1', 'mk-p1'])])
 pb1 = path_routes('p2', 'den', 'elp'); pb2 = path_routes('p2', 'por', 'phx')
 step('end-tickets-bruno', 'end',
-     "Passons à Bruno. Il relie Denver à El Paso et Portland à Phoenix, soit quatre plus onze points. Mais il n'a aucune route qui touche Vancouver. Son billet Vancouver Santa Fe est raté, il perd treize points.",
-     "Over to Bruno. He links Denver to El Paso and Portland to Phoenix, four plus eleven points. But none of his routes touches Vancouver. His Vancouver to Santa Fe ticket is missed, so he loses thirteen points.",
+     "Passons à Bruno. Il relie Denver à El Paso et Portland à Phoenix, ce qui lui rapporte quatre plus onze points. Mais il n'a aucune route qui touche Vancouver. Son billet de Vancouver à Santa Fe est raté, il perd treize points.",
+     "Over to Bruno. He links Denver to El Paso and Portland to Phoenix, which scores him four plus eleven points. But none of his routes touches Vancouver. His Vancouver to Santa Fe ticket fails, so he loses thirteen points.",
      title=('Billets de Bruno', "Bruno's tickets"), section='count', refs=['s1#p4'],
      views=switch('p2'), hl=['dom-p2'], zt=ZT(),
      beats=[beat("Il relie", "He links", do=lambda: add_points('p2', 4 + 11), hl=['mk-p2'] + ['tk-den-elp', 'tk-por-phx'] + WS('p2', pb1 + pb2)),
@@ -919,22 +963,22 @@ step('end-tickets-bruno', 'end',
             beat("Son billet", "His Vancouver", do=lambda: add_points('p2', -13), hl=H('tk-van-sfe', style='danger') + H('mk-p2'))])
 pc1 = path_routes('p3', 'cal', 'phx')
 step('end-tickets-chloe', 'end',
-     "Passons à Chloé. Elle relie Calgary à Phoenix et gagne treize points. Mais Alice tient la route d'Helena à Salt Lake City, et Bruno celle de Denver à Salt Lake City. La voie jaune d'à côté est fermée à trois joueurs. Chloé rate Calgary Salt Lake City et perd sept points.",
-     "Over to Chloé. She links Calgary to Phoenix and scores thirteen points. But Alice holds the route from Helena to Salt Lake City, and Bruno the one from Denver to Salt Lake City. The yellow track next to it is closed with three players. Chloé misses Calgary to Salt Lake City and loses seven points.",
+     "Reste Chloé. Elle relie Calgary à Phoenix et gagne treize points. Mais Alice tient la route d'Helena à Salt Lake City, et Bruno celle de Denver à Salt Lake City. La voie jaune d'à côté est fermée à trois joueurs. Chloé rate donc son billet de Calgary à Salt Lake City et perd sept points.",
+     "Last of all, it's Chloé. She links Calgary to Phoenix and scores thirteen points. But Alice holds Helena to Salt Lake City, and Bruno holds Denver to Salt Lake City. The yellow track next to it is closed with three players. So Chloé fails her Calgary to Salt Lake City ticket and loses seven points.",
      title=('Billets de Chloé', "Chloé's tickets"), section='count', refs=['s1#p4', 's1#p3'],
      views=switch('p3'), hl=['dom-p3'], zt=ZT(),
      beats=[beat("Elle relie", "She links", do=lambda: add_points('p3', 13), hl=['mk-p3'] + ['tk-cal-phx'] + WS('p3', pc1)),
             beat("Mais Alice", "But Alice", hl=W('p1', 'slc-hel') + W('p2', 'slc-den-r') + CITY('slc')),
             beat("La voie jaune", "The yellow track", hl=W('p2', 'slc-den-r') + H(*R('slc-den-y'), style='danger')),
-            beat("Chloé rate", "Chloé misses", do=lambda: add_points('p3', -7), hl=H('tk-cal-slc', style='danger') + H('mk-p3'))])
+            beat("Chloé rate", "So Chloé fails", do=lambda: add_points('p3', -7), hl=H('tk-cal-slc', style='danger') + H('mk-p3'))])
 
 LP = {p: longest_path(p) for p in PIDS}
 assert {p: LP[p][0] for p in PIDS} == {'p1': 17, 'p2': 14, 'p3': 19}, {p: LP[p][0] for p in PIDS}
 assert max(OFFMAP[p][0] for p in PIDS) < max(LP[p][0] for p in PIDS)   # routes hors carte : morceaux isolés, plus courts
 best = max(PIDS, key=lambda p: LP[p][0])
 step('end-longest', 'end',
-     "Enfin, le plus long chemin continu rapporte dix points de bonus. On compte les wagons d'une seule ligne, sans bifurcation. Alice en aligne dix-sept, Bruno quatorze. Chloé, de Winnipeg à Phoenix, en aligne dix-neuf et prend le bonus. En cas d'égalité, chaque ex æquo marque les dix points.",
-     "Finally, the longest continuous path earns a ten-point bonus. You count the trains along a single line, without branches. Alice lines up seventeen, Bruno fourteen. Chloé, from Winnipeg to Phoenix, lines up nineteen and takes the bonus. If there is a tie, each tied player scores the ten points.",
+     "Enfin, le plus long chemin continu, compté en wagons sur une seule ligne sans bifurcation, rapporte dix points de bonus. Alice en aligne dix-sept, Bruno quatorze. Chloé, de Winnipeg à Phoenix, en aligne dix-neuf et prend le bonus. En cas d'égalité, chaque joueur concerné marque les dix points.",
+     "Finally, the longest continuous path, counted in trains along a single line without branches, earns a ten-point bonus. Alice lines up seventeen, Bruno fourteen. Chloé, from Winnipeg to Phoenix, lines up nineteen and takes the bonus. In a tie, every tied player scores the ten points.",
      title=('Le plus long chemin', 'Longest path'), section='count', refs=['s1#p4'], hl=['map'], zt=ZT(),
      beats=[beat("Alice en aligne", "Alice lines up", hl=WS('p1', LP['p1'][1]) + WS('p2', LP['p2'][1])),
             beat("Chloé, de Winnipeg", "Chloé, from Winnipeg", do=lambda: add_points(best, LONGEST_BONUS), hl=WS('p3', LP['p3'][1]) + ['mk-p3'])])
@@ -1091,8 +1135,8 @@ zones.append(dict(id='reveal', kind='area', layout='free', hidden=True, rect=[MA
 VREF = ['s4', 's5']
 
 step('var-eu-intro', 'variants',
-     "Les Aventuriers du Rail Europe se joue avec les mêmes règles, plus trois nouveautés, les gares, les tunnels et les ferries. Voici un petit morceau de carte d'Europe pour les montrer, en milieu de partie.",
-     "Ticket to Ride Europe uses the same rules, plus three new things, train stations, tunnels and ferries. Here is a small piece of a European map to show them, in the middle of a game.",
+     "Les Aventuriers du Rail Europe reprend les mêmes règles et ajoute trois nouveautés, les gares, les tunnels et les ferries. Voici un petit morceau du plateau d'Europe, en milieu de partie, pour les montrer.",
+     "Ticket to Ride Europe uses the same rules and adds three new features, train stations, tunnels and ferries. Here is a small piece of the European map, in the middle of a game, to show them.",
      title=('Ce qui change', 'What changes'), section='europe', refs=VREF, full=True, views=switch('p1'),
      zt={f'wc-{p}': wc_text(p) for p in PIDS}, hl=['map'])
 step('var-eu-setup', 'variants',
@@ -1111,13 +1155,13 @@ def claim_eu(p, rid, cards, extra=()):
     for c in list(cards) + list(extra): hands[p].remove(c); discard_pile.append(c)
     place_hand(p); place_discard()
 step('var-eu-ferry', 'variants',
-     "Un ferry est une route grise qui traverse la mer. Ses cases avec une Locomotive dessinée demandent chacune une carte Locomotive. Les autres cases se paient comme une route grise. Pour Londres Amsterdam, Alice défausse donc deux Locomotives.",
-     "A ferry is a gray route that crosses the sea. Each space with a Locomotive drawn on it needs a Locomotive card. The other spaces are paid like a gray route. For London to Amsterdam, Alice therefore discards two Locomotives.",
+     "Un ferry est une route grise qui traverse la mer. Ses cases avec une Locomotive dessinée demandent chacune une carte Locomotive. Les autres cases se paient comme sur une route grise. Pour le ferry de Londres à Amsterdam, Alice défausse donc deux Locomotives.",
+     "A ferry is a gray route that crosses the sea. Each space with a Locomotive drawn on it requires a Locomotive card. The other spaces are paid like a gray route. For the London to Amsterdam ferry, Alice therefore discards two Locomotives.",
      title=('Ferries', 'Ferries'), section='europe', refs=VREF,
      hl=ER('lon-ams') + EIC['lon-ams'] + ECITY('lon') + ECITY('ams'),
      beats=[beat("Ses cases avec", "Each space with", hl=EIC['lon-ams'] + EIC['lon-die-a'] + EIC['lon-die-b']),
             beat("Les autres cases", "The other spaces", hl=ER('lon-die-a', 'lon-die-b') + EIC['lon-die-a'] + EIC['lon-die-b']),
-            beat("Pour Londres", "For London", do=lambda: claim_eu('p1', 'lon-ams', fer_pay), hl=ER('lon-ams') + EIC['lon-ams'] + ['discard'])])
+            beat("Pour le ferry", "For the London", do=lambda: claim_eu('p1', 'lon-ams', fer_pay), hl=ER('lon-ams') + EIC['lon-ams'] + ['discard'])])
 def eu_score(p, rid): points[p] += EU_POINTS[EU_RT[rid]['n']]; place_markers()
 step('var-eu-ferry-2', 'variants',
      "Elle pose deux wagons sur le ferry. Deux cases rapportent deux points, comme d'habitude.",
@@ -1134,8 +1178,8 @@ def reveal3():
     for i in range(3):
         c = deck.pop(); revealed.append(c); put(c, 'reveal', x=10 + i * 80, y=40)
 step('var-eu-tunnel', 'variants',
-     "Un tunnel a des cases bordées de noir. On ne sait jamais combien il coûtera. Alice veut le tunnel gris de Paris à Zürich et pose d'abord trois jaunes. Puis elle retourne les trois cartes du dessus de la pioche.",
-     "A tunnel has spaces outlined in black. You never know how much it will cost. Alice wants the gray tunnel from Paris to Zürich and first lays down three yellows. Then she turns over the top three cards of the draw pile.",
+     "Un tunnel a des cases bordées de noir, et on ne sait jamais d'avance combien il coûtera. Alice veut le tunnel gris de Paris à Zurich et pose d'abord trois jaunes. Puis elle retourne les trois cartes du dessus de la pioche.",
+     "A tunnel has spaces outlined in black, and its cost is never known in advance. Alice wants the gray tunnel from Paris to Zurich and first lays down three yellows. Then she turns over the top three cards of the draw pile.",
      title=('Tunnels', 'Tunnels'), section='europe', refs=VREF,
      hl=EFR['par-zur'] + EFR['zur-mun'],
      beats=[beat("Alice veut", "Alice wants", hl=EFR['par-zur'] + ER('par-zur') + ECITY('par') + ECITY('zur') + tun_pay),
@@ -1145,8 +1189,8 @@ extra = [c for c in hands['p1'] if CARD_COLOR[c] == 'yellow' and c not in tun_pa
 n_extra = sum(1 for c in revealed if CARD_COLOR[c] in ('yellow', 'loco'))
 assert n_extra == 2 and len(extra) == 2
 step('var-eu-tunnel-2', 'variants',
-     "Chaque carte retournée de la couleur jouée, ou Locomotive, coûte une carte de plus. Ici un jaune et une Locomotive, donc deux cartes de plus. Alice ajoute un jaune et une Locomotive.",
-     "Each turned card that matches the color played, or is a Locomotive, costs one more card. Here a yellow and a Locomotive, so two more cards. Alice adds a yellow and a Locomotive.",
+     "Chaque carte retournée qui est de la couleur jouée, ou une Locomotive, coûte une carte de plus. Ici, il y a un jaune et une Locomotive, donc deux cartes de plus. Alice ajoute un jaune et une Locomotive.",
+     "Each revealed card that matches the color played, or is a Locomotive, costs one more card. Here there is a yellow and a Locomotive, so two more cards. Alice adds a yellow and a Locomotive.",
      title=('Le prix du tunnel', 'Tunnel cost'), section='europe', refs=VREF,
      hl=revealed[:2] + tun_pay, callouts=[CO(revealed[1], "+2 cartes", "+2 cards", 'top')],
      beats=[beat("Alice ajoute", "Alice adds", do=lambda: claim_eu('p1', 'par-zur', tun_pay, extra), hl=['discard', 'hand-p1'])])
@@ -1176,23 +1220,23 @@ def build_station(p, city, cards):
     cx, cy = EU_CITIES[city][1]
     put(sid, 'map', x=cx - 32, y=cy + 4)   # côté Amsterdam : la route qu'elle prête
 step('var-eu-station', 'variants',
-     "Construire une gare est une quatrième action possible. Tu la poses dans une ville sans gare. La première coûte une carte, la deuxième deux cartes d'une même couleur, la troisième trois. Alice défausse un rouge et pose sa première gare à Essen.",
-     "Building a train station is a fourth possible action. You place it in a city without a station. The first costs one card, the second two cards of one color, the third three. Alice discards a red and places her first station in Essen.",
+     "Construire une gare est une quatrième action possible. On la pose dans une ville qui n'en a pas encore. La première coûte une carte, la deuxième deux cartes d'une même couleur, la troisième trois. Alice défausse un rouge et pose sa première gare à Essen.",
+     "Building a train station is a fourth possible action. It goes in a city that has none yet. The first costs one card, the second two cards of one color, the third three. Alice discards a red and places her first station in Essen.",
      title=('Construire une gare', 'Building a station'), section='europe', refs=VREF,
      hl=['st-p1-0', 'st-p1-1', 'st-p1-2'],
-     beats=[beat("Tu la poses", "You place it", hl=ECITY('ess') + ['st-p1-0']),
+     beats=[beat("On la pose", "It goes in", hl=ECITY('ess') + ['st-p1-0']),
             beat("Alice défausse", "Alice discards", do=lambda: build_station('p1', 'ess', st_pay), hl=ECITY('ess') + ['st-p1-0', 'discard'])])
 assert not eu_connected('p1', 'lon', 'ber') and eu_connected('p1', 'lon', 'ber', borrowed=['ams-ess'])
 step('var-eu-station-use', 'variants',
-     "En fin de partie, une gare te prête une seule route d'un adversaire qui part de sa ville, pour tes billets. Avec la route de Bruno entre Amsterdam et Essen, Alice relie Londres à Berlin. Chaque gare jamais construite rapporte quatre points.",
-     "At the end of the game, a station lends you one opponent's route leaving its city, for your tickets. With Bruno's route between Amsterdam and Essen, Alice links London to Berlin. Each station never built scores four points.",
+     "En fin de partie, chaque gare permet à son propriétaire d'emprunter, pour ses billets, une seule route adverse partant de la ville où elle est construite. Avec la route de Bruno entre Amsterdam et Essen, Alice relie Londres à Berlin. Chaque gare non construite rapporte quatre points.",
+     "At the end of the game, each station lets its owner use, for their tickets, one opponent's route leaving the station's city. With Bruno's route between Amsterdam and Essen, Alice links London to Berlin. Each station left unbuilt scores four points.",
      title=('Utiliser une gare', 'Using a station'), section='europe', refs=VREF,
      hl=['st-p1-0'] + ECITY('ess'),
      beats=[beat("Avec la route", "With Bruno", hl=['st-p1-0', 'etk-lon-ber'] + EW('p1', 'lon-ams') + EW('p2', 'ams-ess') + EW('p1', 'ess-ber')),
             beat("Chaque gare", "Each station", hl=['st-p1-1', 'st-p1-2'], callouts=[CO('st-p1-2', "+4 points chacune", "+4 points each", 'top')])])
 step('var-eu-scoring', 'variants',
-     "Une route de huit cases rapporte vingt et un points. Le plus long chemin continu rapporte toujours dix points de bonus, mais les gares ne comptent pas dedans. À égalité, on regarde le plus de billets réussis, puis le moins de gares utilisées.",
-     "A route of eight spaces scores twenty-one points. The longest continuous path still earns the ten-point European Express bonus, but stations do not count toward it. In a tie, look at the most completed tickets, then the fewest stations used.",
+     "Une route de huit cases rapporte vingt et un points. Le plus long chemin continu rapporte toujours dix points de bonus, mais les gares ne comptent pas dedans. À égalité, le joueur qui a réussi le plus de billets l'emporte, puis celui qui a utilisé le moins de gares.",
+     "A route of eight spaces scores twenty-one points. The longest continuous path still earns the ten-point bonus, but stations do not count toward it. Ties go to the player with the most completed tickets, then the fewest stations used.",
      title=('Décompte', 'Scoring'), section='europe', refs=VREF, hl=['aid'],
      callouts=[CO('aid', "Europe : 8 cases → 21 points", "Europe: 8 spaces → 21 points", 'bottom')],
      beats=[beat("Le plus long chemin", "The longest", hl=['track'])])
@@ -1203,8 +1247,8 @@ sc = {
     '$schema': '../../schema/scenario.schema.json', 'schemaVersion': '0.1',
     'game': {
         'slug': 'les-aventuriers-du-rail', 'title': T('Les Aventuriers du Rail', 'Ticket to Ride'),
-        'tagline': T("Prends des routes avec tes cartes Wagon et relie les villes de tes billets à travers l'Amérique du Nord.",
-                     "Claim routes with your Train cards and connect the cities on your tickets across North America."),
+        'tagline': T("Les joueurs prennent des routes avec leurs cartes Wagon et relient les villes de leurs billets à travers l'Amérique du Nord.",
+                     "Players claim routes with their Train cards and connect the cities on their tickets across North America."),
         'languages': ['fr', 'en'], 'players': [2, 5], 'durationMin': 45, 'age': 8, 'year': 2004,
         'publisher': 'Days of Wonder', 'designers': ['Alan R. Moon'],
         'sources': [
@@ -1224,7 +1268,7 @@ sc = {
         {'id': 'goal', 'title': T('But du jeu', 'Goal')},
         {'id': 'components', 'title': T('Matériel', 'Components')},
         {'id': 'setup', 'title': T('Mise en place', 'Setup')},
-        {'id': 'turn', 'title': T('Tour de jeu', 'Your turn'), 'sections': [
+        {'id': 'turn', 'title': T('Tour de jeu', 'Playing a turn'), 'sections': [
             {'id': 'actions', 'title': T('Trois actions', 'Three actions')},
             {'id': 'draw', 'title': T('Piocher des cartes Wagon', 'Drawing Train cards')},
             {'id': 'claim', 'title': T('Prendre une route', 'Claiming a route')},
@@ -1234,7 +1278,7 @@ sc = {
         {'id': 'end', 'title': T('Fin de partie', 'End of the game'), 'sections': [
             {'id': 'trigger', 'title': T('Dernier tour', 'Final round')},
             {'id': 'count', 'title': T('Décompte', 'Final scoring')}]},
-        {'id': 'variants', 'title': T('Variantes', 'Other editions'), 'sections': [
+        {'id': 'variants', 'title': T('Autres versions', 'Other editions'), 'sections': [
             {'id': 'europe', 'title': T('Europe', 'Europe')}]}],
     'steps': steps,
 }

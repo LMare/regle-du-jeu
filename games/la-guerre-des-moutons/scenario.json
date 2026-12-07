@@ -8,8 +8,8 @@
    "en": "Wooly Bully"
   },
   "tagline": {
-   "fr": "Pose tes cartes pour enfermer le plus de moutons de ta couleur… loin des loups !",
-   "en": "Lay tiles to fence in the most sheep of your color… far from the wolves!"
+   "fr": "Chaque berger pose ses cartes pour enfermer le plus de moutons de sa couleur… loin des loups !",
+   "en": "Each shepherd lays tiles to fence in the most sheep of their color… far from the wolves!"
   },
   "languages": [
    "fr",
@@ -182,7 +182,7 @@
    "kind": "group",
    "owner": "p1",
    "label": {
-    "fr": "Domaine de Alice",
+    "fr": "Domaine d'Alice",
     "en": "Alice's area"
    },
    "rect": [
@@ -195,6 +195,7 @@
   {
    "id": "secret-p1",
    "kind": "slot",
+   "secret": true,
    "owner": "p1",
    "group": "dom-p1",
    "label": {
@@ -211,6 +212,7 @@
   {
    "id": "hand-p1",
    "kind": "hand",
+   "secret": true,
    "owner": "p1",
    "group": "dom-p1",
    "layout": "fan",
@@ -243,6 +245,7 @@
   {
    "id": "secret-p2",
    "kind": "slot",
+   "secret": true,
    "owner": "p2",
    "group": "dom-p2",
    "label": {
@@ -259,6 +262,7 @@
   {
    "id": "hand-p2",
    "kind": "hand",
+   "secret": true,
    "owner": "p2",
    "group": "dom-p2",
    "layout": "fan",
@@ -287,8 +291,8 @@
     107
    ],
    "text": {
-    "fr": "Le plus grand enclos fermé\nde ta couleur : 1 point par mouton.",
-    "en": "Your largest closed field\nof your color: 1 point per sheep."
+    "fr": "Le plus grand enclos fermé\nde sa couleur : 1 point par mouton.",
+    "en": "Largest closed field\nof their color: 1 point per sheep."
    }
   },
   {
@@ -1497,7 +1501,7 @@
      "id": "reveal",
      "title": {
       "fr": "Dévoiler sa couleur",
-      "en": "Revealing your color"
+      "en": "Revealing a color"
      }
     }
    ]
@@ -1785,8 +1789,8 @@
     }
    ],
    "narration": {
-    "fr": "Dans La Guerre des Moutons, tu es berger. À tour de rôle, les joueurs posent des cartes pour dessiner un paysage de prés, de forêts et de villages.",
-    "en": "In Wooly Bully, you are a shepherd. Taking turns, players lay tiles to draw a landscape of meadows, forests and villages."
+    "fr": "Dans La Guerre des Moutons, chaque joueur est un berger. À tour de rôle, les joueurs posent des cartes pour dessiner un paysage de prés, de forêts et de villages.",
+    "en": "In Wooly Bully, each player is a shepherd. Taking turns, players lay tiles to build a landscape of meadows, forests and villages."
    }
   },
   {
@@ -1827,8 +1831,8 @@
     }
    ],
    "narration": {
-    "fr": "Ton but est d'enfermer le plus de moutons de ta couleur dans un même enclos. Ici, l'enclos rouge d'Alice compte six moutons. Mais chaque couleur reste secrète, et des loups rôdent dans les forêts.",
-    "en": "Your goal is to fence in as many sheep of your color as possible in a single field. Here, Alice's red field holds six sheep. But each color stays secret, and wolves prowl the forests."
+    "fr": "Chaque joueur cherche à enfermer le plus de moutons de sa couleur dans un même enclos. Ici, l'enclos rouge d'Alice compte six moutons. Mais chaque couleur reste secrète, et des loups rôdent dans les forêts.",
+    "en": "Each player's goal is to fence in as many sheep of their color as possible in a single field. Here, Alice's red field holds six sheep. But each color stays secret, and wolves prowl the forests."
    },
    "beats": [
     {
@@ -1845,24 +1849,6 @@
       },
       {
        "target": "hunter"
-      },
-      {
-       "target": "t-21:e"
-      },
-      {
-       "target": "t-31:s"
-      },
-      {
-       "target": "t-31:w"
-      },
-      {
-       "target": "t-32:e"
-      },
-      {
-       "target": "t-32:n"
-      },
-      {
-       "target": "t-42:w"
       }
      ]
     }
@@ -2281,13 +2267,13 @@
     }
    ],
    "narration": {
-    "fr": "Les diagonales sont des clôtures entre deux quarts. Au bord de la forêt, ce n'est qu'une lisière. Parfois, une clôture manque. Les deux quarts forment alors un seul pré, et leurs moutons ont toujours la même couleur.",
+    "fr": "Les diagonales sont des clôtures entre deux quarts. Au bord d'une forêt, ce n'est qu'une lisière. Parfois, une clôture manque. Les deux quarts forment alors un seul pré, et leurs moutons ont toujours la même couleur.",
     "en": "The diagonals are fences between two quarters. At the edge of a forest, it is just the tree line. Sometimes a fence is missing. The two quarters then form a single meadow, and their sheep always share the same color."
    },
    "beats": [
     {
      "at": {
-      "fr": "Au bord de la forêt",
+      "fr": "Au bord d'une forêt",
       "en": "At the edge of a forest"
      },
      "highlight": [
@@ -2425,9 +2411,6 @@
      ],
      "highlight": [
       {
-       "target": "bag"
-      },
-      {
        "target": "vil"
       }
      ]
@@ -2521,15 +2504,6 @@
      },
      "highlight": [
       {
-       "target": "bag"
-      },
-      {
-       "target": "wolf"
-      },
-      {
-       "target": "hunter"
-      },
-      {
        "target": "markers"
       }
      ]
@@ -2564,13 +2538,13 @@
    ],
    "narration": {
     "fr": "On pose d'abord la place du village au centre de la table. Tout le paysage va pousser autour d'elle.",
-    "en": "First, put the village square in the middle of the table. The whole landscape will grow around it."
+    "en": "First, the village square goes in the middle of the table. The whole landscape will grow around it."
    },
    "beats": [
     {
      "at": {
       "fr": "On pose d'abord",
-      "en": "First, put"
+      "en": "First, the village"
      },
      "end": true,
      "delta": {
@@ -2583,9 +2557,6 @@
       }
      },
      "highlight": [
-      {
-       "target": "vil"
-      },
       {
        "target": "table"
       }
@@ -2608,8 +2579,8 @@
     }
    ],
    "narration": {
-    "fr": "Chaque joueur reçoit au hasard une carte point d'interrogation, et la pose devant lui sans montrer son dos. Lui seul connaît sa couleur. Ici, Alice est rouge et Bruno est bleu.",
-    "en": "Each player gets a random question mark tile and places it in front of them, without showing its back. Only they know their color. Here, Alice is red and Bruno is blue."
+    "fr": "Chaque joueur reçoit au hasard une carte point d'interrogation et la pose devant lui sans montrer son dos. Lui seul connaît sa couleur. Ici, Alice est rouge et Bruno est bleu.",
+    "en": "Each player gets a random question mark tile and places it in front of them, without showing its back. No one else knows that color. Here, Alice is red and Bruno is blue."
    },
    "beats": [
     {
@@ -2680,8 +2651,8 @@
     }
    ],
    "narration": {
-    "fr": "Puis chacun pioche quatre cartes dans le sac et les garde en main, cachées des autres. On verra la main d'Alice, celle de Bruno reste cachée.",
-    "en": "Then everyone draws four tiles from the bag and keeps them in hand, hidden from the others. We will see Alice's hand, Bruno's stays hidden."
+    "fr": "Puis chacun pioche quatre cartes dans le sac et les garde en main, cachées des autres. Dans cet exemple, on voit la main d'Alice, mais celle de Bruno reste cachée.",
+    "en": "Then everyone draws four tiles from the bag and keeps them in hand, hidden from the others. In this example, Alice's hand is shown, while Bruno's stays hidden."
    },
    "beats": [
     {
@@ -2756,13 +2727,7 @@
      ],
      "highlight": [
       {
-       "target": "bag"
-      },
-      {
        "target": "hand-p1"
-      },
-      {
-       "target": "hand-p2"
       }
      ]
     }
@@ -2788,7 +2753,7 @@
     }
    ],
    "narration": {
-    "fr": "Alice commence. Sa première carte doit toucher la place du village par un côté village, elle la pose donc juste au-dessus de la fontaine. Elle ne touche qu'une carte, alors elle en pioche une dans le sac.",
+    "fr": "Alice commence. Sa première carte doit toucher la place du village par un côté village, elle la pose donc juste au-dessus de la fontaine. Cette carte n'en touche qu'une autre, alors Alice en pioche une dans le sac.",
     "en": "Alice starts. Her first tile must touch the village square with a village side, so she places it just above the fountain. It touches only one tile, so she draws one from the bag."
    },
    "beats": [
@@ -2836,21 +2801,21 @@
     },
     {
      "at": {
-      "fr": "Elle ne touche",
+      "fr": "Cette carte n",
       "en": "It touches only"
      },
      "highlight": [
       {
-       "target": "bag"
+       "target": "hand-p1"
       },
       {
-       "target": "hand-p1"
+       "target": "t-31"
       }
      ]
     },
     {
      "at": {
-      "fr": "Elle ne touche",
+      "fr": "Cette carte n",
       "en": "It touches only"
      },
      "end": true,
@@ -2933,6 +2898,21 @@
       },
       {
        "target": "t-42:w"
+      },
+      {
+       "target": "t-34"
+      },
+      {
+       "target": "t-23"
+      },
+      {
+       "target": "t-22"
+      },
+      {
+       "target": "t-42"
+      },
+      {
+       "target": "table"
       }
      ]
     },
@@ -2971,12 +2951,6 @@
      },
      "highlight": [
       {
-       "target": "t-32:e"
-      },
-      {
-       "target": "t-42:w"
-      },
-      {
        "target": "t-42"
       }
      ]
@@ -2988,10 +2962,10 @@
      },
      "highlight": [
       {
-       "target": "bag"
+       "target": "hand-p2"
       },
       {
-       "target": "hand-p2"
+       "target": "t-13"
       }
      ]
     },
@@ -3038,8 +3012,8 @@
     }
    ],
    "narration": {
-    "fr": "Alice glisse sa carte dans le coin, entre la fontaine et la carte de Bruno. Village contre village, jaune contre jaune, tout correspond. Sa carte touche deux cartes, elle en pioche donc deux. C'est la multipioche, on pioche autant de cartes qu'on en touche, donc de une à quatre.",
-    "en": "Alice slips her tile into the corner, between the fountain and Bruno's tile. Village against village, yellow against yellow, everything matches. Her tile touches two tiles, so she draws two. That's the multi-draw, you draw as many tiles as you touch, so from one to four."
+    "fr": "Alice glisse sa carte dans le coin, entre la fontaine et la carte de Bruno. Village contre village, jaune contre jaune, tout correspond. Sa carte touche deux cartes, elle en pioche donc deux. C'est la multipioche, on pioche autant de cartes que la carte posée en touche, d'une à quatre.",
+    "en": "Alice slips her tile into the corner, between the fountain and Bruno's tile. Village against village, yellow against yellow, everything matches. Her tile touches two tiles, so she draws two. That's the multi-draw, players draw as many tiles as the placed tile touches, from one to four."
    },
    "beats": [
     {
@@ -3077,9 +3051,6 @@
      },
      "highlight": [
       {
-       "target": "t-43"
-      },
-      {
        "target": "t-43:w"
       },
       {
@@ -3103,16 +3074,16 @@
        "target": "t-43"
       },
       {
-       "target": "vil"
-      },
-      {
        "target": "t-42"
       },
       {
-       "target": "bag"
+       "target": "hand-p1"
       },
       {
-       "target": "hand-p1"
+       "target": "hunter2"
+      },
+      {
+       "target": "wolf"
       }
      ]
     },
@@ -3157,7 +3128,7 @@
       {
        "target": "t-43",
        "text": {
-        "fr": "2 cartes touchées : 2 pioches",
+        "fr": "2 cartes touchées : 2 cartes piochées",
         "en": "2 tiles touched: draw 2"
        },
        "position": "bottom"
@@ -3185,7 +3156,7 @@
    ],
    "narration": {
     "fr": "Les tours s'enchaînent ainsi, voici les cinq suivants. Chacun à son tour pose une carte, puis pioche.",
-    "en": "Turns go on like this, here are the next five. Each player in turn places a tile, then draws."
+    "en": "Turns go on like this. Here are the next five. Each player in turn places a tile, then draws."
    },
    "beats": [
     {
@@ -3195,10 +3166,16 @@
      },
      "highlight": [
       {
+       "target": "bag"
+      },
+      {
        "target": "table"
       },
       {
-       "target": "bag"
+       "target": "hand-p2"
+      },
+      {
+       "target": "hand-p1"
       }
      ]
     },
@@ -3375,7 +3352,7 @@
     {
      "target": "t-32:n",
      "text": {
-      "fr": "Ouvert : place vide",
+      "fr": "Ouvert : espace vide",
       "en": "Open: empty space"
      },
      "position": "top",
@@ -3386,8 +3363,8 @@
     }
    ],
    "narration": {
-    "fr": "Regarde le pré rouge au-dessus de la fontaine. Il a déjà trois moutons, mais son côté nord donne sur une place vide. Tant qu'un pré touche une place vide, il n'est pas fermé.",
-    "en": "Look at the red meadow above the fountain. It already has three sheep, but its north side faces an empty space. As long as a meadow touches an empty space, it is not closed."
+    "fr": "Voici le pré rouge au-dessus de la fontaine. Il a déjà trois moutons, mais son côté du haut donne sur un espace vide. Tant qu'un pré touche une place vide, il n'est pas fermé.",
+    "en": "Here is the red meadow above the fountain. It already has three sheep, but its top side faces an empty space. As long as a meadow touches an empty space, it is not closed."
    },
    "sourceRefs": [
     "s1#p3"
@@ -3464,9 +3441,6 @@
      },
      "highlight": [
       {
-       "target": "t-31"
-      },
-      {
        "target": "t-21:e"
       },
       {
@@ -3493,31 +3467,16 @@
      },
      "highlight": [
       {
-       "target": "bag"
-      },
-      {
        "target": "hand-p1"
       },
       {
        "target": "t-31"
       },
       {
-       "target": "t-21:e"
+       "target": "t-44"
       },
       {
-       "target": "t-31:s"
-      },
-      {
-       "target": "t-31:w"
-      },
-      {
-       "target": "t-32:e"
-      },
-      {
-       "target": "t-32:n"
-      },
-      {
-       "target": "t-42:w"
+       "target": "t-30"
       }
      ]
     },
@@ -3632,9 +3591,6 @@
       },
       {
        "target": "t-42:w"
-      },
-      {
-       "target": "q-p1"
       }
      ],
      "callouts": [
@@ -3649,6 +3605,17 @@
         0,
         -30
        ]
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "C'est une belle affaire",
+      "en": "That's great news"
+     },
+     "highlight": [
+      {
+       "target": "q-p1"
       }
      ]
     }
@@ -3672,8 +3639,8 @@
     }
    ],
    "narration": {
-    "fr": "Au tour de Bruno. Il pose une carte de forêt qui ferme un pré bleu, puis il pioche une carte. Un enclos peut être bordé de forêt, il reste fermé. Celui-ci compte quatre moutons bleus. Mais gare aux loups qui vivent dans les bois.",
-    "en": "Bruno's turn. He places a forest tile that closes a blue meadow, then he draws a tile. A field may border a forest, it is still closed. This one has four blue sheep. But beware of the wolves living in the woods."
+    "fr": "Au tour de Bruno. Il pose une carte de forêt qui ferme un pré bleu, puis il pioche une carte. Un enclos peut être bordé de forêt, il reste fermé. Celui-ci compte quatre moutons bleus. Mais gare aux loups qui vivent dans les forêts.",
+    "en": "Bruno's turn. He places a forest tile that closes a blue meadow, then he draws a tile. A field may border a forest, it is still closed. This one has four blue sheep. But beware of the wolves living in the forests."
    },
    "beats": [
     {
@@ -3683,10 +3650,13 @@
      },
      "highlight": [
       {
-       "target": "t-13"
+       "target": "table"
       },
       {
        "target": "hand-p2"
+      },
+      {
+       "target": "bag"
       }
      ]
     },
@@ -3748,12 +3718,6 @@
       ]
      ],
      "highlight": [
-      {
-       "target": "t-13"
-      },
-      {
-       "target": "hand-p2"
-      },
       {
        "target": "t-13:e"
       },
@@ -3843,8 +3807,8 @@
     }
    ],
    "narration": {
-    "fr": "Place aux loups. C'est au tour d'Alice. Elle ne sait pas qui est bleu, mais cet enclos bleu n'est pas à elle. Elle crie « Loup ! » et pose son loup contre la forêt qui le borde. Le loup touche deux cartes, elle en pioche deux.",
-    "en": "Now for the wolves. It's Alice's turn. She doesn't know who is blue, but this blue field isn't hers. She shouts “Wolf!” and places her wolf against the forest bordering it. The wolf touches two tiles, so she draws two."
+    "fr": "Place aux loups. C'est au tour d'Alice. Elle ne sait pas qui est bleu, mais cet enclos bleu n'est pas à elle. Elle crie « Loup ! » et pose son loup contre la forêt qui borde l'enclos. Le loup touche deux cartes, elle en pioche deux.",
+    "en": "Now for the wolves. It's Alice's turn. She doesn't know who is blue, but this blue field isn't hers. She shouts “Wolf!” and places her wolf against the forest bordering the field. The wolf touches two tiles, so she draws two."
    },
    "beats": [
     {
@@ -3854,13 +3818,16 @@
      },
      "highlight": [
       {
-       "target": "wolf"
-      },
-      {
        "target": "t-22:w"
       },
       {
        "target": "t-13:n"
+      },
+      {
+       "target": "table"
+      },
+      {
+       "target": "hand-p1"
       }
      ]
     },
@@ -3928,13 +3895,13 @@
      },
      "highlight": [
       {
-       "target": "wolf"
-      },
-      {
-       "target": "bag"
-      },
-      {
        "target": "hand-p1"
+      },
+      {
+       "target": "t-14"
+      },
+      {
+       "target": "t-03"
       }
      ]
     },
@@ -4080,25 +4047,6 @@
       },
       {
        "target": "t-42:w"
-      },
-      {
-       "target": "wolf"
-      },
-      {
-       "target": "t-13:e",
-       "style": "danger"
-      },
-      {
-       "target": "t-22:s",
-       "style": "danger"
-      },
-      {
-       "target": "t-23:n",
-       "style": "danger"
-      },
-      {
-       "target": "t-23:w",
-       "style": "danger"
       }
      ],
      "callouts": [
@@ -4139,8 +4087,8 @@
     }
    ],
    "narration": {
-    "fr": "Bruno réplique aussitôt, même si ce n'est pas son tour. Il crie « Chasseur ! » et pose son chasseur sur le loup. Le loup est chassé, l'enclos bleu redevient sûr. Le chasseur touche deux cartes, Bruno en pioche deux.",
-    "en": "Bruno strikes back right away, even though it's not his turn. He shouts “Hunter!” and places his hunter on top of the wolf. The wolf is gone, the blue field is safe again. The hunter touches two tiles, so Bruno draws two."
+    "fr": "Bruno réplique aussitôt, même si ce n'est pas son tour. Il crie « Chasseur ! » et pose son chasseur sur le loup. Le loup est chassé, et l'enclos bleu est de nouveau à l'abri. Le chasseur touche deux cartes, Bruno en pioche deux.",
+    "en": "Bruno strikes back right away, even though it's not his turn. He shouts “Hunter!” and places his hunter on top of the wolf. The wolf is gone, so the blue field is safe again. The hunter touches two tiles, so Bruno draws two."
    },
    "beats": [
     {
@@ -4150,10 +4098,10 @@
      },
      "highlight": [
       {
-       "target": "hunter"
+       "target": "table"
       },
       {
-       "target": "wolf"
+       "target": "hand-p2"
       }
      ]
     },
@@ -4236,13 +4184,13 @@
      },
      "highlight": [
       {
-       "target": "hunter"
-      },
-      {
-       "target": "bag"
-      },
-      {
        "target": "hand-p2"
+      },
+      {
+       "target": "x3"
+      },
+      {
+       "target": "x4"
       }
      ]
     },
@@ -4309,13 +4257,16 @@
      },
      "highlight": [
       {
-       "target": "hunter2"
-      },
-      {
        "target": "t-52:n"
       },
       {
+       "target": "table"
+      },
+      {
        "target": "hand-p1"
+      },
+      {
+       "target": "bag"
       }
      ]
     },
@@ -4396,9 +4347,6 @@
       },
       {
        "target": "t-52:n"
-      },
-      {
-       "target": "hand-p1"
       }
      ]
     }
@@ -4425,8 +4373,8 @@
     }
    ],
    "narration": {
-    "fr": "Loups et chasseurs se jouent à tout moment, même pendant le tour d'un autre joueur. On annonce à voix haute ce qu'on pose, et combien, par exemple « un loup et un chasseur ». Puis on pioche autant de cartes qu'on en touche.",
-    "en": "Wolves and hunters can be played at any time, even during another player's turn. You announce out loud what you play, and how many, for example “one wolf and one hunter”. Then you draw as many tiles as you touch."
+    "fr": "Loups et chasseurs se jouent à tout moment, même pendant le tour d'un autre joueur. On annonce à voix haute ce qu'on pose, et combien, par exemple « un loup et un chasseur ». Puis on pioche autant de cartes que les cartes posées en touchent.",
+    "en": "Wolves and hunters can be played at any time, even during another player's turn. Players announce out loud what they play, and how many, for example “one wolf and one hunter”. Then they draw as many tiles as the placed tiles touch."
    },
    "sourceRefs": [
     "s1#p5",
@@ -4439,7 +4387,7 @@
    "section": "reveal",
    "title": {
     "fr": "Dévoiler sa couleur",
-    "en": "Revealing your color"
+    "en": "Revealing a color"
    },
    "highlight": [
     {
@@ -4476,16 +4424,19 @@
      },
      "highlight": [
       {
-       "target": "q-p2"
-      },
-      {
        "target": "t-52:e"
       },
       {
-       "target": "bag"
+       "target": "hand-p2"
       },
       {
-       "target": "hand-p2"
+       "target": "x5"
+      },
+      {
+       "target": "q-p2"
+      },
+      {
+       "target": "table"
       }
      ]
     },
@@ -4553,8 +4504,8 @@
     }
    ],
    "narration": {
-    "fr": "En récompense, Bruno joue tout de suite une carte de plus. Elle touche deux cartes, il en pioche deux. Il prend enfin le marqueur bleu, pour que chacun se souvienne de sa couleur.",
-    "en": "As a reward, Bruno immediately plays one more tile. It touches two tiles, so he draws two. Finally, he takes the blue marker, so everyone remembers his color."
+    "fr": "En récompense, Bruno joue tout de suite une carte de plus. Elle touche deux cartes, il en pioche deux. Enfin, il prend le marqueur de berger bleu, pour que tout le monde se souvienne de la couleur de Bruno.",
+    "en": "As a reward, Bruno immediately plays one more tile. It touches two tiles, so he draws two. Finally, he takes the blue shepherd marker, so everyone remembers his color."
    },
    "beats": [
     {
@@ -4610,19 +4561,13 @@
      },
      "highlight": [
       {
-       "target": "t-53"
-      },
-      {
-       "target": "t-52"
-      },
-      {
-       "target": "t-43"
-      },
-      {
-       "target": "bag"
-      },
-      {
        "target": "hand-p2"
+      },
+      {
+       "target": "x6"
+      },
+      {
+       "target": "x7"
       }
      ]
     },
@@ -4648,16 +4593,7 @@
      },
      "highlight": [
       {
-       "target": "bag"
-      },
-      {
-       "target": "hand-p2"
-      },
-      {
        "target": "m-b"
-      },
-      {
-       "target": "markers"
       },
       {
        "target": "secret-p2"
@@ -4669,7 +4605,7 @@
     },
     {
      "at": {
-      "fr": "Il prend enfin",
+      "fr": "Enfin, il prend",
       "en": "Finally, he takes"
      },
      "end": true,
@@ -4679,9 +4615,6 @@
       }
      },
      "highlight": [
-      {
-       "target": "m-b"
-      },
       {
        "target": "markers"
       },
@@ -4709,11 +4642,14 @@
    "highlight": [
     {
      "target": "bag"
+    },
+    {
+     "target": "table"
     }
    ],
    "narration": {
     "fr": "Plus tard dans la partie, le sac finit par se vider. On ne pioche plus, mais on continue à poser ses cartes.",
-    "en": "Later in the game, the bag runs out. Nobody draws anymore, but you keep placing your tiles."
+    "en": "Later in the game, the bag runs out. Nobody draws anymore, but players keep placing their tiles."
    },
    "beats": [
     {
@@ -4896,8 +4832,8 @@
     }
    ],
    "narration": {
-    "fr": "On peut abandonner quand on pense ne plus pouvoir améliorer sa situation, ni gêner celle des autres. Bruno abandonne, il ne pose plus rien et il est le premier à finir. Ça lui rapporte six points de bonus. Le deuxième à finir en gagne trois, le troisième un seul.",
-    "en": "You may give up when you think you can no longer improve your position, nor hurt anyone else's. Bruno gives up, he lays no more tiles and is the first to finish. That earns him a six point bonus. The second to finish gets three, the third just one."
+    "fr": "On peut abandonner quand on pense ne plus pouvoir améliorer sa situation, ni gêner celle des autres. Bruno abandonne et ne pose plus rien, il est le premier à finir. Ça lui rapporte six points de bonus. Le deuxième à finir en gagne trois, le troisième un seul.",
+    "en": "A player may give up when they think they can no longer improve their position or hinder anyone else's. Bruno gives up and lays no more tiles, so he is the first to finish. That earns him a six-point bonus. The second to finish gets three, the third just one."
    },
    "beats": [
     {
@@ -4936,8 +4872,8 @@
     }
    ],
    "narration": {
-    "fr": "Alice, elle, continue de jouer. Elle pose ses dernières cartes, une par tour, sans piocher. Sa main est vide, elle finit en deuxième et gagne trois points de bonus. La partie s'arrête quand chacun a fini, en abandonnant ou en posant sa dernière carte.",
-    "en": "Alice keeps playing. She places her last tiles, one per turn, without drawing. Her hand is empty, so she finishes second and earns a three point bonus. The game ends once everyone has finished, by giving up or laying their last tile."
+    "fr": "Alice, elle, continue à jouer. Elle pose ses dernières cartes, une par tour, sans piocher. Une fois sa main vide, elle finit deuxième et gagne trois points de bonus. La partie s'arrête quand chacun a fini, en abandonnant ou en posant sa dernière carte.",
+    "en": "Alice, however, keeps playing. She places her last tiles, one per turn, without drawing. Once her hand is empty, she finishes second and earns a three-point bonus. The game ends once everyone has finished, by giving up or laying their last tile."
    },
    "beats": [
     {
@@ -4947,10 +4883,10 @@
      },
      "highlight": [
       {
-       "target": "hand-p1"
+       "target": "table"
       },
       {
-       "target": "table"
+       "target": "hand-p1"
       }
      ]
     },
@@ -5059,9 +4995,6 @@
        "target": "hand-p1"
       },
       {
-       "target": "table"
-      },
-      {
        "target": "score"
       }
      ]
@@ -5084,8 +5017,8 @@
     }
    ],
    "narration": {
-    "fr": "La partie est finie, chacun dévoile sa couleur. On marque un point par mouton dans son plus grand enclos fermé de sa couleur, s'il n'est menacé par aucun loup. Alice compte six moutons rouges, plus trois de bonus, soit neuf points.",
-    "en": "The game is over, and everyone reveals their color. You score one point per sheep in your largest closed field of your color, if no wolf threatens it. Alice has six red sheep, plus a three point bonus, for nine points."
+    "fr": "La partie est finie, chacun dévoile sa couleur. On marque un point par mouton dans son plus grand enclos fermé de sa couleur, s'il n'est menacé par aucun loup. Alice compte six moutons rouges, plus trois points de bonus, soit neuf points.",
+    "en": "The game is over, and everyone reveals their color. Each player scores one point per sheep in their largest closed field of their color, if no wolf threatens it. Alice has six red sheep, plus a three-point bonus, for nine points."
    },
    "beats": [
     {
@@ -5189,8 +5122,8 @@
     }
    ],
    "narration": {
-    "fr": "Bruno compte quatre moutons bleus. Le loup est recouvert par le chasseur, son enclos compte donc. Avec six points de bonus, Bruno a dix points et gagne la partie, grâce à son abandon au bon moment.",
-    "en": "Bruno has four blue sheep. The wolf is covered by the hunter, so his field counts. With his six point bonus, Bruno has ten points and wins the game, thanks to giving up at the right time."
+    "fr": "Bruno compte quatre moutons bleus. Le loup est recouvert par le chasseur, donc l'enclos de Bruno compte. Avec six points de bonus, Bruno a dix points et gagne la partie, grâce à son abandon au bon moment.",
+    "en": "Bruno has four blue sheep. The wolf is covered by the hunter, so his field counts. With his six-point bonus, Bruno has ten points and wins the game, thanks to giving up at the right time."
    },
    "beats": [
     {
@@ -5219,7 +5152,7 @@
     {
      "at": {
       "fr": "Avec six points",
-      "en": "With his six point"
+      "en": "With his six-point"
      },
      "highlight": [
       {
@@ -5299,27 +5232,9 @@
       },
       {
        "target": "t-23:w"
-      },
-      {
-       "target": "t-42:e"
-      },
-      {
-       "target": "t-52:w"
       }
      ],
      "callouts": [
-      {
-       "target": "t-52:w",
-       "text": {
-        "fr": "2 moutons : ne compte pas",
-        "en": "2 sheep: does not count"
-       },
-       "position": "top",
-       "offset": [
-        0,
-        -30
-       ]
-      },
       {
        "target": "t-13:e",
        "text": {

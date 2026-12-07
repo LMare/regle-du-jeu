@@ -26,7 +26,7 @@
     },
     "components-plantation": {
       "file": "fr/components-plantation.mp3",
-      "hash": "44b3490e8bee"
+      "hash": "26880b98cde1"
     },
     "components-building": {
       "file": "fr/components-building.mp3",
@@ -52,7 +52,7 @@
     },
     "components-catalogue-prod": {
       "file": "fr/components-catalogue-prod.mp3",
-      "hash": "cdd4188ff45b"
+      "hash": "bb9e95e42937"
     },
     "components-catalogue-violet": {
       "file": "fr/components-catalogue-violet.mp3",
@@ -76,7 +76,7 @@
     },
     "setup-supply": {
       "file": "fr/setup-supply.mp3",
-      "hash": "5aaf94f9d0f1"
+      "hash": "065fc5c3d27a"
     },
     "setup-roles": {
       "file": "fr/setup-roles.mp3",
@@ -84,18 +84,18 @@
     },
     "turn-choose": {
       "file": "fr/turn-choose.mp3",
-      "hash": "d1ca57a34fc3"
+      "hash": "9592762f3429"
     },
     "turn-phase": {
       "file": "fr/turn-phase.mp3",
-      "hash": "04eca1b8b6a0"
+      "hash": "ec30361a772e"
     },
     "turn-settler": {
       "file": "fr/turn-settler.mp3",
-      "hash": "dc42aa34d6d7",
+      "hash": "36332b830564",
       "marks": [
-        7.555,
-        14.263
+        7.797,
+        14.341
       ]
     },
     "turn-settler-others": {
@@ -114,17 +114,18 @@
     },
     "turn-mayor": {
       "file": "fr/turn-mayor.mp3",
-      "hash": "5fe308e55eee",
+      "hash": "aed7a72bccee",
       "marks": [
-        5.776,
-        10.413
+        1.937,
+        5.904,
+        10.398
       ]
     },
     "turn-mayor-place": {
       "file": "fr/turn-mayor-place.mp3",
-      "hash": "c84ec7bb7fa9",
+      "hash": "c48f3ef94437",
       "marks": [
-        7.172
+        7.333
       ]
     },
     "turn-mayor-refill": {
@@ -151,9 +152,9 @@
     },
     "turn-round-end": {
       "file": "fr/turn-round-end.mp3",
-      "hash": "64f46e019e06",
+      "hash": "1607510891e7",
       "marks": [
-        8.864
+        9.022
       ]
     },
     "turn-governor": {
@@ -169,9 +170,9 @@
     },
     "turn-craft-rule": {
       "file": "fr/turn-craft-rule.mp3",
-      "hash": "73aff2321673",
+      "hash": "11618b288477",
       "marks": [
-        3.706
+        3.68
       ]
     },
     "turn-craft-produce": {
@@ -200,9 +201,9 @@
     },
     "turn-trader-alice": {
       "file": "fr/turn-trader-alice.mp3",
-      "hash": "a0584a6aeaa8",
+      "hash": "1356a379eebf",
       "marks": [
-        12.173
+        12.591
       ]
     },
     "turn-trader-end": {
@@ -256,7 +257,7 @@
     },
     "special-quarry-cap": {
       "file": "fr/special-quarry-cap.mp3",
-      "hash": "989ec05566c4"
+      "hash": "c0aad2b3acd9"
     },
     "special-buildings": {
       "file": "fr/special-buildings.mp3",
@@ -267,15 +268,15 @@
     },
     "special-violet": {
       "file": "fr/special-violet.mp3",
-      "hash": "77b8fc698e17",
+      "hash": "9b1a7179d95c",
       "marks": [
-        3.677,
-        7.738
+        3.646,
+        7.617
       ]
     },
     "special-prospector": {
       "file": "fr/special-prospector.mp3",
-      "hash": "5d32526ad57d"
+      "hash": "52663ef1118d"
     },
     "end-triggers": {
       "file": "fr/end-triggers.mp3",
@@ -289,9 +290,9 @@
     },
     "end-score-tokens": {
       "file": "fr/end-score-tokens.mp3",
-      "hash": "e49f309b2261",
+      "hash": "f15b0d1fbb6b",
       "marks": [
-        5.101
+        5.309
       ]
     },
     "end-score-buildings": {
@@ -317,10 +318,10 @@
   "en": {
     "goal-domain": {
       "file": "en/goal-domain.mp3",
-      "hash": "d1d3dc5a9fbf",
+      "hash": "a38b0effacef",
       "marks": [
-        4.617,
-        8.102
+        4.61,
+        8.134
       ]
     },
     "goal-cycle": {
@@ -341,7 +342,7 @@
     },
     "components-plantation": {
       "file": "en/components-plantation.mp3",
-      "hash": "cece428fc43e"
+      "hash": "9a233e4c8f33"
     },
     "components-building": {
       "file": "en/components-building.mp3",
@@ -367,7 +368,7 @@
     },
     "components-catalogue-prod": {
       "file": "en/components-catalogue-prod.mp3",
-      "hash": "04faa5e9c49e"
+      "hash": "428f7e6ec252"
     },
     "components-catalogue-violet": {
       "file": "en/components-catalogue-violet.mp3",
@@ -375,7 +376,7 @@
     },
     "components-catalogue-large": {
       "file": "en/components-catalogue-large.mp3",
-      "hash": "c485dc899801"
+      "hash": "3e8edb4a816b"
     },
     "components-board": {
       "file": "en/components-board.mp3",
@@ -387,11 +388,11 @@
     },
     "setup-players": {
       "file": "en/setup-players.mp3",
-      "hash": "961cdf6ffafe"
+      "hash": "15a131725922"
     },
     "setup-supply": {
       "file": "en/setup-supply.mp3",
-      "hash": "cf4c94c5d2ce"
+      "hash": "6528aeb67487"
     },
     "setup-roles": {
       "file": "en/setup-roles.mp3",
@@ -399,11 +400,11 @@
     },
     "turn-choose": {
       "file": "en/turn-choose.mp3",
-      "hash": "0c46065ed2be"
+      "hash": "ad7186ba8638"
     },
     "turn-phase": {
       "file": "en/turn-phase.mp3",
-      "hash": "8862701b86ef"
+      "hash": "9c68d5a00a54"
     },
     "turn-settler": {
       "file": "en/turn-settler.mp3",
@@ -415,24 +416,25 @@
     },
     "turn-settler-others": {
       "file": "en/turn-settler-others.mp3",
-      "hash": "8bc3a2fc5d45",
+      "hash": "347666ffdd3a",
       "marks": [
-        3.885
+        5.113
       ]
     },
     "turn-settler-refill": {
       "file": "en/turn-settler-refill.mp3",
-      "hash": "9d0f1fbe60e5",
+      "hash": "2fa904187b59",
       "marks": [
-        8.152
+        7.983
       ]
     },
     "turn-mayor": {
       "file": "en/turn-mayor.mp3",
-      "hash": "6ef0568762d3",
+      "hash": "eb67a1170caa",
       "marks": [
-        4.804,
-        9.26
+        1.601,
+        4.634,
+        8.907
       ]
     },
     "turn-mayor-place": {
@@ -466,9 +468,9 @@
     },
     "turn-round-end": {
       "file": "en/turn-round-end.mp3",
-      "hash": "16b339c709db",
+      "hash": "eaf9ed71e7a9",
       "marks": [
-        8.903
+        8.646
       ]
     },
     "turn-governor": {
@@ -484,47 +486,47 @@
     },
     "turn-craft-rule": {
       "file": "en/turn-craft-rule.mp3",
-      "hash": "9059ea5858c7",
+      "hash": "e26438534d89",
       "marks": [
-        3.47
+        3.241
       ]
     },
     "turn-craft-produce": {
       "file": "en/turn-craft-produce.mp3",
-      "hash": "b0ae0efa5abc",
+      "hash": "6df9c2bde17d",
       "marks": [
-        3.817,
-        11.013,
-        12.983
+        3.779,
+        11.601,
+        13.479
       ]
     },
     "turn-trader-bruno": {
       "file": "en/turn-trader-bruno.mp3",
-      "hash": "8223b5695aca",
+      "hash": "9d48c3981e23",
       "marks": [
-        1.639,
-        11.05
+        1.628,
+        11.207
       ]
     },
     "turn-trader-chloe": {
       "file": "en/turn-trader-chloe.mp3",
-      "hash": "3f839dca4cce",
+      "hash": "4be2546ddab5",
       "marks": [
-        2.705
+        2.923
       ]
     },
     "turn-trader-alice": {
       "file": "en/turn-trader-alice.mp3",
-      "hash": "b2e00c1fd635",
+      "hash": "6b148f0f78a8",
       "marks": [
-        11.546
+        12.539
       ]
     },
     "turn-trader-end": {
       "file": "en/turn-trader-end.mp3",
-      "hash": "323dc95ad273",
+      "hash": "03319497ccc5",
       "marks": [
-        8.332
+        8.237
       ]
     },
     "turn-captain-chloe": {
@@ -553,13 +555,13 @@
     },
     "turn-captain-stuck": {
       "file": "en/turn-captain-stuck.mp3",
-      "hash": "ed3766b12152"
+      "hash": "64cbf7415bf4"
     },
     "turn-captain-store": {
       "file": "en/turn-captain-store.mp3",
-      "hash": "47e8f1633230",
+      "hash": "0757a3226810",
       "marks": [
-        10.903
+        10.733
       ]
     },
     "turn-captain-ships": {
@@ -582,38 +584,38 @@
     },
     "special-violet": {
       "file": "en/special-violet.mp3",
-      "hash": "a0741870fc11",
+      "hash": "1108056e04c4",
       "marks": [
-        3.669,
-        7.604
+        3.824,
+        8.392
       ]
     },
     "special-prospector": {
       "file": "en/special-prospector.mp3",
-      "hash": "4579049140cb"
+      "hash": "c3f3f091f4f0"
     },
     "end-triggers": {
       "file": "en/end-triggers.mp3",
-      "hash": "ba49b212eb99",
+      "hash": "644560dcb30a",
       "marks": [
-        5.067,
-        7.895,
-        10.393,
-        16.457
+        4.952,
+        7.75,
+        10.225,
+        16.118
       ]
     },
     "end-score-tokens": {
       "file": "en/end-score-tokens.mp3",
-      "hash": "cb322235e2c8",
+      "hash": "cc4211a98776",
       "marks": [
-        4.795
+        4.871
       ]
     },
     "end-score-buildings": {
       "file": "en/end-score-buildings.mp3",
-      "hash": "d813c7139c83",
+      "hash": "9179fe345fcc",
       "marks": [
-        3.767
+        4.487
       ]
     },
     "end-score-bonus": {

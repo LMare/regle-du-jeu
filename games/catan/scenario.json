@@ -8,8 +8,8 @@
    "en": "Catan"
   },
   "tagline": {
-   "fr": "Colonise l'île : récolte des ressources, construis routes, colonies et villes, et sois le premier à dix points.",
-   "en": "Settle the island: gather resources, build roads, settlements and cities, and be the first to ten points."
+   "fr": "Chaque joueur colonise l'île, récolte des ressources, construit routes, colonies et villes, et tente d'être le premier à dix points.",
+   "en": "Players settle the island, gather resources, build roads, settlements and cities, and race to be the first to ten points."
   },
   "languages": [
    "fr",
@@ -193,8 +193,8 @@
     140
    ],
    "text": {
-    "fr": "🏠 Colonie : 1 point\n⛪ Ville : 2 points\n🏅 Carte spéciale : 2 points\n🏆 Pour gagner : 10 points pendant ton tour",
-    "en": "🏠 Settlement: 1 point\n⛪ City: 2 points\n🏅 Special card: 2 points\n🏆 To win: 10 points on your turn"
+    "fr": "🏠 Colonie : 1 point\n⛪ Ville : 2 points\n🏅 Carte spéciale : 2 points\n🏆 Pour gagner : 10 points pendant son tour",
+    "en": "🏠 Settlement: 1 point\n⛪ City: 2 points\n🏅 Special card: 2 points\n🏆 To win: 10 points on the player's own turn"
    }
   },
   {
@@ -202,7 +202,7 @@
    "kind": "group",
    "owner": "p1",
    "label": {
-    "fr": "Domaine de Alice",
+    "fr": "Domaine d'Alice",
     "en": "Alice's domain"
    },
    "rect": [
@@ -215,6 +215,7 @@
   {
    "id": "hand-p1",
    "kind": "hand",
+   "secret": true,
    "owner": "p1",
    "group": "dom-p1",
    "layout": "row",
@@ -327,6 +328,7 @@
   {
    "id": "hand-p2",
    "kind": "hand",
+   "secret": true,
    "owner": "p2",
    "group": "dom-p2",
    "layout": "row",
@@ -439,6 +441,7 @@
   {
    "id": "hand-p3",
    "kind": "hand",
+   "secret": true,
    "owner": "p3",
    "group": "dom-p3",
    "layout": "row",
@@ -2441,7 +2444,7 @@
    "id": "turn",
    "title": {
     "fr": "Tour de jeu",
-    "en": "Your turn"
+    "en": "Playing a turn"
    },
    "sections": [
     {
@@ -3274,7 +3277,7 @@
    ],
    "narration": {
     "fr": "Chaque terrain produit sa ressource. La forêt donne du bois, le pré de la laine, les champs du blé, la colline de l'argile et la montagne du minerai. Les cartes Ressource attendent dans la réserve.",
-    "en": "Each terrain yields its resource. Forest gives lumber, pasture wool, fields grain, hills brick and mountains ore. The resource cards wait in the bank."
+    "en": "Each terrain yields its resource. Forest gives lumber, pasture wool, fields grain, hills brick and mountains ore. The resource cards are kept in the bank."
    },
    "beats": [
     {
@@ -3285,21 +3288,6 @@
      "highlight": [
       {
        "target": "bank"
-      },
-      {
-       "target": "hx-a0"
-      },
-      {
-       "target": "hx-a2"
-      },
-      {
-       "target": "hx-a1"
-      },
-      {
-       "target": "hx-b0"
-      },
-      {
-       "target": "hx-b1"
       }
      ]
     }
@@ -3331,8 +3319,8 @@
     }
    ],
    "narration": {
-    "fr": "Sur chaque terrain, un jeton porte un nombre de deux à douze. À chaque tour, on lance les deux dés. Les 6 et les 8, écrits en rouge, sortent le plus souvent.",
-    "en": "Each terrain carries a token numbered from two to twelve. Every turn, you roll the two dice. The 6s and 8s, printed in red, come up most often."
+    "fr": "Sur chaque terrain, un jeton porte un nombre de deux à douze. À chaque tour, on lance les deux dés. Les six et les huit, écrits en rouge, sortent le plus souvent.",
+    "en": "Each terrain carries a token numbered from two to twelve. Every turn, the two dice are rolled. Sixes and eights, printed in red, come up most often."
    },
    "beats": [
     {
@@ -3348,8 +3336,8 @@
     },
     {
      "at": {
-      "fr": "Les 6 et les 8",
-      "en": "The 6s and 8s"
+      "fr": "Les six et les huit",
+      "en": "Sixes and eights"
      },
      "highlight": [
       {
@@ -3385,7 +3373,7 @@
    ],
    "narration": {
     "fr": "Autour de l'île, la réserve garde les cartes Ressource, la pioche des cartes Développement et les deux cartes spéciales. La fiche rappelle ce qui rapporte des points. Chaque joueur a aussi son domaine, avec sa main, ses cartes Développement et ses pièces.",
-    "en": "Around the island, the bank holds the resource cards, the development card deck and the two special cards. The player aid reminds you what scores points. Each player also has a domain, with their hand, development cards and pieces."
+    "en": "Around the island, the bank holds the resource cards, the development card deck and the two special cards. The player aid lists what scores points. Each player also has a domain, with their hand, development cards and pieces."
    },
    "beats": [
     {
@@ -3474,7 +3462,7 @@
    ],
    "narration": {
     "fr": "Au bord de l'île, des ports permettent d'échanger moins cher avec la réserve. Ici, un seul est dessiné, un port trois contre un. Il touche deux intersections de la côte.",
-    "en": "Along the coast, harbors let you trade with the bank at a better rate. Only one is drawn here, a three-for-one harbor. It touches two intersections on the coast."
+    "en": "Along the coast, harbors offer a better rate when trading with the bank. Only one is drawn here, a three-for-one harbor. It touches two intersections on the coast."
    },
    "beats": [
     {
@@ -3517,7 +3505,7 @@
    ],
    "narration": {
     "fr": "Pour préparer la partie, on pose le voleur, ce pion noir, sur le désert. Il bloque le terrain où il se trouve, on y reviendra. Les cartes Développement sont mélangées face cachée, et les deux cartes spéciales restent à portée de main.",
-    "en": "To set up, the robber, this black pawn, goes on the desert. It blocks the terrain it stands on, more on that later. The development cards are shuffled face down, and the two special cards stay within reach."
+    "en": "During setup, the robber, this black pawn, goes on the desert. It blocks the terrain it stands on, more on that later. The development cards are shuffled face down, and the two special cards stay within reach."
    },
    "beats": [
     {
@@ -3590,10 +3578,7 @@
        "target": "island@h2,1"
       },
       {
-       "target": "set-p1"
-      },
-      {
-       "target": "road-p1"
+       "target": "island"
       }
      ]
     },
@@ -3673,13 +3658,13 @@
    ],
    "narration": {
     "fr": "Bruno pose à son tour une colonie et une route. Puis Chloé fait de même, dans le sens des aiguilles d'une montre.",
-    "en": "Bruno then places a settlement and a road. Then Chloé does the same, going clockwise."
+    "en": "Next, Bruno places a settlement and a road. Then Chloé does the same, going clockwise."
    },
    "beats": [
     {
      "at": {
       "fr": "Bruno pose",
-      "en": "Bruno then places"
+      "en": "Next, Bruno places"
      },
      "end": true,
      "delta": {
@@ -3710,15 +3695,6 @@
      ],
      "highlight": [
       {
-       "target": "dom-p2"
-      },
-      {
-       "target": "s-p2-1"
-      },
-      {
-       "target": "r-p2-15"
-      },
-      {
        "target": "dom-p3"
       },
       {
@@ -3726,6 +3702,9 @@
       },
       {
        "target": "r-p3-15"
+      },
+      {
+       "target": "island"
       }
      ]
     },
@@ -3847,30 +3826,30 @@
     }
    ],
    "narration": {
-    "fr": "Le second tour se joue dans l'autre sens. Chloé, qui a posé en dernier, pose donc tout de suite sa deuxième colonie et sa route.",
+    "fr": "Le second tour se joue dans l'autre sens. Chloé, la dernière à avoir joué, place donc aussitôt sa deuxième colonie et sa route.",
     "en": "The second round goes the other way. So Chloé, who placed last, immediately places her second settlement and road."
    },
    "beats": [
     {
      "at": {
-      "fr": "Chloé, qui a posé",
+      "fr": "Chloé, la dernière",
       "en": "So Chloé"
      },
      "highlight": [
-      {
-       "target": "dom-p3"
-      },
       {
        "target": "s-p3-2"
       },
       {
        "target": "r-p3-14"
+      },
+      {
+       "target": "island"
       }
      ]
     },
     {
      "at": {
-      "fr": "Chloé, qui a posé",
+      "fr": "Chloé, la dernière",
       "en": "So Chloé"
      },
      "end": true,
@@ -3968,15 +3947,6 @@
      ],
      "highlight": [
       {
-       "target": "dom-p2"
-      },
-      {
-       "target": "s-p2-2"
-      },
-      {
-       "target": "r-p2-14"
-      },
-      {
        "target": "dom-p1"
       },
       {
@@ -3984,6 +3954,9 @@
       },
       {
        "target": "r-p1-14"
+      },
+      {
+       "target": "island"
       }
      ]
     },
@@ -4069,18 +4042,6 @@
      },
      "highlight": [
       {
-       "target": "s-p1-2"
-      },
-      {
-       "target": "island@h2,0"
-      },
-      {
-       "target": "island@h2,1"
-      },
-      {
-       "target": "island@h3,1"
-      },
-      {
        "target": "hand-p1"
       }
      ]
@@ -4106,21 +4067,6 @@
       }
      },
      "highlight": [
-      {
-       "target": "s-p1-2"
-      },
-      {
-       "target": "island@h2,0"
-      },
-      {
-       "target": "island@h2,1"
-      },
-      {
-       "target": "island@h3,1"
-      },
-      {
-       "target": "hand-p1"
-      },
       {
        "target": "hand-p2"
       },
@@ -4213,14 +4159,14 @@
     }
    ],
    "narration": {
-    "fr": "La partie commence. Alice, qui a ouvert la mise en place et posé la toute dernière colonie, joue la première. Ton tour se joue en trois phases, dans l'ordre. D'abord la production, puis le commerce, enfin la construction. Tu peux aussi jouer une carte Développement à tout moment de ton tour.",
-    "en": "The game begins. Alice, who opened the setup and placed the very last settlement, goes first. Your turn has three phases, in order. First production, then trade, and finally building. You may also play one development card at any time during your turn."
+    "fr": "La partie commence, et Alice, qui a ouvert la mise en place et posé la toute dernière colonie, joue la première. Chaque tour se joue en trois phases, dans l'ordre, d'abord la production, puis le commerce, enfin la construction. Pendant son tour, un joueur peut aussi jouer une carte Développement à tout moment.",
+    "en": "The game begins, and Alice, who opened the setup and placed the very last settlement, goes first. Each turn has three phases, in order, first production, then trade, and finally building. At any time during their turn, a player may also play one development card."
    },
    "beats": [
     {
      "at": {
-      "fr": "Ton tour se joue",
-      "en": "Your turn has"
+      "fr": "Chaque tour se joue",
+      "en": "Each turn has"
      },
      "highlight": [
       {
@@ -4319,8 +4265,8 @@
     }
    ],
    "narration": {
-    "fr": "Chaque colonie au bord d'un de ces terrains reçoit une carte. Alice a deux colonies près de la forêt, elle prend donc deux bois, et en a maintenant trois. Bruno touche les champs et reçoit un blé, même si ce n'est pas son tour.",
-    "en": "Every settlement next to one of these terrains earns a card. Alice has two settlements by the forest, so she takes two lumber, and now has three. Bruno touches the fields and gets one grain, even though it is not his turn."
+    "fr": "Chaque colonie au bord d'un de ces terrains reçoit une carte. Alice a deux colonies près de la forêt, elle prend donc deux bois, et en a maintenant trois. La colonie de Bruno borde les champs, il reçoit donc un blé, même si ce n'est pas son tour.",
+    "en": "Every settlement next to one of these terrains earns a card. Alice has two settlements by the forest, so she takes two lumber, and now has three. Bruno has a settlement on the fields, so he gets one grain, even though it is not his turn."
    },
    "beats": [
     {
@@ -4329,15 +4275,6 @@
       "en": "Alice has two"
      },
      "highlight": [
-      {
-       "target": "hx-b2"
-      },
-      {
-       "target": "s-p1-1"
-      },
-      {
-       "target": "s-p1-2"
-      },
       {
        "target": "hand-p1"
       }
@@ -4369,18 +4306,6 @@
      },
      "highlight": [
       {
-       "target": "hx-b2"
-      },
-      {
-       "target": "s-p1-1"
-      },
-      {
-       "target": "s-p1-2"
-      },
-      {
-       "target": "hand-p1"
-      },
-      {
        "target": "hx-d0"
       },
       {
@@ -4393,8 +4318,8 @@
     },
     {
      "at": {
-      "fr": "Bruno touche",
-      "en": "Bruno touches"
+      "fr": "La colonie de Bruno",
+      "en": "Bruno has a settlement"
      },
      "end": true,
      "delta": {
@@ -4479,13 +4404,10 @@
      },
      "highlight": [
       {
-       "target": "c-wood-1"
+       "target": "hand-p3"
       },
       {
-       "target": "c-wood-3"
-      },
-      {
-       "target": "c-brick-2"
+       "target": "hand-p1"
       }
      ]
     },
@@ -4540,15 +4462,6 @@
      ],
      "highlight": [
       {
-       "target": "c-wood-1"
-      },
-      {
-       "target": "c-wood-3"
-      },
-      {
-       "target": "c-brick-2"
-      },
-      {
        "target": "dom-p1"
       }
      ]
@@ -4578,7 +4491,7 @@
     }
    ],
    "narration": {
-    "fr": "Vient enfin la construction, et chaque construction a son prix, rappelé sur la fiche. Une route coûte une argile et un bois, une colonie une argile, un bois, une laine et un blé. Une ville coûte trois minerais et deux blés, une carte Développement un minerai, une laine et un blé.",
+    "fr": "Vient enfin la construction, et chaque pièce ou carte a son prix, rappelé sur la fiche. Une route coûte une argile et un bois, une colonie une argile, un bois, une laine et un blé. Une ville coûte trois minerais et deux blés, une carte Développement un minerai, une laine et un blé.",
     "en": "Last comes building, and everything has a price, shown on the player aid. A road costs brick and lumber, a settlement brick, lumber, wool and grain. A city costs three ore and two grain, a development card ore, wool and grain."
    },
    "sourceRefs": [
@@ -4600,8 +4513,8 @@
     }
    ],
    "narration": {
-    "fr": "Alice paie une argile et un bois à la réserve. Elle prend une route dans ses pièces et prolonge sa route. Une nouvelle route doit toujours toucher une de tes routes, colonies ou villes.",
-    "en": "Alice pays one brick and one lumber to the bank. She takes a road from her pieces and extends her road. A new road must always touch one of your roads, settlements or cities."
+    "fr": "Alice paie une argile et un bois à la réserve. Elle prend une route parmi ses pièces et prolonge son réseau. Une nouvelle route doit toujours toucher une route, une colonie ou une ville du même joueur.",
+    "en": "Alice pays one brick and one lumber to the bank. She takes a road from her pieces and extends her network. A new road must always touch one of its owner's roads, settlements or cities."
    },
    "beats": [
     {
@@ -4624,16 +4537,10 @@
      },
      "highlight": [
       {
-       "target": "hand-p1"
-      },
-      {
-       "target": "bank"
-      },
-      {
        "target": "r-p1-13"
       },
       {
-       "target": "road-p1"
+       "target": "island"
       }
      ]
     },
@@ -4656,9 +4563,6 @@
      "highlight": [
       {
        "target": "r-p1-13"
-      },
-      {
-       "target": "road-p1"
       },
       {
        "target": "r-p1-15"
@@ -4696,8 +4600,8 @@
     }
    ],
    "narration": {
-    "fr": "Son tour est fini, Alice passe les dés à son voisin de gauche, Bruno. Il commence son tour par la production.",
-    "en": "Her turn is over, and Alice passes the dice to the player on her left, Bruno. He starts his turn with production."
+    "fr": "Son tour fini, Alice passe les dés à son voisin de gauche, Bruno. Il commence son tour par la production.",
+    "en": "Once her turn is over, Alice passes the dice to the player on her left, Bruno. He starts his turn with production."
    },
    "beats": [
     {
@@ -5500,10 +5404,10 @@
      },
      "highlight": [
       {
-       "target": "hand-p1"
+       "target": "bank"
       },
       {
-       "target": "bank"
+       "target": "hand-p1"
       }
      ]
     },
@@ -5541,19 +5445,10 @@
      },
      "highlight": [
       {
-       "target": "hand-p1"
-      },
-      {
-       "target": "bank"
-      },
-      {
        "target": "s-p1-3"
       },
       {
-       "target": "r-p1-13"
-      },
-      {
-       "target": "set-p1"
+       "target": "island"
       }
      ]
     },
@@ -5605,7 +5500,7 @@
     }
    ],
    "narration": {
-    "fr": "Dans la foulée, Alice paie trois minerais et deux blés. Elle remplace une de ses colonies par une ville. La colonie revient dans ses pièces, et la ville vaut deux points.",
+    "fr": "Dans la foulée, Alice paie trois minerais et deux blés. Elle remplace une de ses colonies par une ville. La colonie revient parmi ses pièces, et la ville vaut deux points.",
     "en": "Right after, Alice pays three ore and two grain. She replaces one of her settlements with a city. The settlement goes back to her pieces, and the city is worth two points."
    },
    "beats": [
@@ -5624,22 +5519,13 @@
      },
      "highlight": [
       {
-       "target": "hand-p1"
-      },
-      {
-       "target": "bank"
-      },
-      {
        "target": "v-p1-1"
-      },
-      {
-       "target": "s-p1-1"
       },
       {
        "target": "set-p1"
       },
       {
-       "target": "city-p1"
+       "target": "island"
       }
      ]
     },
@@ -5676,9 +5562,6 @@
        "target": "v-p1-1"
       },
       {
-       "target": "s-p1-1"
-      },
-      {
        "target": "set-p1"
       },
       {
@@ -5706,8 +5589,8 @@
     }
    ],
    "narration": {
-    "fr": "Une ville produit deux fois plus. Au tour suivant, Bruno lance les dés et fait neuf. La montagne 9 donne deux minerais à la ville d'Alice. La forêt 9 ne donne qu'un bois à la colonie de Chloé.",
-    "en": "A city produces twice as much. On the next turn, Bruno rolls nine. Mountain 9 gives two ore to Alice's city. Forest 9 gives only one lumber to Chloé's settlement."
+    "fr": "Une ville produit deux fois plus. Au tour suivant, Bruno lance les dés et fait neuf. La montagne 9 donne deux minerais à la ville d'Alice. La forêt 9, elle, ne donne qu'un bois à la colonie de Chloé.",
+    "en": "A city produces twice as much. On the next turn, Bruno rolls a nine. The mountain marked 9 gives two ore to Alice's city. The forest marked 9 gives only one lumber to Chloé's settlement."
    },
    "beats": [
     {
@@ -5741,9 +5624,6 @@
      },
      "highlight": [
       {
-       "target": "dice"
-      },
-      {
        "target": "hx-b1"
       },
       {
@@ -5757,7 +5637,7 @@
     {
      "at": {
       "fr": "La montagne 9",
-      "en": "Mountain 9"
+      "en": "The mountain marked 9"
      },
      "end": true,
      "delta": {
@@ -5772,15 +5652,6 @@
      },
      "highlight": [
       {
-       "target": "hx-b1"
-      },
-      {
-       "target": "v-p1-1"
-      },
-      {
-       "target": "hand-p1"
-      },
-      {
        "target": "hx-d3"
       },
       {
@@ -5794,7 +5665,7 @@
     {
      "at": {
       "fr": "La forêt 9",
-      "en": "Forest 9"
+      "en": "The forest marked 9"
      },
      "end": true,
      "delta": {
@@ -6631,7 +6502,7 @@
    ],
    "narration": {
     "fr": "Plus tard, Bruno fait sept. Personne ne produit. Chaque joueur qui a plus de sept cartes Ressource en défausse la moitié, arrondie à l'inférieur.",
-    "en": "Later, Bruno rolls seven. Nobody produces. Every player holding more than seven resource cards discards half of them, rounded down."
+    "en": "Later, Bruno rolls a seven. Nobody produces. Every player holding more than seven resource cards discards half of them, rounded down."
    },
    "beats": [
     {
@@ -6730,12 +6601,6 @@
      },
      "highlight": [
       {
-       "target": "hand-p3"
-      },
-      {
-       "target": "bank"
-      },
-      {
        "target": "hand-p1"
       }
      ]
@@ -6771,13 +6636,13 @@
      },
      "highlight": [
       {
-       "target": "robber"
-      },
-      {
        "target": "hx-b1"
       },
       {
        "target": "v-p1-1"
+      },
+      {
+       "target": "robber"
       }
      ]
     },
@@ -6799,13 +6664,10 @@
      },
      "highlight": [
       {
-       "target": "robber"
-      },
-      {
        "target": "hx-b1"
       },
       {
-       "target": "v-p1-1"
+       "target": "robber"
       }
      ]
     }
@@ -6846,9 +6708,6 @@
        "target": "c-ore-7"
       },
       {
-       "target": "hand-p1"
-      },
-      {
        "target": "hand-p2"
       }
      ]
@@ -6870,9 +6729,6 @@
       }
      },
      "highlight": [
-      {
-       "target": "c-ore-7"
-      },
       {
        "target": "hand-p1"
       },
@@ -6901,7 +6757,7 @@
    ],
    "narration": {
     "fr": "Toujours pendant son tour, Bruno paie un minerai, une laine et un blé. Il pioche une carte Développement et la garde cachée. Il ne peut pas la jouer pendant le tour où il l'achète.",
-    "en": "Still on his turn, Bruno pays one ore, one wool and one grain. He draws a development card and keeps it hidden. He cannot play it on the turn he bought it."
+    "en": "Still on his turn, Bruno pays one ore, one wool and one grain. He draws a development card and keeps it hidden. He cannot play it on the turn he buys it."
    },
    "beats": [
     {
@@ -6921,16 +6777,10 @@
      },
      "highlight": [
       {
-       "target": "hand-p2"
-      },
-      {
-       "target": "bank"
-      },
-      {
        "target": "dev-k3"
       },
       {
-       "target": "devdeck"
+       "target": "dev-p2"
       }
      ]
     },
@@ -6968,7 +6818,7 @@
    "section": "dev",
    "title": {
     "fr": "Le Chevalier",
-    "en": "The knight"
+    "en": "The Knight"
    },
    "highlight": [
     {
@@ -6976,8 +6826,8 @@
     }
    ],
    "narration": {
-    "fr": "Au tour suivant, Bruno joue cette carte, un Chevalier, et la retourne devant lui. Comme sur un sept, il déplace le voleur sur la colline 11. Alice et Chloé touchent cette colline, Bruno choisit de voler Chloé.",
-    "en": "On his next turn, Bruno plays this card, a knight, and turns it face up in front of him. Just like on a seven, he moves the robber onto hills 11. Alice and Chloé both touch these hills, and Bruno chooses to rob Chloé."
+    "fr": "Au tour suivant, Bruno joue cette carte, un Chevalier, et la retourne devant lui. Comme après un sept, il déplace le voleur sur la colline 11. Alice et Chloé sont toutes deux installées au bord de cette colline, et Bruno choisit de voler Chloé.",
+    "en": "On his next turn, Bruno plays this card, a Knight, and turns it face up in front of him. Just as with a seven, he moves the robber onto the hills marked 11. Alice and Chloé both have pieces next to these hills, and Bruno chooses to rob Chloé."
    },
    "beats": [
     {
@@ -6994,9 +6844,6 @@
      },
      "highlight": [
       {
-       "target": "dev-k3"
-      },
-      {
        "target": "robber"
       },
       {
@@ -7006,8 +6853,8 @@
     },
     {
      "at": {
-      "fr": "Comme sur un sept",
-      "en": "Just like"
+      "fr": "Comme après un sept",
+      "en": "Just as with"
      },
      "end": true,
      "delta": {
@@ -7022,19 +6869,13 @@
      },
      "highlight": [
       {
-       "target": "robber"
-      },
-      {
-       "target": "hx-c3"
-      },
-      {
        "target": "c-brick-5"
       },
       {
-       "target": "hand-p3"
+       "target": "hand-p2"
       },
       {
-       "target": "hand-p2"
+       "target": "c-brick-6"
       }
      ]
     },
@@ -7061,9 +6902,6 @@
      "highlight": [
       {
        "target": "hx-c3"
-      },
-      {
-       "target": "c-brick-5"
       },
       {
        "target": "hand-p3"
@@ -7100,7 +6938,7 @@
    ],
    "narration": {
     "fr": "Avec ce Chevalier, Bruno en a joué trois, le minimum pour la carte Armée la plus puissante. Il est le premier, il la prend donc, et elle vaut deux points. Un joueur qui jouera plus de Chevaliers la lui reprendra.",
-    "en": "With this knight, Bruno has played three, the minimum for the Largest Army card. He is the first, so he takes it, and it is worth two points. A player who plays more knights will take it from him."
+    "en": "With this Knight, Bruno has now played three, the minimum for the Largest Army card. He is the first, so he takes it, and it is worth two points. A player who plays more Knights will take it from him."
    },
    "beats": [
     {
@@ -7111,9 +6949,6 @@
      "highlight": [
       {
        "target": "sp-army"
-      },
-      {
-       "target": "specials"
       },
       {
        "target": "dev-p2"
@@ -7133,9 +6968,6 @@
       }
      },
      "highlight": [
-      {
-       "target": "sp-army"
-      },
       {
        "target": "specials"
       },
@@ -7193,16 +7025,13 @@
      },
      "highlight": [
       {
-       "target": "dev-roads"
-      },
-      {
        "target": "r-p3-12"
       },
       {
        "target": "r-p3-11"
       },
       {
-       "target": "road-p3"
+       "target": "island"
       }
      ]
     },
@@ -7241,18 +7070,6 @@
      "highlight": [
       {
        "target": "dev-roads"
-      },
-      {
-       "target": "r-p3-12"
-      },
-      {
-       "target": "r-p3-11"
-      },
-      {
-       "target": "road-p3"
-      },
-      {
-       "target": "dev-p3"
       }
      ]
     },
@@ -7303,8 +7120,8 @@
     }
    ],
    "narration": {
-    "fr": "La route de Chloé compte maintenant cinq tronçons d'affilée, sans compter les embranchements. Chloé prend donc la carte Route la plus longue, qui vaut deux points.",
-    "en": "Chloé's road is now five segments long in a row, not counting branches. So Chloé takes the Longest Road card, worth two points."
+    "fr": "La route de Chloé compte maintenant cinq routes d'affilée, sans compter les embranchements. Chloé prend donc la carte Route la plus longue, qui vaut deux points.",
+    "en": "Chloé's road now has five pieces in a row, not counting branches. So Chloé takes the Longest Road card, worth two points."
    },
    "beats": [
     {
@@ -7314,25 +7131,10 @@
      },
      "highlight": [
       {
-       "target": "r-p3-11"
-      },
-      {
-       "target": "r-p3-12"
-      },
-      {
-       "target": "r-p3-13"
-      },
-      {
-       "target": "r-p3-14"
-      },
-      {
-       "target": "r-p3-15"
-      },
-      {
        "target": "sp-road"
       },
       {
-       "target": "specials"
+       "target": "dev-p3"
       }
      ]
     },
@@ -7401,8 +7203,8 @@
     }
    ],
    "narration": {
-    "fr": "Il existe d'autres cartes Progrès. Invention donne deux ressources au choix, et Monopole oblige les autres à te donner toutes leurs cartes d'une ressource. Quant aux cartes Point de victoire, elles restent cachées jusqu'à la victoire.",
-    "en": "There are other progress cards. Year of Plenty gives you two resources of your choice, and Monopoly makes everyone else hand you all their cards of one resource. Victory point cards stay hidden until you win."
+    "fr": "Il existe d'autres cartes Progrès. La carte Invention donne deux ressources au choix, et la carte Monopole oblige les autres joueurs à céder toutes leurs cartes d'une ressource à celui qui la joue. Quant aux cartes Point de victoire, elles restent cachées jusqu'à la victoire.",
+    "en": "There are other progress cards. Year of Plenty gives two resources of the player's choice, and Monopoly makes every other player hand over all their cards of one resource. Victory point cards stay hidden until their owner wins."
    },
    "sourceRefs": [
     "s1#p5",
@@ -7424,7 +7226,7 @@
    ],
    "narration": {
     "fr": "On peut aussi commercer avec la réserve, qui échange toujours quatre cartes identiques contre une au choix. Alice a une colonie sur un port trois contre un. Elle ne donne donc que trois laines, et prend un minerai.",
-    "en": "You can also trade with the bank, which always swaps four identical cards for one of your choice. Alice has a settlement on a three-for-one harbor. So she gives only three wool, and takes one ore."
+    "en": "Players can also trade with the bank, which always swaps four identical cards for one of their choice. Alice has a settlement on a three-for-one harbor. So she gives only three wool, and takes one ore."
    },
    "beats": [
     {
@@ -7447,12 +7249,6 @@
       "en": "So she gives"
      },
      "highlight": [
-      {
-       "target": "harbor"
-      },
-      {
-       "target": "s-p1-1"
-      },
       {
        "target": "hand-p1"
       },
@@ -8368,7 +8164,7 @@
     }
    ],
    "narration": {
-    "fr": "Bruno révèle alors ses deux cartes Point de victoire. Il a dix points pendant son tour, il gagne la partie. Un joueur qui atteint dix points hors de son tour doit attendre son propre tour pour gagner.",
+    "fr": "Bruno révèle alors ses deux cartes Point de victoire. Il a dix points pendant son tour, il gagne donc la partie. Un joueur qui atteint dix points hors de son tour doit attendre son propre tour pour gagner.",
     "en": "Bruno then reveals his two victory point cards. He has ten points on his own turn, so he wins the game. A player who reaches ten points outside their turn must wait for their own turn to win."
    },
    "beats": [
@@ -8389,12 +8185,6 @@
       }
      },
      "highlight": [
-      {
-       "target": "dev-vp1"
-      },
-      {
-       "target": "dev-vp2"
-      },
       {
        "target": "aid"
       },

@@ -261,13 +261,13 @@ DOM_Y = {'p1': 180, 'p2': 365}
 for pid, nm in (('p1', 'Alice'), ('p2', 'Bruno')):
     y = DOM_Y[pid]
     zones += [
-        dict(id=f'dom-{pid}', kind='group', owner=pid, label=T(f'Domaine de {nm}', f"{nm}'s area"), rect=[750, y, 400, 170]),
-        dict(id=f'secret-{pid}', kind='slot', owner=pid, group=f'dom-{pid}', label=T('Couleur', 'Color'), rect=[760, y + 26, 110, 134]),
-        dict(id=f'hand-{pid}', kind='hand', owner=pid, group=f'dom-{pid}', layout='fan', label=T('Main', 'Hand'), rect=[880, y + 26, 260, 134]),
+        dict(id=f'dom-{pid}', kind='group', owner=pid, label=T((f"Domaine d'{nm}" if nm[0] in 'AEIOUÉ' else f'Domaine de {nm}'), f"{nm}'s area"), rect=[750, y, 400, 170]),
+        dict(id=f'secret-{pid}', kind='slot', secret=True, owner=pid, group=f'dom-{pid}', label=T('Couleur', 'Color'), rect=[760, y + 26, 110, 134]),
+        dict(id=f'hand-{pid}', kind='hand', secret=True, owner=pid, group=f'dom-{pid}', layout='fan', label=T('Main', 'Hand'), rect=[880, y + 26, 260, 134]),
     ]
 zones += [
     dict(id='score', kind='info', label=T('Score', 'Score'), rect=[750, 550, 400, 107],
-         text=T('Le plus grand enclos fermé\nde ta couleur : 1 point par mouton.', 'Your largest closed field\nof your color: 1 point per sheep.')),
+         text=T('Le plus grand enclos fermé\nde sa couleur : 1 point par mouton.', 'Largest closed field\nof their color: 1 point per sheep.')),
     dict(id='showcase', kind='area', layout='free', hidden=True, rect=[TX, TY, 20 + COLS * CARD, 42 + ROWS * CARD]),   # vitrine du matériel (devant)
 ]
 
@@ -323,6 +323,36 @@ def beat(fr, en, do=None, hl=None, end=None, seq=None, callouts=None, arrows=Non
     return dict(at=(fr, en), do=do, hl=hl, end=do is not None if end is None else end, seq=seq,
                 callouts=callouts, arrows=arrows, camera=camera, zt=zt)
 
+def dedupe(hl, st):
+    """Pas deux contours au même endroit : une pièce dont la zone est déjà allumée ne l'est pas en plus."""
+    zids = {z['id'] for z in zones}
+    lit_zones = {h['target'] for h in hl if h['target'] in zids}
+    out, seen = [], set()
+    for h in hl:
+        t = h['target']
+        if t in seen or (t in st and isinstance(st[t], dict) and st[t].get('zone') in lit_zones): continue
+        seen.add(t); out.append(h)
+    return out
+def announce(hl, d, before, after, prev_lit=()):
+    """Mises en valeur qui annoncent un geste : la pièce (ou sa zone de départ si beaucoup bougent), et la zone
+    d'arrivée des pièces qui changent de zone ; plus ce que le geste allume déjà, s'il est là avant lui."""
+    zids = {z['id'] for z in zones}
+    moved = [k for k in d if k in before]
+    lit = moved if len(moved) <= 4 else []
+    zone_of = lambda st, k: (st.get(k) or {}).get('zone') if isinstance(st.get(k), dict) else None
+    changed = [k for k in d if zone_of(before, k) != zone_of(after, k)]
+    dests = [zone_of(after, k) for k in changed if zone_of(after, k)]
+    origins = [] if lit else [zone_of(before, k) for k in changed if zone_of(before, k)]
+    own = [h for h in H(*(hl or [])) if (h['target'].split(':')[0].split('@')[0] in zids or h['target'].split(':')[0] in before)
+           and h['target'] not in prev_lit]   # déjà allumé à la phrase d'avant : on n'accumule pas
+    if len(set(dests)) > 3:   # changement de scène (plateau reposé) : seulement ce que le geste allume déjà
+        return dedupe(own, before)
+    pre = own + H(*lit) + H(*dict.fromkeys(dests + origins))
+    if lit:   # la pièce allumée montre son départ : pas sa zone de départ en plus
+        start = {zone_of(before, k) for k in lit} - set(dests)
+        pre = [h for h in pre if h['target'] not in start]
+    return dedupe(pre, before)
+
 def step(id, chapter, fr, en, title=None, section=None, refs=None, hl=(), arrows=(), callouts=(), full=False,
          camera=None, beats=(), seq=None, zt=None):
     """État de l'étape = ce qui a été posé avant l'appel (temps 0). Chaque temps (beat) applique son « do »
@@ -354,15 +384,11 @@ def step(id, chapter, fr, en, title=None, section=None, refs=None, hl=(), arrows
         i = text.index(prev_at)
         m = re.search(r'[.!?…]\s+', text[i:])
         return m is not None and i + m.end() == text.index(at)
-    # Un geste se joue en fin de phrase, mais son sujet s'allume dès le début de la phrase qui le nomme :
-    # on ajoute devant chaque geste un temps de mise en valeur (sauf sur la première phrase, couverte par l'étape).
     def present(t):
         cid = t['target'] if isinstance(t, dict) else t
         return cid.split(':')[0] not in comp_ids or cid.split(':')[0] in state
     expanded = []
     for b in beats:
-        if b['do'] and b['end'] and b['hl'] and fr.index(b['at'][0]) > 0:
-            expanded.append(dict(b, do=None, end=False, seq=None, callouts=None, arrows=None, camera=None, zt=None, pre=True))
         expanded.append(b)
     for b in expanded:
         assert b['at'][0] in fr and b['at'][1] in en, (id, b['at'])
@@ -373,12 +399,15 @@ def step(id, chapter, fr, en, title=None, section=None, refs=None, hl=(), arrows
         # Mise en valeur au début de la phrase qui suit un geste : même instant, on la joint au geste.
         if out and not b['do'] and not b['end'] and out[-1].get('end') and \
                 all(follows(out[-1]['at'][l], b['at'][i], txt) for i, (l, txt) in enumerate((('fr', fr), ('en', en)))):
+            # La voix passe à la phrase suivante : ses mises en valeur remplacent celles du geste qui se termine.
             e = out[-1]
-            if b['hl']:
-                seen = {h['target'] for h in e.get('highlight', [])}
-                e['highlight'] = e.get('highlight', []) + [h for h in H(*b['hl']) if h['target'] not in seen]
-            for k in ('callouts', 'arrows', 'camera'):
-                if b[k]: e[k] = b[k]
+            if b['hl'] or b['callouts'] or b['arrows']:
+                e['highlight'] = dedupe(H(*(b['hl'] or [])), state)
+                for k in ('callouts', 'arrows'):
+                    if b[k]: e[k] = b[k]
+                    else: e.pop(k, None)
+                if not e['highlight']: e.pop('highlight')
+            if b['camera']: e['camera'] = b['camera']
             continue
         if b['do']: b['do']()
         e = {'at': T(*b['at'])}
@@ -391,6 +420,19 @@ def step(id, chapter, fr, en, title=None, section=None, refs=None, hl=(), arrows
         if b['hl']: e['highlight'] = H(*b['hl'])
         if b['arrows']: e['arrows'] = b['arrows']
         if b['callouts']: e['callouts'] = b['callouts']
+        if 'highlight' in e: e['highlight'] = dedupe(e['highlight'], state)
+        # Geste en fin de phrase pas encore annoncé : au début de sa phrase, on allume la pièce (son origine) et sa
+        # destination. Si la phrase précédente finit par un geste, c'est le même instant : on remplace ses mises
+        # en valeur (la voix est déjà passée à cette phrase).
+        if b['do'] and b['end'] and d and fr.index(b['at'][0]) > 0 and not (out and out[-1]['at'] == e['at'] and not out[-1].get('end')):
+            prev_lit = {h['target'] for h in (out[-1].get('highlight', []) if out else s.get('highlight', []))}
+            pre = announce(b['hl'], d, cur, state, prev_lit)
+            if pre:
+                if out and out[-1].get('end') and all(follows(out[-1]['at'][l], b['at'][i], txt) for i, (l, txt) in enumerate((('fr', fr), ('en', en)))):
+                    out[-1]['highlight'] = pre
+                    out[-1].pop('callouts', None); out[-1].pop('arrows', None)
+                else:
+                    out.append({'at': T(*b['at']), 'highlight': pre})
         out.append(e)
         cur = copy.deepcopy(state)
     if out: s['beats'] = out
@@ -491,13 +533,13 @@ def fence_show():
     show('t-42', 30, 40, 1.2); show('t-22', 100, 300, 2.2); show('t-32', 400, 300, 2.2)
 fence_show()
 step('components-fences', 'components',
-     "Les diagonales sont des clôtures entre deux quarts. Au bord de la forêt, ce n'est qu'une lisière. "
+     "Les diagonales sont des clôtures entre deux quarts. Au bord d'une forêt, ce n'est qu'une lisière. "
      "Parfois, une clôture manque. Les deux quarts forment alors un seul pré, et leurs moutons ont toujours la même couleur.",
      "The diagonals are fences between two quarters. At the edge of a forest, it is just the tree line. "
      "Sometimes a fence is missing. The two quarters then form a single meadow, and their sheep always share the same color.",
      title=('Clôtures', 'Fences'), refs=['s1#p3'], hl=Q('t-22', 's', 'e'), callouts=[CO('t-22:e', 'Clôture', 'Fence', 'top')],
      beats=[
-            beat("Au bord de la forêt", "At the edge of a forest", hl=Q('t-22', 'w', 's'),
+            beat("Au bord d'une forêt", "At the edge of a forest", hl=Q('t-22', 'w', 's'),
                  callouts=[CO('t-22:w', 'Lisière', 'Tree line', 'top')]),
             beat("Parfois, une clôture manque", "Sometimes a fence is missing", hl=Q('t-32', 'n', 'e'),
                  callouts=[CO('t-32:n', 'Un seul pré, deux moutons', 'One meadow, two sheep', 'top')])])
@@ -539,44 +581,44 @@ step('components-blocks', 'components',
 # ================================================================ setup
 step('setup-village', 'setup',
      "On pose d'abord la place du village au centre de la table. Tout le paysage va pousser autour d'elle.",
-     "First, put the village square in the middle of the table. The whole landscape will grow around it.",
+     "First, the village square goes in the middle of the table. The whole landscape will grow around it.",
      refs=['s1#p2'], hl=['table'],
-     beats=[beat("On pose d'abord", "First, put", do=lambda: (put('vil', 'table', cell=list(VIL)), table.top.__setitem__(VIL, 'vil')),
+     beats=[beat("On pose d'abord", "First, the village", do=lambda: (put('vil', 'table', cell=list(VIL)), table.top.__setitem__(VIL, 'vil')),
                  hl=['vil', 'table'])])
 
 def deal_colors():
     put('q-p1', 'secret-p1', faceUp=False, scale=SMALL); put('q-p2', 'secret-p2', faceUp=False, scale=SMALL)
 step('setup-color', 'setup',
-     "Chaque joueur reçoit au hasard une carte point d'interrogation, et la pose devant lui sans montrer son dos. "
+     "Chaque joueur reçoit au hasard une carte point d'interrogation et la pose devant lui sans montrer son dos. "
      "Lui seul connaît sa couleur. Ici, Alice est rouge et Bruno est bleu.",
      "Each player gets a random question mark tile and places it in front of them, without showing its back. "
-     "Only they know their color. Here, Alice is red and Bruno is blue.",
+     "No one else knows that color. Here, Alice is red and Bruno is blue.",
      refs=['s1#p2', 's2#p1'], hl=['q-p1', 'q-p2'],
      beats=[beat("Chaque joueur reçoit", "Each player gets", do=deal_colors, hl=['secret-p1', 'secret-p2'], seq=[['q-p1'], ['q-p2']]),
-            beat("Lui seul connaît", "Only they know", hl=['secret-p1', 'secret-p2'],
+            beat("Lui seul connaît", "No one else knows", hl=['secret-p1', 'secret-p2'],
                  callouts=[CO('q-p1', 'Alice : rouge, en secret', 'Alice: red, secretly', 'left'),
                            CO('q-p2', 'Bruno : bleu, en secret', 'Bruno: blue, secretly', 'left')])])
 
 step('setup-hand', 'setup',
      "Puis chacun pioche quatre cartes dans le sac et les garde en main, cachées des autres. "
-     "On verra la main d'Alice, celle de Bruno reste cachée.",
+     "Dans cet exemple, on voit la main d'Alice, mais celle de Bruno reste cachée.",
      "Then everyone draws four tiles from the bag and keeps them in hand, hidden from the others. "
-     "We will see Alice's hand, Bruno's stays hidden.",
+     "In this example, Alice's hand is shown, while Bruno's stays hidden.",
      refs=['s1#p3'], hl=['bag'],
      beats=[beat("Puis chacun pioche", "Then everyone draws", do=do_all(lambda: draw('p1', 4), lambda: draw('p2', 4)),
                  hl=['bag', 'hand-p1', 'hand-p2'], seq=[['@hand-p1'], ['@hand-p2']]),
-            beat("On verra la main", "We will see Alice's", hl=['hand-p1'])])
+            beat("Dans cet exemple", "In this example", hl=['hand-p1'])])
 assert hands['p1'] == NEED['p1'][:4] and hands['p2'] == NEED['p2'][:4]
 
 # ================================================================ turn
 step('turn-first', 'turn',
      "Alice commence. Sa première carte doit toucher la place du village par un côté village, elle la pose donc juste au-dessus de la fontaine. "
-     "Elle ne touche qu'une carte, alors elle en pioche une dans le sac.",
+     "Cette carte n'en touche qu'une autre, alors Alice en pioche une dans le sac.",
      "Alice starts. Her first tile must touch the village square with a village side, so she places it just above the fountain. "
      "It touches only one tile, so she draws one from the bag.",
      section='lay', title=('Première carte', 'First tile'), refs=['s1#p3', 's2#p1'], hl=['hand-p1', 'vil'],
      beats=[beat("Alice commence", "Alice starts", do=P('p1', 't-32'), hl=['t-32:s', 'vil']),
-            beat("Elle ne touche", "It touches only", do=D('p1'), hl=['bag', 'hand-p1'])])
+            beat("Cette carte n", "It touches only", do=D('p1'), hl=['bag', 'hand-p1'])])
 
 step('turn-pass', 'turn',
      "Et si Alice n'avait eu aucun côté village dans sa main ? Elle aurait passé son tour, sans piocher.",
@@ -598,16 +640,16 @@ step('turn-multi', 'turn',
      "Alice glisse sa carte dans le coin, entre la fontaine et la carte de Bruno. "
      "Village contre village, jaune contre jaune, tout correspond. "
      "Sa carte touche deux cartes, elle en pioche donc deux. "
-     "C'est la multipioche, on pioche autant de cartes qu'on en touche, donc de une à quatre.",
+     "C'est la multipioche, on pioche autant de cartes que la carte posée en touche, d'une à quatre.",
      "Alice slips her tile into the corner, between the fountain and Bruno's tile. "
      "Village against village, yellow against yellow, everything matches. "
      "Her tile touches two tiles, so she draws two. "
-     "That's the multi-draw, you draw as many tiles as you touch, so from one to four.",
+     "That's the multi-draw, players draw as many tiles as the placed tile touches, from one to four.",
      section='multi', title=('Multipioche', 'Multi-draw'), refs=['s1#p3', 's2#p1'], hl=['hand-p1'],
      beats=[beat("Alice glisse", "Alice slips", do=P('p1', 't-43'), hl=['t-43']),
             beat("Village contre village", "Village against village", hl=['t-43:w', 'vil', 't-43:n', 't-42:s']),
             beat("Sa carte touche", "Her tile touches", do=D('p1'), hl=['t-43', 'vil', 't-42', 'bag', 'hand-p1'],
-                 callouts=[CO('t-43', '2 cartes touchées : 2 pioches', '2 tiles touched: draw 2', 'bottom')])])
+                 callouts=[CO('t-43', '2 cartes touchées : 2 cartes piochées', '2 tiles touched: draw 2', 'bottom')])])
 assert last['n'] == 2
 
 SKIP = [('p2', 't-22'), ('p1', 't-52'), ('p2', 't-34'), ('p1', 't-21'), ('p2', 't-23')]
@@ -617,7 +659,7 @@ def later():
         play(p, c); moves.extend([[c], draw(p, last['n'])])
 step('turn-later', 'turn',
      "Les tours s'enchaînent ainsi, voici les cinq suivants. Chacun à son tour pose une carte, puis pioche.",
-     "Turns go on like this, here are the next five. Each player in turn places a tile, then draws.",
+     "Turns go on like this. Here are the next five. Each player in turn places a tile, then draws.",
      section='multi', title=('Tour après tour', 'Turn after turn'), refs=['s1#p3'], hl=['table'],
      beats=[beat("Chacun à son tour", "Each player in turn", do=later, hl=['table', 'bag'],
                  seq=lambda: moves)])
@@ -626,12 +668,12 @@ step('turn-later', 'turn',
 red_open = table.region_at((3, 2), 'n')
 assert red_open['code'] == 'R' and not red_open['closed'] and red_open['sheep'] == 3
 step('turn-open', 'turn',
-     "Regarde le pré rouge au-dessus de la fontaine. Il a déjà trois moutons, mais son côté nord donne sur une place vide. "
+     "Voici le pré rouge au-dessus de la fontaine. Il a déjà trois moutons, mais son côté du haut donne sur un espace vide. "
      "Tant qu'un pré touche une place vide, il n'est pas fermé.",
-     "Look at the red meadow above the fountain. It already has three sheep, but its north side faces an empty space. "
+     "Here is the red meadow above the fountain. It already has three sheep, but its top side faces an empty space. "
      "As long as a meadow touches an empty space, it is not closed.",
      section='fields', title=('Un pré ouvert', 'An open meadow'), refs=['s1#p3'], hl=region_targets(red_open),
-     callouts=[CO('t-32:n', 'Ouvert : place vide', 'Open: empty space', 'top', [60, -50])])
+     callouts=[CO('t-32:n', 'Ouvert : espace vide', 'Open: empty space', 'top', [60, -50])])
 
 def close_red(): play('p1', 't-31')
 step('turn-close', 'turn',
@@ -654,8 +696,9 @@ step('turn-count', 'turn',
      "Meadows always connect color to color, so a field holds only one color of sheep. "
      "This one has six red sheep. That's great news for Alice, who is red.",
      section='fields', title=('Compter les moutons', 'Counting sheep'), refs=['s1#p5', 's2#p2'], hl=region_targets(red),
-     beats=[beat("Celui-ci compte", "This one has", hl=region_targets(red) + ['q-p1'],
-                 callouts=[CO('t-31:w', '6 moutons rouges', '6 red sheep', 'top', [0, -30])])])
+     beats=[beat("Celui-ci compte", "This one has", hl=region_targets(red),
+                 callouts=[CO('t-31:w', '6 moutons rouges', '6 red sheep', 'top', [0, -30])]),
+            beat("C'est une belle affaire", "That's great news", hl=['q-p1'])])
 
 def blue_and_forest():
     b = table.region_at((2, 3), 'n')
@@ -665,10 +708,10 @@ def close_blue():
 step('turn-forest', 'turn',
      "Au tour de Bruno. Il pose une carte de forêt qui ferme un pré bleu, puis il pioche une carte. "
      "Un enclos peut être bordé de forêt, il reste fermé. "
-     "Celui-ci compte quatre moutons bleus. Mais gare aux loups qui vivent dans les bois.",
+     "Celui-ci compte quatre moutons bleus. Mais gare aux loups qui vivent dans les forêts.",
      "Bruno's turn. He places a forest tile that closes a blue meadow, then he draws a tile. "
      "A field may border a forest, it is still closed. "
-     "This one has four blue sheep. But beware of the wolves living in the woods.",
+     "This one has four blue sheep. But beware of the wolves living in the forests.",
      section='fields', title=('Bordé de forêt', 'Bordering a forest'), refs=['s1#p4', 's2#p2'], hl=['hand-p2'],
      beats=[beat("Il pose une carte de forêt", "He places a forest tile", do=close_blue, hl=['t-13', 'hand-p2'],
                  seq=[['t-13'], ['@hand-p2']]),
@@ -682,9 +725,9 @@ assert table.score('R') == 6 and table.score('B') == 4
 # ================================================================ special
 step('special-wolf', 'special',
      "Place aux loups. C'est au tour d'Alice. Elle ne sait pas qui est bleu, mais cet enclos bleu n'est pas à elle. "
-     "Elle crie « Loup ! » et pose son loup contre la forêt qui le borde. Le loup touche deux cartes, elle en pioche deux.",
+     "Elle crie « Loup ! » et pose son loup contre la forêt qui borde l'enclos. Le loup touche deux cartes, elle en pioche deux.",
      "Now for the wolves. It's Alice's turn. She doesn't know who is blue, but this blue field isn't hers. "
-     "She shouts “Wolf!” and places her wolf against the forest bordering it. The wolf touches two tiles, so she draws two.",
+     "She shouts “Wolf!” and places her wolf against the forest bordering the field. The wolf touches two tiles, so she draws two.",
      section='wolf', title=('Loup !', 'Wolf!'), refs=['s1#p4', 's2#p2'], hl=['hand-p1', 'wolf', 't-23:w', 't-13:e'],
      beats=[beat("Elle crie", "She shouts", do=P('p1', 'wolf'), hl=['wolf', 't-22:w', 't-13:n']),
             beat("Le loup touche", "The wolf touches", do=D('p1'), hl=['wolf', 'bag', 'hand-p1'])])
@@ -709,14 +752,14 @@ step('special-threat', 'special',
      section='wolf', title=('Enclos menacé', 'Threatened field'), refs=['s1#p4', 's2#p2'],
      hl=['wolf'] + H(*region_targets(blue), style='danger'),
      callouts=[CO('t-23:w', 'Menacé : 0 point', 'Threatened: 0 points', 'bottom', [0, 30])],
-     beats=[beat("L'enclos rouge d'Alice", "Alice's red field", hl=region_targets(red) + ['wolf'] + H(*region_targets(blue), style='danger'),
+     beats=[beat("L'enclos rouge d'Alice", "Alice's red field", hl=region_targets(red),
                  callouts=[CO('t-31:w', 'À l\'abri', 'Safe', 'top', [0, -30])])])
 
 step('special-hunter', 'special',
      "Bruno réplique aussitôt, même si ce n'est pas son tour. Il crie « Chasseur ! » et pose son chasseur sur le loup. "
-     "Le loup est chassé, l'enclos bleu redevient sûr. Le chasseur touche deux cartes, Bruno en pioche deux.",
+     "Le loup est chassé, et l'enclos bleu est de nouveau à l'abri. Le chasseur touche deux cartes, Bruno en pioche deux.",
      "Bruno strikes back right away, even though it's not his turn. He shouts “Hunter!” and places his hunter on top of the wolf. "
-     "The wolf is gone, the blue field is safe again. The hunter touches two tiles, so Bruno draws two.",
+     "The wolf is gone, so the blue field is safe again. The hunter touches two tiles, so Bruno draws two.",
      section='hunter', title=('Chasseur !', 'Hunter!'), refs=['s1#p4', 's2#p2'], hl=['hand-p2', 'wolf'],
      beats=[beat("Il crie", "He shouts", do=P('p2', 'hunter'), hl=['hunter', 'wolf']),
             beat("Le loup est chassé", "The wolf is gone", hl=lambda: ['hunter'] + region_targets(table.region_at((2, 3), 'n'))),
@@ -743,10 +786,10 @@ except AssertionError:
 step('special-anytime', 'special',
      "Loups et chasseurs se jouent à tout moment, même pendant le tour d'un autre joueur. "
      "On annonce à voix haute ce qu'on pose, et combien, par exemple « un loup et un chasseur ». "
-     "Puis on pioche autant de cartes qu'on en touche.",
+     "Puis on pioche autant de cartes que les cartes posées en touchent.",
      "Wolves and hunters can be played at any time, even during another player's turn. "
-     "You announce out loud what you play, and how many, for example “one wolf and one hunter”. "
-     "Then you draw as many tiles as you touch.",
+     "Players announce out loud what they play, and how many, for example “one wolf and one hunter”. "
+     "Then they draw as many tiles as the placed tiles touch.",
      section='hunter', title=('À tout moment', 'At any time'), refs=['s1#p5', 's2#p2'], hl=['hunter', 'hunter2'])
 
 def reveal(): put('q-p2', 'secret-p2', scale=SMALL)
@@ -757,7 +800,7 @@ step('special-reveal', 'special',
      "Il la pose comme une carte normale, contre un pré bleu, puis il pioche une carte.",
      "Bruno's turn, and he decides to reveal his color. He flips his question mark tile to the shepherd side. "
      "He places it like any other tile, against a blue meadow, then draws a tile.",
-     section='reveal', title=('Dévoiler sa couleur', 'Revealing your color'), refs=['s1#p4', 's2#p2'], hl=['q-p2'],
+     section='reveal', title=('Dévoiler sa couleur', 'Revealing a color'), refs=['s1#p4', 's2#p2'], hl=['q-p2'],
      beats=[beat("Il retourne", "He flips", do=reveal, hl=['q-p2']),
             beat("Il la pose", "He places it", do=lay_shepherd, hl=['q-p2', 't-52:e', 'bag', 'hand-p2'],
                  seq=[['q-p2'], ['@hand-p2']])])
@@ -767,13 +810,13 @@ def bonus_play():
     play('p2', 't-53')
 step('special-reveal-bonus', 'special',
      "En récompense, Bruno joue tout de suite une carte de plus. Elle touche deux cartes, il en pioche deux. "
-     "Il prend enfin le marqueur bleu, pour que chacun se souvienne de sa couleur.",
+     "Enfin, il prend le marqueur de berger bleu, pour que tout le monde se souvienne de la couleur de Bruno.",
      "As a reward, Bruno immediately plays one more tile. It touches two tiles, so he draws two. "
-     "Finally, he takes the blue marker, so everyone remembers his color.",
+     "Finally, he takes the blue shepherd marker, so everyone remembers his color.",
      section='reveal', title=('Un coup de plus', 'One more play'), refs=['s1#p4', 's2#p2'], hl=['hand-p2'],
      beats=[beat("En récompense", "As a reward", do=bonus_play, hl=['t-53', 't-52', 't-43']),
             beat("Elle touche deux", "It touches two", do=D('p2'), hl=['bag', 'hand-p2']),
-            beat("Il prend enfin", "Finally, he takes", do=lambda: put('m-b', 'secret-p2'), hl=['m-b', 'markers', 'secret-p2', 't-53'])])
+            beat("Enfin, il prend", "Finally, he takes", do=lambda: put('m-b', 'secret-p2'), hl=['m-b', 'markers', 'secret-p2', 't-53'])])
 assert last['n'] == 2
 
 # ================================================================ end
@@ -784,8 +827,8 @@ def end_pre():
         play(p, c); end_moves.extend([[c], draw(p, last['n'])])
 step('end-empty', 'end',
      "Plus tard dans la partie, le sac finit par se vider. On ne pioche plus, mais on continue à poser ses cartes.",
-     "Later in the game, the bag runs out. Nobody draws anymore, but you keep placing your tiles.",
-     title=('Le sac est vide', 'The bag is empty'), refs=['s1#p5'], hl=['bag'],
+     "Later in the game, the bag runs out. Nobody draws anymore, but players keep placing their tiles.",
+     title=('Le sac est vide', 'The bag is empty'), refs=['s1#p5'], hl=['bag', 'table'],
      beats=[beat("Plus tard dans la partie", "Later in the game", do=end_pre, hl=['bag', 'table'],
                  seq=lambda: end_moves)])
 assert not bag, bag
@@ -793,10 +836,10 @@ assert not bag, bag
 SCORE0 = ("Bonus : 1er à finir +6, 2e +3, 3e +1", "Bonus: 1st to finish +6, 2nd +3, 3rd +1")
 step('end-quit', 'end',
      "On peut abandonner quand on pense ne plus pouvoir améliorer sa situation, ni gêner celle des autres. "
-     "Bruno abandonne, il ne pose plus rien et il est le premier à finir. Ça lui rapporte six points de bonus. "
+     "Bruno abandonne et ne pose plus rien, il est le premier à finir. Ça lui rapporte six points de bonus. "
      "Le deuxième à finir en gagne trois, le troisième un seul.",
-     "You may give up when you think you can no longer improve your position, nor hurt anyone else's. "
-     "Bruno gives up, he lays no more tiles and is the first to finish. That earns him a six point bonus. "
+     "A player may give up when they think they can no longer improve their position or hinder anyone else's. "
+     "Bruno gives up and lays no more tiles, so he is the first to finish. That earns him a six-point bonus. "
      "The second to finish gets three, the third just one.",
      title=('Abandonner', 'Giving up'), refs=['s1#p5', 's2#p2'], hl=['dom-p2'],
      zt=(SCORE0[0] + "\nBruno : +6", SCORE0[1] + "\nBruno: +6"),
@@ -807,15 +850,15 @@ assert sorted(post) == sorted(hands['p1'])
 def alice_out():
     for c in post: play('p1', c, draws=False)
 step('end-last', 'end',
-     "Alice, elle, continue de jouer. Elle pose ses dernières cartes, une par tour, sans piocher. "
-     "Sa main est vide, elle finit en deuxième et gagne trois points de bonus. "
+     "Alice, elle, continue à jouer. Elle pose ses dernières cartes, une par tour, sans piocher. "
+     "Une fois sa main vide, elle finit deuxième et gagne trois points de bonus. "
      "La partie s'arrête quand chacun a fini, en abandonnant ou en posant sa dernière carte.",
-     "Alice keeps playing. She places her last tiles, one per turn, without drawing. "
-     "Her hand is empty, so she finishes second and earns a three point bonus. "
+     "Alice, however, keeps playing. She places her last tiles, one per turn, without drawing. "
+     "Once her hand is empty, she finishes second and earns a three-point bonus. "
      "The game ends once everyone has finished, by giving up or laying their last tile.",
      title=('Les dernières cartes', 'The last tiles'), refs=['s1#p5'], hl=['hand-p1'],
      beats=[beat("Elle pose ses dernières", "She places her last", do=alice_out, hl=['hand-p1', 'table'], seq=[[c] for c in post]),
-            beat("Sa main est vide", "Her hand is empty", hl=['hand-p1', 'score'])],
+            beat("Une fois sa main vide", "Once her hand is empty", hl=['hand-p1', 'score'])],
      zt=(SCORE0[0] + "\nBruno : +6\nAlice : +3", SCORE0[1] + "\nBruno: +6\nAlice: +3"))
 assert not hands['p1'] and len(table.top) + len(table.under) == len(PLAYS) + 1
 
@@ -825,24 +868,24 @@ assert table.score('R') == 6 and table.score('B') == 4, (table.score('R'), table
 assert red_final[0]['nodes'] == red['nodes']
 step('end-count-alice', 'end',
      "La partie est finie, chacun dévoile sa couleur. On marque un point par mouton dans son plus grand enclos fermé de sa couleur, "
-     "s'il n'est menacé par aucun loup. Alice compte six moutons rouges, plus trois de bonus, soit neuf points.",
-     "The game is over, and everyone reveals their color. You score one point per sheep in your largest closed field of your color, "
-     "if no wolf threatens it. Alice has six red sheep, plus a three point bonus, for nine points.",
+     "s'il n'est menacé par aucun loup. Alice compte six moutons rouges, plus trois points de bonus, soit neuf points.",
+     "The game is over, and everyone reveals their color. Each player scores one point per sheep in their largest closed field of their color, "
+     "if no wolf threatens it. Alice has six red sheep, plus a three-point bonus, for nine points.",
      title=('Décompte', 'Scoring'), refs=['s1#p5', 's2#p2'], hl=['q-p1'],
      beats=[beat("La partie est finie", "The game is over", do=lambda: put('q-p1', 'secret-p1', scale=SMALL), hl=['q-p1', 'm-b']),
             beat("Alice compte", "Alice has", hl=region_targets(red_final[0]) + ['q-p1'],
                  callouts=[CO('t-31:w', '6 moutons rouges + 3 de bonus = 9', '6 red sheep + 3 bonus = 9', 'top', [0, -30])])])
 
 step('end-count-bruno', 'end',
-     "Bruno compte quatre moutons bleus. Le loup est recouvert par le chasseur, son enclos compte donc. "
+     "Bruno compte quatre moutons bleus. Le loup est recouvert par le chasseur, donc l'enclos de Bruno compte. "
      "Avec six points de bonus, Bruno a dix points et gagne la partie, grâce à son abandon au bon moment.",
      "Bruno has four blue sheep. The wolf is covered by the hunter, so his field counts. "
-     "With his six point bonus, Bruno has ten points and wins the game, thanks to giving up at the right time.",
+     "With his six-point bonus, Bruno has ten points and wins the game, thanks to giving up at the right time.",
      title=('Le vainqueur', 'The winner'), refs=['s1#p5', 's2#p2'], hl=region_targets(blue_final[0]) + ['m-b'],
      zt=("Alice : 6 moutons + 3 de bonus = 9\nBruno : 4 moutons + 6 de bonus = 10 🏆",
          "Alice: 6 sheep + 3 bonus = 9\nBruno: 4 sheep + 6 bonus = 10 🏆"),
      beats=[beat("Le loup est recouvert", "The wolf is covered", hl=region_targets(blue_final[0]) + ['hunter']),
-            beat("Avec six points", "With his six point", hl=['score', 'm-b'] + region_targets(blue_final[0]))])
+            beat("Avec six points", "With his six-point", hl=['score', 'm-b'] + region_targets(blue_final[0]))])
 assert 4 + 6 > 6 + 3
 
 # Égalité : les autres enclos départagent.
@@ -860,9 +903,8 @@ step('end-tie', 'end',
      "Other fields are only used to break a tie between players.",
      title=('Égalité', 'Ties'), refs=['s1#p5'], hl=SMALL_T,
      callouts=[CO(SMALL_T[-1], '2 moutons : ne compte pas', '2 sheep: does not count', 'top', [0, -30])],
-     beats=[beat("Seul son plus grand", "Only his largest", hl=BIG_T + SMALL_T,
-                 callouts=[CO(SMALL_T[-1], '2 moutons : ne compte pas', '2 sheep: does not count', 'top', [0, -30]),
-                           CO('t-13:e', '4 moutons : compte', '4 sheep: counts', 'bottom', [0, 30])]),
+     beats=[beat("Seul son plus grand", "Only his largest", hl=BIG_T,
+                 callouts=[CO('t-13:e', '4 moutons : compte', '4 sheep: counts', 'bottom', [0, 30])]),
             beat("Les autres enclos", "Other fields", hl=SMALL_T,
                  callouts=[CO(SMALL_T[-1], 'Départage en cas d\'égalité', 'Tie-breaker', 'top', [0, -30])])])
 FINAL = copy.deepcopy(state)
@@ -870,17 +912,17 @@ FINAL = copy.deepcopy(state)
 # ================================================================ goal (montré sur le paysage final, placé en tête)
 n_before = len(steps)
 step('goal-intro', 'goal',
-     "Dans La Guerre des Moutons, tu es berger. À tour de rôle, les joueurs posent des cartes pour dessiner un paysage de prés, de forêts et de villages.",
-     "In Wooly Bully, you are a shepherd. Taking turns, players lay tiles to draw a landscape of meadows, forests and villages.",
+     "Dans La Guerre des Moutons, chaque joueur est un berger. À tour de rôle, les joueurs posent des cartes pour dessiner un paysage de prés, de forêts et de villages.",
+     "In Wooly Bully, each player is a shepherd. Taking turns, players lay tiles to build a landscape of meadows, forests and villages.",
      full=True, hl=['table'])
 step('goal-win', 'goal',
-     "Ton but est d'enfermer le plus de moutons de ta couleur dans un même enclos. Ici, l'enclos rouge d'Alice compte six moutons. "
+     "Chaque joueur cherche à enfermer le plus de moutons de sa couleur dans un même enclos. Ici, l'enclos rouge d'Alice compte six moutons. "
      "Mais chaque couleur reste secrète, et des loups rôdent dans les forêts.",
-     "Your goal is to fence in as many sheep of your color as possible in a single field. Here, Alice's red field holds six sheep. "
+     "Each player's goal is to fence in as many sheep of their color as possible in a single field. Here, Alice's red field holds six sheep. "
      "But each color stays secret, and wolves prowl the forests.",
      hl=region_targets(red_final[0]),
      callouts=[CO('t-31:w', '6 moutons rouges', '6 red sheep', 'top', [0, -30])],
-     beats=[beat("Mais chaque couleur", "But each color", hl=['q-p1', 'm-b', 'hunter'] + region_targets(red_final[0]))])
+     beats=[beat("Mais chaque couleur", "But each color", hl=['q-p1', 'm-b', 'hunter'])])
 goal = steps[n_before:]
 del steps[n_before:]
 steps[:0] = goal
@@ -893,8 +935,8 @@ sc = {
     '$schema': '../../schema/scenario.schema.json', 'schemaVersion': '0.1',
     'game': {
         'slug': 'la-guerre-des-moutons', 'title': T('La Guerre des Moutons', 'Wooly Bully'),
-        'tagline': T('Pose tes cartes pour enfermer le plus de moutons de ta couleur… loin des loups !',
-                     'Lay tiles to fence in the most sheep of your color… far from the wolves!'),
+        'tagline': T('Chaque berger pose ses cartes pour enfermer le plus de moutons de sa couleur… loin des loups !',
+                     'Each shepherd lays tiles to fence in the most sheep of their color… far from the wolves!'),
         'languages': ['fr', 'en'], 'players': [2, 4], 'durationMin': 30, 'age': 7, 'year': 2002,
         'publisher': 'Asmodée', 'designers': ['Philippe des Pallières'],
         'sources': [
@@ -918,7 +960,7 @@ sc = {
         {'id': 'special', 'title': T('Cas particuliers', 'Special cases'), 'sections': [
             {'id': 'wolf', 'title': T('Le loup', 'The wolf')},
             {'id': 'hunter', 'title': T('Le chasseur', 'The hunter')},
-            {'id': 'reveal', 'title': T('Dévoiler sa couleur', 'Revealing your color')}]},
+            {'id': 'reveal', 'title': T('Dévoiler sa couleur', 'Revealing a color')}]},
         {'id': 'end', 'title': T('Fin de partie', 'End of the game')}],
     'steps': steps,
 }

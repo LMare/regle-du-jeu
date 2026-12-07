@@ -8,8 +8,8 @@
    "en": "Ticket to Ride"
   },
   "tagline": {
-   "fr": "Prends des routes avec tes cartes Wagon et relie les villes de tes billets à travers l'Amérique du Nord.",
-   "en": "Claim routes with your Train cards and connect the cities on your tickets across North America."
+   "fr": "Les joueurs prennent des routes avec leurs cartes Wagon et relient les villes de leurs billets à travers l'Amérique du Nord.",
+   "en": "Players claim routes with their Train cards and connect the cities on their tickets across North America."
   },
   "languages": [
    "fr",
@@ -122,7 +122,7 @@
    "kind": "area",
    "layout": "free",
    "label": {
-    "fr": "Carte",
+    "fr": "Plateau",
     "en": "Map"
    },
    "rect": [
@@ -190,7 +190,7 @@
    "group": "supply",
    "label": {
     "fr": "Défausse",
-    "en": "Discards"
+    "en": "Discard pile"
    },
    "rect": [
     950,
@@ -234,7 +234,7 @@
    "kind": "group",
    "owner": "p1",
    "label": {
-    "fr": "Domaine de Alice",
+    "fr": "Domaine d'Alice",
     "en": "Alice's area"
    },
    "rect": [
@@ -247,6 +247,7 @@
   {
    "id": "hand-p1",
    "kind": "hand",
+   "secret": true,
    "owner": "p1",
    "group": "dom-p1",
    "layout": "fan",
@@ -264,6 +265,7 @@
   {
    "id": "tick-p1",
    "kind": "area",
+   "secret": true,
    "owner": "p1",
    "group": "dom-p1",
    "label": {
@@ -328,6 +330,7 @@
   {
    "id": "hand-p2",
    "kind": "hand",
+   "secret": true,
    "owner": "p2",
    "group": "dom-p2",
    "layout": "fan",
@@ -345,6 +348,7 @@
   {
    "id": "tick-p2",
    "kind": "area",
+   "secret": true,
    "owner": "p2",
    "group": "dom-p2",
    "label": {
@@ -409,6 +413,7 @@
   {
    "id": "hand-p3",
    "kind": "hand",
+   "secret": true,
    "owner": "p3",
    "group": "dom-p3",
    "layout": "fan",
@@ -426,6 +431,7 @@
   {
    "id": "tick-p3",
    "kind": "area",
+   "secret": true,
    "owner": "p3",
    "group": "dom-p3",
    "label": {
@@ -9610,7 +9616,7 @@
    "id": "turn",
    "title": {
     "fr": "Tour de jeu",
-    "en": "Your turn"
+    "en": "Playing a turn"
    },
    "sections": [
     {
@@ -9683,7 +9689,7 @@
   {
    "id": "variants",
    "title": {
-    "fr": "Variantes",
+    "fr": "Autres versions",
     "en": "Other editions"
    },
    "sections": [
@@ -10740,8 +10746,8 @@
     }
    ],
    "narration": {
-    "fr": "Dans Les Aventuriers du Rail, tu construis des lignes de chemin de fer à travers l'Amérique du Nord. Tu poses tes wagons sur des routes pour relier entre elles les villes de tes billets.",
-    "en": "In Ticket to Ride, you build railway lines across North America. You place your trains on routes to link the cities written on your tickets."
+    "fr": "Dans Les Aventuriers du Rail, chaque joueur construit des lignes de chemin de fer à travers l'Amérique du Nord. Il pose ses wagons sur des routes pour relier entre elles les villes de ses billets.",
+    "en": "In Ticket to Ride, players build railway lines across North America. They place their trains on routes to link the cities on their tickets."
    },
    "zoneText": {
     "wc-p1": {
@@ -10770,15 +10776,15 @@
     }
    ],
    "narration": {
-    "fr": "Tu marques des points en prenant des routes, puis en fin de partie avec tes billets réussis et le plus long chemin. Celui qui a le plus de points gagne.",
-    "en": "You score points by claiming routes, then at the end of the game for completed tickets and the longest path. The player with the most points wins."
+    "fr": "Chaque joueur marque des points en prenant des routes, puis en fin de partie grâce à ses billets réussis et au plus long chemin. Celui qui a le plus de points gagne.",
+    "en": "Players score points by claiming routes, then at the end of the game for completed tickets and the longest path. The player with the most points wins."
    }
   },
   {
    "id": "comp-map",
    "chapter": "components",
    "title": {
-    "fr": "La carte",
+    "fr": "Le plateau",
     "en": "The map"
    },
    "highlight": [
@@ -10787,7 +10793,7 @@
     }
    ],
    "narration": {
-    "fr": "La carte relie les villes par des routes. Chaque route est une rangée de cases colorées, longue d'une à six cases. Notre exemple ne montre que l'Ouest de la carte.",
+    "fr": "Le plateau relie les villes par des routes. Chaque route est une rangée de cases colorées, longue d'une à six cases. Notre exemple ne montre que l'ouest du plateau.",
     "en": "The map links cities with routes. Each route is a row of colored spaces, one to six spaces long. Our example only shows the western part of the map."
    },
    "beats": [
@@ -10891,16 +10897,28 @@
     },
     {
      "target": "sp-sea-hel-5"
+    },
+    {
+     "target": "city-sea"
+    },
+    {
+     "target": "lbl-sea"
+    },
+    {
+     "target": "city-hel"
+    },
+    {
+     "target": "lbl-hel"
     }
    ],
    "narration": {
-    "fr": "La couleur d'une route dit quelles cartes il faut pour la prendre. Seattle Helena est jaune, il faut six cartes jaunes. Les routes grises, comme Seattle Calgary, acceptent n'importe quelle couleur, du moment que toutes les cartes sont de la même couleur.",
-    "en": "A route's color tells you which cards you need to claim it. Seattle to Helena is yellow, so you need six yellow cards. Gray routes, like Seattle to Calgary, accept any color, as long as all the cards are the same color."
+    "fr": "La couleur d'une route indique les cartes qu'il faut pour la prendre. La route de Seattle à Helena est jaune, il faut donc six cartes jaunes. Les routes grises, comme celle de Seattle à Calgary, acceptent n'importe quelle couleur, du moment que toutes les cartes sont de la même couleur.",
+    "en": "A route's color shows which cards are needed to claim it. Seattle to Helena is yellow, so it takes six yellow cards. Gray routes, like Seattle to Calgary, accept any color, as long as all the cards are the same color."
    },
    "beats": [
     {
      "at": {
-      "fr": "Seattle Helena",
+      "fr": "La route de Seattle à Helena",
       "en": "Seattle to Helena"
      },
      "highlight": [
@@ -11055,8 +11073,8 @@
     }
    ],
    "narration": {
-    "fr": "Entre certaines villes, deux routes côte à côte forment une route double. Portland et San Francisco sont reliées par une voie verte et une voie violette.",
-    "en": "Between some cities, two routes side by side form a double route. Portland and San Francisco are linked by a green track and a purple track."
+    "fr": "Entre certaines villes, deux voies côte à côte forment une route double. Portland et San Francisco sont reliées par une voie verte et une voie violette.",
+    "en": "Between some cities, two tracks side by side form a double route. Portland and San Francisco are linked by a green track and a purple track."
    },
    "sourceRefs": [
     "s1#p3"
@@ -11181,8 +11199,8 @@
     }
    ],
    "narration": {
-    "fr": "Les cartes Wagon existent en huit couleurs, les mêmes que les routes. Pour prendre une route rouge, il te faut des cartes rouges.",
-    "en": "Train cards come in eight colors, the same as the routes. To claim a red route, you need red cards."
+    "fr": "Les cartes Wagon existent en huit couleurs, les mêmes que les routes. Pour prendre une route rouge, il faut des cartes rouges.",
+    "en": "Train cards come in eight colors, the same as the routes. To claim a red route, it takes red cards."
    },
    "sourceRefs": [
     "s1#p2"
@@ -11301,14 +11319,14 @@
     }
    ],
    "narration": {
-    "fr": "Un billet Destination indique deux villes et une valeur. Si tu relies Seattle et Los Angeles par tes propres routes avant la fin, tu gagnes neuf points. Sinon, tu perds neuf points.",
-    "en": "A Destination Ticket shows two cities and a value. If you link Seattle and Los Angeles with your own routes before the end, you score nine points. If not, you lose nine points."
+    "fr": "Un billet Destination indique deux villes et une valeur. Si un joueur relie Seattle et Los Angeles par ses propres routes avant la fin, il gagne neuf points. Sinon, il perd neuf points.",
+    "en": "A Destination Ticket shows two cities and a value. If a player links Seattle and Los Angeles with their own routes before the end, they score nine points. If not, they lose nine points."
    },
    "beats": [
     {
      "at": {
-      "fr": "Si tu relies",
-      "en": "If you link"
+      "fr": "Si un joueur relie",
+      "en": "If a player links"
      },
      "highlight": [
       {
@@ -11346,7 +11364,7 @@
        "target": "tk-sea-lax:v",
        "text": {
         "fr": "+9 réussi, −9 raté",
-        "en": "+9 done, −9 missed"
+        "en": "+9 completed, −9 failed"
        },
        "position": "top"
       }
@@ -11379,13 +11397,13 @@
     }
    ],
    "narration": {
-    "fr": "À droite, la réserve contient la pioche de cartes Wagon, les cartes visibles, la défausse et les billets. Autour de la carte, la piste de score. En bas, le domaine du joueur qui joue, avec ses cartes, ses billets et ses wagons. Les domaines des autres sont réduits à droite.",
-    "en": "On the right, the supply holds the Train card draw pile, the face-up cards, the discards and the tickets. Around the map runs the scoring track. At the bottom is the active player's area, with their cards, tickets and trains. The other players' areas are shrunk on the right."
+    "fr": "À droite, la réserve contient la pioche de cartes Wagon, les cartes visibles, la défausse et la pile des billets. Autour du plateau court la piste de score. En bas, le domaine du joueur dont c'est le tour, avec ses cartes, ses billets et ses wagons, et ceux des autres joueurs en petit à droite.",
+    "en": "On the right, the supply holds the Train card draw pile, the face-up cards, the discard pile and the ticket pile. Around the map runs the scoring track. At the bottom is the active player's area, with their cards, tickets and trains, and the other players' areas are shown smaller on the right."
    },
    "beats": [
     {
      "at": {
-      "fr": "Autour de la carte",
+      "fr": "Autour du plateau",
       "en": "Around the map"
      },
      "highlight": [
@@ -11497,9 +11515,6 @@
      },
      "highlight": [
       {
-       "target": "deck"
-      },
-      {
        "target": "hand-p1"
       },
       {
@@ -11507,6 +11522,15 @@
       },
       {
        "target": "dom-p3"
+      },
+      {
+       "target": "hand-p3"
+      },
+      {
+       "target": "hand-p2"
+      },
+      {
+       "target": "deck"
       }
      ]
     },
@@ -11800,13 +11824,13 @@
     }
    ],
    "narration": {
-    "fr": "Alice garde Seattle Los Angeles et Helena Los Angeles, deux billets qui se ressemblent. Los Angeles Miami est trop loin pour elle, elle le remet sous la pile des billets. Bruno et Chloé rendent aussi un billet chacun.",
+    "fr": "Alice garde les billets de Seattle à Los Angeles et d'Helena à Los Angeles, qui vont bien ensemble. Celui de Los Angeles à Miami est trop loin pour elle, alors elle le remet sous la pile des billets. Bruno et Chloé rendent aussi un billet chacun.",
     "en": "Alice keeps Seattle to Los Angeles and Helena to Los Angeles, two tickets that work well together. Los Angeles to Miami is too far for her, so she puts it under the ticket pile. Bruno and Chloé also return one ticket each."
    },
    "beats": [
     {
      "at": {
-      "fr": "Los Angeles Miami",
+      "fr": "Celui de Los Angeles",
       "en": "Los Angeles to Miami"
      },
      "highlight": [
@@ -11820,7 +11844,7 @@
     },
     {
      "at": {
-      "fr": "Los Angeles Miami",
+      "fr": "Celui de Los Angeles",
       "en": "Los Angeles to Miami"
      },
      "end": true,
@@ -11848,16 +11872,19 @@
      },
      "highlight": [
       {
-       "target": "tk-lax-mia"
+       "target": "dom-p2"
+      },
+      {
+       "target": "dom-p3"
       },
       {
        "target": "tickets"
       },
       {
-       "target": "dom-p2"
+       "target": "tick-p3"
       },
       {
-       "target": "dom-p3"
+       "target": "tick-p2"
       }
      ]
     },
@@ -11938,8 +11965,8 @@
     }
    ],
    "narration": {
-    "fr": "Les billets restent secrets jusqu'à la fin de la partie. Ici, on les montre pour suivre l'exemple. Le joueur qui a le plus voyagé commence, c'est Alice, puis on joue dans le sens des aiguilles d'une montre.",
-    "en": "Tickets stay secret until the end of the game. Here we show them so you can follow the example. The most experienced traveler goes first, here Alice, then play continues clockwise."
+    "fr": "Les billets restent secrets jusqu'à la fin de la partie. Ici, on les montre pour suivre l'exemple. Le joueur qui a le plus voyagé commence, ici Alice, puis on joue dans le sens des aiguilles d'une montre.",
+    "en": "Tickets stay secret until the end of the game. Here they are shown so the example is easy to follow. The most experienced traveler goes first, here Alice, then play continues clockwise."
    },
    "beats": [
     {
@@ -11981,14 +12008,14 @@
     }
    ],
    "narration": {
-    "fr": "À ton tour, tu fais une seule action parmi trois. Tu peux piocher des cartes Wagon. Tu peux prendre une route sur la carte. Ou tu peux piocher des billets Destination.",
-    "en": "On your turn, you take exactly one of three actions. You can draw Train cards. You can claim a route on the map. Or you can draw Destination Tickets."
+    "fr": "À son tour, chaque joueur fait une seule action parmi trois. Il peut piocher des cartes Wagon. Il peut aussi prendre une route sur le plateau. Ou bien il pioche des billets Destination.",
+    "en": "On their turn, each player takes exactly one of three actions. They can draw Train cards. They can also claim a route on the map. Or they can draw Destination Tickets."
    },
    "beats": [
     {
      "at": {
-      "fr": "Tu peux piocher des cartes",
-      "en": "You can draw Train"
+      "fr": "Il peut piocher des cartes",
+      "en": "They can draw Train"
      },
      "highlight": [
       {
@@ -12001,16 +12028,10 @@
     },
     {
      "at": {
-      "fr": "Tu peux prendre",
-      "en": "You can claim"
+      "fr": "Il peut aussi prendre",
+      "en": "They can also claim"
      },
      "highlight": [
-      {
-       "target": "market"
-      },
-      {
-       "target": "deck"
-      },
       {
        "target": "map"
       }
@@ -12018,19 +12039,10 @@
     },
     {
      "at": {
-      "fr": "Ou tu peux",
-      "en": "Or you can"
+      "fr": "Ou bien il pioche",
+      "en": "Or they can"
      },
      "highlight": [
-      {
-       "target": "market"
-      },
-      {
-       "target": "deck"
-      },
-      {
-       "target": "map"
-      },
       {
        "target": "tickets"
       }
@@ -12058,8 +12070,8 @@
     }
    ],
    "narration": {
-    "fr": "Pour piocher, tu prends deux cartes Wagon, visibles ou cachées. Alice choisit d'abord le violet visible. Sa place est aussitôt remplie avec la carte du dessus de la pioche. Puis Alice prend une carte cachée sur la pioche.",
-    "en": "To draw, you take two Train cards, face up or from the pile. Alice first picks the face-up purple card. Its space is refilled at once with the top card of the draw pile. Then Alice takes a card from the top of the pile."
+    "fr": "Pour piocher, on prend deux cartes Wagon, visibles ou cachées. Alice choisit d'abord la carte violette visible. Sa place est aussitôt remplie avec la carte du dessus de la pioche. Puis Alice prend une carte cachée sur la pioche.",
+    "en": "To draw, a player takes two Train cards, face up or from the pile. Alice first picks the face-up purple card. Its space is refilled at once with the top card of the draw pile. Then Alice takes a card from the top of the pile."
    },
    "beats": [
     {
@@ -12069,10 +12081,10 @@
      },
      "highlight": [
       {
-       "target": "k-m1"
+       "target": "hand-p1"
       },
       {
-       "target": "hand-p1"
+       "target": "market"
       }
      ]
     },
@@ -12106,16 +12118,10 @@
      },
      "highlight": [
       {
-       "target": "k-m1"
-      },
-      {
-       "target": "hand-p1"
-      },
-      {
        "target": "market"
       },
       {
-       "target": "deck"
+       "target": "k-d0"
       }
      ]
     },
@@ -12133,13 +12139,10 @@
      },
      "highlight": [
       {
-       "target": "market"
+       "target": "hand-p1"
       },
       {
        "target": "deck"
-      },
-      {
-       "target": "hand-p1"
       }
      ]
     },
@@ -12244,8 +12247,8 @@
     }
    ],
    "narration": {
-    "fr": "Passons au tour de Bruno. Une Locomotive visible est si précieuse qu'elle compte pour tes deux cartes. Bruno prend la Locomotive visible, et son tour s'arrête là. Sa place est remplie avec la pioche.",
-    "en": "Now it's Bruno's turn. A face-up Locomotive is so valuable that it counts as both your cards. Bruno takes the face-up Locomotive, and his turn ends there. Its space is refilled from the pile."
+    "fr": "Passons au tour de Bruno. Une Locomotive visible est si précieuse qu'elle compte pour les deux cartes du tour. Bruno prend la Locomotive visible, et son tour s'arrête là. Sa place est remplie avec la pioche.",
+    "en": "Now it's Bruno's turn. A face-up Locomotive is so valuable that it counts as both cards of the turn. Bruno takes the face-up Locomotive, and his turn ends there. Its space is refilled from the pile."
    },
    "beats": [
     {
@@ -12255,10 +12258,10 @@
      },
      "highlight": [
       {
-       "target": "k-m3"
+       "target": "hand-p2"
       },
       {
-       "target": "hand-p2"
+       "target": "k-m3"
       }
      ]
     },
@@ -12276,16 +12279,10 @@
      },
      "highlight": [
       {
-       "target": "k-m3"
-      },
-      {
-       "target": "hand-p2"
-      },
-      {
        "target": "market"
       },
       {
-       "target": "deck"
+       "target": "k-d2"
       }
      ]
     },
@@ -12350,8 +12347,8 @@
     }
    ],
    "narration": {
-    "fr": "Passons à Chloé. Elle prend d'abord une carte cachée sur la pioche. C'est une Locomotive, mais prise au hasard elle compte comme une carte normale.",
-    "en": "On to Chloé. She first takes a card from the top of the pile. It is a Locomotive, but drawn blind it counts as a normal card."
+    "fr": "Au tour de Chloé. Elle prend d'abord une carte cachée sur la pioche. C'est une Locomotive, mais, prise au hasard, elle compte comme une carte normale.",
+    "en": "Now it's Chloé's turn. She first takes a card from the top of the pile. It is a Locomotive, but drawn blind it counts as a normal card."
    },
    "beats": [
     {
@@ -12361,10 +12358,10 @@
      },
      "highlight": [
       {
-       "target": "deck"
+       "target": "hand-p3"
       },
       {
-       "target": "hand-p3"
+       "target": "k-d3"
       }
      ]
     },
@@ -12410,7 +12407,7 @@
    ],
    "narration": {
     "fr": "Chloé peut donc prendre une deuxième carte. En deuxième carte, une Locomotive visible est interdite. Chloé prend le vert visible, et sa place est remplie.",
-    "en": "So Chloé can take a second card. A face-up Locomotive is not allowed as your second card. Chloé takes the face-up green, and its space is refilled."
+    "en": "So Chloé can take a second card. A face-up Locomotive is not allowed as the second card. Chloé takes the face-up green, and its space is refilled."
    },
    "beats": [
     {
@@ -12445,6 +12442,9 @@
       },
       {
        "target": "hand-p3"
+      },
+      {
+       "target": "deck"
       }
      ]
     },
@@ -12534,8 +12534,8 @@
     }
    ],
    "narration": {
-    "fr": "Revenons à Alice. Pour prendre une route, tu défausses autant de cartes de sa couleur qu'elle a de cases. La route violette entre Portland et San Francisco a cinq cases. Alice défausse quatre violets et sa Locomotive, qui remplace le cinquième violet.",
-    "en": "Back to Alice. To claim a route, you discard as many cards of its color as it has spaces. The purple route between Portland and San Francisco has five spaces. Alice discards four purples and her Locomotive, which stands in for the fifth purple."
+    "fr": "Revenons à Alice. Pour prendre une route, on défausse autant de cartes de sa couleur qu'elle a de cases. La route violette entre Portland et San Francisco a cinq cases. Alice défausse quatre violets et sa Locomotive, qui remplace le cinquième violet.",
+    "en": "Back to Alice. To claim a route, a player discards as many cards of its color as it has spaces. The purple route between Portland and San Francisco has five spaces. Alice discards four purples and her Locomotive, which stands in for the fifth purple."
    },
    "beats": [
     {
@@ -12580,22 +12580,10 @@
      },
      "highlight": [
       {
-       "target": "sp-por-sfo-p-0"
-      },
-      {
-       "target": "sp-por-sfo-p-1"
-      },
-      {
-       "target": "sp-por-sfo-p-2"
-      },
-      {
-       "target": "sp-por-sfo-p-3"
-      },
-      {
-       "target": "sp-por-sfo-p-4"
-      },
-      {
        "target": "discard"
+      },
+      {
+       "target": "hand-p1"
       }
      ]
     },
@@ -12785,7 +12773,7 @@
    ],
    "narration": {
     "fr": "Une route rapporte des points dès qu'on la prend, et plus elle est longue, plus elle rapporte. Cinq cases valent dix points. Alice avance son marqueur de dix points, et il lui reste quarante wagons.",
-    "en": "A route scores as soon as you claim it, and the longer it is, the more it is worth. Five spaces are worth ten points. Alice moves her marker ten points ahead, and she has forty trains left."
+    "en": "A route scores as soon as it is claimed, and the longer it is, the more it is worth. Five spaces are worth ten points. Alice moves her marker ten points ahead, and she has forty trains left."
    },
    "beats": [
     {
@@ -12883,7 +12871,7 @@
     }
    ],
    "narration": {
-    "fr": "Au tour de Bruno, il pioche des billets Destination. Il prend les trois billets du dessus de la pile.",
+    "fr": "C'est au tour de Bruno, qui pioche des billets Destination. Il prend les trois billets du dessus de la pile.",
     "en": "On his turn, Bruno draws Destination Tickets. He takes the top three tickets from the pile."
    },
    "beats": [
@@ -12894,10 +12882,16 @@
      },
      "highlight": [
       {
-       "target": "tickets"
+       "target": "tick-p2"
       },
       {
-       "target": "tick-p2"
+       "target": "tk-win-hou"
+      },
+      {
+       "target": "tk-van-mtl"
+      },
+      {
+       "target": "tk-van-sfe"
       }
      ]
     },
@@ -12949,8 +12943,8 @@
     }
    ],
    "narration": {
-    "fr": "Il doit en garder au moins un. Bruno garde Vancouver Santa Fe et remet les deux autres sous la pile. Un billet gardé ne peut plus être rendu.",
-    "en": "He must keep at least one. Bruno keeps Vancouver to Santa Fe and puts the other two under the pile. A ticket you keep can never be given back."
+    "fr": "Il doit en garder au moins un. Bruno garde le billet de Vancouver à Santa Fe et remet les deux autres sous la pile. Un billet gardé ne peut plus être rendu.",
+    "en": "He must keep at least one. Bruno keeps Vancouver to Santa Fe and puts the other two under the pile. A kept ticket can never be returned."
    },
    "beats": [
     {
@@ -12960,10 +12954,10 @@
      },
      "highlight": [
       {
-       "target": "tk-van-sfe"
+       "target": "tickets"
       },
       {
-       "target": "tickets"
+       "target": "tick-p2"
       }
      ]
     },
@@ -13045,8 +13039,8 @@
     }
    ],
    "narration": {
-    "fr": "Passons à Chloé. Elle veut la route grise de Calgary à Helena, longue de quatre cases. Une route grise se prend avec des cartes d'une seule couleur, au choix. Chloé défausse quatre verts.",
-    "en": "Over to Chloé. She wants the gray route from Calgary to Helena, four spaces long. A gray route is claimed with cards all of one color, any color you like. Chloé discards four greens."
+    "fr": "Au tour de Chloé. Elle veut la route grise de Calgary à Helena, longue de quatre cases. Une route grise se prend avec des cartes d'une seule couleur, au choix. Chloé défausse quatre verts.",
+    "en": "Now it's Chloé's turn. She wants the gray route from Calgary to Helena, four spaces long. A gray route is claimed with cards all of one color, in any color. Chloé discards four greens."
    },
    "beats": [
     {
@@ -13088,19 +13082,10 @@
      },
      "highlight": [
       {
-       "target": "sp-hel-cal-0"
-      },
-      {
-       "target": "sp-hel-cal-1"
-      },
-      {
-       "target": "sp-hel-cal-2"
-      },
-      {
-       "target": "sp-hel-cal-3"
-      },
-      {
        "target": "discard"
+      },
+      {
+       "target": "hand-p3"
       }
      ]
     },
@@ -13219,18 +13204,6 @@
      },
      "highlight": [
       {
-       "target": "w-p3-hel-cal-0"
-      },
-      {
-       "target": "w-p3-hel-cal-1"
-      },
-      {
-       "target": "w-p3-hel-cal-2"
-      },
-      {
-       "target": "w-p3-hel-cal-3"
-      },
-      {
        "target": "mk-p3"
       },
       {
@@ -13335,8 +13308,8 @@
     }
    ],
    "narration": {
-    "fr": "Tu prends une seule route par tour, et elle n'a pas besoin de toucher tes autres routes. Tu dois la payer en entier, d'un seul coup.",
-    "en": "You claim only one route per turn, and it does not have to touch your other routes. You must pay for all of it at once."
+    "fr": "Chaque joueur ne prend qu'une seule route par tour, et elle n'a pas besoin de toucher ses autres routes. Il doit la payer en entier, d'un seul coup.",
+    "en": "A player claims only one route per turn, and it does not have to connect to their other routes. They must pay for all of it at once."
    },
    "sourceRefs": [
     "s1#p3"
@@ -13382,8 +13355,8 @@
     }
    ],
    "narration": {
-    "fr": "Une route double relie les mêmes villes par deux voies. Un joueur ne peut jamais prendre les deux voies d'une même route double. À deux ou trois joueurs, une seule voie sert. Alice a pris la voie violette, la verte est donc fermée. À quatre ou cinq, deux joueurs différents peuvent prendre les deux voies.",
-    "en": "A double route links the same cities with two tracks. One player can never claim both tracks of the same double route. With two or three players, only one track is used. Alice took the purple track, so the green one is closed. With four or five, two different players can take the two tracks."
+    "fr": "Sur une route double, un joueur ne peut jamais prendre les deux voies. À deux ou trois joueurs, une seule voie sert, donc la voie verte est fermée puisqu'Alice a pris la violette. À quatre ou cinq joueurs, les deux voies peuvent être prises par deux joueurs différents.",
+    "en": "On a double route, one player can never claim both tracks. With two or three players, only one track is used, so the green track is closed since Alice took the purple one. With four or five players, the two tracks can be claimed by two different players."
    },
    "beats": [
     {
@@ -13503,6 +13476,9 @@
       },
       {
        "target": "hand-p1"
+      },
+      {
+       "target": "k-d5"
       }
      ]
     },
@@ -13561,8 +13537,8 @@
     }
    ],
    "narration": {
-    "fr": "Dès que trois Locomotives sont visibles, on défausse les cinq cartes visibles. On en retourne cinq nouvelles depuis la pioche. Alice prend ensuite sa deuxième carte, le violet visible.",
-    "en": "As soon as three Locomotives are face up, all five face-up cards are discarded. Five new cards are turned over from the pile. Alice then takes her second card, the face-up purple."
+    "fr": "Dès que trois Locomotives sont visibles, on défausse les cinq cartes visibles. On en retourne cinq nouvelles depuis la pioche. Une fois les cinq nouvelles cartes en place, Alice prend sa deuxième carte, le violet visible.",
+    "en": "As soon as three Locomotives are face up, all five face-up cards are discarded. Five new cards are turned over from the pile. Once the five new cards are in place, Alice takes her second card, the face-up purple."
    },
    "beats": [
     {
@@ -13595,13 +13571,10 @@
      },
      "highlight": [
       {
-       "target": "market"
-      },
-      {
-       "target": "discard"
-      },
-      {
        "target": "deck"
+      },
+      {
+       "target": "market"
       }
      ]
     },
@@ -13652,20 +13625,20 @@
      ],
      "highlight": [
       {
-       "target": "deck"
+       "target": "hand-p1"
+      },
+      {
+       "target": "k-d11"
       },
       {
        "target": "market"
-      },
-      {
-       "target": "hand-p1"
       }
      ]
     },
     {
      "at": {
-      "fr": "Alice prend",
-      "en": "Alice then"
+      "fr": "Une fois les cinq",
+      "en": "Once the five"
      },
      "end": true,
      "delta": {
@@ -13735,8 +13708,8 @@
     }
    ],
    "narration": {
-    "fr": "Quand la pioche est vide, on mélange la défausse pour former une nouvelle pioche. S'il n'y a plus de cartes du tout, tu ne peux plus piocher de cartes Wagon.",
-    "en": "When the draw pile runs out, shuffle the discards to form a new draw pile. If there are no cards left at all, you cannot draw Train cards."
+    "fr": "Quand la pioche est vide, on mélange la défausse pour former une nouvelle pioche. S'il n'y a plus de cartes du tout, on ne peut plus piocher de cartes Wagon.",
+    "en": "When the draw pile runs out, the discard pile is shuffled to form a new draw pile. If there are no cards left at all, Train cards can no longer be drawn."
    },
    "sourceRefs": [
     "s1#p3"
@@ -15070,7 +15043,7 @@
     }
    ],
    "narration": {
-    "fr": "Plus tard dans la partie, la carte s'est remplie. Les autres routes des joueurs sont plus à l'est, hors de notre carte. Bruno prend la route grise de Santa Fe à El Paso avec deux jaunes.",
+    "fr": "Plus tard dans la partie, le plateau s'est rempli. Les autres routes des joueurs sont plus à l'est, hors de notre extrait. Bruno prend la route grise de Santa Fe à El Paso avec deux jaunes.",
     "en": "Later in the game, the map has filled up. The players' other routes are further east, off our map. Bruno claims the gray route from Santa Fe to El Paso with two yellows."
    },
    "beats": [
@@ -15081,25 +15054,25 @@
      },
      "highlight": [
       {
-       "target": "sp-sfe-elp-0"
-      },
-      {
-       "target": "sp-sfe-elp-1"
-      },
-      {
-       "target": "city-sfe"
-      },
-      {
-       "target": "lbl-sfe"
-      },
-      {
-       "target": "city-elp"
-      },
-      {
-       "target": "lbl-elp"
-      },
-      {
        "target": "dom-p2"
+      },
+      {
+       "target": "mk-p2"
+      },
+      {
+       "target": "e-p2-0"
+      },
+      {
+       "target": "e-p2-1"
+      },
+      {
+       "target": "e-p2-2"
+      },
+      {
+       "target": "discard"
+      },
+      {
+       "target": "map"
       }
      ]
     },
@@ -15210,8 +15183,8 @@
     }
    ],
    "narration": {
-    "fr": "Bruno n'a plus que deux wagons. Dès qu'un joueur a deux wagons ou moins à la fin de son tour, chaque joueur, lui compris, joue encore un dernier tour. Chloé, Alice puis Bruno jouent donc une dernière fois.",
-    "en": "Bruno has only two trains left. As soon as a player has two or fewer trains at the end of their turn, every player, including them, plays one final turn. So Chloé, Alice and then Bruno each play once more."
+    "fr": "Bruno n'a plus que deux wagons. Dès qu'un joueur a deux wagons ou moins à la fin de son tour, chaque joueur, lui compris, joue un dernier tour. Chloé, Alice puis Bruno jouent donc une dernière fois.",
+    "en": "Bruno has only two trains left. As soon as a player has two or fewer trains at the end of their turn, every player, that player included, plays one final turn. So Chloé, Alice and then Bruno each play once more."
    },
    "beats": [
     {
@@ -15281,8 +15254,8 @@
     }
    ],
    "narration": {
-    "fr": "Passons à Chloé. Elle défausse quatre blancs et deux Locomotives pour la longue route blanche de Calgary à Winnipeg. Elle y pose six wagons et marque quinze points.",
-    "en": "Over to Chloé. She discards four whites and two Locomotives for the long white route from Calgary to Winnipeg. She places six trains there and scores fifteen points."
+    "fr": "C'est maintenant au tour de Chloé. Elle défausse quatre blancs et deux Locomotives pour la longue route blanche de Calgary à Winnipeg. Elle y pose six wagons et marque quinze points.",
+    "en": "Now it's Chloé's turn to play. She discards four whites and two Locomotives for the long white route from Calgary to Winnipeg. She places six trains there and scores fifteen points."
    },
    "beats": [
     {
@@ -15311,6 +15284,9 @@
       },
       {
        "target": "discard"
+      },
+      {
+       "target": "hand-p3"
       }
      ]
     },
@@ -15348,28 +15324,13 @@
      },
      "highlight": [
       {
-       "target": "sp-cal-win-0"
-      },
-      {
-       "target": "sp-cal-win-1"
-      },
-      {
-       "target": "sp-cal-win-2"
-      },
-      {
-       "target": "sp-cal-win-3"
-      },
-      {
-       "target": "sp-cal-win-4"
-      },
-      {
-       "target": "sp-cal-win-5"
-      },
-      {
-       "target": "discard"
-      },
-      {
        "target": "stock-p3"
+      },
+      {
+       "target": "mk-p3"
+      },
+      {
+       "target": "map"
       }
      ]
     },
@@ -15496,8 +15457,8 @@
     }
    ],
    "narration": {
-    "fr": "Passons à Alice. Elle défausse six noirs pour la route de Los Angeles à El Paso. Elle y pose six wagons et marque quinze points.",
-    "en": "Over to Alice. She discards six blacks for the route from Los Angeles to El Paso. She places six trains there and scores fifteen points."
+    "fr": "Au tour d'Alice. Elle défausse six noirs pour la route de Los Angeles à El Paso. Elle y pose six wagons et marque quinze points.",
+    "en": "Now it's Alice's turn to play. She discards six blacks for the route from Los Angeles to El Paso. She places six trains there and scores fifteen points."
    },
    "beats": [
     {
@@ -15526,6 +15487,9 @@
       },
       {
        "target": "discard"
+      },
+      {
+       "target": "hand-p1"
       }
      ]
     },
@@ -15567,28 +15531,13 @@
      },
      "highlight": [
       {
-       "target": "sp-lax-elp-0"
-      },
-      {
-       "target": "sp-lax-elp-1"
-      },
-      {
-       "target": "sp-lax-elp-2"
-      },
-      {
-       "target": "sp-lax-elp-3"
-      },
-      {
-       "target": "sp-lax-elp-4"
-      },
-      {
-       "target": "sp-lax-elp-5"
-      },
-      {
-       "target": "discard"
-      },
-      {
        "target": "stock-p1"
+      },
+      {
+       "target": "mk-p1"
+      },
+      {
+       "target": "map"
       }
      ]
     },
@@ -15715,8 +15664,8 @@
     }
    ],
    "narration": {
-    "fr": "Enfin Bruno joue son dernier tour. Avec deux wagons, il ne trouve plus de route utile et pioche deux cartes cachées. La partie s'arrête là.",
-    "en": "Finally Bruno plays his last turn. With two trains, he finds no useful route and draws two cards from the pile. The game ends there."
+    "fr": "Enfin, Bruno joue son dernier tour. Avec deux wagons, il ne trouve plus de route utile et pioche deux cartes cachées. La partie s'arrête là.",
+    "en": "Finally, Bruno plays his last turn. With two trains, he finds no useful route and draws two cards from the pile. The game ends there."
    },
    "beats": [
     {
@@ -15726,10 +15675,13 @@
      },
      "highlight": [
       {
-       "target": "deck"
+       "target": "hand-p2"
       },
       {
-       "target": "hand-p2"
+       "target": "e-d6"
+      },
+      {
+       "target": "e-d7"
       }
      ]
     },
@@ -15796,7 +15748,7 @@
    ],
    "narration": {
     "fr": "On révèle maintenant les billets. Alice relie Seattle à Los Angeles, et Helena à Los Angeles. Ses deux billets sont réussis, elle gagne neuf plus huit, soit dix-sept points.",
-    "en": "Now everyone reveals their tickets. Alice links Seattle to Los Angeles, and Helena to Los Angeles. Both her tickets are complete, so she scores nine plus eight, seventeen points."
+    "en": "Now everyone reveals their tickets. Alice links Seattle to Los Angeles, and Helena to Los Angeles. Both her tickets are complete, so she scores nine plus eight, for a total of seventeen points."
    },
    "beats": [
     {
@@ -15967,8 +15919,8 @@
     }
    ],
    "narration": {
-    "fr": "Passons à Bruno. Il relie Denver à El Paso et Portland à Phoenix, soit quatre plus onze points. Mais il n'a aucune route qui touche Vancouver. Son billet Vancouver Santa Fe est raté, il perd treize points.",
-    "en": "Over to Bruno. He links Denver to El Paso and Portland to Phoenix, four plus eleven points. But none of his routes touches Vancouver. His Vancouver to Santa Fe ticket is missed, so he loses thirteen points."
+    "fr": "Passons à Bruno. Il relie Denver à El Paso et Portland à Phoenix, ce qui lui rapporte quatre plus onze points. Mais il n'a aucune route qui touche Vancouver. Son billet de Vancouver à Santa Fe est raté, il perd treize points.",
+    "en": "Over to Bruno. He links Denver to El Paso and Portland to Phoenix, which scores him four plus eleven points. But none of his routes touches Vancouver. His Vancouver to Santa Fe ticket fails, so he loses thirteen points."
    },
    "beats": [
     {
@@ -16006,12 +15958,6 @@
       },
       {
        "target": "w-p2-phx-sfe-2"
-      },
-      {
-       "target": "w-p2-den-sfe-0"
-      },
-      {
-       "target": "w-p2-den-sfe-1"
       },
       {
        "target": "w-p2-slc-den-r-0"
@@ -16056,69 +16002,6 @@
      },
      "highlight": [
       {
-       "target": "mk-p2"
-      },
-      {
-       "target": "tk-den-elp"
-      },
-      {
-       "target": "tk-por-phx"
-      },
-      {
-       "target": "w-p2-sfe-elp-0"
-      },
-      {
-       "target": "w-p2-sfe-elp-1"
-      },
-      {
-       "target": "w-p2-den-sfe-0"
-      },
-      {
-       "target": "w-p2-den-sfe-1"
-      },
-      {
-       "target": "w-p2-phx-sfe-0"
-      },
-      {
-       "target": "w-p2-phx-sfe-1"
-      },
-      {
-       "target": "w-p2-phx-sfe-2"
-      },
-      {
-       "target": "w-p2-den-sfe-0"
-      },
-      {
-       "target": "w-p2-den-sfe-1"
-      },
-      {
-       "target": "w-p2-slc-den-r-0"
-      },
-      {
-       "target": "w-p2-slc-den-r-1"
-      },
-      {
-       "target": "w-p2-slc-den-r-2"
-      },
-      {
-       "target": "w-p2-por-slc-0"
-      },
-      {
-       "target": "w-p2-por-slc-1"
-      },
-      {
-       "target": "w-p2-por-slc-2"
-      },
-      {
-       "target": "w-p2-por-slc-3"
-      },
-      {
-       "target": "w-p2-por-slc-4"
-      },
-      {
-       "target": "w-p2-por-slc-5"
-      },
-      {
        "target": "tk-van-sfe",
        "style": "danger"
       },
@@ -16138,10 +16021,6 @@
       "en": "His Vancouver"
      },
      "highlight": [
-      {
-       "target": "tk-van-sfe",
-       "style": "danger"
-      },
       {
        "target": "mk-p2"
       }
@@ -16219,8 +16098,8 @@
     }
    ],
    "narration": {
-    "fr": "Passons à Chloé. Elle relie Calgary à Phoenix et gagne treize points. Mais Alice tient la route d'Helena à Salt Lake City, et Bruno celle de Denver à Salt Lake City. La voie jaune d'à côté est fermée à trois joueurs. Chloé rate Calgary Salt Lake City et perd sept points.",
-    "en": "Over to Chloé. She links Calgary to Phoenix and scores thirteen points. But Alice holds the route from Helena to Salt Lake City, and Bruno the one from Denver to Salt Lake City. The yellow track next to it is closed with three players. Chloé misses Calgary to Salt Lake City and loses seven points."
+    "fr": "Reste Chloé. Elle relie Calgary à Phoenix et gagne treize points. Mais Alice tient la route d'Helena à Salt Lake City, et Bruno celle de Denver à Salt Lake City. La voie jaune d'à côté est fermée à trois joueurs. Chloé rate donc son billet de Calgary à Salt Lake City et perd sept points.",
+    "en": "Last of all, it's Chloé. She links Calgary to Phoenix and scores thirteen points. But Alice holds Helena to Salt Lake City, and Bruno holds Denver to Salt Lake City. The yellow track next to it is closed with three players. So Chloé fails her Calgary to Salt Lake City ticket and loses seven points."
    },
    "beats": [
     {
@@ -16290,51 +16169,6 @@
      },
      "highlight": [
       {
-       "target": "mk-p3"
-      },
-      {
-       "target": "tk-cal-phx"
-      },
-      {
-       "target": "w-p3-den-phx-0"
-      },
-      {
-       "target": "w-p3-den-phx-1"
-      },
-      {
-       "target": "w-p3-den-phx-2"
-      },
-      {
-       "target": "w-p3-den-phx-3"
-      },
-      {
-       "target": "w-p3-den-phx-4"
-      },
-      {
-       "target": "w-p3-hel-den-0"
-      },
-      {
-       "target": "w-p3-hel-den-1"
-      },
-      {
-       "target": "w-p3-hel-den-2"
-      },
-      {
-       "target": "w-p3-hel-den-3"
-      },
-      {
-       "target": "w-p3-hel-cal-0"
-      },
-      {
-       "target": "w-p3-hel-cal-1"
-      },
-      {
-       "target": "w-p3-hel-cal-2"
-      },
-      {
-       "target": "w-p3-hel-cal-3"
-      },
-      {
        "target": "w-p1-slc-hel-0"
       },
       {
@@ -16392,7 +16226,7 @@
     {
      "at": {
       "fr": "Chloé rate",
-      "en": "Chloé misses"
+      "en": "So Chloé fails"
      },
      "highlight": [
       {
@@ -16407,7 +16241,7 @@
     {
      "at": {
       "fr": "Chloé rate",
-      "en": "Chloé misses"
+      "en": "So Chloé fails"
      },
      "end": true,
      "delta": {
@@ -16460,8 +16294,8 @@
     }
    ],
    "narration": {
-    "fr": "Enfin, le plus long chemin continu rapporte dix points de bonus. On compte les wagons d'une seule ligne, sans bifurcation. Alice en aligne dix-sept, Bruno quatorze. Chloé, de Winnipeg à Phoenix, en aligne dix-neuf et prend le bonus. En cas d'égalité, chaque ex æquo marque les dix points.",
-    "en": "Finally, the longest continuous path earns a ten-point bonus. You count the trains along a single line, without branches. Alice lines up seventeen, Bruno fourteen. Chloé, from Winnipeg to Phoenix, lines up nineteen and takes the bonus. If there is a tie, each tied player scores the ten points."
+    "fr": "Enfin, le plus long chemin continu, compté en wagons sur une seule ligne sans bifurcation, rapporte dix points de bonus. Alice en aligne dix-sept, Bruno quatorze. Chloé, de Winnipeg à Phoenix, en aligne dix-neuf et prend le bonus. En cas d'égalité, chaque joueur concerné marque les dix points.",
+    "en": "Finally, the longest continuous path, counted in trains along a single line without branches, earns a ten-point bonus. Alice lines up seventeen, Bruno fourteen. Chloé, from Winnipeg to Phoenix, lines up nineteen and takes the bonus. In a tie, every tied player scores the ten points."
    },
    "beats": [
     {
@@ -17482,8 +17316,8 @@
     }
    ],
    "narration": {
-    "fr": "Les Aventuriers du Rail Europe se joue avec les mêmes règles, plus trois nouveautés, les gares, les tunnels et les ferries. Voici un petit morceau de carte d'Europe pour les montrer, en milieu de partie.",
-    "en": "Ticket to Ride Europe uses the same rules, plus three new things, train stations, tunnels and ferries. Here is a small piece of a European map to show them, in the middle of a game."
+    "fr": "Les Aventuriers du Rail Europe reprend les mêmes règles et ajoute trois nouveautés, les gares, les tunnels et les ferries. Voici un petit morceau du plateau d'Europe, en milieu de partie, pour les montrer.",
+    "en": "Ticket to Ride Europe uses the same rules and adds three new features, train stations, tunnels and ferries. Here is a small piece of the European map, in the middle of a game, to show them."
    },
    "zoneText": {
     "wc-p1": {
@@ -17601,8 +17435,8 @@
     }
    ],
    "narration": {
-    "fr": "Un ferry est une route grise qui traverse la mer. Ses cases avec une Locomotive dessinée demandent chacune une carte Locomotive. Les autres cases se paient comme une route grise. Pour Londres Amsterdam, Alice défausse donc deux Locomotives.",
-    "en": "A ferry is a gray route that crosses the sea. Each space with a Locomotive drawn on it needs a Locomotive card. The other spaces are paid like a gray route. For London to Amsterdam, Alice therefore discards two Locomotives."
+    "fr": "Un ferry est une route grise qui traverse la mer. Ses cases avec une Locomotive dessinée demandent chacune une carte Locomotive. Les autres cases se paient comme sur une route grise. Pour le ferry de Londres à Amsterdam, Alice défausse donc deux Locomotives.",
+    "en": "A ferry is a gray route that crosses the sea. Each space with a Locomotive drawn on it requires a Locomotive card. The other spaces are paid like a gray route. For the London to Amsterdam ferry, Alice therefore discards two Locomotives."
    },
    "beats": [
     {
@@ -17653,8 +17487,8 @@
     },
     {
      "at": {
-      "fr": "Pour Londres",
-      "en": "For London"
+      "fr": "Pour le ferry",
+      "en": "For the London"
      },
      "highlight": [
       {
@@ -17671,13 +17505,22 @@
       },
       {
        "target": "discard"
+      },
+      {
+       "target": "u-p1-0"
+      },
+      {
+       "target": "u-p1-1"
+      },
+      {
+       "target": "u-p1-2"
       }
      ]
     },
     {
      "at": {
-      "fr": "Pour Londres",
-      "en": "For London"
+      "fr": "Pour le ferry",
+      "en": "For the London"
      },
      "end": true,
      "delta": {
@@ -17764,12 +17607,6 @@
      },
      "highlight": [
       {
-       "target": "ew-p1-lon-ams-0"
-      },
-      {
-       "target": "ew-p1-lon-ams-1"
-      },
-      {
        "target": "mk-p1"
       },
       {
@@ -17848,8 +17685,8 @@
     }
    ],
    "narration": {
-    "fr": "Un tunnel a des cases bordées de noir. On ne sait jamais combien il coûtera. Alice veut le tunnel gris de Paris à Zürich et pose d'abord trois jaunes. Puis elle retourne les trois cartes du dessus de la pioche.",
-    "en": "A tunnel has spaces outlined in black. You never know how much it will cost. Alice wants the gray tunnel from Paris to Zürich and first lays down three yellows. Then she turns over the top three cards of the draw pile."
+    "fr": "Un tunnel a des cases bordées de noir, et on ne sait jamais d'avance combien il coûtera. Alice veut le tunnel gris de Paris à Zurich et pose d'abord trois jaunes. Puis elle retourne les trois cartes du dessus de la pioche.",
+    "en": "A tunnel has spaces outlined in black, and its cost is never known in advance. Alice wants the gray tunnel from Paris to Zurich and first lays down three yellows. Then she turns over the top three cards of the draw pile."
    },
    "beats": [
     {
@@ -17906,19 +17743,16 @@
      },
      "highlight": [
       {
-       "target": "deck"
-      },
-      {
        "target": "reveal"
       },
       {
-       "target": "u-p1-3"
+       "target": "u-d5"
       },
       {
-       "target": "u-p1-4"
+       "target": "u-d6"
       },
       {
-       "target": "u-p1-5"
+       "target": "u-d7"
       }
      ]
     },
@@ -18016,8 +17850,8 @@
     }
    ],
    "narration": {
-    "fr": "Chaque carte retournée de la couleur jouée, ou Locomotive, coûte une carte de plus. Ici un jaune et une Locomotive, donc deux cartes de plus. Alice ajoute un jaune et une Locomotive.",
-    "en": "Each turned card that matches the color played, or is a Locomotive, costs one more card. Here a yellow and a Locomotive, so two more cards. Alice adds a yellow and a Locomotive."
+    "fr": "Chaque carte retournée qui est de la couleur jouée, ou une Locomotive, coûte une carte de plus. Ici, il y a un jaune et une Locomotive, donc deux cartes de plus. Alice ajoute un jaune et une Locomotive.",
+    "en": "Each revealed card that matches the color played, or is a Locomotive, costs one more card. Here there is a yellow and a Locomotive, so two more cards. Alice adds a yellow and a Locomotive."
    },
    "beats": [
     {
@@ -18141,19 +17975,16 @@
      },
      "highlight": [
       {
-       "target": "ew-p1-par-zur-0"
-      },
-      {
-       "target": "ew-p1-par-zur-1"
-      },
-      {
-       "target": "ew-p1-par-zur-2"
-      },
-      {
-       "target": "mk-p1"
-      },
-      {
        "target": "discard"
+      },
+      {
+       "target": "u-d5"
+      },
+      {
+       "target": "u-d6"
+      },
+      {
+       "target": "u-d7"
       }
      ]
     },
@@ -18178,9 +18009,6 @@
       }
      },
      "highlight": [
-      {
-       "target": "discard"
-      },
       {
        "target": "hand-p1"
       }
@@ -18218,14 +18046,14 @@
     }
    ],
    "narration": {
-    "fr": "Construire une gare est une quatrième action possible. Tu la poses dans une ville sans gare. La première coûte une carte, la deuxième deux cartes d'une même couleur, la troisième trois. Alice défausse un rouge et pose sa première gare à Essen.",
-    "en": "Building a train station is a fourth possible action. You place it in a city without a station. The first costs one card, the second two cards of one color, the third three. Alice discards a red and places her first station in Essen."
+    "fr": "Construire une gare est une quatrième action possible. On la pose dans une ville qui n'en a pas encore. La première coûte une carte, la deuxième deux cartes d'une même couleur, la troisième trois. Alice défausse un rouge et pose sa première gare à Essen.",
+    "en": "Building a train station is a fourth possible action. It goes in a city that has none yet. The first costs one card, the second two cards of one color, the third three. Alice discards a red and places her first station in Essen."
    },
    "beats": [
     {
      "at": {
-      "fr": "Tu la poses",
-      "en": "You place it"
+      "fr": "On la pose",
+      "en": "It goes in"
      },
      "highlight": [
       {
@@ -18246,16 +18074,19 @@
      },
      "highlight": [
       {
-       "target": "ecity-ess"
-      },
-      {
-       "target": "elbl-ess"
+       "target": "discard"
       },
       {
        "target": "st-p1-0"
       },
       {
-       "target": "discard"
+       "target": "u-p1-7"
+      },
+      {
+       "target": "u-p1-8"
+      },
+      {
+       "target": "map"
       }
      ]
     },
@@ -18321,8 +18152,8 @@
     }
    ],
    "narration": {
-    "fr": "En fin de partie, une gare te prête une seule route d'un adversaire qui part de sa ville, pour tes billets. Avec la route de Bruno entre Amsterdam et Essen, Alice relie Londres à Berlin. Chaque gare jamais construite rapporte quatre points.",
-    "en": "At the end of the game, a station lends you one opponent's route leaving its city, for your tickets. With Bruno's route between Amsterdam and Essen, Alice links London to Berlin. Each station never built scores four points."
+    "fr": "En fin de partie, chaque gare permet à son propriétaire d'emprunter, pour ses billets, une seule route adverse partant de la ville où elle est construite. Avec la route de Bruno entre Amsterdam et Essen, Alice relie Londres à Berlin. Chaque gare non construite rapporte quatre points.",
+    "en": "At the end of the game, each station lets its owner use, for their tickets, one opponent's route leaving the station's city. With Bruno's route between Amsterdam and Essen, Alice links London to Berlin. Each station left unbuilt scores four points."
    },
    "beats": [
     {
@@ -18414,8 +18245,8 @@
     }
    ],
    "narration": {
-    "fr": "Une route de huit cases rapporte vingt et un points. Le plus long chemin continu rapporte toujours dix points de bonus, mais les gares ne comptent pas dedans. À égalité, on regarde le plus de billets réussis, puis le moins de gares utilisées.",
-    "en": "A route of eight spaces scores twenty-one points. The longest continuous path still earns the ten-point European Express bonus, but stations do not count toward it. In a tie, look at the most completed tickets, then the fewest stations used."
+    "fr": "Une route de huit cases rapporte vingt et un points. Le plus long chemin continu rapporte toujours dix points de bonus, mais les gares ne comptent pas dedans. À égalité, le joueur qui a réussi le plus de billets l'emporte, puis celui qui a utilisé le moins de gares.",
+    "en": "A route of eight spaces scores twenty-one points. The longest continuous path still earns the ten-point bonus, but stations do not count toward it. Ties go to the player with the most completed tickets, then the fewest stations used."
    },
    "beats": [
     {

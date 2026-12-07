@@ -8,8 +8,8 @@
    "en": "Wingspan"
   },
   "tagline": {
-   "fr": "Attire les plus beaux oiseaux sur ton plateau et marque le plus de points en quatre manches.",
-   "en": "Attract the finest birds to your mat and score the most points in four rounds."
+   "fr": "Chaque joueur attire les plus beaux oiseaux sur son plateau pour marquer le plus de points en quatre manches.",
+   "en": "Each player attracts the finest birds to their mat to score the most points over four rounds."
   },
   "languages": [
    "fr",
@@ -359,6 +359,7 @@
   {
    "id": "hand-p1",
    "kind": "hand",
+   "secret": true,
    "layout": "fan",
    "label": {
     "fr": "Main",
@@ -375,6 +376,7 @@
   {
    "id": "bonus-p1",
    "kind": "row",
+   "secret": true,
    "label": {
     "fr": "Cartes Bonus",
     "en": "Bonus cards"
@@ -682,6 +684,7 @@
   {
    "id": "hand-p2",
    "kind": "hand",
+   "secret": true,
    "layout": "fan",
    "label": {
     "fr": "Main",
@@ -698,6 +701,7 @@
   {
    "id": "bonus-p2",
    "kind": "row",
+   "secret": true,
    "label": {
     "fr": "Cartes Bonus",
     "en": "Bonus cards"
@@ -2832,7 +2836,7 @@
      "color": "#3a3a3a",
      "text": {
       "fr": "Pose",
-      "en": "When played"
+      "en": "When-played"
      },
      "size": 0.075,
      "bold": true
@@ -3681,7 +3685,7 @@
      "color": "#3a3a3a",
      "text": {
       "fr": "Pose",
-      "en": "When played"
+      "en": "When-played"
      },
      "size": 0.085,
      "bold": true
@@ -4353,7 +4357,7 @@
      "color": "#3a3a3a",
      "text": {
       "fr": "Pose",
-      "en": "When played"
+      "en": "When-played"
      },
      "size": 0.085,
      "bold": true
@@ -4577,7 +4581,7 @@
      "color": "#3a3a3a",
      "text": {
       "fr": "Pose",
-      "en": "When played"
+      "en": "When-played"
      },
      "size": 0.085,
      "bold": true
@@ -4801,7 +4805,7 @@
      "color": "#3a3a3a",
      "text": {
       "fr": "Pose",
-      "en": "When played"
+      "en": "When-played"
      },
      "size": 0.085,
      "bold": true
@@ -5361,7 +5365,7 @@
      "color": "#3a3a3a",
      "text": {
       "fr": "Pose",
-      "en": "When played"
+      "en": "When-played"
      },
      "size": 0.085,
      "bold": true
@@ -6145,7 +6149,7 @@
      "color": "#3a3a3a",
      "text": {
       "fr": "Pose",
-      "en": "When played"
+      "en": "When-played"
      },
      "size": 0.085,
      "bold": true
@@ -8338,7 +8342,7 @@
      "id": "white",
      "title": {
       "fr": "Pouvoir de pose",
-      "en": "When played powers"
+      "en": "When-played powers"
      }
     }
    ]
@@ -8409,8 +8413,8 @@
    "id": "goal-aviary",
    "chapter": "goal",
    "title": {
-    "fr": "Ton plateau",
-    "en": "Your mat"
+    "fr": "Le plateau d'Alice",
+    "en": "Alice's mat"
    },
    "state": {
     "cost-0": {
@@ -9020,14 +9024,14 @@
     }
    ],
    "narration": {
-    "fr": "Dans Wingspan, tu attires des oiseaux sur ton plateau, encadré ici. Le plateau de ton adversaire, Bruno, est réduit dans le coin. Chaque oiseau posé dans un habitat rend plus forte l'action de cet habitat.",
-    "en": "In Wingspan, you attract birds to your player mat, framed here. Your opponent Bruno's mat is shrunk in the corner. Each bird you place in a habitat makes that habitat's action stronger."
+    "fr": "Dans Wingspan, chaque joueur attire des oiseaux sur son plateau. Celui d'Alice est encadré ici. Le plateau de son adversaire, Bruno, est réduit dans le coin. Chaque oiseau posé dans un habitat rend plus forte l'action de cet habitat.",
+    "en": "In Wingspan, each player attracts birds to their player mat. Alice's mat is framed here. Her opponent Bruno's mat is shrunk in the corner. Each bird placed in a habitat makes that habitat's action stronger."
    },
    "beats": [
     {
      "at": {
-      "fr": "Le plateau de ton adversaire",
-      "en": "Your opponent Bruno's"
+      "fr": "Le plateau de son adversaire",
+      "en": "Her opponent Bruno's"
      },
      "highlight": [
       {
@@ -9038,7 +9042,7 @@
     {
      "at": {
       "fr": "Chaque oiseau posé",
-      "en": "Each bird you place"
+      "en": "Each bird placed"
      },
      "highlight": [
       {
@@ -9076,10 +9080,21 @@
     }
    ],
    "narration": {
-    "fr": "La partie dure quatre manches. À la fin, ton plateau s'est rempli d'oiseaux, comme celui-ci. On compte les points des oiseaux posés sur ton plateau, de tes cartes Bonus et des objectifs de manche, plus un point par œuf posé sur un oiseau. Le plus haut total gagne.",
-    "en": "The game lasts four rounds. By the end, your mat has filled up with birds, like this one. You score the birds on your mat, your bonus cards and the round goals, plus one point per egg on your birds. The highest total wins."
+    "fr": "La partie dure quatre manches. À la fin, chaque plateau s'est rempli d'oiseaux, comme celui-ci. Chaque joueur compte les points de ses oiseaux, de ses cartes Bonus et des objectifs de manche, plus un point par œuf posé sur un oiseau. Le plus haut total gagne.",
+    "en": "The game lasts four rounds. By the end, each mat has filled up with birds, like this one. Each player scores their birds, their bonus cards and the round goals, plus one point per egg on their birds. The highest total wins."
    },
    "beats": [
+    {
+     "at": {
+      "fr": "À la fin",
+      "en": "By the end"
+     },
+     "highlight": [
+      {
+       "target": "mat-p1"
+      }
+     ]
+    },
     {
      "at": {
       "fr": "À la fin",
@@ -9396,9 +9411,6 @@
       "f-fish-b1": null
      },
      "highlight": [
-      {
-       "target": "mat-p1"
-      },
       {
        "target": "forest"
       },
@@ -10046,8 +10058,8 @@
     }
    ],
    "narration": {
-    "fr": "Ton plateau a trois habitats, la forêt, la prairie et le marais. Chacun a cinq cases pour accueillir des oiseaux. À gauche, l'action de l'habitat. La forêt donne de la nourriture, la prairie des œufs, le marais des cartes.",
-    "en": "Your mat has three habitats, forest, grassland and wetland. Each has five spaces to host birds. On the left is the habitat's action. The forest gives food, the grassland eggs, the wetland cards."
+    "fr": "Chaque plateau a trois habitats, la forêt, la prairie et le marais. Chacun a cinq cases pour accueillir des oiseaux. À gauche se trouve l'action de l'habitat. La forêt donne de la nourriture, la prairie des œufs, le marais des cartes.",
+    "en": "Each mat has three habitats, the forest, the grassland and the wetland. Each has five spaces to host birds. On the left is the habitat's action. The forest gives food, the grassland eggs, and the wetland cards."
    },
    "beats": [
     {
@@ -10106,14 +10118,14 @@
     }
    ],
    "narration": {
-    "fr": "Chaque case montre ce que rapporte l'action. Tu utilises toujours la case libre la plus à gauche. Plus l'habitat a d'oiseaux, plus l'action rapporte.",
-    "en": "Each space shows what the action gives. You always use the leftmost empty space. The more birds a habitat has, the more its action gives."
+    "fr": "Chaque case montre ce que rapporte l'action. On utilise toujours la case libre la plus à gauche. Plus l'habitat a d'oiseaux, plus l'action rapporte.",
+    "en": "Each space shows what the action gives. A player always uses the leftmost empty space. The more birds a habitat has, the more its action gives."
    },
    "beats": [
     {
      "at": {
-      "fr": "Tu utilises toujours",
-      "en": "You always use"
+      "fr": "On utilise toujours",
+      "en": "A player always uses"
      },
      "highlight": [
       {
@@ -10192,8 +10204,8 @@
     }
    ],
    "narration": {
-    "fr": "Une case sur deux propose en plus un échange, si tu le veux. En forêt, tu défausses une carte Oiseau pour un dé de plus. En prairie, une nourriture pour un œuf de plus. Au marais, un œuf pour une carte de plus.",
-    "en": "Every other space also offers a trade, if you want it. In the forest, you discard a bird card for one more die. In the grassland, one food for one more egg. In the wetland, one egg for one more card."
+    "fr": "Une case sur deux propose en plus un échange, au choix du joueur. En forêt, on peut défausser une carte Oiseau pour un dé de plus. En prairie, une nourriture pour un œuf de plus. Au marais, un œuf pour une carte de plus.",
+    "en": "Every other space also offers an optional trade. In the forest, a player can discard a bird card for one more die. In the grassland, one food for one more egg. In the wetland, one egg for one more card."
    },
    "beats": [
     {
@@ -10283,8 +10295,8 @@
     }
    ],
    "narration": {
-    "fr": "La ligne du haut sert à jouer un oiseau, c'est là que tu poses ton cube. Au-dessus de chaque colonne, son coût en œufs, le même pour les trois habitats. Le premier oiseau d'un habitat ne coûte aucun œuf, les suivants un ou deux.",
-    "en": "The top row is for playing a bird, and that is where your cube goes. Above each column is its egg cost, the same for all three habitats. The first bird in a habitat costs no eggs, later ones cost one or two."
+    "fr": "La ligne du haut sert à jouer un oiseau, c'est là que le joueur pose son cube. Au-dessus de chaque colonne figure son coût en œufs, le même pour les trois habitats. Le premier oiseau d'un habitat ne coûte aucun œuf, les suivants un ou deux.",
+    "en": "The top row is for playing a bird, and that is where the player's cube goes. Above each column is its egg cost, the same for all three habitats. The first bird in a habitat costs no eggs, later ones cost one or two."
    },
    "beats": [
     {
@@ -10417,8 +10429,8 @@
     }
    ],
    "narration": {
-    "fr": "En haut à gauche, son habitat. Tu ne peux le poser que dans la prairie. À côté, son coût en nourriture. Le signe plus veut dire qu'il faut tout payer, une barre oblique veut dire l'un ou l'autre.",
-    "en": "Top left is its habitat. You can only place it in the grassland. Next to it is its food cost. A plus sign means you pay everything, a slash means one or the other."
+    "fr": "En haut à gauche figure son habitat, et cet oiseau ne peut aller que dans la prairie. À côté se trouve son coût en nourriture. Le signe plus veut dire qu'il faut tout payer, une barre oblique veut dire l'un ou l'autre.",
+    "en": "Top left is its habitat, so this bird can only go in the grassland. Next to it is its food cost. A plus sign means paying for everything, a slash means one or the other."
    },
    "beats": [
     {
@@ -10471,8 +10483,8 @@
     }
    ],
    "narration": {
-    "fr": "La plume donne les points de l'oiseau à la fin de la partie. Le Merlebleu en rapporte quatre.",
-    "en": "The feather gives the bird's points at the end of the game. The Bluebird scores four."
+    "fr": "La plume indique les points de l'oiseau à la fin de la partie. Le Merlebleu en rapporte quatre.",
+    "en": "The feather shows how many points the bird scores at the end of the game. The Bluebird is worth four."
    },
    "sourceRefs": [
     "s1#p5"
@@ -10502,13 +10514,13 @@
     }
    ],
    "narration": {
-    "fr": "Dessous, le type de nid, utile pour certains objectifs et cartes Bonus. Puis la limite d'œufs, cinq au plus sur cette carte. Chaque œuf rapporte un point et sert à payer tes oiseaux suivants.",
-    "en": "Below is the nest type, which matters for some goals and bonus cards. Then the egg limit, five at most on this card. Each egg scores a point and helps pay for your next birds."
+    "fr": "Dessous se trouve le type de nid, utile pour certains objectifs et cartes Bonus. Puis vient la limite d'œufs, cinq au plus sur cette carte. Chaque œuf rapporte un point et sert à payer les oiseaux suivants.",
+    "en": "Below is the nest type, which matters for some goals and bonus cards. Then the egg limit, five at most on this card. Each egg scores a point and helps pay for later birds."
    },
    "beats": [
     {
      "at": {
-      "fr": "Puis la limite",
+      "fr": "Puis vient la limite",
       "en": "Then the egg limit"
      },
      "highlight": [
@@ -10606,8 +10618,8 @@
     }
    ],
    "narration": {
-    "fr": "Le pouvoir est en bas, et sa couleur dit quand il agit. Blanc, une seule fois, quand tu poses l'oiseau. Marron, chaque fois que tu utilises l'action de son habitat. Rose, pendant le tour d'un adversaire.",
-    "en": "The power is at the bottom, and its color says when it works. White, only once, when you play the bird. Brown, each time you use its habitat's action. Pink, during an opponent's turn."
+    "fr": "Le pouvoir est en bas, et sa couleur indique quand il agit. Blanc, il agit une seule fois, quand l'oiseau est joué. Marron, il agit chaque fois que l'action de son habitat est utilisée. Rose, il agit pendant le tour d'un adversaire.",
+    "en": "The power is at the bottom, and its color shows when it triggers. White powers work only once, when the bird is played. Brown powers work each time its habitat's action is used. Pink powers work during an opponent's turn."
    },
    "beats": [
     {
@@ -10666,8 +10678,8 @@
       {
        "target": "b-kingbird:power",
        "text": {
-        "fr": "Rose : une fois entre deux de tes tours",
-        "en": "Pink: once between your turns"
+        "fr": "Rose : une fois entre deux tours du joueur",
+        "en": "Pink: once between its owner's turns"
        },
        "position": "bottom"
       }
@@ -10809,8 +10821,8 @@
     }
    ],
    "narration": {
-    "fr": "Il y a cinq nourritures, l'invertébré, la graine, le poisson, le fruit et le rongeur. Les dés de la mangeoire montrent celles que tu peux prendre. Une face coupée en diagonale est au choix, invertébré ou graine.",
-    "en": "There are five foods, invertebrate, seed, fish, fruit and rodent. The birdfeeder dice show which ones you can take. A face split diagonally is your choice, invertebrate or seed."
+    "fr": "Il y a cinq sortes de nourriture, l'invertébré, la graine, le poisson, le fruit et le rongeur. Les dés de la mangeoire montrent celles que l'on peut prendre. Une face coupée en diagonale laisse le choix, invertébré ou graine.",
+    "en": "There are five food types, invertebrate, seed, fish, fruit and rodent. The birdfeeder dice show which ones a player can take. A face split diagonally offers a choice, invertebrate or seed."
    },
    "beats": [
     {
@@ -10839,7 +10851,7 @@
        "target": "d5",
        "text": {
         "fr": "Au choix : 🐛 ou 🌾",
-        "en": "Your choice: 🐛 or 🌾"
+        "en": "Either: 🐛 or 🌾"
        },
        "position": "bottom"
       }
@@ -10874,8 +10886,8 @@
     }
    ],
    "narration": {
-    "fr": "Le plateau Objectifs a une tuile par manche. À la fin de chaque manche, on classe les joueurs sur sa tuile. Le premier marque le plus de points, et le barème monte de manche en manche.",
-    "en": "The goal board has one tile per round. At the end of each round, players are ranked on its tile. First place scores the most, and the points grow from round to round."
+    "fr": "Le plateau Objectifs a une tuile par manche. À la fin de chaque manche, on classe les joueurs sur la tuile de cette manche. Le premier marque le plus de points, et le barème monte de manche en manche.",
+    "en": "The goal board has one tile per round. At the end of each round, players are ranked on that round's tile. First place scores the most, and the points grow from round to round."
    },
    "beats": [
     {
@@ -10892,7 +10904,7 @@
       {
        "target": "g1",
        "text": {
-        "fr": "Manche 1 : le plus d’oiseaux en forêt",
+        "fr": "Manche 1 : le plus d'oiseaux en forêt",
         "en": "Round 1: most birds in the forest"
        },
        "position": "top"
@@ -11524,13 +11536,13 @@
    ],
    "narration": {
     "fr": "On mélange les cartes Oiseau en une pioche, et on en retourne trois sur le plateau Oiseaux. On lance les cinq dés dans la mangeoire. Enfin, chaque manche reçoit une tuile Objectif tirée au hasard.",
-    "en": "Shuffle the bird cards into a deck, and turn three face up on the bird tray. Roll the five dice into the birdfeeder. Finally, each round gets a goal tile drawn at random."
+    "en": "The bird cards are shuffled into a deck, and three are turned face up on the bird tray. The five dice are rolled into the birdfeeder. Finally, each round gets a goal tile drawn at random."
    },
    "beats": [
     {
      "at": {
       "fr": "On mélange",
-      "en": "Shuffle"
+      "en": "The bird cards are shuffled"
      },
      "end": true,
      "delta": {
@@ -11552,17 +11564,14 @@
      },
      "highlight": [
       {
-       "target": "deck"
-      },
-      {
-       "target": "tray"
+       "target": "feeder"
       }
      ]
     },
     {
      "at": {
       "fr": "On lance",
-      "en": "Roll"
+      "en": "The five dice"
      },
      "end": true,
      "delta": {
@@ -11589,9 +11598,6 @@
      },
      "highlight": [
       {
-       "target": "feeder"
-      },
-      {
        "target": "goals"
       }
      ]
@@ -11606,7 +11612,7 @@
    "chapter": "setup",
    "title": {
     "fr": "Ce que chacun reçoit",
-    "en": "What you get"
+    "en": "What each player gets"
    },
    "highlight": [
     {
@@ -11621,6 +11627,23 @@
     "en": "Each player takes a mat and eight action cubes. They get two bonus cards, five bird cards and five food tokens, one of each kind."
    },
    "beats": [
+    {
+     "at": {
+      "fr": "Il reçoit",
+      "en": "They get"
+     },
+     "highlight": [
+      {
+       "target": "bonus-p1"
+      },
+      {
+       "target": "hand-p1"
+      },
+      {
+       "target": "food-p1"
+      }
+     ]
+    },
     {
      "at": {
       "fr": "Il reçoit",
@@ -11807,8 +11830,8 @@
     }
    ],
    "narration": {
-    "fr": "Tu gardes autant d'oiseaux que tu veux, mais chaque oiseau gardé te coûte un de tes cinq jetons Nourriture. Alice garde trois oiseaux et défausse donc trois nourritures. Elle garde l'invertébré et le fruit dont ses oiseaux ont besoin.",
-    "en": "You keep as many birds as you like, but each bird you keep costs one of your five food tokens. Alice keeps three birds, so she gives up three foods. She keeps the invertebrate and the fruit her birds need."
+    "fr": "Chaque joueur garde autant d'oiseaux qu'il veut, mais chaque oiseau gardé lui coûte un de ses cinq jetons Nourriture. Alice garde trois oiseaux et défausse donc trois nourritures. Elle garde l'invertébré et le fruit dont ses oiseaux ont besoin.",
+    "en": "Each player keeps as many birds as they like, but each bird kept costs one of their five food tokens. Alice keeps three birds, so she gives up three foods. She keeps the invertebrate and the fruit her birds need."
    },
    "beats": [
     {
@@ -11881,7 +11904,7 @@
     }
    ],
    "narration": {
-    "fr": "Elle défausse ses deux autres oiseaux et rend trois nourritures à la réserve. Elle garde aussi une carte Bonus sur deux, et défausse l'autre. Bruno fait ses choix de son côté.",
+    "fr": "Elle défausse ses deux autres oiseaux et rend trois nourritures à la réserve. Elle garde aussi une de ses deux cartes Bonus, et défausse l'autre. Bruno fait ses choix de son côté.",
     "en": "She discards her other two birds and returns three foods to the supply. She also keeps one of her two bonus cards and discards the other. Bruno makes his own choices."
    },
    "beats": [
@@ -11917,16 +11940,10 @@
      ],
      "highlight": [
       {
-       "target": "hand-p1"
+       "target": "bonus-discard"
       },
       {
-       "target": "food-p1"
-      },
-      {
-       "target": "discard"
-      },
-      {
-       "target": "supply"
+       "target": "bonus-2"
       }
      ]
     },
@@ -11944,10 +11961,22 @@
      },
      "highlight": [
       {
-       "target": "bonus-p1"
+       "target": "mat-p2"
+      },
+      {
+       "target": "discard"
       },
       {
        "target": "bonus-discard"
+      },
+      {
+       "target": "hand-p2"
+      },
+      {
+       "target": "bonus-p2"
+      },
+      {
+       "target": "food-p2"
       }
      ]
     },
@@ -12030,6 +12059,20 @@
       "fr": "C'est Alice",
       "en": "It's Alice"
      },
+     "highlight": [
+      {
+       "target": "first-p1"
+      },
+      {
+       "target": "first"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "C'est Alice",
+      "en": "It's Alice"
+     },
      "end": true,
      "delta": {
       "first": {
@@ -12037,9 +12080,6 @@
       }
      },
      "highlight": [
-      {
-       "target": "first"
-      },
       {
        "target": "first-p1"
       }
@@ -12125,14 +12165,14 @@
     }
    ],
    "narration": {
-    "fr": "À ton tour, tu poses un seul cube pour faire une seule action. Soit tu joues un oiseau de ta main. Soit tu utilises l'action d'un habitat, pour gagner de la nourriture, pondre des œufs ou piocher des cartes.",
-    "en": "On your turn, you place a single cube to take a single action. Either you play a bird from your hand. Or you use a habitat's action, to gain food, lay eggs or draw cards."
+    "fr": "À son tour, chaque joueur pose un seul cube pour faire une seule action. Soit il joue un oiseau de sa main. Soit il utilise l'action d'un habitat, pour gagner de la nourriture, pondre des œufs ou piocher des cartes.",
+    "en": "On their turn, each player places a single cube to take a single action. They can play a bird from their hand. Or they can use a habitat's action, to gain food, lay eggs or draw cards."
    },
    "beats": [
     {
      "at": {
-      "fr": "Soit tu joues",
-      "en": "Either you play"
+      "fr": "Soit il joue",
+      "en": "They can play"
      },
      "highlight": [
       {
@@ -12148,8 +12188,8 @@
     },
     {
      "at": {
-      "fr": "Soit tu utilises",
-      "en": "Or you use"
+      "fr": "Soit il utilise",
+      "en": "Or they can use"
      },
      "highlight": [
       {
@@ -12267,10 +12307,10 @@
      },
      "highlight": [
       {
-       "target": "cube-1"
+       "target": "sup-worm"
       },
       {
-       "target": "cost-0"
+       "target": "f-worm-1"
       }
      ]
     },
@@ -12285,10 +12325,10 @@
      },
      "highlight": [
       {
-       "target": "food-p1"
+       "target": "b-gnat"
       },
       {
-       "target": "sup-worm"
+       "target": "forest"
       }
      ]
     },
@@ -12306,9 +12346,6 @@
       "s-forest-0": null
      },
      "highlight": [
-      {
-       "target": "b-gnat"
-      },
       {
        "target": "b-gnat:power"
       }
@@ -12361,6 +12398,29 @@
       },
       {
        "target": "wet-p2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Il pose son cube",
+      "en": "He places his cube"
+     },
+     "highlight": [
+      {
+       "target": "food-p2"
+      },
+      {
+       "target": "wet-p2"
+      },
+      {
+       "target": "over-play-p2"
+      },
+      {
+       "target": "hand-p2"
+      },
+      {
+       "target": "cubes-p2"
       }
      ]
     },
@@ -12432,10 +12492,30 @@
     }
    ],
    "narration": {
-    "fr": "Retour sur le plateau d'Alice, pour son deuxième tour avec un nouveau cube. Elle prend de la nourriture. Sa forêt a un oiseau, son cube va donc sur la deuxième case, qui donne un dé. Elle sort le dé invertébré de la mangeoire et prend ce jeton dans la réserve.",
-    "en": "Back to Alice's mat, for her second turn with a new cube. She gains food. Her forest has one bird, so her cube goes on the second space, which gives one die. She takes the invertebrate die out of the feeder and takes that token from the supply."
+    "fr": "Retour sur le plateau d'Alice, pour son deuxième tour avec un nouveau cube. Elle prend de la nourriture. Sa forêt a un oiseau, son cube va donc sur la deuxième case, qui donne un dé. Elle sort de la mangeoire le dé qui montre un invertébré, et prend le jeton Invertébré dans la réserve.",
+    "en": "Back to Alice's mat, for her second turn with a new cube. She gains food. Her forest has one bird, so her cube goes on the second space, which gives one die. She removes the invertebrate die from the feeder and takes a matching token from the supply."
    },
    "beats": [
+    {
+     "at": {
+      "fr": "Sa forêt a un oiseau",
+      "en": "Her forest has one bird"
+     },
+     "highlight": [
+      {
+       "target": "line-forest"
+      },
+      {
+       "target": "s-forest-1"
+      },
+      {
+       "target": "cube-2"
+      },
+      {
+       "target": "over-forest"
+      }
+     ]
+    },
     {
      "at": {
       "fr": "Sa forêt a un oiseau",
@@ -12451,17 +12531,23 @@
      },
      "highlight": [
       {
-       "target": "line-forest"
+       "target": "d1"
       },
       {
-       "target": "s-forest-1"
+       "target": "sup-worm"
+      },
+      {
+       "target": "feeder-out"
+      },
+      {
+       "target": "food-p1"
       }
      ]
     },
     {
      "at": {
       "fr": "Elle sort",
-      "en": "She takes the invertebrate"
+      "en": "She removes the invertebrate"
      },
      "end": true,
      "delta": {
@@ -12539,10 +12625,13 @@
      },
      "highlight": [
       {
-       "target": "cube-2"
+       "target": "b-gnat:power"
       },
       {
-       "target": "b-gnat"
+       "target": "sup-worm"
+      },
+      {
+       "target": "food-p1"
       }
      ]
     },
@@ -12621,9 +12710,6 @@
      "highlight": [
       {
        "target": "act-forest"
-      },
-      {
-       "target": "cube-2"
       }
      ]
     }
@@ -12667,6 +12753,23 @@
       "fr": "Sa forêt est vide",
       "en": "His forest is empty"
      },
+     "highlight": [
+      {
+       "target": "forest-p2"
+      },
+      {
+       "target": "cube-b2"
+      },
+      {
+       "target": "over-forest-p2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Sa forêt est vide",
+      "en": "His forest is empty"
+     },
      "end": true,
      "delta": {
       "cube-b2": {
@@ -12677,10 +12780,19 @@
      },
      "highlight": [
       {
-       "target": "forest-p2"
+       "target": "d5"
       },
       {
        "target": "cube-b2"
+      },
+      {
+       "target": "act-forest-p2"
+      },
+      {
+       "target": "feeder-out"
+      },
+      {
+       "target": "food-p2"
       }
      ]
     },
@@ -12749,10 +12861,27 @@
     }
    ],
    "narration": {
-    "fr": "Retour chez Alice, qui pond des œufs. Sa prairie est vide, son cube va donc sur la première case, qui donne deux œufs. Les œufs vont sur n'importe lesquels de ses oiseaux, sans dépasser leur limite. Elle met les deux sur le Gobemoucheron, qui en accepte trois.",
-    "en": "Back to Alice, who lays eggs. Her grassland is empty, so her cube goes on the first space, which gives two eggs. Eggs go on any of her birds, up to each one's limit. She puts both on the Gnatcatcher, which holds three."
+    "fr": "Retour chez Alice, qui pond des œufs. Sa prairie est vide, son cube va donc sur la première case, qui donne deux œufs. Elle peut poser les œufs sur n'importe quel oiseau, sans dépasser sa limite. Elle met les deux sur le Gobemoucheron, qui en accepte trois.",
+    "en": "Back to Alice, who lays eggs. Her grassland is empty, so her cube goes on the first space, which gives two eggs. She can place eggs on any of her birds, up to each bird's limit. She puts both on the Gnatcatcher, which holds three."
    },
    "beats": [
+    {
+     "at": {
+      "fr": "Sa prairie est vide",
+      "en": "Her grassland is empty"
+     },
+     "highlight": [
+      {
+       "target": "line-grass"
+      },
+      {
+       "target": "cube-3"
+      },
+      {
+       "target": "over-grass"
+      }
+     ]
+    },
     {
      "at": {
       "fr": "Sa prairie est vide",
@@ -12768,16 +12897,30 @@
      },
      "highlight": [
       {
-       "target": "line-grass"
+       "target": "b-gnat:eggs"
+      },
+      {
+       "target": "sup-egg"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Elle met les deux",
+      "en": "She puts both"
+     },
+     "highlight": [
+      {
+       "target": "b-gnat"
       },
       {
        "target": "cube-3"
       },
       {
-       "target": "b-gnat:eggs"
+       "target": "act-grass"
       },
       {
-       "target": "sup-egg"
+       "target": "over-forest"
       }
      ]
     },
@@ -12857,10 +13000,27 @@
     }
    ],
    "narration": {
-    "fr": "Passons au plateau de Bruno, qui pond aussi. Sa prairie est vide, il gagne donc deux œufs. Il les pose sur son oiseau de marais, qui ne peut pas en porter plus.",
-    "en": "Over to Bruno's mat, where he lays eggs too. His grassland is empty, so he gets two eggs. He puts them on his wetland bird, which can't hold any more."
+    "fr": "Passons au plateau de Bruno, qui pond aussi. Sa prairie est vide, il gagne donc deux œufs. Il les pose sur son oiseau de marais, qui en porte deux au plus.",
+    "en": "Over to Bruno's mat, where he lays eggs too. His grassland is empty, so he gets two eggs. He puts them on his wetland bird, which holds two at most."
    },
    "beats": [
+    {
+     "at": {
+      "fr": "Sa prairie est vide",
+      "en": "His grassland is empty"
+     },
+     "highlight": [
+      {
+       "target": "grass-p2"
+      },
+      {
+       "target": "cube-b3"
+      },
+      {
+       "target": "over-grass-p2"
+      }
+     ]
+    },
     {
      "at": {
       "fr": "Sa prairie est vide",
@@ -12876,10 +13036,16 @@
      },
      "highlight": [
       {
-       "target": "grass-p2"
+       "target": "b-y4"
       },
       {
        "target": "cube-b3"
+      },
+      {
+       "target": "act-grass-p2"
+      },
+      {
+       "target": "over-wet-p2"
       }
      ]
     },
@@ -12957,6 +13123,23 @@
       "fr": "Son marais est vide",
       "en": "Her wetland is empty"
      },
+     "highlight": [
+      {
+       "target": "line-wet"
+      },
+      {
+       "target": "cube-4"
+      },
+      {
+       "target": "over-wet"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Son marais est vide",
+      "en": "Her wetland is empty"
+     },
      "end": true,
      "delta": {
       "cube-4": {
@@ -12967,16 +13150,30 @@
      },
      "highlight": [
       {
-       "target": "line-wet"
+       "target": "tray"
+      },
+      {
+       "target": "deck"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Elle choisit",
+      "en": "She picks"
+     },
+     "highlight": [
+      {
+       "target": "b-kingbird"
+      },
+      {
+       "target": "hand-p1"
       },
       {
        "target": "cube-4"
       },
       {
-       "target": "tray"
-      },
-      {
-       "target": "deck"
+       "target": "act-wet"
       }
      ]
     },
@@ -13004,9 +13201,6 @@
       ]
      ],
      "highlight": [
-      {
-       "target": "b-kingbird"
-      },
       {
        "target": "tray"
       },
@@ -13043,6 +13237,20 @@
       "fr": "On ne la remplit",
       "en": "It is only refilled"
      },
+     "highlight": [
+      {
+       "target": "b-d1"
+      },
+      {
+       "target": "tray"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "On ne la remplit",
+      "en": "It is only refilled"
+     },
      "end": true,
      "delta": {
       "b-d1": {
@@ -13057,9 +13265,6 @@
       },
       {
        "target": "deck"
-      },
-      {
-       "target": "b-d1"
       }
      ]
     }
@@ -13094,10 +13299,27 @@
     }
    ],
    "narration": {
-    "fr": "Passons au plateau de Bruno, qui pioche à son tour. Son marais a un oiseau, sa case donne une carte et propose un échange. Bruno défausse un œuf pour une carte de plus. Il prend les deux cartes sur la pioche.",
-    "en": "Over to Bruno's mat, where he draws too. His wetland has one bird, so its space gives one card and offers a trade. Bruno discards an egg for one more card. He takes both cards from the top of the deck."
+    "fr": "Passons au plateau de Bruno, qui pioche à son tour. Son marais a un oiseau, la case suivante donne donc une carte et propose un échange. Bruno défausse un œuf pour une carte de plus. Il prend les deux cartes sur la pioche.",
+    "en": "Over to Bruno's mat, where he draws too. His wetland has one bird, so the next space gives one card and offers a trade. Bruno discards an egg for one more card. He takes both cards from the top of the deck."
    },
    "beats": [
+    {
+     "at": {
+      "fr": "Son marais a un oiseau",
+      "en": "His wetland has one bird"
+     },
+     "highlight": [
+      {
+       "target": "wet-p2"
+      },
+      {
+       "target": "cube-b4"
+      },
+      {
+       "target": "over-wet-p2"
+      }
+     ]
+    },
     {
      "at": {
       "fr": "Son marais a un oiseau",
@@ -13113,13 +13335,13 @@
      },
      "highlight": [
       {
-       "target": "wet-p2"
+       "target": "b-y4"
       },
       {
-       "target": "cube-b4"
+       "target": "sup-egg"
       },
       {
-       "target": "p2-x-wet-1"
+       "target": "eb-2"
       }
      ]
     },
@@ -13134,10 +13356,19 @@
      },
      "highlight": [
       {
-       "target": "b-y4"
+       "target": "hand-p2"
       },
       {
-       "target": "sup-egg"
+       "target": "b-d6"
+      },
+      {
+       "target": "b-d2"
+      },
+      {
+       "target": "cube-b4"
+      },
+      {
+       "target": "act-wet-p2"
       }
      ]
     },
@@ -13204,7 +13435,7 @@
    ],
    "narration": {
     "fr": "Retour chez Alice. Elle joue le Tyran tritri dans sa forêt, sur la deuxième case. Il coûte un invertébré ou un fruit, au choix. Et la deuxième colonne coûte un œuf, pris sur n'importe lequel de ses oiseaux.",
-    "en": "Back to Alice. She plays the Eastern Kingbird in her forest, on the second space. It costs an invertebrate or a fruit, her choice. And the second column costs one egg, taken from any of her birds."
+    "en": "Let's go back to Alice's mat. She plays the Eastern Kingbird in her forest, on the second space. It costs an invertebrate or a fruit, her choice. And the second column costs one egg, taken from any of her birds."
    },
    "beats": [
     {
@@ -13306,10 +13537,16 @@
      },
      "highlight": [
       {
-       "target": "cube-5"
+       "target": "b-gnat"
       },
       {
-       "target": "cost-1"
+       "target": "supply"
+      },
+      {
+       "target": "f-worm-3"
+      },
+      {
+       "target": "e-2"
       }
      ]
     },
@@ -13333,13 +13570,13 @@
      ],
      "highlight": [
       {
-       "target": "food-p1"
+       "target": "b-kingbird"
       },
       {
-       "target": "b-gnat"
+       "target": "x-forest-1"
       },
       {
-       "target": "supply"
+       "target": "forest"
       }
      ]
     },
@@ -13358,9 +13595,6 @@
       "x-forest-1": null
      },
      "highlight": [
-      {
-       "target": "b-kingbird"
-      },
       {
        "target": "cost-3"
       },
@@ -13409,6 +13643,29 @@
       "fr": "Il pose son cube",
       "en": "He places his cube"
      },
+     "highlight": [
+      {
+       "target": "b-bruno"
+      },
+      {
+       "target": "forest-p2"
+      },
+      {
+       "target": "cube-b5"
+      },
+      {
+       "target": "f-seed-b1"
+      },
+      {
+       "target": "over-play-p2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Il pose son cube",
+      "en": "He places his cube"
+     },
      "end": true,
      "delta": {
       "b-bruno": {
@@ -13437,9 +13694,6 @@
      ],
      "highlight": [
       {
-       "target": "b-bruno"
-      },
-      {
        "target": "forest-p2"
       }
      ]
@@ -13467,8 +13721,8 @@
     }
    ],
    "narration": {
-    "fr": "Retour chez Alice. Pendant le tour de Bruno, le pouvoir rose de son Tyran s'est déclenché, car un oiseau de forêt a été joué. Alice gagne un invertébré de la réserve. Ce pouvoir ne sert qu'une fois entre deux de ses tours.",
-    "en": "Back to Alice. During Bruno's turn, her Kingbird's pink power triggered, because a forest bird was played. Alice gains an invertebrate from the supply. This power works only once between two of her turns."
+    "fr": "Retour chez Alice. Pendant le tour de Bruno, le pouvoir rose du Tyran d'Alice s'est déclenché, car un oiseau de forêt a été joué. Alice gagne un invertébré de la réserve. Ce pouvoir ne sert qu'une fois entre deux de ses tours.",
+    "en": "Let's go back to Alice's mat. During Bruno's turn, her Kingbird's pink power triggered, because a forest bird was played. Alice gains an invertebrate from the supply. This power works only once between two of her turns."
    },
    "beats": [
     {
@@ -13496,6 +13750,20 @@
       "fr": "Alice gagne",
       "en": "Alice gains"
      },
+     "highlight": [
+      {
+       "target": "sup-worm"
+      },
+      {
+       "target": "food-p1"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Alice gagne",
+      "en": "Alice gains"
+     },
      "end": true,
      "delta": {
       "f-worm-4": {
@@ -13506,12 +13774,6 @@
      "highlight": [
       {
        "target": "b-kingbird:power"
-      },
-      {
-       "target": "f-worm-4"
-      },
-      {
-       "target": "sup-worm"
       }
      ],
      "callouts": [
@@ -13554,7 +13816,7 @@
    ],
    "narration": {
     "fr": "Alice joue ensuite le Merlebleu azuré dans sa prairie vide, donc sans œuf à payer. Il coûte un invertébré et un fruit, et elle a les deux.",
-    "en": "Next, Alice plays the Mountain Bluebird in her empty grassland, so no eggs to pay. It costs an invertebrate and a fruit, and she has both."
+    "en": "Next, Alice plays the Mountain Bluebird in her empty grassland, so there are no eggs to pay. It costs an invertebrate and a fruit, and she has both."
    },
    "beats": [
     {
@@ -13585,7 +13847,7 @@
    "section": "white",
    "title": {
     "fr": "Pouvoir de pose",
-    "en": "When played power"
+    "en": "When-played power"
    },
    "highlight": [
     {
@@ -13623,10 +13885,10 @@
      ],
      "highlight": [
       {
-       "target": "cube-6"
+       "target": "b-bluebird"
       },
       {
-       "target": "food-p1"
+       "target": "grass"
       }
      ]
     },
@@ -13644,9 +13906,6 @@
       "s-grass-0": null
      },
      "highlight": [
-      {
-       "target": "b-bluebird"
-      },
       {
        "target": "b-bluebird:power"
       }
@@ -13707,10 +13966,27 @@
     }
    ],
    "narration": {
-    "fr": "Passons au plateau de Bruno, qui prend de la nourriture. Sa forêt a un oiseau, sa case donne donc un dé. Il prend le fruit, et il ne reste que deux graines dans la mangeoire.",
-    "en": "Over to Bruno's mat, where he gains food. His forest has one bird, so its space gives one die. He takes the fruit, leaving only two seeds in the feeder."
+    "fr": "Passons au plateau de Bruno, qui prend de la nourriture. Sa forêt a un oiseau, la case suivante donne donc un dé. Il prend le fruit, et il ne reste que deux graines dans la mangeoire.",
+    "en": "Over to Bruno's mat, where he gains food. His forest has one bird, so the next space gives one die. He takes the fruit, leaving only two seeds in the feeder."
    },
    "beats": [
+    {
+     "at": {
+      "fr": "Sa forêt a un oiseau",
+      "en": "His forest has one bird"
+     },
+     "highlight": [
+      {
+       "target": "forest-p2"
+      },
+      {
+       "target": "cube-b6"
+      },
+      {
+       "target": "over-forest-p2"
+      }
+     ]
+    },
     {
      "at": {
       "fr": "Sa forêt a un oiseau",
@@ -13726,10 +14002,19 @@
      },
      "highlight": [
       {
-       "target": "forest-p2"
+       "target": "cube-b6"
       },
       {
-       "target": "cube-b6"
+       "target": "d4"
+      },
+      {
+       "target": "act-forest-p2"
+      },
+      {
+       "target": "feeder-out"
+      },
+      {
+       "target": "food-p2"
       }
      ]
     },
@@ -13795,8 +14080,8 @@
     }
    ],
    "narration": {
-    "fr": "Retour chez Alice, qui veut prendre de la nourriture. Tous les dés de la mangeoire montrent la même face, la graine. Dans ce cas, même s'il ne reste qu'un seul dé, tu peux relancer les cinq dés avant de te servir, si tu le veux.",
-    "en": "Back to Alice, who wants to gain food. All the dice in the feeder show the same face, seed. In that case, even if only one die is left, you may reroll all five dice before taking any, if you want."
+    "fr": "Retour chez Alice, qui veut prendre de la nourriture. Tous les dés de la mangeoire montrent la même face, la graine. Dans ce cas, même s'il ne reste qu'un seul dé, le joueur peut relancer les cinq dés avant de se servir, s'il le veut.",
+    "en": "Back to Alice, who wants to gain food. All the dice in the feeder show the same face, seed. In that case, even if only one die is left, the player may reroll all five dice before taking any, if they wish."
    },
    "beats": [
     {
@@ -13807,12 +14092,6 @@
      "highlight": [
       {
        "target": "feeder"
-      },
-      {
-       "target": "d2"
-      },
-      {
-       "target": "d3"
       }
      ]
     },
@@ -13852,8 +14131,8 @@
     }
    ],
    "narration": {
-    "fr": "Alice choisit de relancer, et remet les cinq dés dans la mangeoire. Puis elle les relance. Une mangeoire vide, elle, se relance toujours, sans choix.",
-    "en": "Alice chooses to reroll, and puts all five dice back in the feeder. Then she rolls them. An empty feeder, though, is always rerolled, no choice."
+    "fr": "Alice choisit de relancer, et remet les cinq dés dans la mangeoire. Puis elle les relance. Une mangeoire vide, elle, est toujours relancée, sans choix.",
+    "en": "Alice chooses to reroll, and puts all five dice back in the feeder. Then she rolls them. An empty feeder, though, is always rerolled, with no choice."
    },
    "beats": [
     {
@@ -13937,6 +14216,9 @@
    "highlight": [
     {
      "target": "line-forest"
+    },
+    {
+     "target": "cube-7"
     }
    ],
    "narration": {
@@ -13959,10 +14241,16 @@
      },
      "highlight": [
       {
-       "target": "line-forest"
+       "target": "r1"
       },
       {
-       "target": "cube-7"
+       "target": "r2"
+      },
+      {
+       "target": "feeder-out"
+      },
+      {
+       "target": "food-p1"
       }
      ]
     },
@@ -14053,9 +14341,6 @@
        "target": "cube-7"
       },
       {
-       "target": "b-kingbird"
-      },
-      {
        "target": "b-kingbird:power",
        "style": "danger"
       }
@@ -14100,10 +14385,13 @@
      },
      "highlight": [
       {
-       "target": "cube-7"
+       "target": "b-gnat:power"
       },
       {
-       "target": "b-gnat"
+       "target": "sup-worm"
+      },
+      {
+       "target": "food-p1"
       }
      ]
     },
@@ -14152,7 +14440,7 @@
    ],
    "narration": {
     "fr": "Le cube finit tout à gauche, sur l'action de la forêt.",
-    "en": "The cube ends all the way to the left, on the forest action."
+    "en": "The cube ends up all the way on the left, on the forest action."
    },
    "beats": [
     {
@@ -14168,9 +14456,6 @@
      },
      "highlight": [
       {
-       "target": "cube-7"
-      },
-      {
        "target": "act-forest"
       }
      ]
@@ -14185,8 +14470,8 @@
    "chapter": "special",
    "section": "hop",
    "title": {
-    "fr": "Un pouvoir rose à son tour",
-    "en": "A pink power on your turn"
+    "fr": "Un pouvoir rose au tour de Bruno",
+    "en": "A pink power on Bruno's turn"
    },
    "views": {
     "mat-p1": {
@@ -14206,14 +14491,37 @@
     }
    ],
    "narration": {
-    "fr": "Passons au plateau de Bruno, qui pioche au marais. Sa case donne une carte, il la prend sur la pioche. Son cube revient ensuite sur son oiseau de marais. Ce pouvoir est rose, il ne s'active pas pendant son propre tour.",
-    "en": "Over to Bruno's mat, where he draws in his wetland. His space gives one card, which he takes from the deck. His cube then moves back onto his wetland bird. That power is pink, so it does not trigger on his own turn."
+    "fr": "Passons au plateau de Bruno, qui pioche au marais. La case suivante donne une carte, qu'il prend sur la pioche. Son cube revient ensuite sur son oiseau de marais. Le pouvoir de cet oiseau est rose, il ne s'active donc pas pendant son propre tour.",
+    "en": "Over to Bruno's mat, where he draws cards with his wetland. The next space gives one card, which he takes from the deck. His cube then moves back onto his wetland bird. That bird's power is pink, so it does not trigger on his own turn."
    },
    "beats": [
     {
      "at": {
-      "fr": "Sa case donne",
-      "en": "His space gives"
+      "fr": "La case suivante donne",
+      "en": "The next space gives"
+     },
+     "highlight": [
+      {
+       "target": "wet-p2"
+      },
+      {
+       "target": "hand-p2"
+      },
+      {
+       "target": "b-d7"
+      },
+      {
+       "target": "cube-b7"
+      },
+      {
+       "target": "over-wet-p2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "La case suivante donne",
+      "en": "The next space gives"
      },
      "end": true,
      "delta": {
@@ -14238,13 +14546,10 @@
      ],
      "highlight": [
       {
-       "target": "wet-p2"
+       "target": "cube-b7"
       },
       {
-       "target": "deck"
-      },
-      {
-       "target": "hand-p2"
+       "target": "b-y4"
       }
      ]
     },
@@ -14263,17 +14568,21 @@
      },
      "highlight": [
       {
-       "target": "cube-b7"
+       "target": "b-y4:power",
+       "style": "danger"
       },
       {
-       "target": "b-y4"
+       "target": "act-wet-p2"
+      },
+      {
+       "target": "cube-b7"
       }
      ]
     },
     {
      "at": {
-      "fr": "Ce pouvoir est rose",
-      "en": "That power is pink"
+      "fr": "Le pouvoir de cet oiseau",
+      "en": "That bird's power"
      },
      "end": true,
      "delta": {
@@ -14315,8 +14624,8 @@
     }
    ],
    "narration": {
-    "fr": "Retour chez Alice, pour son dernier cube. Elle veut le Pélican d'Amérique, qui coûte deux poissons, mais elle n'en a qu'un. Quand tu joues un oiseau, deux nourritures quelconques peuvent remplacer une nourriture au choix.",
-    "en": "Back to Alice, for her last cube. She wants the American White Pelican, which costs two fish, but she has only one. When you play a bird, any two foods can stand in for one food of your choice."
+    "fr": "Retour chez Alice, pour son dernier cube. Elle veut le Pélican d'Amérique, qui coûte deux poissons, mais elle n'en a qu'un. Quand on joue un oiseau, deux nourritures quelconques peuvent remplacer une nourriture au choix.",
+    "en": "Back to Alice, for her last cube. She wants the American White Pelican, which costs two fish, but she has only one. When playing a bird, any two foods can stand in for any one food."
    },
    "beats": [
     {
@@ -14341,8 +14650,8 @@
     },
     {
      "at": {
-      "fr": "Quand tu joues",
-      "en": "When you play"
+      "fr": "Quand on joue",
+      "en": "When playing"
      },
      "highlight": [
       {
@@ -14357,7 +14666,7 @@
        "target": "food-p1",
        "text": {
         "fr": "2 nourritures = 1 au choix",
-        "en": "2 foods = 1 of your choice"
+        "en": "2 foods = any 1"
        },
        "position": "top"
       }
@@ -14401,10 +14710,16 @@
      },
      "highlight": [
       {
-       "target": "cube-8"
+       "target": "supply"
       },
       {
-       "target": "cost-0"
+       "target": "f-worm-4"
+      },
+      {
+       "target": "f-fish-2"
+      },
+      {
+       "target": "f-seed-2"
       }
      ]
     },
@@ -14430,10 +14745,10 @@
      ],
      "highlight": [
       {
-       "target": "food-p1"
+       "target": "b-pelican"
       },
       {
-       "target": "supply"
+       "target": "wet"
       }
      ]
     },
@@ -14512,8 +14827,8 @@
     }
    ],
    "narration": {
-    "fr": "Certains pouvoirs marron laissent une trace sur la carte. La Crécerelle, défaussée au début, est un prédateur, reconnaissable à sa tête de mort. Elle chasse et stocke sa proie sur sa carte. Le Pélican, lui, glisse des cartes sous lui.",
-    "en": "Some brown powers leave something on the card. The Kestrel, discarded at the start, is a predator, marked with a skull. It hunts and caches its prey on its card. The Pelican tucks cards under itself."
+    "fr": "Certains pouvoirs marron laissent une trace sur la carte. La Crécerelle, défaussée au début, est un prédateur, reconnaissable à sa tête de mort. Elle chasse et stocke sa proie sur sa carte. Le Pélican, lui, glisse des cartes sous sa carte.",
+    "en": "Some brown powers leave something on the card. The Kestrel, discarded at the start, is a predator, marked with a skull. It hunts and caches its prey on its card. The Pelican tucks cards under its card."
    },
    "beats": [
     {
@@ -14579,13 +14894,13 @@
    ],
    "narration": {
     "fr": "Voici une proie stockée et deux cartes glissées. En fin de partie, chacune rapporte un point. Une nourriture stockée ne peut plus être dépensée.",
-    "en": "Here is a cached prey and two tucked cards. At the end of the game, each one scores a point. Cached food can no longer be spent."
+    "en": "Here are one cached prey and two tucked cards. At the end of the game, each one scores a point. Cached food can no longer be spent."
    },
    "beats": [
     {
      "at": {
       "fr": "Voici une proie",
-      "en": "Here is a cached"
+      "en": "Here are one cached"
      },
      "end": true,
      "delta": {
@@ -14627,6 +14942,23 @@
         "en": "2 tucked cards: 1 point each"
        },
        "position": "right"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Une nourriture stockée",
+      "en": "Cached food"
+     },
+     "highlight": [
+      {
+       "target": "discard"
+      },
+      {
+       "target": "wet"
+      },
+      {
+       "target": "showcase"
       }
      ]
     },
@@ -14696,6 +15028,23 @@
       "fr": "Il pond des œufs",
       "en": "He lays eggs"
      },
+     "highlight": [
+      {
+       "target": "grass-p2"
+      },
+      {
+       "target": "cube-b8"
+      },
+      {
+       "target": "over-grass-p2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Il pond des œufs",
+      "en": "He lays eggs"
+     },
      "end": true,
      "delta": {
       "cube-b8": {
@@ -14706,10 +15055,16 @@
      },
      "highlight": [
       {
-       "target": "grass-p2"
+       "target": "b-bruno"
       },
       {
        "target": "cube-b8"
+      },
+      {
+       "target": "act-grass-p2"
+      },
+      {
+       "target": "over-forest-p2"
       }
      ]
     },
@@ -14745,15 +15100,6 @@
      ],
      "highlight": [
       {
-       "target": "b-bruno"
-      },
-      {
-       "target": "eb-3"
-      },
-      {
-       "target": "eb-4"
-      },
-      {
        "target": "cubes-p2"
       }
      ]
@@ -14782,8 +15128,8 @@
     }
    ],
    "narration": {
-    "fr": "Retour chez Alice. On classe les joueurs sur l'objectif de la manche, le plus d'oiseaux en forêt. Alice en a deux, Bruno un seul. Chacun reprend un cube et le pose sur sa place, Alice première, Bruno deuxième.",
-    "en": "Back to Alice. Players are ranked on the round's goal, most birds in the forest. Alice has two, Bruno only one. Each takes back a cube and puts it on their place, Alice first, Bruno second."
+    "fr": "Retour chez Alice. On classe les joueurs sur l'objectif de la manche, le plus d'oiseaux en forêt. Alice en a deux, Bruno un seul. Chacun reprend un cube et le pose sur la case de son rang, Alice première, Bruno deuxième.",
+    "en": "Let's go back to Alice's mat. Players are ranked on the round's goal, most birds in the forest. Alice has two, Bruno only one. Each takes back a cube and places it on their ranking space, Alice first, Bruno second."
    },
    "beats": [
     {
@@ -14792,9 +15138,6 @@
       "en": "Players are ranked"
      },
      "highlight": [
-      {
-       "target": "g1"
-      },
       {
        "target": "goal-r1"
       }
@@ -14811,6 +15154,23 @@
       },
       {
        "target": "forest-p2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Chacun reprend",
+      "en": "Each takes back"
+     },
+     "highlight": [
+      {
+       "target": "goal-r1"
+      },
+      {
+       "target": "cube-8"
+      },
+      {
+       "target": "cube-b8"
       }
      ]
     },
@@ -14843,12 +15203,6 @@
      "highlight": [
       {
        "target": "goal-r1"
-      },
-      {
-       "target": "gp1-1"
-      },
-      {
-       "target": "gp1-2"
       }
      ],
      "callouts": [
@@ -14908,10 +15262,16 @@
      },
      "highlight": [
       {
-       "target": "tray"
+       "target": "b-d5"
       },
       {
-       "target": "discard"
+       "target": "b-d4"
+      },
+      {
+       "target": "b-d3"
+      },
+      {
+       "target": "tray"
       }
      ]
     },
@@ -14962,11 +15322,14 @@
    },
    "highlight": [
     {
-     "target": "mat-p1"
+     "target": "cubes-p1"
+    },
+    {
+     "target": "mat-p2"
     }
    ],
    "narration": {
-    "fr": "Chacun reprend ses autres cubes. Le cube posé sur l'objectif y reste, il n'en reste donc que sept pour la manche deux. Puis six à la manche trois, et cinq à la dernière.",
+    "fr": "Chacun reprend ses autres cubes. Le cube posé sur l'objectif ne revient pas, chacun n'a donc plus que sept cubes pour la manche deux. Puis six à la manche trois, et cinq à la dernière.",
     "en": "Everyone takes back their other cubes. The cube on the goal stays there, so only seven are left for round two. Then six in round three, and five in the last round."
    },
    "beats": [
@@ -15037,9 +15400,6 @@
      "highlight": [
       {
        "target": "cubes-p1"
-      },
-      {
-       "target": "mat-p2"
       },
       {
        "target": "cube-8"
@@ -15876,8 +16236,8 @@
     }
    ],
    "narration": {
-    "fr": "Retour au plateau d'Alice. À la manche trois, Alice et Bruno sont à égalité en tête. On additionne les points de la première et de la deuxième place, six plus trois, et on les partage. Neuf divisé par deux, arrondi à l'inférieur, ça fait quatre points chacun.",
-    "en": "Back to Alice's mat. In round three, Alice and Bruno tie for first. Add the points for first and second place, six plus three, and split them. Nine divided by two, rounded down, gives four points each."
+    "fr": "Retour au plateau d'Alice. À la manche trois, Alice et Bruno sont à égalité en tête. On additionne les points de la première et de la deuxième place, six plus trois, et on les partage. Neuf divisé par deux, arrondi à l'inférieur, donne quatre points chacun.",
+    "en": "Back to Alice's mat. In round three, Alice and Bruno tie for first. The points for first and second place are added, six plus three, and split between them. Nine divided by two, rounded down, gives four points each."
    },
    "beats": [
     {
@@ -15888,19 +16248,13 @@
      "highlight": [
       {
        "target": "goal-r3"
-      },
-      {
-       "target": "cube-6"
-      },
-      {
-       "target": "cube-b6"
       }
      ]
     },
     {
      "at": {
       "fr": "On additionne",
-      "en": "Add the points"
+      "en": "The points for first"
      },
      "highlight": [
       {
@@ -15959,14 +16313,14 @@
     }
    ],
    "narration": {
-    "fr": "On compte les points sur le carnet de score, ligne par ligne. D'abord les plumes de tous ses oiseaux. Alice en a trente-cinq, Bruno vingt-cinq.",
-    "en": "Points are counted on the score pad, line by line. First, the feathers on all your birds. Alice has thirty-five, Bruno twenty-five."
+    "fr": "On compte les points sur le carnet de score, ligne par ligne. D'abord, les points de plume des oiseaux de chaque joueur. Alice en a trente-cinq, Bruno vingt-cinq.",
+    "en": "Points are counted on the score pad, line by line. First, the feather points on each player's birds. Alice has thirty-five, Bruno twenty-five."
    },
    "beats": [
     {
      "at": {
-      "fr": "D'abord les plumes",
-      "en": "First, the feathers"
+      "fr": "D'abord, les points",
+      "en": "First, the feather"
      },
      "highlight": [
       {
@@ -15980,6 +16334,17 @@
       },
       {
        "target": "wet"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Alice en a",
+      "en": "Alice has"
+     },
+     "highlight": [
+      {
+       "target": "sheet"
       }
      ]
     },
@@ -16037,8 +16402,8 @@
     }
    ],
    "narration": {
-    "fr": "Puis les cartes Bonus. Chacune a sa propre condition, par exemple compter tes oiseaux de grande envergure, ou ceux qui ont une couleur dans leur nom. Alice marque trois points, Bruno quatre. Viennent ensuite les objectifs de manche, lus sur le plateau Objectifs. Alice en marque dix-sept, Bruno quatorze.",
-    "en": "Then the bonus cards. Each has its own condition, for example counting your birds with a large wingspan, or those with a color in their name. Alice scores three points, Bruno four. Next come the round goals, read from the goal board. Alice scores seventeen, Bruno fourteen."
+    "fr": "Puis les cartes Bonus. Chacune a sa propre condition, par exemple les oiseaux de grande envergure, ou ceux qui ont une couleur dans leur nom. Alice marque trois points, Bruno quatre. Viennent ensuite les objectifs de manche, lus sur le plateau Objectifs. Alice en marque dix-sept, Bruno quatorze.",
+    "en": "Then the bonus cards. Each has its own condition, for example birds with a large wingspan, or those with a color in their name. Alice scores three points, Bruno four. Next come the round goals, read from the goal board. Alice scores seventeen, Bruno fourteen."
    },
    "beats": [
     {
@@ -16135,9 +16500,6 @@
       },
       {
        "target": "sv-goals-p2"
-      },
-      {
-       "target": "goals"
       }
      ]
     }
@@ -16151,8 +16513,8 @@
    "chapter": "end",
    "section": "game-end",
    "title": {
-    "fr": "Œufs, stocks, cartes glissées",
-    "en": "Eggs, cache, tucked cards"
+    "fr": "Œufs, nourriture stockée, cartes glissées",
+    "en": "Eggs, cached food, tucked cards"
    },
    "delta": {
     "sv-eggs-p1": {
@@ -16204,8 +16566,8 @@
     }
    ],
    "narration": {
-    "fr": "Enfin, un point par œuf sur ses oiseaux. Un point par nourriture stockée. Et un point par carte glissée sous un oiseau.",
-    "en": "Finally, one point per egg on your birds. One point per cached food. And one point per card tucked under a bird."
+    "fr": "Enfin, un point par œuf sur les oiseaux. Un point par nourriture stockée. Et un point par carte glissée sous un oiseau.",
+    "en": "Finally, one point per egg on each player's birds. One point per cached food. And one point per card tucked under a bird."
    },
    "beats": [
     {
@@ -16304,6 +16666,17 @@
       "fr": "Alice l'emporte",
       "en": "Alice wins"
      },
+     "highlight": [
+      {
+       "target": "sheet"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Alice l'emporte",
+      "en": "Alice wins"
+     },
      "end": true,
      "delta": {
       "sv-total-p1": {
@@ -16321,16 +16694,10 @@
      },
      "highlight": [
       {
-       "target": "pad:total"
-      },
-      {
-       "target": "sv-total-p1"
-      },
-      {
-       "target": "sv-total-p2"
-      },
-      {
        "target": "food-p1"
+      },
+      {
+       "target": "pad:total"
       }
      ]
     }

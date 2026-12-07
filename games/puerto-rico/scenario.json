@@ -8,8 +8,8 @@
    "en": "Puerto Rico"
   },
   "tagline": {
-   "fr": "Développe ton domaine colonial, produis, vends et expédie tes marchandises pour marquer le plus de points.",
-   "en": "Develop your colonial estate, produce, sell and ship goods to score the most points."
+   "fr": "Chaque joueur développe son domaine colonial, produit, vend et expédie ses marchandises pour marquer le plus de points.",
+   "en": "Each player develops a colonial estate, producing, selling and shipping goods to score the most points."
   },
   "languages": [
    "fr",
@@ -432,7 +432,7 @@
    "layout": "free",
    "owner": "p1",
    "label": {
-    "fr": "Rôle de Alice",
+    "fr": "Rôle d'Alice",
     "en": "Alice's role"
    },
    "rect": [
@@ -3300,8 +3300,8 @@
      "w": 0.96,
      "h": 0.2,
      "text": {
-      "fr": "Transforme ta récolte d'indigo 🔷 :",
-      "en": "Processes your indigo crop 🔷:"
+      "fr": "Transforme la récolte d'indigo 🔷 :",
+      "en": "Processes the indigo crop 🔷:"
      },
      "size": 0.135
     },
@@ -3478,8 +3478,8 @@
      "w": 0.96,
      "h": 0.2,
      "text": {
-      "fr": "Transforme ta récolte de sucre 🍬 :",
-      "en": "Processes your sugar crop 🍬:"
+      "fr": "Transforme la récolte de sucre 🍬 :",
+      "en": "Processes the sugar crop 🍬:"
      },
      "size": 0.135
     },
@@ -3656,8 +3656,8 @@
      "w": 0.96,
      "h": 0.2,
      "text": {
-      "fr": "Marchand : quand tu vends,",
-      "en": "Trader: when you sell,"
+      "fr": "Marchand : à chaque vente,",
+      "en": "Trader: on each sale,"
      },
      "size": 0.135
     },
@@ -3834,8 +3834,8 @@
      "w": 0.96,
      "h": 0.2,
      "text": {
-      "fr": "Paysan : prends en plus une",
-      "en": "Settler: also take one"
+      "fr": "Paysan : on prend en plus une",
+      "en": "Settler: the owner also takes one"
      },
      "size": 0.135
     },
@@ -4012,8 +4012,8 @@
      "w": 0.96,
      "h": 0.2,
      "text": {
-      "fr": "Paysan : tu peux prendre une",
-      "en": "Settler: you may take a"
+      "fr": "Paysan : on peut prendre une",
+      "en": "Settler: the owner may take a"
      },
      "size": 0.135
     },
@@ -4190,8 +4190,8 @@
      "w": 0.96,
      "h": 0.2,
      "text": {
-      "fr": "Fin du Capitaine : garde tous",
-      "en": "End of captain: keep all"
+      "fr": "Fin du Capitaine : on garde tous",
+      "en": "End of captain: the owner keeps all"
      },
      "size": 0.135
     },
@@ -4202,8 +4202,8 @@
      "w": 0.96,
      "h": 0.2,
      "text": {
-      "fr": "tes barils d'un type, en plus",
-      "en": "your goods of one kind, too"
+      "fr": "ses barils d'un type, en plus",
+      "en": "barrels of one kind, too"
      },
      "size": 0.135
     },
@@ -4386,8 +4386,8 @@
      "w": 0.96,
      "h": 0.2,
      "text": {
-      "fr": "Transforme ta récolte d'indigo 🔷 :",
-      "en": "Processes your indigo crop 🔷:"
+      "fr": "Transforme la récolte d'indigo 🔷 :",
+      "en": "Processes the indigo crop 🔷:"
      },
      "size": 0.135
     },
@@ -4600,8 +4600,8 @@
      "w": 0.96,
      "h": 0.2,
      "text": {
-      "fr": "Transforme ta récolte de sucre 🍬 :",
-      "en": "Processes your sugar crop 🍬:"
+      "fr": "Transforme la récolte de sucre 🍬 :",
+      "en": "Processes the sugar crop 🍬:"
      },
      "size": 0.135
     },
@@ -4808,8 +4808,8 @@
      "w": 0.96,
      "h": 0.2,
      "text": {
-      "fr": "sur le cercle de ta nouvelle tuile",
-      "en": "supply on your new tile's circle"
+      "fr": "sur le cercle de la nouvelle tuile",
+      "en": "supply on the new tile's circle"
      },
      "size": 0.135
     },
@@ -4974,8 +4974,8 @@
      "w": 0.96,
      "h": 0.2,
      "text": {
-      "fr": "Marchand : tu peux vendre un type",
-      "en": "Trader: you may sell a kind"
+      "fr": "Marchand : on peut vendre un type",
+      "en": "Trader: the owner may sell a kind"
      },
      "size": 0.135
     },
@@ -4986,7 +4986,7 @@
      "w": 0.96,
      "h": 0.2,
      "text": {
-      "fr": "déjà présent dans la maison",
+      "fr": "déjà dans la maison de commerce",
       "en": "already in the trading house"
      },
      "size": 0.135
@@ -5152,8 +5152,8 @@
      "w": 0.96,
      "h": 0.2,
      "text": {
-      "fr": "Marchand : quand tu vends,",
-      "en": "Trader: when you sell,"
+      "fr": "Marchand : à chaque vente,",
+      "en": "Trader: on each sale,"
      },
      "size": 0.135
     },
@@ -5330,8 +5330,8 @@
      "w": 0.96,
      "h": 0.2,
      "text": {
-      "fr": "Fin du Capitaine : garde tous",
-      "en": "End of captain: keep all"
+      "fr": "Fin du Capitaine : on garde tous",
+      "en": "End of captain: the owner keeps all"
      },
      "size": 0.135
     },
@@ -5342,8 +5342,8 @@
      "w": 0.96,
      "h": 0.2,
      "text": {
-      "fr": "tes barils de deux types, en plus",
-      "en": "your goods of two kinds, too"
+      "fr": "ses barils de deux types, en plus",
+      "en": "barrels of two kinds, too"
      },
      "size": 0.135
     },
@@ -5526,8 +5526,8 @@
      "w": 0.96,
      "h": 0.2,
      "text": {
-      "fr": "Transforme ta récolte de tabac 🍂 :",
-      "en": "Processes your tobacco crop 🍂:"
+      "fr": "Transforme la récolte de tabac 🍂 :",
+      "en": "Processes the tobacco crop 🍂:"
      },
      "size": 0.135
     },
@@ -5731,8 +5731,8 @@
      "w": 0.96,
      "h": 0.2,
      "text": {
-      "fr": "Transforme ta récolte de café ☕ :",
-      "en": "Processes your coffee crop ☕:"
+      "fr": "Transforme la récolte de café ☕ :",
+      "en": "Processes the coffee crop ☕:"
      },
      "size": 0.135
     },
@@ -5836,7 +5836,7 @@
      "h": 0.21428571428571427,
      "text": {
       "fr": "Producteur : doublons / types",
-      "en": "Craftsman: coins per kinds"
+      "en": "Craftsman: doubloons by kinds"
      },
      "size": 0.14
     },
@@ -6108,8 +6108,8 @@
      "w": 0.96,
      "h": 0.2,
      "text": {
-      "fr": "sur le bâtiment que tu construis",
-      "en": "on the building you build"
+      "fr": "sur le bâtiment construit",
+      "en": "on the new building"
      },
      "size": 0.135
     },
@@ -6274,7 +6274,7 @@
      "w": 0.96,
      "h": 0.2,
      "text": {
-      "fr": "Capitaine : +1 point chaque fois",
+      "fr": "Capitaine : +1 point à chaque",
       "en": "Captain: +1 point each time"
      },
      "size": 0.135
@@ -6286,8 +6286,8 @@
      "w": 0.96,
      "h": 0.2,
      "text": {
-      "fr": "que tu charges un navire",
-      "en": "you load a ship"
+      "fr": "chargement d'un navire",
+      "en": "the owner loads a ship"
      },
      "size": 0.135
     },
@@ -6452,8 +6452,8 @@
      "w": 0.96,
      "h": 0.2,
      "text": {
-      "fr": "Capitaine : une fois, expédie tous tes",
-      "en": "Captain: once, ship all your goods"
+      "fr": "Capitaine : une fois, on expédie tous ses",
+      "en": "Captain: once, the owner ships all goods"
      },
      "size": 0.135
     },
@@ -7060,8 +7060,8 @@
      "w": 0.96,
      "h": 0.14285714285714285,
      "text": {
-      "fr": "de ton domaine",
-      "en": "in your estate"
+      "fr": "du domaine",
+      "en": "in the estate"
      },
      "size": 0.09642857142857143
     },
@@ -7466,8 +7466,8 @@
      "w": 0.96,
      "h": 0.14285714285714285,
      "text": {
-      "fr": "violet de ta cité",
-      "en": "building in your city"
+      "fr": "violet de la cité",
+      "en": "building in the city"
      },
      "size": 0.09642857142857143
     },
@@ -13988,7 +13988,7 @@
      "h": 0.21428571428571427,
      "text": {
       "fr": "Producteur : doublons / types",
-      "en": "Craftsman: coins per kinds"
+      "en": "Craftsman: doubloons by kinds"
      },
      "size": 0.14
     },
@@ -16017,8 +16017,8 @@
    "id": "goal-domain",
    "chapter": "goal",
    "title": {
-    "fr": "Ton domaine",
-    "en": "Your estate"
+    "fr": "Le domaine",
+    "en": "The estate"
    },
    "state": {
     "e-p1-i00": {
@@ -16948,13 +16948,13 @@
    ],
    "narration": {
     "fr": "Dans Puerto Rico, chacun dirige une colonie dans les Caraïbes. En haut de son domaine, la cité accueille les bâtiments. En dessous, l'île accueille les plantations et les carrières.",
-    "en": "In Puerto Rico, each player runs a colony in the Caribbean. The top of your estate is the city, where your buildings go. Below it lies the island, for plantations and quarries."
+    "en": "In Puerto Rico, each player runs a colony in the Caribbean. The top of each estate is the city, where buildings go. Below it lies the island, for plantations and quarries."
    },
    "beats": [
     {
      "at": {
       "fr": "En haut de son domaine",
-      "en": "The top of your estate"
+      "en": "The top of each estate"
      },
      "highlight": [
       {
@@ -17203,8 +17203,8 @@
     }
    ],
    "narration": {
-    "fr": "Chaque plantation est un champ, de la couleur de sa marchandise. Pour produire, il lui faut un colon sur son cercle, comme un paysan qui le cultive. Sans colon, le champ reste en friche. Les carrières grises fournissent la pierre, et une carrière exploitée fait baisser le prix des bâtiments.",
-    "en": "Each plantation is a field, in the colour of its goods. To produce, it needs a colonist on its circle, like a farmer working the land. Without one, the field lies fallow. The grey quarries supply stone, and a worked quarry makes buildings cheaper."
+    "fr": "Chaque plantation est un champ, de la couleur de sa marchandise. Pour produire, elle a besoin d'un colon sur son cercle, qui cultive le champ. Sans colon, le champ reste en friche. Les carrières grises fournissent la pierre, et une carrière exploitée fait baisser le prix des bâtiments.",
+    "en": "Each plantation is a field, in the color of its goods. To produce, it needs a colonist on its circle, like a farmer working the land. Without one, the field lies fallow. The gray quarries supply stone, and a worked quarry makes buildings cheaper."
    },
    "sourceRefs": [
     "s1#p2",
@@ -17623,8 +17623,8 @@
     }
    ],
    "narration": {
-    "fr": "Les bâtiments de production sont les usines de la cité. Chaque ouvrier qui y travaille transforme en baril la récolte d'une plantation cultivée du même type. Le maïs, lui, se récolte tel quel, sans usine.",
-    "en": "Production buildings are the factories of the city. Each worker there turns the crop of a worked plantation of the same kind into a barrel. Corn needs no factory and is harvested as it is."
+    "fr": "Les bâtiments de production sont les usines de la cité. Chaque colon qui y travaille transforme en baril la récolte d'une plantation cultivée du même type. Le maïs, lui, se récolte tel quel, sans usine.",
+    "en": "Production buildings are the factories of the city. Each colonist working there turns the crop of a worked plantation of the same kind into a barrel. Corn needs no factory and is harvested as it is."
    },
    "sourceRefs": [
     "s1#p8"
@@ -17712,7 +17712,7 @@
    ],
    "narration": {
     "fr": "Les cinq grands bâtiments coûtent dix doublons, valent quatre points et occupent deux cases de la cité. Si un colon y travaille, ils rapportent en plus un bonus en fin de partie.",
-    "en": "The five large buildings cost ten doubloons, are worth four points and take two city spaces. If a colonist works there, they also give a bonus at the end of the game."
+    "en": "The five large buildings cost ten doubloons, are worth four points and take two city spaces. If a colonist works in one, it also gives a bonus at the end of the game."
    },
    "sourceRefs": [
     "s1#p10",
@@ -18492,7 +18492,7 @@
    ],
    "narration": {
     "fr": "À trois joueurs, chacun reçoit deux doublons. Alice commence, elle prend donc la carte Gouverneur et une plantation d'indigo. Bruno reçoit aussi un indigo, et Chloé un maïs.",
-    "en": "With three players, everyone gets two doubloons. Alice goes first, so she takes the governor card and an indigo plantation. Bruno also gets an indigo, and Chloé a corn."
+    "en": "With three players, everyone gets two doubloons. Alice goes first, so she takes the governor card and an indigo plantation. Bruno also gets an indigo plantation, and Chloé a corn plantation."
    },
    "sourceRefs": [
     "s1#p2"
@@ -18523,8 +18523,8 @@
     }
    ],
    "narration": {
-    "fr": "On retourne une plantation de plus qu'il y a de joueurs, ici quatre. Les autres forment la pioche, face cachée. Le bateau embarque un colon par joueur. À trois, la réserve garde cinquante-cinq colons et soixante-quinze points.",
-    "en": "Turn face up one more plantation than there are players, here four. The rest form the face-down draw pile. The colonist ship takes one colonist per player. With three players, the supply keeps 55 colonists and 75 points."
+    "fr": "On retourne autant de plantations que de joueurs, plus une, ici quatre. Les autres forment la pioche, face cachée. Le bateau embarque un colon par joueur. À trois, la réserve garde cinquante-cinq colons et soixante-quinze points en jetons.",
+    "en": "One more plantation than there are players is turned face up, here four. The rest form the face-down draw pile. The colonist ship takes one colonist per player. With three players, the supply keeps 55 colonists and 75 points in chips."
    },
    "sourceRefs": [
     "s1#p2"
@@ -18576,8 +18576,8 @@
     }
    ],
    "narration": {
-    "fr": "Une partie dure une quinzaine de tours. Pendant un tour, chaque joueur choisit un rôle, l'un après l'autre. Le gouverneur choisit en premier, puis chaque joueur à sa gauche, parmi les rôles qui restent.",
-    "en": "A game lasts about fifteen rounds. In a round, each player picks a role, one after another. The governor picks first, then each player to the left, from the roles still available."
+    "fr": "Une partie dure une quinzaine de tours. Pendant un tour, chaque joueur choisit un rôle, l'un après l'autre. Le gouverneur choisit en premier, puis les autres à tour de rôle vers la gauche, parmi les rôles qui restent.",
+    "en": "A game lasts about fifteen rounds. In a round, each player picks a role, one after another. The governor picks first, then each other player in turn to the left, from the roles still available."
    },
    "sourceRefs": [
     "s1#p3"
@@ -18597,8 +18597,8 @@
     }
    ],
    "narration": {
-    "fr": "Un tour compte donc une phase par joueur. Une phase, c'est un rôle joué par tous, en commençant par celui qui l'a choisi. À la fin de sa phase, le rôle remet en place ce qui le concerne, comme les plantations, le bateau de colons, la maison de commerce ou les navires.",
-    "en": "So a round has one phase per player. A phase is one role played by everyone, starting with whoever picked it. At the end of its phase, the role resets what it deals with, such as the plantations, the colonist ship, the trading house or the cargo ships."
+    "fr": "Un tour compte donc une phase par joueur. Une phase, c'est un rôle joué par tous, en commençant par celui qui l'a choisi. À la fin de chaque phase, on remet en place ce que le rôle a utilisé, comme les plantations, le bateau de colons, la maison de commerce ou les navires.",
+    "en": "So a round has one phase per player. A phase is one role played by everyone, starting with whoever picked it. At the end of each phase, whatever the role used is reset, such as the plantations, the colonist ship, the trading house or the cargo ships."
    },
    "sourceRefs": [
     "s1#p3"
@@ -18629,7 +18629,7 @@
     }
    ],
    "narration": {
-    "fr": "Alice prend le Paysan, et sa phase commence. Chacun va défricher un nouveau champ en prenant une plantation visible. Grâce à son privilège, Alice peut prendre une carrière à la place. Elle la pose sur une case libre de son île.",
+    "fr": "Alice prend le Paysan, et la phase du Paysan commence. Chacun va défricher un nouveau champ en prenant une plantation visible. Grâce à son privilège, Alice peut prendre une carrière à la place. Elle la pose sur une case libre de son île.",
     "en": "Alice takes the settler, and its phase begins. Everyone will clear a new field by taking a face-up plantation. Thanks to her privilege, Alice may take a quarry instead. She places it on a free space of her island."
    },
    "beats": [
@@ -18708,7 +18708,7 @@
    ],
    "narration": {
     "fr": "Puis, dans le sens des aiguilles d'une montre, Bruno prend un maïs et Chloé un sucre. Une tuile posée sur l'île n'en bouge plus jamais.",
-    "en": "Then, clockwise, Bruno takes a corn and Chloé a sugar. A tile placed on the island never moves again."
+    "en": "Then, clockwise, Bruno takes a corn plantation and Chloé a sugar plantation. A tile placed on the island never moves again."
    },
    "beats": [
     {
@@ -18762,7 +18762,7 @@
    ],
    "narration": {
     "fr": "Tout le monde a pris sa tuile, la phase du Paysan se termine. Les plantations restantes vont à la défausse, et on en retourne quatre nouvelles. Le tour, lui, continue, et c'est à Bruno de choisir un rôle.",
-    "en": "Everyone has taken a tile, so the settler phase ends. The remaining plantations are discarded, and four new ones are turned up. The round goes on, and it is now Bruno's turn to pick a role."
+    "en": "Everyone has taken a tile, so the settler phase ends. The remaining plantations are discarded, and four new ones are turned face up. The round goes on, and it is now Bruno's turn to pick a role."
    },
    "beats": [
     {
@@ -18861,13 +18861,6 @@
       "fr": "Son privilège",
       "en": "His privilege"
      },
-     "end": true,
-     "delta": {
-      "col-26": {
-       "zone": "sanjuan-p2",
-       "index": 0
-      }
-     },
      "highlight": [
       {
        "target": "r-mayor:priv"
@@ -18877,6 +18870,33 @@
       },
       {
        "target": "sanjuan-p2"
+      }
+     ]
+    },
+    {
+     "at": {
+      "fr": "Son privilège",
+      "en": "His privilege"
+     },
+     "end": true,
+     "delta": {
+      "col-26": {
+       "zone": "sanjuan-p2",
+       "index": 0
+      }
+     },
+     "highlight": [
+      {
+       "target": "col-ship"
+      },
+      {
+       "target": "sanjuan-p1"
+      },
+      {
+       "target": "sanjuan-p2"
+      },
+      {
+       "target": "sanjuan-p3"
       }
      ]
     },
@@ -18941,14 +18961,17 @@
    ],
    "highlight": [
     {
-     "target": "t-quarry-6"
+     "target": "sanjuan-p1"
     },
     {
-     "target": "sanjuan-p1"
+     "target": "sanjuan-p2"
+    },
+    {
+     "target": "sanjuan-p3"
     }
    ],
    "narration": {
-    "fr": "Chacun installe ses colons sur les cercles libres de ses plantations, carrières et bâtiments, et peut réorganiser les anciens. Alice met le sien sur sa carrière. Un colon n'attend à San Juan que si tous les cercles sont déjà pris. Ensuite, tout le monde reste en place jusqu'au prochain Maire.",
+    "fr": "Chacun installe ses colons sur les cercles libres de ses plantations, carrières et bâtiments, et peut déplacer ceux déjà en place. Alice met le sien sur sa carrière. Un colon n'attend à San Juan que si tous les cercles sont déjà pris. Ensuite, les colons ne bougent plus jusqu'au prochain Maire.",
     "en": "Everyone puts their colonists on free circles of their plantations, quarries and buildings, and may rearrange the ones already there. Alice puts hers on her quarry. A colonist only waits in San Juan when every circle is taken. After that, they all stay put until the next mayor."
    },
    "beats": [
@@ -18991,6 +19014,14 @@
       [
        "col-25"
       ]
+     ],
+     "highlight": [
+      {
+       "target": "t-quarry-6"
+      },
+      {
+       "target": "sanjuan-p1"
+      }
      ]
     }
    ],
@@ -19257,8 +19288,8 @@
     }
    ],
    "narration": {
-    "fr": "Chaque joueur a choisi un rôle et toutes les phases sont jouées, le tour est fini. On pose un doublon de la banque sur chacun des trois rôles que personne n'a pris. Celui qui les choisira plus tard empochera ces doublons.",
-    "en": "Each player has picked a role and every phase has been played, so the round is over. One doubloon from the bank goes on each of the three roles nobody took. Whoever picks them later will pocket those doubloons."
+    "fr": "Chaque joueur a choisi un rôle et toutes les phases sont jouées, le tour est fini. On pose un doublon de la banque sur chacun des trois rôles que personne n'a pris. Le joueur qui choisira l'un de ces rôles plus tard empochera ses doublons.",
+    "en": "Each player has picked a role and every phase has been played, so the round is over. One doubloon from the bank goes on each of the three roles nobody took. Whoever picks one of them later will pocket its doubloons."
    },
    "beats": [
     {
@@ -20320,32 +20351,12 @@
      "target": "r-craftsman"
     },
     {
-     "target": "t-indigo-1"
-    },
-    {
-     "target": "t-indigo-2"
-    },
-    {
-     "target": "b-sindigo-a-1"
-    }
-   ],
-   "callouts": [
-    {
-     "target": "b-sindigo-a-1",
-     "text": {
-      "fr": "1 seul cercle → 1 indigo",
-      "en": "Only 1 circle → 1 indigo"
-     },
-     "position": "bottom",
-     "offset": [
-      0,
-      0
-     ]
+     "target": "gold-p1"
     }
    ],
    "narration": {
-    "fr": "Alice prend le Producteur, avec le doublon posé dessus. Pour faire de l'indigo, il faut des paysans dans les champs d'indigo et des ouvriers à la teinturerie. Alice a deux champs cultivés, mais sa petite teinturerie n'a qu'une place. Elle ne traite qu'une récolte, et Alice ne produit qu'un baril d'indigo.",
-    "en": "Alice takes the craftsman, along with the doubloon on it. Making indigo takes farmers in the indigo fields and workers in the indigo plant. Alice has two worked fields, but her small indigo plant has room for one worker. It processes only one crop, so Alice makes a single barrel of indigo."
+    "fr": "Alice prend le Producteur, avec le doublon posé dessus. Pour faire de l'indigo, il faut des colons à la fois dans les champs d'indigo et dans la teinturerie. Alice a deux champs cultivés, mais sa petite teinturerie n'a qu'une place. Elle ne traite qu'une récolte, et Alice ne produit qu'un baril d'indigo.",
+    "en": "Alice takes the craftsman, along with the doubloon on it. Making indigo takes colonists both in the indigo fields and in the indigo plant. Alice has two worked fields, but her small indigo plant has room for one colonist. It processes only one crop, so Alice makes a single barrel of indigo."
    },
    "beats": [
     {
@@ -20372,6 +20383,31 @@
       [
        "coin-10"
       ]
+     ],
+     "highlight": [
+      {
+       "target": "t-indigo-1"
+      },
+      {
+       "target": "t-indigo-2"
+      },
+      {
+       "target": "b-sindigo-a-1"
+      }
+     ],
+     "callouts": [
+      {
+       "target": "b-sindigo-a-1",
+       "text": {
+        "fr": "1 seul cercle → 1 indigo",
+        "en": "Only 1 circle → 1 indigo"
+       },
+       "position": "bottom",
+       "offset": [
+        0,
+        0
+       ]
+      }
      ]
     }
    ],
@@ -20394,7 +20430,7 @@
    ],
    "narration": {
     "fr": "Alice produit un maïs, un indigo et un sucre. Le maïs n'a pas besoin d'usine. Son privilège lui donne un baril de plus d'un type qu'elle vient de produire, et elle prend un sucre. Bruno et Chloé produisent aussi.",
-    "en": "Alice produces one corn, one indigo and one sugar. Corn needs no factory. Her privilege gives her one more barrel of a kind she just produced, and she takes a sugar. Bruno and Chloé produce too."
+    "en": "Alice produces one corn, one indigo and one sugar. Corn needs no factory. Her privilege gives her one more barrel of a kind she just produced, and she takes one more sugar. Bruno and Chloé produce too."
    },
    "beats": [
     {
@@ -20548,7 +20584,7 @@
    ],
    "narration": {
     "fr": "Bruno prend le Marchand. La maison de commerce contient déjà un maïs, vendu lors d'un tour précédent. Bruno y vend un indigo, qui lui rapporte un doublon, plus un pour son privilège.",
-    "en": "Bruno takes the trader. The trading house already holds a corn, sold in an earlier round. Bruno sells an indigo there, which earns him one doubloon, plus one for his privilege."
+    "en": "Bruno takes the trader. The trading house already holds one corn, sold in an earlier round. Bruno sells one indigo there, which earns him one doubloon, plus one for his privilege."
    },
    "beats": [
     {
@@ -20626,13 +20662,13 @@
    ],
    "narration": {
     "fr": "Chloé vend un tabac, pour trois doublons. Chacun ne vend qu'un baril par phase, et la maison de commerce n'a que quatre places.",
-    "en": "Chloé sells a tobacco for three doubloons. Each player sells only one barrel per phase, and the trading house has just four spaces."
+    "en": "Chloé sells one tobacco for three doubloons. Each player sells only one barrel per phase, and the trading house has just four spaces."
    },
    "beats": [
     {
      "at": {
       "fr": "Chloé vend un tabac",
-      "en": "Chloé sells a tobacco"
+      "en": "Chloé sells one tobacco"
      },
      "end": true,
      "delta": {
@@ -20694,8 +20730,8 @@
     }
    ],
    "narration": {
-    "fr": "Alice voudrait vendre son indigo, mais la maison en a déjà un, et elle n'achète que des marchandises qu'elle n'a pas encore. Alice vend donc un sucre, pour deux doublons, plus un grâce au colon de son petit marché.",
-    "en": "Alice would like to sell her indigo, but the house already has one, and it only buys goods it does not have yet. So Alice sells a sugar for two doubloons, plus one thanks to the colonist in her small market."
+    "fr": "Alice voudrait vendre son indigo, mais la maison de commerce en a déjà un, et n'achète jamais deux fois la même marchandise. Alice vend donc un sucre, pour deux doublons, plus un grâce au colon de son petit marché.",
+    "en": "Alice would like to sell her indigo, but the trading house already has one, and it only buys goods it does not have yet. So Alice sells one sugar for two doubloons, plus one thanks to the colonist in her small market."
    },
    "beats": [
     {
@@ -20779,7 +20815,7 @@
    ],
    "narration": {
     "fr": "Tout le monde a vendu ou passé, la phase du Marchand se termine. La maison de commerce est pleine avec quatre barils, on la vide dans la réserve. Si elle n'était pas pleine, elle garderait ses barils pour la prochaine fois.",
-    "en": "Everyone has sold or passed, so the trader phase ends. The trading house is full with four barrels, so it is emptied into the supply. Had it not been full, it would keep its barrels for next time."
+    "en": "Everyone has sold or passed, so the trader phase ends. The trading house is full with four barrels, so it is emptied into the supply. If it were not full, it would keep its barrels until next time."
    },
    "beats": [
     {
@@ -21127,7 +21163,7 @@
    ],
    "narration": {
     "fr": "On refait le tour tant que quelqu'un peut charger. Alice a encore un maïs et un indigo, mais le navire du maïs est plein et chaque navire transporte déjà un autre type. Le chargement s'arrête.",
-    "en": "Players keep going round as long as someone can load. Alice still has a corn and an indigo, but the corn ship is full and every other ship already carries another kind. Loading stops."
+    "en": "Players keep going round as long as someone can load. Alice still has one corn and one indigo, but the corn ship is full and every other ship already carries another kind. Loading stops."
    },
    "sourceRefs": [
     "s1#p5"
@@ -21152,7 +21188,7 @@
    ],
    "narration": {
     "fr": "Plus personne ne peut charger, la phase se termine. Sans entrepôt, les marchandises s'abîment, et chacun ne garde qu'un seul baril. Alice garde son indigo et rend son maïs. Un entrepôt où travaille un colon permet d'en garder plus.",
-    "en": "Nobody can load any more, so the phase ends. Without a warehouse, goods spoil, and each player keeps just one barrel. Alice keeps her indigo and returns her corn. A warehouse with a colonist working there lets you keep more."
+    "en": "Nobody can load any more, so the phase ends. Without a warehouse, goods spoil, and each player keeps just one barrel. Alice keeps her indigo and returns her corn. A warehouse with a colonist working there lets its owner keep more."
    },
    "beats": [
     {
@@ -21278,7 +21314,7 @@
     }
    ],
    "narration": {
-    "fr": "Les carrières font baisser le prix d'un bâtiment, dans une limite fixée par sa colonne sur le plateau. Une seule carrière compte dans la première colonne, deux dans la deuxième, et ainsi de suite. Avec ses deux carrières exploitées, Alice paierait donc la baraque de chantier un doublon, et le port six.",
+    "fr": "Les carrières font baisser le prix d'un bâtiment, dans une limite fixée par sa colonne sur le plateau. Une seule carrière compte dans la première colonne, deux dans la deuxième, et ainsi de suite. Avec ses deux carrières exploitées, Alice paierait donc la baraque de chantier un doublon, et le port six doublons.",
     "en": "Quarries lower a building's price, up to a limit set by its column on the board. Only one quarry counts in the first column, two in the second, and so on. With her two worked quarries, Alice would therefore pay one doubloon for the construction hut, and six for the harbor."
    },
    "sourceRefs": [
@@ -21342,8 +21378,8 @@
     }
    ],
    "narration": {
-    "fr": "Un bâtiment violet n'agit que si un colon y travaille. Par exemple, le port rapporte un point de plus à chaque chargement. Le petit entrepôt, lui, protège tous les barils d'un type à la fin du Capitaine.",
-    "en": "A violet building only works if a colonist works there. For example, the harbor earns one more point each time you load. The small warehouse protects all barrels of one kind at the end of the captain phase."
+    "fr": "Un bâtiment violet n'agit que si un colon y travaille. Par exemple, le port rapporte un point de plus à chaque chargement. Le petit entrepôt, lui, protège tous les barils d'un type à la fin de la phase du Capitaine.",
+    "en": "A violet building only takes effect if a colonist works there. For example, the harbor earns one more point each time its owner loads a ship. The small warehouse protects all barrels of one kind at the end of the captain phase."
    },
    "beats": [
     {
@@ -21415,8 +21451,8 @@
     }
    ],
    "narration": {
-    "fr": "Le Chercheur d'or est un rôle de plus, qui ne sert qu'à quatre ou cinq joueurs. On en ajoute un à quatre, et deux à cinq. Il n'a pas d'action, et rapporte simplement un doublon à qui le choisit.",
-    "en": "The prospector is an extra role, used only with four or five players. Add one with four players, two with five. It has no action and simply gives one doubloon to whoever picks it."
+    "fr": "Le Chercheur d'or est un rôle de plus, qui ne sert qu'à quatre ou cinq joueurs. On en ajoute un à quatre joueurs, et deux à cinq joueurs. Il n'a pas d'action, et rapporte simplement un doublon à qui le choisit.",
+    "en": "The prospector is an extra role, used only with four or five players. One is added with four players, two with five. It has no action and simply gives one doubloon to whoever picks it."
    },
    "sourceRefs": [
     "s1#p2",
@@ -22581,7 +22617,7 @@
    ],
    "narration": {
     "fr": "La partie s'arrête à la fin du tour où l'une de ces trois choses arrive. Le bateau de colons ne peut plus être rempli. Ou une cité remplit ses douze cases. Ou il n'y a plus de jetons de points. Ici, Chloé vient de prendre le dernier en chargeant un navire.",
-    "en": "The game ends at the end of the round in which one of three things happens. The colonist ship can no longer be filled. Or a city fills its twelve spaces. Or the victory point tokens run out. Here, Chloé has just taken the last one by loading a ship."
+    "en": "The game ends at the end of the round in which one of three things happens. The colonist ship can no longer be filled. Or a city fills its twelve spaces. Or the victory point chips run out. Here, Chloé has just taken the last one by loading a ship."
    },
    "beats": [
     {
@@ -22678,7 +22714,7 @@
        "target": "vp-supply",
        "text": {
         "fr": "Plus de jetons : dernier tour",
-        "en": "No tokens left: last round"
+        "en": "No chips left: last round"
        },
        "position": "top"
       }
@@ -22705,8 +22741,8 @@
     }
    ],
    "narration": {
-    "fr": "Pour le décompte final, chacun compte d'abord les points gagnés en expédiant des marchandises. Alice a vingt et un points en jetons.",
-    "en": "For the final scoring, everyone first counts the points earned by shipping goods. Alice has 21 points in tokens."
+    "fr": "Pour le décompte final, chacun additionne d'abord les points gagnés en expédiant des marchandises. Alice a vingt et un points en jetons.",
+    "en": "For the final scoring, everyone first counts the points earned by shipping goods. Alice has 21 points in chips."
    },
    "beats": [
     {
@@ -22750,13 +22786,13 @@
    ],
    "narration": {
     "fr": "On ajoute les points imprimés sur ses bâtiments, avec ou sans colon. Ceux d'Alice valent seize points.",
-    "en": "Add the points printed on your buildings, with or without a colonist. Alice's are worth 16 points."
+    "en": "Each player then adds the points printed on their buildings, with or without a colonist. Alice's are worth 16 points."
    },
    "beats": [
     {
      "at": {
       "fr": "On ajoute",
-      "en": "Add the points"
+      "en": "Each player then adds"
      },
      "end": true,
      "delta": {

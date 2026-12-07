@@ -2,50 +2,51 @@
   "fr": {
     "goal-aviary": {
       "file": "fr/goal-aviary.mp3",
-      "hash": "8f60f0007789",
+      "hash": "bc2499c20ed1",
       "marks": [
-        6.055,
-        9.611
+        7.896,
+        11.475
       ]
     },
     "goal-win": {
       "file": "fr/goal-win.mp3",
-      "hash": "4cba31a5cb28",
+      "hash": "4acbc6eea30a",
       "marks": [
-        6.577
+        2.555,
+        6.674
       ]
     },
     "components-mat": {
       "file": "fr/components-mat.mp3",
-      "hash": "f97e4efeb238",
+      "hash": "996f0d7672d3",
       "marks": [
-        5.775,
-        8.374
+        6.04,
+        8.737
       ]
     },
     "components-slots": {
       "file": "fr/components-slots.mp3",
-      "hash": "75b2e362f9bb",
+      "hash": "f92d6c368b0a",
       "marks": [
-        2.784,
-        5.942
+        2.875,
+        6.17
       ]
     },
     "components-trades": {
       "file": "fr/components-trades.mp3",
-      "hash": "e124230f32b8",
+      "hash": "5805b091b675",
       "marks": [
-        4.529,
-        8.453,
-        11.645
+        4.741,
+        8.681,
+        11.859
       ]
     },
     "components-play-row": {
       "file": "fr/components-play-row.mp3",
-      "hash": "1be647d70095",
+      "hash": "99da80a99773",
       "marks": [
-        4.985,
-        9.445
+        5.013,
+        9.713
       ]
     },
     "components-card": {
@@ -57,20 +58,20 @@
     },
     "components-card-play": {
       "file": "fr/components-card-play.mp3",
-      "hash": "25189f69e6ca",
+      "hash": "992fe5c9e40b",
       "marks": [
-        4.95
+        5.018
       ]
     },
     "components-card-points": {
       "file": "fr/components-card-points.mp3",
-      "hash": "08420d3d481e"
+      "hash": "fbbc3bcfaf17"
     },
     "components-card-eggs": {
       "file": "fr/components-card-eggs.mp3",
-      "hash": "757cfd430713",
+      "hash": "dbf7deaa9540",
       "marks": [
-        5.426
+        5.424
       ]
     },
     "components-card-wingspan": {
@@ -79,11 +80,11 @@
     },
     "components-powers": {
       "file": "fr/components-powers.mp3",
-      "hash": "db35cb3e2b25",
+      "hash": "bab5d5a58487",
       "marks": [
-        3.558,
-        6.746,
-        10.431
+        4.033,
+        7.809,
+        11.899
       ]
     },
     "components-common": {
@@ -99,18 +100,18 @@
     },
     "components-food": {
       "file": "fr/components-food.mp3",
-      "hash": "afdc4352cdbe",
+      "hash": "b983545b6ba5",
       "marks": [
-        5.921,
-        8.932
+        6.293,
+        9.32
       ]
     },
     "components-goals": {
       "file": "fr/components-goals.mp3",
-      "hash": "0061424cbc0d",
+      "hash": "9b87d23a3658",
       "marks": [
-        3.462,
-        7.418
+        3.397,
+        8.007
       ]
     },
     "setup-board": {
@@ -123,32 +124,34 @@
     },
     "setup-deal": {
       "file": "fr/setup-deal.mp3",
-      "hash": "a7fd1efc7873",
+      "hash": "044bf4d01a5a",
       "marks": [
-        9.927
+        3.677,
+        9.482
       ]
     },
     "setup-keep-choose": {
       "file": "fr/setup-keep-choose.mp3",
-      "hash": "89a22cf6022a",
+      "hash": "af0cbace0bd1",
       "marks": [
-        5.658
+        6.397
       ]
     },
     "setup-keep": {
       "file": "fr/setup-keep.mp3",
-      "hash": "237ee3aa5902",
+      "hash": "d834bf63d6c9",
       "marks": [
-        4.645,
-        9.413,
-        11.259
+        4.56,
+        9.027,
+        10.919
       ]
     },
     "setup-first": {
       "file": "fr/setup-first.mp3",
-      "hash": "86595f900680",
+      "hash": "acbf7a12319b",
       "marks": [
-        5.068
+        2.562,
+        5.12
       ]
     },
     "turn-round": {
@@ -161,10 +164,10 @@
     },
     "turn-actions": {
       "file": "fr/turn-actions.mp3",
-      "hash": "d154ca43fbb5",
+      "hash": "993dc8298445",
       "marks": [
-        4.063,
-        6.173
+        4.571,
+        7.413
       ]
     },
     "turn-play-choose": {
@@ -186,18 +189,20 @@
     },
     "turn-bruno-1": {
       "file": "fr/turn-bruno-1.mp3",
-      "hash": "e10c8e8f48d5",
+      "hash": "01f64f7a3072",
       "marks": [
-        2.031,
-        9.587
+        2.058,
+        4.822,
+        9.482
       ]
     },
     "turn-food": {
       "file": "fr/turn-food.mp3",
-      "hash": "b9d8a4e1d484",
+      "hash": "58a67691d931",
       "marks": [
-        11.25,
-        15.308
+        6.416,
+        11.313,
+        16.405
       ]
     },
     "turn-food-power": {
@@ -217,50 +222,58 @@
     },
     "turn-bruno-2": {
       "file": "fr/turn-bruno-2.mp3",
-      "hash": "cc6734dc0d76",
+      "hash": "21382c67c4f7",
       "marks": [
-        7.384,
-        10.527
+        3.672,
+        7.418,
+        10.501
       ]
     },
     "turn-eggs": {
       "file": "fr/turn-eggs.mp3",
-      "hash": "28172c83b5b1",
+      "hash": "7ffe70b685d1",
       "marks": [
-        7.57,
-        15.256
+        2.564,
+        7.583,
+        12.062,
+        15.151
       ]
     },
     "turn-bruno-3": {
       "file": "fr/turn-bruno-3.mp3",
-      "hash": "c80787f51257",
+      "hash": "f255d925e03a",
       "marks": [
-        6.481,
-        9.9
+        2.858,
+        6.38,
+        9.953
       ]
     },
     "turn-draw": {
       "file": "fr/turn-draw.mp3",
-      "hash": "02440ccccaf0",
+      "hash": "cc8e96d44361",
       "marks": [
-        7.085,
-        12.722
+        3.214,
+        7.134,
+        11.097,
+        12.8
       ]
     },
     "turn-draw-refill": {
       "file": "fr/turn-draw-refill.mp3",
-      "hash": "f937cae74ab6",
+      "hash": "8c0205da8725",
       "marks": [
-        7.602
+        3.211,
+        7.576
       ]
     },
     "turn-bruno-4": {
       "file": "fr/turn-bruno-4.mp3",
-      "hash": "0a134f617447",
+      "hash": "b54979a4585d",
       "marks": [
-        8.368,
-        11.317,
-        13.401
+        3.321,
+        8.99,
+        11.95,
+        14.002
       ]
     },
     "turn-egg-cost-choose": {
@@ -283,17 +296,19 @@
     },
     "turn-bruno-5": {
       "file": "fr/turn-bruno-5.mp3",
-      "hash": "a0a1fde28da1",
+      "hash": "58b899abfedf",
       "marks": [
-        5.512
+        2.014,
+        5.59
       ]
     },
     "turn-pink": {
       "file": "fr/turn-pink.mp3",
-      "hash": "3fcb69e52fce",
+      "hash": "69a43c595d35",
       "marks": [
-        1.988,
-        10.507
+        1.917,
+        7.911,
+        10.685
       ]
     },
     "turn-white-choose": {
@@ -314,26 +329,27 @@
     },
     "special-bruno-6": {
       "file": "fr/special-bruno-6.mp3",
-      "hash": "277d0ae711cc",
+      "hash": "3475c6dfeb7a",
       "marks": [
-        8.413,
-        11.807
+        4.895,
+        8.966,
+        12.33
       ]
     },
     "special-feeder-same": {
       "file": "fr/special-feeder-same.mp3",
-      "hash": "a303137579f3",
+      "hash": "dad8936e56f4",
       "marks": [
-        3.601,
-        7.08
+        3.608,
+        7.097
       ]
     },
     "special-feeder-reroll": {
       "file": "fr/special-feeder-reroll.mp3",
-      "hash": "5455e5af3ecb",
+      "hash": "1ab0030279df",
       "marks": [
-        4.146,
-        5.756
+        4.078,
+        5.72
       ]
     },
     "special-feeder-take": {
@@ -368,19 +384,20 @@
     },
     "special-bruno-7": {
       "file": "fr/special-bruno-7.mp3",
-      "hash": "a04851a113bf",
+      "hash": "464ae9af790e",
       "marks": [
-        6.864,
-        9.834,
-        13.558
+        3.183,
+        6.912,
+        9.856,
+        14.263
       ]
     },
     "special-two-for-one-choose": {
       "file": "fr/special-two-for-one-choose.mp3",
-      "hash": "77c4a5268d8d",
+      "hash": "3410e95f7b0a",
       "marks": [
-        3.089,
-        7.499
+        3.058,
+        7.367
       ]
     },
     "special-two-for-one": {
@@ -394,35 +411,38 @@
     },
     "special-effects": {
       "file": "fr/special-effects.mp3",
-      "hash": "765006410b9d",
+      "hash": "0a0a766faae8",
       "marks": [
-        3.277,
-        11.481
+        3.308,
+        11.966
       ]
     },
     "special-effects-points": {
       "file": "fr/special-effects-points.mp3",
-      "hash": "5706545c09b3",
+      "hash": "55157f680cf3",
       "marks": [
-        3.488,
-        9.613
+        3.456,
+        6.538,
+        9.535
       ]
     },
     "end-bruno-8": {
       "file": "fr/end-bruno-8.mp3",
-      "hash": "8f229387e78b",
+      "hash": "2229934004f8",
       "marks": [
-        8.164,
-        10.415
+        4.724,
+        7.938,
+        10.175
       ]
     },
     "end-round-goal": {
       "file": "fr/end-round-goal.mp3",
-      "hash": "be4964d4c0ed",
+      "hash": "4eca387aa875",
       "marks": [
-        1.917,
-        6.339,
-        14.132
+        1.943,
+        6.387,
+        9.062,
+        14.524
       ]
     },
     "end-round-tray": {
@@ -435,10 +455,10 @@
     },
     "end-round-cubes": {
       "file": "fr/end-round-cubes.mp3",
-      "hash": "f3684b16902d",
+      "hash": "33698edb0a26",
       "marks": [
-        2.473,
-        7.65
+        2.505,
+        7.916
       ]
     },
     "end-first-player": {
@@ -465,95 +485,97 @@
     },
     "end-goal-tie": {
       "file": "fr/end-goal-tie.mp3",
-      "hash": "99ce379e9fb2",
+      "hash": "b0ab7206886c",
       "marks": [
-        2.231,
-        6.407,
-        11.754
+        2.293,
+        6.598,
+        12.001
       ]
     },
     "end-score-birds": {
       "file": "fr/end-score-birds.mp3",
-      "hash": "21e819381a4e",
+      "hash": "eeb920adad10",
       "marks": [
-        3.88,
-        8.751
+        3.863,
+        7.315,
+        9.718
       ]
     },
     "end-score-goals": {
       "file": "fr/end-score-goals.mp3",
-      "hash": "bb80f94cd12d",
+      "hash": "06b6e5760e16",
       "marks": [
-        2.492,
-        9.203,
-        12.178,
-        16.554
+        2.45,
+        8.951,
+        12.017,
+        16.434
       ]
     },
     "end-score-tokens": {
       "file": "fr/end-score-tokens.mp3",
-      "hash": "a368598931b1",
+      "hash": "cbfa90cd0af2",
       "marks": [
-        3.109,
-        5.295,
-        8.098
+        3.08,
+        5.245
       ]
     },
     "end-score-total": {
       "file": "fr/end-score-total.mp3",
-      "hash": "ca8b820df009",
+      "hash": "b83a74113803",
       "marks": [
-        5.492
+        2.306,
+        5.573
       ]
     }
   },
   "en": {
     "goal-aviary": {
       "file": "en/goal-aviary.mp3",
-      "hash": "49d28cb5b7bd",
+      "hash": "f9db9a6f17a1",
       "marks": [
-        4.941,
-        7.678
+        6.752,
+        9.545
       ]
     },
     "goal-win": {
       "file": "en/goal-win.mp3",
-      "hash": "65dcc50af9cf",
+      "hash": "fc62cb18e989",
       "marks": [
-        6.289
+        2.08,
+        6.29
       ]
     },
     "components-mat": {
       "file": "en/components-mat.mp3",
-      "hash": "30634f619181",
+      "hash": "70a01d3cd646",
       "marks": [
-        5.425,
-        8.054
+        5.41,
+        8.097
       ]
     },
     "components-slots": {
       "file": "en/components-slots.mp3",
-      "hash": "a3010478bbb8",
+      "hash": "b1347b24e925",
       "marks": [
-        2.575,
-        5.594
+        2.61,
+        6.059
       ]
     },
     "components-trades": {
       "file": "en/components-trades.mp3",
-      "hash": "8c7da398bac9",
+      "hash": "caec8c5c78bd",
       "marks": [
-        3.736,
-        7.262,
-        10.404
+        3.259,
+        7.369,
+        10.387
       ]
     },
     "components-play-row": {
       "file": "en/components-play-row.mp3",
-      "hash": "de81276e475e",
+      "hash": "50a9b3e8b285",
       "marks": [
-        4.152,
-        8.307
+        4.439,
+        8.785
       ]
     },
     "components-card": {
@@ -565,20 +587,20 @@
     },
     "components-card-play": {
       "file": "en/components-card-play.mp3",
-      "hash": "c4f219a174bb",
+      "hash": "dfedd16bd790",
       "marks": [
-        4.218
+        4.363
       ]
     },
     "components-card-points": {
       "file": "en/components-card-points.mp3",
-      "hash": "71350e836d6b"
+      "hash": "0055f65c4642"
     },
     "components-card-eggs": {
       "file": "en/components-card-eggs.mp3",
-      "hash": "e01ca71d79aa",
+      "hash": "301e7be204b2",
       "marks": [
-        4.368
+        4.374
       ]
     },
     "components-card-wingspan": {
@@ -587,11 +609,11 @@
     },
     "components-powers": {
       "file": "en/components-powers.mp3",
-      "hash": "50fc9372c7a7",
+      "hash": "852ce820f7e5",
       "marks": [
-        4.002,
-        6.986,
-        10.238
+        4.138,
+        7.425,
+        11.07
       ]
     },
     "components-common": {
@@ -607,40 +629,41 @@
     },
     "components-food": {
       "file": "en/components-food.mp3",
-      "hash": "04ef85401df1",
+      "hash": "0ba89b2af93b",
       "marks": [
-        4.621,
-        7.749
+        5.017,
+        8.367
       ]
     },
     "components-goals": {
       "file": "en/components-goals.mp3",
-      "hash": "6efab3a5f9ee",
+      "hash": "1f99d8c3f9c0",
       "marks": [
-        2.542,
-        5.832
+        2.49,
+        6.172
       ]
     },
     "setup-board": {
       "file": "en/setup-board.mp3",
-      "hash": "52767cdc21ba",
+      "hash": "03decc765f35",
       "marks": [
-        5.314,
-        7.695
+        5.945,
+        8.611
       ]
     },
     "setup-deal": {
       "file": "en/setup-deal.mp3",
-      "hash": "06f0449ebb75",
+      "hash": "1a15cffe6c0e",
       "marks": [
-        8.072
+        3.092,
+        8.176
       ]
     },
     "setup-keep-choose": {
       "file": "en/setup-keep-choose.mp3",
-      "hash": "140f700238b2",
+      "hash": "00e9cdc122e6",
       "marks": [
-        5.493
+        6.462
       ]
     },
     "setup-keep": {
@@ -654,9 +677,10 @@
     },
     "setup-first": {
       "file": "en/setup-first.mp3",
-      "hash": "886867aa32f3",
+      "hash": "fdcaa95d1fe0",
       "marks": [
-        5.146
+        2.416,
+        5.172
       ]
     },
     "turn-round": {
@@ -669,10 +693,10 @@
     },
     "turn-actions": {
       "file": "en/turn-actions.mp3",
-      "hash": "ed7393d3d79b",
+      "hash": "473600db35fd",
       "marks": [
-        3.934,
-        6.319
+        4.496,
+        6.656
       ]
     },
     "turn-play-choose": {
@@ -694,18 +718,20 @@
     },
     "turn-bruno-1": {
       "file": "en/turn-bruno-1.mp3",
-      "hash": "9d7455ca339e",
+      "hash": "97d25e379b74",
       "marks": [
-        2.071,
-        9.561
+        2.005,
+        4.628,
+        9.117
       ]
     },
     "turn-food": {
       "file": "en/turn-food.mp3",
-      "hash": "71af44c20c09",
+      "hash": "25dbee7ffa33",
       "marks": [
-        10.394,
-        14.759
+        5.232,
+        10.98,
+        15.595
       ]
     },
     "turn-food-power": {
@@ -725,59 +751,67 @@
     },
     "turn-bruno-2": {
       "file": "en/turn-bruno-2.mp3",
-      "hash": "064038806f5e",
+      "hash": "bb99f8bfad5a",
       "marks": [
-        7.504,
-        10.292
+        3.365,
+        7.49,
+        10.136
       ]
     },
     "turn-eggs": {
       "file": "en/turn-eggs.mp3",
-      "hash": "6d641e6421b7",
+      "hash": "b410b2fccdd4",
       "marks": [
-        8.207,
-        14.655
+        2.648,
+        8.321,
+        12.162,
+        15.073
       ]
     },
     "turn-bruno-3": {
       "file": "en/turn-bruno-3.mp3",
-      "hash": "94a81d17ee0f",
+      "hash": "0baff9614b0d",
       "marks": [
-        6.654,
-        10.292
+        3.201,
+        6.479,
+        10.188
       ]
     },
     "turn-draw": {
       "file": "en/turn-draw.mp3",
-      "hash": "21e06e290f86",
+      "hash": "b2c43daa8977",
       "marks": [
-        6.667,
-        12.278
+        2.431,
+        6.496,
+        9.905,
+        11.833
       ]
     },
     "turn-draw-refill": {
       "file": "en/turn-draw-refill.mp3",
-      "hash": "9f94029130f6",
+      "hash": "a8e36e08c38b",
       "marks": [
-        7.21
+        3.071,
+        7.131
       ]
     },
     "turn-bruno-4": {
       "file": "en/turn-bruno-4.mp3",
-      "hash": "b0c65923064b",
+      "hash": "a52a391b8c18",
       "marks": [
-        7.799,
-        10.537,
-        12.852
+        2.776,
+        7.899,
+        10.431,
+        12.669
       ]
     },
     "turn-egg-cost-choose": {
       "file": "en/turn-egg-cost-choose.mp3",
-      "hash": "bb29f9a68e2f",
+      "hash": "8aaecb6c7da2",
       "marks": [
-        1.44,
-        5.594,
-        8.853
+        2.091,
+        6.414,
+        9.607
       ]
     },
     "turn-egg-cost": {
@@ -791,24 +825,26 @@
     },
     "turn-bruno-5": {
       "file": "en/turn-bruno-5.mp3",
-      "hash": "4bbbe6833709",
+      "hash": "7c05d7e91159",
       "marks": [
-        5.564
+        1.709,
+        5.46
       ]
     },
     "turn-pink": {
       "file": "en/turn-pink.mp3",
-      "hash": "aae562a027db",
+      "hash": "5e448a15085c",
       "marks": [
-        1.415,
-        9.994
+        2.184,
+        7.73,
+        10.654
       ]
     },
     "turn-white-choose": {
       "file": "en/turn-white-choose.mp3",
-      "hash": "6787b36a9cf9",
+      "hash": "27ff83d37ee9",
       "marks": [
-        5.397
+        6.042
       ]
     },
     "turn-white": {
@@ -822,26 +858,27 @@
     },
     "special-bruno-6": {
       "file": "en/special-bruno-6.mp3",
-      "hash": "e3186320fe3c",
+      "hash": "bdce56ea10e7",
       "marks": [
-        8.024,
-        11.18
+        4.345,
+        8.189,
+        11.363
       ]
     },
     "special-feeder-same": {
       "file": "en/special-feeder-same.mp3",
-      "hash": "e656220bf99e",
+      "hash": "ba46b6c63209",
       "marks": [
-        2.826,
-        6.043
+        2.736,
+        6.015
       ]
     },
     "special-feeder-reroll": {
       "file": "en/special-feeder-reroll.mp3",
-      "hash": "394cd2ea5112",
+      "hash": "46a1625e758c",
       "marks": [
-        4.415,
-        5.897
+        4.576,
+        5.986
       ]
     },
     "special-feeder-take": {
@@ -869,26 +906,27 @@
     },
     "special-hop-end": {
       "file": "en/special-hop-end.mp3",
-      "hash": "7de48111de3c",
+      "hash": "d19182b2681d",
       "marks": [
-        3.762
+        3.814
       ]
     },
     "special-bruno-7": {
       "file": "en/special-bruno-7.mp3",
-      "hash": "d5ec87e41d45",
+      "hash": "43db6f801044",
       "marks": [
-        6.788,
-        9.7,
-        13.401
+        3.847,
+        7.578,
+        10.682,
+        14.629
       ]
     },
     "special-two-for-one-choose": {
       "file": "en/special-two-for-one-choose.mp3",
-      "hash": "20b10dc73329",
+      "hash": "7bfbccf36656",
       "marks": [
-        2.449,
-        7.681
+        2.429,
+        7.773
       ]
     },
     "special-two-for-one": {
@@ -902,35 +940,38 @@
     },
     "special-effects": {
       "file": "en/special-effects.mp3",
-      "hash": "bfaa60be644c",
+      "hash": "eff4fd9b61ea",
       "marks": [
-        2.796,
-        9.624
+        2.607,
+        9.263
       ]
     },
     "special-effects-points": {
       "file": "en/special-effects-points.mp3",
-      "hash": "d8db7ba45f17",
+      "hash": "eea3cedb5382",
       "marks": [
-        2.981,
-        8.176
+        3.167,
+        6.274,
+        8.542
       ]
     },
     "end-bruno-8": {
       "file": "en/end-bruno-8.mp3",
-      "hash": "a78c740d4bbd",
+      "hash": "ca4497468c6e",
       "marks": [
-        8.011,
-        10.207
+        4.175,
+        7.895,
+        10.219
       ]
     },
     "end-round-goal": {
       "file": "en/end-round-goal.mp3",
-      "hash": "8e6d0991ef4d",
+      "hash": "b895950cffc6",
       "marks": [
-        1.449,
-        5.164,
-        12.408
+        2.147,
+        5.966,
+        8.613,
+        14.028
       ]
     },
     "end-round-tray": {
@@ -973,45 +1014,46 @@
     },
     "end-goal-tie": {
       "file": "en/end-goal-tie.mp3",
-      "hash": "54844f42faab",
+      "hash": "7c368a290893",
       "marks": [
-        1.636,
-        5.003,
-        9.684
+        1.722,
+        5.135,
+        10.794
       ]
     },
     "end-score-birds": {
       "file": "en/end-score-birds.mp3",
-      "hash": "4992d27f92e9",
+      "hash": "031a001632d2",
       "marks": [
-        3.273,
-        8.542
+        3.318,
+        6.434,
+        9.117
       ]
     },
     "end-score-goals": {
       "file": "en/end-score-goals.mp3",
-      "hash": "00dcfc4f1212",
+      "hash": "3c45f66b35ca",
       "marks": [
-        1.635,
-        8.493,
-        11.034,
-        14.361
+        1.614,
+        7.906,
+        10.787,
+        14.086
       ]
     },
     "end-score-tokens": {
       "file": "en/end-score-tokens.mp3",
-      "hash": "5cb6176b0ecd",
+      "hash": "3c6b2b1724b9",
       "marks": [
-        2.921,
-        4.945,
-        7.367
+        3.379,
+        5.349
       ]
     },
     "end-score-total": {
       "file": "en/end-score-total.mp3",
-      "hash": "3ffd2e360307",
+      "hash": "8acfe0aef813",
       "marks": [
-        4.636
+        1.718,
+        4.521
       ]
     }
   }

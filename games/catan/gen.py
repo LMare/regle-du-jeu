@@ -88,8 +88,8 @@ SLOT_ZONES = set()
 for p in PLAYERS:
     pid, y, nm = p['id'], DOM_Y[p['id']], p['name']
     zones += [
-        dict(id=f'dom-{pid}', kind='group', owner=pid, label=T(f"Domaine de {nm['fr']}", f"{nm['en']}'s domain"), rect=[620, y, 552, 208]),
-        dict(id=f'hand-{pid}', kind='hand', owner=pid, group=f'dom-{pid}', layout='row', label=T("Main", "Hand"), rect=[630, y + 24, 250, 104]),
+        dict(id=f'dom-{pid}', kind='group', owner=pid, label=T((f"Domaine d'{nm['fr']}" if nm['fr'][0] in 'AEIOUÉ' else f"Domaine de {nm['fr']}"), f"{nm['en']}'s domain"), rect=[620, y, 552, 208]),
+        dict(id=f'hand-{pid}', kind='hand', secret=True, owner=pid, group=f'dom-{pid}', layout='row', label=T("Main", "Hand"), rect=[630, y + 24, 250, 104]),
         dict(id=f'dev-{pid}', kind='row', owner=pid, group=f'dom-{pid}', label=T("Cartes Développement", "Development cards"), rect=[888, y + 24, 274, 104]),
         dict(id=f'set-{pid}', kind='row', owner=pid, group=f'dom-{pid}', label=T("Colonies", "Settlements"), rect=[630, y + 134, 196, 68],
              slots=True, places={'count': N_SET, 'size': S_SIZE}),
@@ -99,8 +99,8 @@ for p in PLAYERS:
     ]
     SLOT_ZONES |= {f'set-{pid}', f'city-{pid}'}
 
-AID_POINTS = T("🏠 Colonie : 1 point\n⛪ Ville : 2 points\n🏅 Carte spéciale : 2 points\n🏆 Pour gagner : 10 points pendant ton tour",
-               "🏠 Settlement: 1 point\n⛪ City: 2 points\n🏅 Special card: 2 points\n🏆 To win: 10 points on your turn")
+AID_POINTS = T("🏠 Colonie : 1 point\n⛪ Ville : 2 points\n🏅 Carte spéciale : 2 points\n🏆 Pour gagner : 10 points pendant son tour",
+               "🏠 Settlement: 1 point\n⛪ City: 2 points\n🏅 Special card: 2 points\n🏆 To win: 10 points on the player's own turn")
 zones[[z['id'] for z in zones].index('aid')]['text'] = AID_POINTS
 
 # ================================================================ composants
@@ -177,6 +177,36 @@ def beat(fr, en, do=None, hl=None, end=None, seq=None, callouts=None, arrows=Non
     return dict(at=(fr, en), do=do, hl=hl, end=do is not None if end is None else end, seq=seq,
                 callouts=callouts, arrows=arrows, camera=camera)
 
+def dedupe(hl, st):
+    """Pas deux contours au même endroit : une pièce dont la zone est déjà allumée ne l'est pas en plus."""
+    zids = {z['id'] for z in zones}
+    lit_zones = {h['target'] for h in hl if h['target'] in zids}
+    out, seen = [], set()
+    for h in hl:
+        t = h['target']
+        if t in seen or (t in st and isinstance(st[t], dict) and st[t].get('zone') in lit_zones): continue
+        seen.add(t); out.append(h)
+    return out
+def announce(hl, d, before, after, prev_lit=()):
+    """Mises en valeur qui annoncent un geste : la pièce (ou sa zone de départ si beaucoup bougent), et la zone
+    d'arrivée des pièces qui changent de zone ; plus ce que le geste allume déjà, s'il est là avant lui."""
+    zids = {z['id'] for z in zones}
+    moved = [k for k in d if k in before]
+    lit = moved if len(moved) <= 4 else []
+    zone_of = lambda st, k: (st.get(k) or {}).get('zone') if isinstance(st.get(k), dict) else None
+    changed = [k for k in d if zone_of(before, k) != zone_of(after, k)]
+    dests = [zone_of(after, k) for k in changed if zone_of(after, k)]
+    origins = [] if lit else [zone_of(before, k) for k in changed if zone_of(before, k)]
+    own = [h for h in H(*(hl or [])) if (h['target'].split(':')[0].split('@')[0] in zids or h['target'].split(':')[0] in before)
+           and h['target'] not in prev_lit]   # déjà allumé à la phrase d'avant : on n'accumule pas
+    if len(set(dests)) > 3:   # changement de scène (plateau reposé) : seulement ce que le geste allume déjà
+        return dedupe(own, before)
+    pre = own + H(*lit) + H(*dict.fromkeys(dests + origins))
+    if lit:   # la pièce allumée montre son départ : pas sa zone de départ en plus
+        start = {zone_of(before, k) for k in lit} - set(dests)
+        pre = [h for h in pre if h['target'] not in start]
+    return dedupe(pre, before)
+
 def step(id, chapter, fr, en, title=None, section=None, refs=None, hl=(), arrows=(), callouts=(), full=False,
          camera=None, beats=(), seq=None, zt=None):
     """État de l'étape = ce qui a été posé avant l'appel (temps 0). Chaque temps (beat) applique son « do »
@@ -208,15 +238,11 @@ def step(id, chapter, fr, en, title=None, section=None, refs=None, hl=(), arrows
         i = text.index(prev_at)
         m = re.search(r'[.!?…]\s+', text[i:])
         return m is not None and i + m.end() == text.index(at)
-    # Un geste se joue en fin de phrase, mais son sujet s'allume dès le début de la phrase qui le nomme :
-    # on ajoute devant chaque geste un temps de mise en valeur (sauf sur la première phrase, couverte par l'étape).
     def present(t):
         cid = t['target'] if isinstance(t, dict) else t
         return cid.split(':')[0] not in comp_ids or cid.split(':')[0] in state
     expanded = []
     for b in beats:
-        if b['do'] and b['end'] and b['hl'] and fr.index(b['at'][0]) > 0:
-            expanded.append(dict(b, do=None, end=False, seq=None, callouts=None, arrows=None, camera=None, pre=True))
         expanded.append(b)
     beats = expanded
     for b in beats:
@@ -227,12 +253,15 @@ def step(id, chapter, fr, en, title=None, section=None, refs=None, hl=(), arrows
         # Mise en valeur au début de la phrase qui suit un geste : même instant, on la joint au geste.
         if out and not b['do'] and not b['end'] and out[-1].get('end') and \
                 all(follows(out[-1]['at'][l], b['at'][i], txt) for i, (l, txt) in enumerate((('fr', fr), ('en', en)))):
+            # La voix passe à la phrase suivante : ses mises en valeur remplacent celles du geste qui se termine.
             e = out[-1]
-            if b['hl']:
-                seen = {h['target'] for h in e.get('highlight', [])}
-                e['highlight'] = e.get('highlight', []) + [h for h in H(*b['hl']) if h['target'] not in seen]
-            for k in ('callouts', 'arrows', 'camera'):
-                if b[k]: e[k] = b[k]
+            if b['hl'] or b['callouts'] or b['arrows']:
+                e['highlight'] = dedupe(H(*(b['hl'] or [])), state)
+                for k in ('callouts', 'arrows'):
+                    if b[k]: e[k] = b[k]
+                    else: e.pop(k, None)
+                if not e['highlight']: e.pop('highlight')
+            if b['camera']: e['camera'] = b['camera']
             continue
         if b['do']: b['do']()
         e = {'at': T(*b['at'])}
@@ -245,6 +274,19 @@ def step(id, chapter, fr, en, title=None, section=None, refs=None, hl=(), arrows
         if b['hl']: e['highlight'] = H(*b['hl'])
         if b['arrows']: e['arrows'] = b['arrows']
         if b['callouts']: e['callouts'] = b['callouts']
+        if 'highlight' in e: e['highlight'] = dedupe(e['highlight'], state)
+        # Geste en fin de phrase pas encore annoncé : au début de sa phrase, on allume la pièce (son origine) et sa
+        # destination. Si la phrase précédente finit par un geste, c'est le même instant : on remplace ses mises
+        # en valeur (la voix est déjà passée à cette phrase).
+        if b['do'] and b['end'] and d and fr.index(b['at'][0]) > 0 and not (out and out[-1]['at'] == e['at'] and not out[-1].get('end')):
+            prev_lit = {h['target'] for h in (out[-1].get('highlight', []) if out else s.get('highlight', []))}
+            pre = announce(b['hl'], d, cur, state, prev_lit)
+            if pre:
+                if out and out[-1].get('end') and all(follows(out[-1]['at'][l], b['at'][i], txt) for i, (l, txt) in enumerate((('fr', fr), ('en', en)))):
+                    out[-1]['highlight'] = pre
+                    out[-1].pop('callouts', None); out[-1].pop('arrows', None)
+                else:
+                    out.append({'at': T(*b['at']), 'highlight': pre})
         out.append(e)
         cur = copy.deepcopy(state)
     if out: s['beats'] = out
@@ -381,18 +423,18 @@ step('components-terrain', 'components',
             beat("Le désert", "The desert", hl=[hid(2, 2)])])
 step('components-resources', 'components',
      "Chaque terrain produit sa ressource. La forêt donne du bois, le pré de la laine, les champs du blé, la colline de l'argile et la montagne du minerai. Les cartes Ressource attendent dans la réserve.",
-     "Each terrain yields its resource. Forest gives lumber, pasture wool, fields grain, hills brick and mountains ore. The resource cards wait in the bank.",
+     "Each terrain yields its resource. Forest gives lumber, pasture wool, fields grain, hills brick and mountains ore. The resource cards are kept in the bank.",
      title=('Les ressources', 'Resources'), refs=['s1#p3', 's2#Matériel'], hl=LANDS,
-     beats=[beat("Les cartes Ressource", "The resource cards", hl=['bank'] + LANDS)])
+     beats=[beat("Les cartes Ressource", "The resource cards", hl=['bank'])])
 step('components-numbers', 'components',
-     "Sur chaque terrain, un jeton porte un nombre de deux à douze. À chaque tour, on lance les deux dés. Les 6 et les 8, écrits en rouge, sortent le plus souvent.",
-     "Each terrain carries a token numbered from two to twelve. Every turn, you roll the two dice. The 6s and 8s, printed in red, come up most often.",
+     "Sur chaque terrain, un jeton porte un nombre de deux à douze. À chaque tour, on lance les deux dés. Les six et les huit, écrits en rouge, sortent le plus souvent.",
+     "Each terrain carries a token numbered from two to twelve. Every turn, the two dice are rolled. Sixes and eights, printed in red, come up most often.",
      title=('Jetons et dés', 'Number tokens and dice'), refs=['s1#p3'], hl=[nid(0, 0), nid(2, 0), nid(1, 2), nid(3, 3)],
      beats=[beat("À chaque tour", "Every turn", hl=['dice']),
-            beat("Les 6 et les 8", "The 6s and 8s", hl=[nid(1, 0), nid(3, 1), nid(0, 2), nid(2, 3)])])
+            beat("Les six et les huit", "Sixes and eights", hl=[nid(1, 0), nid(3, 1), nid(0, 2), nid(2, 3)])])
 step('components-blocks', 'components',
      "Autour de l'île, la réserve garde les cartes Ressource, la pioche des cartes Développement et les deux cartes spéciales. La fiche rappelle ce qui rapporte des points. Chaque joueur a aussi son domaine, avec sa main, ses cartes Développement et ses pièces.",
-     "Around the island, the bank holds the resource cards, the development card deck and the two special cards. The player aid reminds you what scores points. Each player also has a domain, with their hand, development cards and pieces.",
+     "Around the island, the bank holds the resource cards, the development card deck and the two special cards. The player aid lists what scores points. Each player also has a domain, with their hand, development cards and pieces.",
      title=('Réserve et domaines', 'Bank and domains'), refs=['s1#p2'], hl=['common'],
      beats=[beat("La fiche", "The player aid", hl=['aid']),
             beat("Chaque joueur", "Each player", hl=['dom-p1', 'dom-p2', 'dom-p3'])])
@@ -404,14 +446,14 @@ step('components-pieces', 'components',
 
 step('components-harbor', 'components',
      "Au bord de l'île, des ports permettent d'échanger moins cher avec la réserve. Ici, un seul est dessiné, un port trois contre un. Il touche deux intersections de la côte.",
-     "Along the coast, harbors let you trade with the bank at a better rate. Only one is drawn here, a three-for-one harbor. It touches two intersections on the coast.",
+     "Along the coast, harbors offer a better rate when trading with the bank. Only one is drawn here, a three-for-one harbor. It touches two intersections on the coast.",
      title=('Les ports', 'Harbors'), refs=['s1#p2', 's1#Harbors'], hl=['harbor'],
      beats=[beat("Il touche", "It touches", hl=['harbor', V(2, 0, 'ne'), V(2, 0, 'se')])])
 
 # ================================================================ setup
 step('setup-board', 'setup',
      "Pour préparer la partie, on pose le voleur, ce pion noir, sur le désert. Il bloque le terrain où il se trouve, on y reviendra. Les cartes Développement sont mélangées face cachée, et les deux cartes spéciales restent à portée de main.",
-     "To set up, the robber, this black pawn, goes on the desert. It blocks the terrain it stands on, more on that later. The development cards are shuffled face down, and the two special cards stay within reach.",
+     "During setup, the robber, this black pawn, goes on the desert. It blocks the terrain it stands on, more on that later. The development cards are shuffled face down, and the two special cards stay within reach.",
      title=("Préparer l'île", 'Prepare the island'), refs=['s1#p3', 's2#Phase de placement'], hl=['robber', hid(2, 2)],
      beats=[beat("Les cartes Développement", "The development cards", hl=['devdeck', 'specials'])])
 
@@ -435,9 +477,9 @@ def place(p, v, e):
     return run
 step('setup-first-others', 'setup',
      "Bruno pose à son tour une colonie et une route. Puis Chloé fait de même, dans le sens des aiguilles d'une montre.",
-     "Bruno then places a settlement and a road. Then Chloé does the same, going clockwise.",
+     "Next, Bruno places a settlement and a road. Then Chloé does the same, going clockwise.",
      title=('Bruno, puis Chloé', 'Bruno, then Chloé'), refs=['s2#Phase de placement'], hl=['dom-p2'],
-     beats=[beat("Bruno pose", "Bruno then places", do=place('p2', (1, 2, 's'), (0, 3, 'e')), hl=['dom-p2', 's-p2-1', 'r-p2-15'],
+     beats=[beat("Bruno pose", "Next, Bruno places", do=place('p2', (1, 2, 's'), (0, 3, 'e')), hl=['dom-p2', 's-p2-1', 'r-p2-15'],
                  seq=[['s-p2-*'], ['r-p2-*']]),
             beat("Puis Chloé", "Then Chloé", do=place('p3', (3, 2, 's'), (2, 3, 'e')), hl=['dom-p3', 's-p3-1', 'r-p3-15'],
                  seq=[['s-p3-*'], ['r-p3-*']])])
@@ -449,10 +491,10 @@ step('setup-distance', 'setup',
                  callouts=[CO(V(1, 1, 'se'), "Interdit : trop près", "Not allowed: too close", 'bottom')])])
 assert all(vkey(*v) in V_NB[vkey(*S1)] for v in [(1, 0, 'se'), (1, 0, 'sw'), (1, 1, 'se')])
 step('setup-second-chloe', 'setup',
-     "Le second tour se joue dans l'autre sens. Chloé, qui a posé en dernier, pose donc tout de suite sa deuxième colonie et sa route.",
+     "Le second tour se joue dans l'autre sens. Chloé, la dernière à avoir joué, place donc aussitôt sa deuxième colonie et sa route.",
      "The second round goes the other way. So Chloé, who placed last, immediately places her second settlement and road.",
      title=("Second tour, à l'envers", 'Second round, reversed'), refs=['s2#Phase de placement'], hl=['dom-p3'],
-     beats=[beat("Chloé, qui a posé", "So Chloé", do=place('p3', (3, 1, 's'), (3, 2, 'e')), hl=['dom-p3', 's-p3-2', 'r-p3-14'],
+     beats=[beat("Chloé, la dernière", "So Chloé", do=place('p3', (3, 1, 's'), (3, 2, 'e')), hl=['dom-p3', 's-p3-2', 'r-p3-14'],
                  seq=[['s-p3-*'], ['r-p3-*']])])
 step('setup-second-others', 'setup',
      "Puis vient Bruno. Alice pose enfin la toute dernière colonie, avec sa route.",
@@ -484,11 +526,11 @@ step('setup-resources', 'setup',
 PHASES = ("🎲 1. Production : lancer les dés\n🤝 2. Commerce\n🔨 3. Construction\n🃏 1 carte Développement à tout moment",
           "🎲 1. Production: roll the dice\n🤝 2. Trade\n🔨 3. Build\n🃏 1 development card at any time")
 step('turn-phases', 'turn',
-     "La partie commence. Alice, qui a ouvert la mise en place et posé la toute dernière colonie, joue la première. Ton tour se joue en trois phases, dans l'ordre. D'abord la production, puis le commerce, enfin la construction. Tu peux aussi jouer une carte Développement à tout moment de ton tour.",
-     "The game begins. Alice, who opened the setup and placed the very last settlement, goes first. Your turn has three phases, in order. First production, then trade, and finally building. You may also play one development card at any time during your turn.",
+     "La partie commence, et Alice, qui a ouvert la mise en place et posé la toute dernière colonie, joue la première. Chaque tour se joue en trois phases, dans l'ordre, d'abord la production, puis le commerce, enfin la construction. Pendant son tour, un joueur peut aussi jouer une carte Développement à tout moment.",
+     "The game begins, and Alice, who opened the setup and placed the very last settlement, goes first. Each turn has three phases, in order, first production, then trade, and finally building. At any time during their turn, a player may also play one development card.",
      section='round', title=('Les trois phases', 'The three phases'), refs=['s1#p3', 's2#Phase de placement'],
      hl=['dom-p1'], zt=PHASES,
-     beats=[beat("Ton tour se joue", "Your turn has", hl=['aid'])])
+     beats=[beat("Chaque tour se joue", "Each turn has", hl=['aid'])])
 
 def roll(a, b): return lambda: set_dice(a, b)
 step('turn-roll', 'turn',
@@ -500,12 +542,12 @@ step('turn-roll', 'turn',
 prod = production(5)
 assert prod == sorted([('p1', 'wood', (2, 1)), ('p1', 'wood', (2, 1)), ('p2', 'grain', (0, 3))]), prod
 step('turn-produce', 'turn',
-     "Chaque colonie au bord d'un de ces terrains reçoit une carte. Alice a deux colonies près de la forêt, elle prend donc deux bois, et en a maintenant trois. Bruno touche les champs et reçoit un blé, même si ce n'est pas son tour.",
-     "Every settlement next to one of these terrains earns a card. Alice has two settlements by the forest, so she takes two lumber, and now has three. Bruno touches the fields and gets one grain, even though it is not his turn.",
+     "Chaque colonie au bord d'un de ces terrains reçoit une carte. Alice a deux colonies près de la forêt, elle prend donc deux bois, et en a maintenant trois. La colonie de Bruno borde les champs, il reçoit donc un blé, même si ce n'est pas son tour.",
+     "Every settlement next to one of these terrains earns a card. Alice has two settlements by the forest, so she takes two lumber, and now has three. Bruno has a settlement on the fields, so he gets one grain, even though it is not his turn.",
      section='production', title=('Production', 'Production'), refs=['s1#p3', 's1#p4'],
      hl=[hid(2, 1), hid(0, 3)] + touching((2, 1), (0, 3)),
      beats=[beat("Alice a deux colonies", "Alice has two", do=lambda: gain('p1', 'wood', 'wood'), hl=[hid(2, 1), 's-p1-1', 's-p1-2', 'hand-p1']),
-            beat("Bruno touche", "Bruno touches", do=lambda: gain('p2', 'grain'), hl=[hid(0, 3), 's-p2-1', 'hand-p2'])])
+            beat("La colonie de Bruno", "Bruno has a settlement", do=lambda: gain('p2', 'grain'), hl=[hid(0, 3), 's-p2-1', 'hand-p2'])])
 
 assert count('p1', 'wood') == 3
 w = [c for c in hands['p1'] if res_of[c] == 'wood'][:2]
@@ -524,20 +566,20 @@ step('turn-trade', 'turn',
 COSTS = ("🛣️ Route : 🧱🪵\n🏠 Colonie : 🧱🪵🐑🌾\n⛪ Ville : 🪨🪨🪨🌾🌾\n🃏 Carte Développement : 🪨🐑🌾",
          "🛣️ Road: 🧱🪵\n🏠 Settlement: 🧱🪵🐑🌾\n⛪ City: 🪨🪨🪨🌾🌾\n🃏 Development card: 🪨🐑🌾")
 step('turn-costs', 'turn',
-     "Vient enfin la construction, et chaque construction a son prix, rappelé sur la fiche. Une route coûte une argile et un bois, une colonie une argile, un bois, une laine et un blé. Une ville coûte trois minerais et deux blés, une carte Développement un minerai, une laine et un blé.",
+     "Vient enfin la construction, et chaque pièce ou carte a son prix, rappelé sur la fiche. Une route coûte une argile et un bois, une colonie une argile, un bois, une laine et un blé. Une ville coûte trois minerais et deux blés, une carte Développement un minerai, une laine et un blé.",
      "Last comes building, and everything has a price, shown on the player aid. A road costs brick and lumber, a settlement brick, lumber, wool and grain. A city costs three ore and two grain, a development card ore, wool and grain.",
      section='build', title=('Coûts de construction', 'Building costs'), refs=['s1#p4', 's1#p5'], hl=['aid'], zt=COSTS)
 R3 = (2, 1, 'sw')
 step('turn-road', 'turn',
-     "Alice paie une argile et un bois à la réserve. Elle prend une route dans ses pièces et prolonge sa route. Une nouvelle route doit toujours toucher une de tes routes, colonies ou villes.",
-     "Alice pays one brick and one lumber to the bank. She takes a road from her pieces and extends her road. A new road must always touch one of your roads, settlements or cities.",
+     "Alice paie une argile et un bois à la réserve. Elle prend une route parmi ses pièces et prolonge son réseau. Une nouvelle route doit toujours toucher une route, une colonie ou une ville du même joueur.",
+     "Alice pays one brick and one lumber to the bank. She takes a road from her pieces and extends her network. A new road must always touch one of its owner's roads, settlements or cities.",
      section='build', title=('Construire une route', 'Build a road'), refs=['s1#p4'], hl=['hand-p1'],
      beats=[beat("Alice paie", "Alice pays", do=lambda: pay('p1', *COST['road']), hl=['hand-p1', 'bank']),
             beat("Elle prend une route", "She takes a road", do=lambda: road('p1', R3), hl=['r-p1-13', 'road-p1']),
             beat("Une nouvelle route", "A new road", hl=['r-p1-13', 'r-p1-15', 's-p1-1'])])
 step('turn-pass', 'turn',
-     "Son tour est fini, Alice passe les dés à son voisin de gauche, Bruno. Il commence son tour par la production.",
-     "Her turn is over, and Alice passes the dice to the player on her left, Bruno. He starts his turn with production.",
+     "Son tour fini, Alice passe les dés à son voisin de gauche, Bruno. Il commence son tour par la production.",
+     "Once her turn is over, Alice passes the dice to the player on her left, Bruno. He starts his turn with production.",
      section='end-turn', title=('Passer les dés', 'Pass the dice'), refs=['s1#p3'], hl=['dice', 'dom-p1'],
      beats=[beat("Il commence", "He starts", hl=['dice', 'dom-p2'])], zt=PHASES)
 
@@ -557,7 +599,7 @@ c1 = None
 def a_city():
     global c1; c1 = upgrade('p1', S1)
 step('turn-city', 'turn',
-     "Dans la foulée, Alice paie trois minerais et deux blés. Elle remplace une de ses colonies par une ville. La colonie revient dans ses pièces, et la ville vaut deux points.",
+     "Dans la foulée, Alice paie trois minerais et deux blés. Elle remplace une de ses colonies par une ville. La colonie revient parmi ses pièces, et la ville vaut deux points.",
      "Right after, Alice pays three ore and two grain. She replaces one of her settlements with a city. The settlement goes back to her pieces, and the city is worth two points.",
      section='grow', title=('Construire une ville', 'Build a city'), refs=['s1#p4', 's1#Cities'], hl=['hand-p1'],
      beats=[beat("Dans la foulée", "Right after", do=lambda: pay('p1', *COST['city']), hl=['hand-p1', 'bank']),
@@ -566,12 +608,12 @@ assert hands['p1'] == [] and c1 == 'v-p1-1'
 prod = production(9)
 assert prod == sorted([('p1', 'ore', (1, 1)), ('p1', 'ore', (1, 1)), ('p3', 'wood', (3, 3))]), prod
 step('turn-city-produce', 'turn',
-     "Une ville produit deux fois plus. Au tour suivant, Bruno lance les dés et fait neuf. La montagne 9 donne deux minerais à la ville d'Alice. La forêt 9 ne donne qu'un bois à la colonie de Chloé.",
-     "A city produces twice as much. On the next turn, Bruno rolls nine. Mountain 9 gives two ore to Alice's city. Forest 9 gives only one lumber to Chloé's settlement.",
+     "Une ville produit deux fois plus. Au tour suivant, Bruno lance les dés et fait neuf. La montagne 9 donne deux minerais à la ville d'Alice. La forêt 9, elle, ne donne qu'un bois à la colonie de Chloé.",
+     "A city produces twice as much. On the next turn, Bruno rolls a nine. The mountain marked 9 gives two ore to Alice's city. The forest marked 9 gives only one lumber to Chloé's settlement.",
      section='grow', title=('Une ville produit double', 'A city produces double'), refs=['s1#p4'], hl=[c1],
      beats=[beat("Au tour suivant", "On the next turn", do=roll(4, 5), hl=['dice']),
-            beat("La montagne 9", "Mountain 9", do=lambda: gain('p1', 'ore', 'ore'), hl=[hid(1, 1), c1, 'hand-p1']),
-            beat("La forêt 9", "Forest 9", do=lambda: gain('p3', 'wood'), hl=[hid(3, 3), 's-p3-1', 'hand-p3'])])
+            beat("La montagne 9", "The mountain marked 9", do=lambda: gain('p1', 'ore', 'ore'), hl=[hid(1, 1), c1, 'hand-p1']),
+            beat("La forêt 9", "The forest marked 9", do=lambda: gain('p3', 'wood'), hl=[hid(3, 3), 's-p3-1', 'hand-p3'])])
 
 # ================================================================ special : plus tard dans la partie
 # Nouvelles constructions entre-temps (Alice au port, Chloé), mains et cartes Développement de ce moment.
@@ -590,7 +632,7 @@ put('dev-k3', 'devdeck', index=9, faceUp=False)
 assert count('p1') == 7 and count('p3') == 9
 step('special-seven', 'special',
      "Plus tard, Bruno fait sept. Personne ne produit. Chaque joueur qui a plus de sept cartes Ressource en défausse la moitié, arrondie à l'inférieur.",
-     "Later, Bruno rolls seven. Nobody produces. Every player holding more than seven resource cards discards half of them, rounded down.",
+     "Later, Bruno rolls a seven. Nobody produces. Every player holding more than seven resource cards discards half of them, rounded down.",
      section='seven', title=('Un sept aux dés', 'Rolling a seven'), refs=['s1#p5', 's2#7 aux dés'], hl=['dice'], full=True, zt=PHASES,
      beats=[beat("Plus tard", "Later", do=roll(3, 4), hl=['dice']),
             beat("Chaque joueur", "Every player", hl=['hand-p1', 'hand-p3'])])
@@ -622,23 +664,23 @@ def buy_dev():
     put('dev-k3', 'dev-p2', index=2, faceUp=False)
 step('special-buy-dev', 'special',
      "Toujours pendant son tour, Bruno paie un minerai, une laine et un blé. Il pioche une carte Développement et la garde cachée. Il ne peut pas la jouer pendant le tour où il l'achète.",
-     "Still on his turn, Bruno pays one ore, one wool and one grain. He draws a development card and keeps it hidden. He cannot play it on the turn he bought it.",
+     "Still on his turn, Bruno pays one ore, one wool and one grain. He draws a development card and keeps it hidden. He cannot play it on the turn he buys it.",
      section='dev', title=('Acheter une carte', 'Buy a card'), refs=['s1#p4', 's1#p5'], hl=['hand-p2'],
      beats=[beat("Toujours pendant", "Still on his turn", do=lambda: pay('p2', *COST['dev']), hl=['hand-p2', 'bank']),
             beat("Il pioche", "He draws", do=buy_dev, hl=['dev-k3', 'devdeck'])])
 assert victims((3, 2), 'p2') == ['p1', 'p3']
 stolen2 = next(c for c in hands['p3'] if res_of[c] == 'brick')
 step('special-knight', 'special',
-     "Au tour suivant, Bruno joue cette carte, un Chevalier, et la retourne devant lui. Comme sur un sept, il déplace le voleur sur la colline 11. Alice et Chloé touchent cette colline, Bruno choisit de voler Chloé.",
-     "On his next turn, Bruno plays this card, a knight, and turns it face up in front of him. Just like on a seven, he moves the robber onto hills 11. Alice and Chloé both touch these hills, and Bruno chooses to rob Chloé.",
-     section='dev', title=('Le Chevalier', 'The knight'), refs=['s1#p5', 's2#Cartes Chevalier'], hl=['dev-k3'],
+     "Au tour suivant, Bruno joue cette carte, un Chevalier, et la retourne devant lui. Comme après un sept, il déplace le voleur sur la colline 11. Alice et Chloé sont toutes deux installées au bord de cette colline, et Bruno choisit de voler Chloé.",
+     "On his next turn, Bruno plays this card, a Knight, and turns it face up in front of him. Just as with a seven, he moves the robber onto the hills marked 11. Alice and Chloé both have pieces next to these hills, and Bruno chooses to rob Chloé.",
+     section='dev', title=('Le Chevalier', 'The Knight'), refs=['s1#p5', 's2#Cartes Chevalier'], hl=['dev-k3'],
      beats=[beat("Au tour suivant", "On his next turn", do=lambda: put('dev-k3', 'dev-p2', index=2), hl=['dev-k3']),
-            beat("Comme sur un sept", "Just like", do=lambda: set_robber((3, 2)), hl=['robber', hid(3, 2)]),
+            beat("Comme après un sept", "Just as with", do=lambda: set_robber((3, 2)), hl=['robber', hid(3, 2)]),
             beat("Alice et Chloé", "Alice and Chloé", do=lambda: give('p3', 'p2', stolen2), hl=[hid(3, 2), stolen2, 'hand-p3', 'hand-p2'])])
 assert sum(1 for k in ('dev-k1', 'dev-k2', 'dev-k3') if state[k]['zone'] == 'dev-p2' and state[k].get('faceUp', True)) == 3
 step('special-army', 'special',
      "Avec ce Chevalier, Bruno en a joué trois, le minimum pour la carte Armée la plus puissante. Il est le premier, il la prend donc, et elle vaut deux points. Un joueur qui jouera plus de Chevaliers la lui reprendra.",
-     "With this knight, Bruno has played three, the minimum for the Largest Army card. He is the first, so he takes it, and it is worth two points. A player who plays more knights will take it from him.",
+     "With this Knight, Bruno has now played three, the minimum for the Largest Army card. He is the first, so he takes it, and it is worth two points. A player who plays more Knights will take it from him.",
      section='dev', title=('Armée la plus puissante', 'Largest Army'), refs=['s1#p5', 's2#Armée la plus puissante'],
      hl=['dev-k1', 'dev-k2', 'dev-k3'],
      beats=[beat("Il est le premier", "He is the first", do=lambda: put('sp-army', 'dev-p2', index=3), hl=['sp-army', 'specials', 'dev-p2'])])
@@ -656,13 +698,13 @@ step('special-road-building', 'special',
 assert longest_road('p3') == 5 and longest_road('p1') < 5 and longest_road('p2') < 5
 CHAIN = [k for k, v in state.items() if k.startswith('r-p3-') and v['zone'] == 'island']
 step('special-longest-road', 'special',
-     "La route de Chloé compte maintenant cinq tronçons d'affilée, sans compter les embranchements. Chloé prend donc la carte Route la plus longue, qui vaut deux points.",
-     "Chloé's road is now five segments long in a row, not counting branches. So Chloé takes the Longest Road card, worth two points.",
+     "La route de Chloé compte maintenant cinq routes d'affilée, sans compter les embranchements. Chloé prend donc la carte Route la plus longue, qui vaut deux points.",
+     "Chloé's road now has five pieces in a row, not counting branches. So Chloé takes the Longest Road card, worth two points.",
      section='dev', title=('Route la plus longue', 'Longest Road'), refs=['s1#p4', 's2#Route commerciale la plus longue'], hl=CHAIN,
      beats=[beat("Chloé prend", "So Chloé takes", do=lambda: put('sp-road', 'dev-p3', index=0), hl=CHAIN + ['sp-road', 'specials'])])
 step('special-dev-cards', 'special',
-     "Il existe d'autres cartes Progrès. Invention donne deux ressources au choix, et Monopole oblige les autres à te donner toutes leurs cartes d'une ressource. Quant aux cartes Point de victoire, elles restent cachées jusqu'à la victoire.",
-     "There are other progress cards. Year of Plenty gives you two resources of your choice, and Monopoly makes everyone else hand you all their cards of one resource. Victory point cards stay hidden until you win.",
+     "Il existe d'autres cartes Progrès. La carte Invention donne deux ressources au choix, et la carte Monopole oblige les autres joueurs à céder toutes leurs cartes d'une ressource à celui qui la joue. Quant aux cartes Point de victoire, elles restent cachées jusqu'à la victoire.",
+     "There are other progress cards. Year of Plenty gives two resources of the player's choice, and Monopoly makes every other player hand over all their cards of one resource. Victory point cards stay hidden until their owner wins.",
      section='dev', title=('Les autres cartes', 'The other cards'), refs=['s1#p5', 's2#Cartes Progrès'], hl=['aid', 'devdeck'],
      zt=("⚔️ Chevalier : déplace le voleur\n🛤️ Construction de routes : 2 routes\n🎁 Invention : 2 ressources\n💰 Monopole · ⭐ Point de victoire : 1",
          "⚔️ Knight: move the robber\n🛤️ Road Building: 2 roads\n🎁 Year of Plenty: 2 resources\n💰 Monopoly · ⭐ Victory point: 1"))
@@ -677,7 +719,7 @@ def harbor_take():
     ore_card = new_card('p1', 'ore')
 step('special-harbor', 'special',
      "On peut aussi commercer avec la réserve, qui échange toujours quatre cartes identiques contre une au choix. Alice a une colonie sur un port trois contre un. Elle ne donne donc que trois laines, et prend un minerai.",
-     "You can also trade with the bank, which always swaps four identical cards for one of your choice. Alice has a settlement on a three-for-one harbor. So she gives only three wool, and takes one ore.",
+     "Players can also trade with the bank, which always swaps four identical cards for one of their choice. Alice has a settlement on a three-for-one harbor. So she gives only three wool, and takes one ore.",
      section='maritime', title=('Commerce maritime et ports', 'Maritime trade and harbors'), refs=['s1#p4', 's1#Maritime Trade'],
      hl=['bank'],
      beats=[beat("Alice a une colonie", "Alice has a settlement", hl=['harbor', S_PORT]),
@@ -715,7 +757,7 @@ step('end-count', 'end',
 VP_N = 2
 assert pts['p2'] + VP_N == 10
 step('end-win', 'end',
-     "Bruno révèle alors ses deux cartes Point de victoire. Il a dix points pendant son tour, il gagne la partie. Un joueur qui atteint dix points hors de son tour doit attendre son propre tour pour gagner.",
+     "Bruno révèle alors ses deux cartes Point de victoire. Il a dix points pendant son tour, il gagne donc la partie. Un joueur qui atteint dix points hors de son tour doit attendre son propre tour pour gagner.",
      "Bruno then reveals his two victory point cards. He has ten points on his own turn, so he wins the game. A player who reaches ten points outside their turn must wait for their own turn to win.",
      title=('Victoire', 'Victory'), refs=['s1#p5'], hl=['dev-vp1', 'dev-vp2'], zt=SCORE(VP_N),
      beats=[beat("Bruno révèle", "Bruno then reveals", do=lambda: (put('dev-vp1', 'dev-p2', index=4), put('dev-vp2', 'dev-p2', index=5)),
@@ -730,8 +772,8 @@ sc = {
     '$schema': '../../schema/scenario.schema.json', 'schemaVersion': '0.1',
     'game': {
         'slug': 'catan', 'title': T('Catan', 'Catan'),
-        'tagline': T("Colonise l'île : récolte des ressources, construis routes, colonies et villes, et sois le premier à dix points.",
-                     "Settle the island: gather resources, build roads, settlements and cities, and be the first to ten points."),
+        'tagline': T("Chaque joueur colonise l'île, récolte des ressources, construit routes, colonies et villes, et tente d'être le premier à dix points.",
+                     "Players settle the island, gather resources, build roads, settlements and cities, and race to be the first to ten points."),
         'languages': ['fr', 'en'], 'players': [3, 4], 'durationMin': 75, 'age': 10, 'year': 1995,
         'publisher': 'Kosmos / Catan GmbH', 'designers': ['Klaus Teuber'],
         'sources': [
@@ -745,7 +787,7 @@ sc = {
         {'id': 'goal', 'title': T('But du jeu', 'Goal')},
         {'id': 'components', 'title': T('Matériel', 'Components')},
         {'id': 'setup', 'title': T('Mise en place', 'Setup')},
-        {'id': 'turn', 'title': T('Tour de jeu', 'Your turn'), 'sections': [
+        {'id': 'turn', 'title': T('Tour de jeu', 'Playing a turn'), 'sections': [
             {'id': 'round', 'title': T('Un tour', 'A turn')},
             {'id': 'production', 'title': T('Production', 'Production')},
             {'id': 'trade', 'title': T('Commerce', 'Trade')},

@@ -21,7 +21,7 @@ HAB_COLOR = {'forest': FOREST, 'grass': GRASS, 'wet': WET}
 NEST = {'bowl': '🥣', 'cavity': '🕳️', 'ground': '🌱', 'platform': '🪵', 'star': '⭐'}
 POWER = {
     'brown': ('#8b5a2b', '#fff', T('Activation', 'When activated')),
-    'white': ('#f3efe6', '#3a3a3a', T('Pose', 'When played')),
+    'white': ('#f3efe6', '#3a3a3a', T('Pose', 'When-played')),
     'pink': ('#d46a8c', '#fff', T('Entre 2 tours', 'Between turns')),
     'none': ('#e4ded2', '#8a8a8a', T('Aucun pouvoir', 'No power')),
 }
@@ -71,8 +71,8 @@ def mat_zones(pid, label, view=None):
              slots=True, places={'count': 8, 'size': [16, 16]}),
         dict(id=PZ('food', pid), kind='row', label=T('Nourriture', 'Food'), rect=[268, 552, 300, 50], slots=True),
         dict(id=PZ('first', pid), kind='slot', label=T('1er joueur', 'First player'), rect=[578, 552, 90, 50]),
-        dict(id=PZ('hand', pid), kind='hand', layout='fan', label=T('Main', 'Hand'), rect=[18, 612, 440, 130]),
-        dict(id=PZ('bonus', pid), kind='row', label=T('Cartes Bonus', 'Bonus cards'), rect=[468, 612, 200, 130]),
+        dict(id=PZ('hand', pid), kind='hand', secret=True, layout='fan', label=T('Main', 'Hand'), rect=[18, 612, 440, 130]),
+        dict(id=PZ('bonus', pid), kind='row', secret=True, label=T('Cartes Bonus', 'Bonus cards'), rect=[468, 612, 200, 130]),
     ]
     for z in zs[1:]: z['group'] = g
     return zs
@@ -392,6 +392,36 @@ def beat(fr, en, do=None, hl=None, end=None, seq=None, callouts=None, arrows=Non
     return dict(at=(fr, en), do=do, hl=hl, end=do is not None if end is None else end, seq=seq,
                 callouts=callouts, arrows=arrows, camera=camera)
 
+def dedupe(hl, st):
+    """Pas deux contours au même endroit : une pièce dont la zone est déjà allumée ne l'est pas en plus."""
+    zids = {z['id'] for z in zones}
+    lit_zones = {h['target'] for h in hl if h['target'] in zids}
+    out, seen = [], set()
+    for h in hl:
+        t = h['target']
+        if t in seen or (t in st and isinstance(st[t], dict) and st[t].get('zone') in lit_zones): continue
+        seen.add(t); out.append(h)
+    return out
+def announce(hl, d, before, after, prev_lit=()):
+    """Mises en valeur qui annoncent un geste : la pièce (ou sa zone de départ si beaucoup bougent), et la zone
+    d'arrivée des pièces qui changent de zone ; plus ce que le geste allume déjà, s'il est là avant lui."""
+    zids = {z['id'] for z in zones}
+    moved = [k for k in d if k in before]
+    lit = moved if len(moved) <= 4 else []
+    zone_of = lambda st, k: (st.get(k) or {}).get('zone') if isinstance(st.get(k), dict) else None
+    changed = [k for k in d if zone_of(before, k) != zone_of(after, k)]
+    dests = [zone_of(after, k) for k in changed if zone_of(after, k)]
+    origins = [] if lit else [zone_of(before, k) for k in changed if zone_of(before, k)]
+    own = [h for h in H(*(hl or [])) if (h['target'].split(':')[0].split('@')[0] in zids or h['target'].split(':')[0] in before)
+           and h['target'] not in prev_lit]   # déjà allumé à la phrase d'avant : on n'accumule pas
+    if len(set(dests)) > 3:   # changement de scène (plateau reposé) : seulement ce que le geste allume déjà
+        return dedupe(own, before)
+    pre = own + H(*lit) + H(*dict.fromkeys(dests + origins))
+    if lit:   # la pièce allumée montre son départ : pas sa zone de départ en plus
+        start = {zone_of(before, k) for k in lit} - set(dests)
+        pre = [h for h in pre if h['target'] not in start]
+    return dedupe(pre, before)
+
 def step(id, chapter, fr, en, title=None, section=None, refs=None, hl=(), arrows=(), callouts=(), full=False,
          player=None, camera=None, beats=(), seq=None):
     """État de l'étape = ce qui a été posé avant l'appel (temps 0). Chaque temps (beat) applique son « do »
@@ -432,12 +462,15 @@ def step(id, chapter, fr, en, title=None, section=None, refs=None, hl=(), arrows
         # Mise en valeur au début de la phrase qui suit un geste : même instant, on la joint au geste.
         if out and not b['do'] and not b['end'] and out[-1].get('end') and \
                 all(follows(out[-1]['at'][l], b['at'][i], txt) for i, (l, txt) in enumerate((('fr', fr), ('en', en)))):
+            # La voix passe à la phrase suivante : ses mises en valeur remplacent celles du geste qui se termine.
             e = out[-1]
-            if b['hl']:   # union : le geste garde son origine et sa destination, la phrase suivante ajoute son sujet
-                seen = {h['target'] for h in e.get('highlight', [])}
-                e['highlight'] = e.get('highlight', []) + [h for h in H(*b['hl']) if h['target'] not in seen]
-            for k in ('callouts', 'arrows', 'camera'):
-                if b[k]: e[k] = b[k]
+            if b['hl'] or b['callouts'] or b['arrows']:
+                e['highlight'] = dedupe(H(*(b['hl'] or [])), state)
+                for k in ('callouts', 'arrows'):
+                    if b[k]: e[k] = b[k]
+                    else: e.pop(k, None)
+                if not e['highlight']: e.pop('highlight')
+            if b['camera']: e['camera'] = b['camera']
             continue
         if b['do']: b['do']()
         e = {'at': T(*b['at'])}
@@ -450,6 +483,19 @@ def step(id, chapter, fr, en, title=None, section=None, refs=None, hl=(), arrows
         if b['hl']: e['highlight'] = H(*b['hl'])
         if b['arrows']: e['arrows'] = b['arrows']
         if b['callouts']: e['callouts'] = b['callouts']
+        if 'highlight' in e: e['highlight'] = dedupe(e['highlight'], state)
+        # Geste en fin de phrase pas encore annoncé : au début de sa phrase, on allume la pièce (son origine) et sa
+        # destination. Si la phrase précédente finit par un geste, c'est le même instant : on remplace ses mises
+        # en valeur (la voix est déjà passée à cette phrase).
+        if b['do'] and b['end'] and d and fr.index(b['at'][0]) > 0 and not (out and out[-1]['at'] == e['at'] and not out[-1].get('end')):
+            prev_lit = {h['target'] for h in (out[-1].get('highlight', []) if out else s.get('highlight', []))}
+            pre = announce(b['hl'], d, cur, state, prev_lit)
+            if pre:
+                if out and out[-1].get('end') and all(follows(out[-1]['at'][l], b['at'][i], txt) for i, (l, txt) in enumerate((('fr', fr), ('en', en)))):
+                    out[-1]['highlight'] = pre
+                    out[-1].pop('callouts', None); out[-1].pop('arrows', None)
+                else:
+                    out.append({'at': T(*b['at']), 'highlight': pre})
         out.append(e)
         cur = copy.deepcopy(state)
     if out: s['beats'] = out
@@ -563,39 +609,39 @@ def after_setup():
 after_setup()
 
 step('goal-aviary', 'goal',
-     "Dans Wingspan, tu attires des oiseaux sur ton plateau, encadré ici. Le plateau de ton adversaire, Bruno, est réduit dans le coin. Chaque oiseau posé dans un habitat rend plus forte l'action de cet habitat.",
-     "In Wingspan, you attract birds to your player mat, framed here. Your opponent Bruno's mat is shrunk in the corner. Each bird you place in a habitat makes that habitat's action stronger.",
-     title=('Ton plateau', 'Your mat'), hl=['mat-p1'],
-     beats=[beat("Le plateau de ton adversaire", "Your opponent Bruno's", hl=['mat-p2']),
-            beat("Chaque oiseau posé", "Each bird you place", hl=['line-forest', 'line-grass', 'line-wet'])])
+     "Dans Wingspan, chaque joueur attire des oiseaux sur son plateau. Celui d'Alice est encadré ici. Le plateau de son adversaire, Bruno, est réduit dans le coin. Chaque oiseau posé dans un habitat rend plus forte l'action de cet habitat.",
+     "In Wingspan, each player attracts birds to their player mat. Alice's mat is framed here. Her opponent Bruno's mat is shrunk in the corner. Each bird placed in a habitat makes that habitat's action stronger.",
+     title=('Le plateau d\'Alice', "Alice's mat"), hl=['mat-p1'],
+     beats=[beat("Le plateau de son adversaire", "Her opponent Bruno's", hl=['mat-p2']),
+            beat("Chaque oiseau posé", "Each bird placed", hl=['line-forest', 'line-grass', 'line-wet'])])
 step('goal-win', 'goal',
-     "La partie dure quatre manches. À la fin, ton plateau s'est rempli d'oiseaux, comme celui-ci. On compte les points des oiseaux posés sur ton plateau, de tes cartes Bonus et des objectifs de manche, plus un point par œuf posé sur un oiseau. Le plus haut total gagne.",
-     "The game lasts four rounds. By the end, your mat has filled up with birds, like this one. You score the birds on your mat, your bonus cards and the round goals, plus one point per egg on your birds. The highest total wins.",
+     "La partie dure quatre manches. À la fin, chaque plateau s'est rempli d'oiseaux, comme celui-ci. Chaque joueur compte les points de ses oiseaux, de ses cartes Bonus et des objectifs de manche, plus un point par œuf posé sur un oiseau. Le plus haut total gagne.",
+     "The game lasts four rounds. By the end, each mat has filled up with birds, like this one. Each player scores their birds, their bonus cards and the round goals, plus one point per egg on their birds. The highest total wins.",
      title=('Comment gagner', 'How to win'), hl=['goal-r1', 'goal-r2', 'goal-r3', 'goal-r4'],
      beats=[beat("À la fin", "By the end", do=final_board, hl=['mat-p1']),
-            beat("On compte", "You score", hl=['forest', 'grass', 'wet', 'bonus-p1', 'goals', 'e-1', 'e-3'])])
+            beat("Chaque joueur compte", "Each player scores", hl=['forest', 'grass', 'wet', 'bonus-p1', 'goals', 'e-1', 'e-3'])])
 
 # --- Plateau Joueur
 after_setup()
 SEC = 'mat'
 step('components-mat', 'components',
-     "Ton plateau a trois habitats, la forêt, la prairie et le marais. Chacun a cinq cases pour accueillir des oiseaux. À gauche, l'action de l'habitat. La forêt donne de la nourriture, la prairie des œufs, le marais des cartes.",
-     "Your mat has three habitats, forest, grassland and wetland. Each has five spaces to host birds. On the left is the habitat's action. The forest gives food, the grassland eggs, the wetland cards.",
+     "Chaque plateau a trois habitats, la forêt, la prairie et le marais. Chacun a cinq cases pour accueillir des oiseaux. À gauche se trouve l'action de l'habitat. La forêt donne de la nourriture, la prairie des œufs, le marais des cartes.",
+     "Each mat has three habitats, the forest, the grassland and the wetland. Each has five spaces to host birds. On the left is the habitat's action. The forest gives food, the grassland eggs, and the wetland cards.",
      section=SEC, title=('Trois habitats', 'Three habitats'), refs=['s1#p4'], hl=['line-forest', 'line-grass', 'line-wet'], full=True,
      beats=[beat("Chacun a cinq cases", "Each has five spaces", hl=['forest', 'grass', 'wet']),
             beat("À gauche", "On the left", hl=['act-forest', 'act-grass', 'act-wet'])])
 step('components-slots', 'components',
-     "Chaque case montre ce que rapporte l'action. Tu utilises toujours la case libre la plus à gauche. Plus l'habitat a d'oiseaux, plus l'action rapporte.",
-     "Each space shows what the action gives. You always use the leftmost empty space. The more birds a habitat has, the more its action gives.",
+     "Chaque case montre ce que rapporte l'action. On utilise toujours la case libre la plus à gauche. Plus l'habitat a d'oiseaux, plus l'action rapporte.",
+     "Each space shows what the action gives. A player always uses the leftmost empty space. The more birds a habitat has, the more its action gives.",
      section=SEC, title=('Des actions qui grandissent', 'Actions that grow'), refs=['s1#p4'], camera=['line-forest'],
      hl=['forest'],
-     beats=[beat("Tu utilises toujours", "You always use", hl=['s-forest-0'],
+     beats=[beat("On utilise toujours", "A player always uses", hl=['s-forest-0'],
                  callouts=[CO('s-forest-0', 'Forêt vide : 1 dé', 'Empty forest: 1 die', 'bottom')]),
             beat("Plus l'habitat", "The more birds", hl=['s-forest-0', 's-forest-2', 's-forest-4'],
                  callouts=[CO('s-forest-4', 'Avec 4 oiseaux en forêt : 3 dés', 'With 4 birds in the forest: 3 dice', 'bottom')])])
 step('components-trades', 'components',
-     "Une case sur deux propose en plus un échange, si tu le veux. En forêt, tu défausses une carte Oiseau pour un dé de plus. En prairie, une nourriture pour un œuf de plus. Au marais, un œuf pour une carte de plus.",
-     "Every other space also offers a trade, if you want it. In the forest, you discard a bird card for one more die. In the grassland, one food for one more egg. In the wetland, one egg for one more card.",
+     "Une case sur deux propose en plus un échange, au choix du joueur. En forêt, on peut défausser une carte Oiseau pour un dé de plus. En prairie, une nourriture pour un œuf de plus. Au marais, un œuf pour une carte de plus.",
+     "Every other space also offers an optional trade. In the forest, a player can discard a bird card for one more die. In the grassland, one food for one more egg. In the wetland, one egg for one more card.",
      section=SEC, title=('Les échanges', 'Trades'), refs=['s1#p7', 's1#p8', 's1#p9'],
      hl=['x-forest-1', 'x-grass-1', 'x-wet-1', 'x-forest-3', 'x-grass-3', 'x-wet-3'],
      beats=[beat("En forêt", "In the forest", hl=['x-forest-1'],
@@ -605,8 +651,8 @@ step('components-trades', 'components',
             beat("Au marais", "In the wetland", hl=['x-wet-1'],
                  callouts=[CO('x-wet-1', '1 œuf : 1 carte de plus', '1 egg: 1 more card', 'right')])])
 step('components-play-row', 'components',
-     "La ligne du haut sert à jouer un oiseau, c'est là que tu poses ton cube. Au-dessus de chaque colonne, son coût en œufs, le même pour les trois habitats. Le premier oiseau d'un habitat ne coûte aucun œuf, les suivants un ou deux.",
-     "The top row is for playing a bird, and that is where your cube goes. Above each column is its egg cost, the same for all three habitats. The first bird in a habitat costs no eggs, later ones cost one or two.",
+     "La ligne du haut sert à jouer un oiseau, c'est là que le joueur pose son cube. Au-dessus de chaque colonne figure son coût en œufs, le même pour les trois habitats. Le premier oiseau d'un habitat ne coûte aucun œuf, les suivants un ou deux.",
+     "The top row is for playing a bird, and that is where the player's cube goes. Above each column is its egg cost, the same for all three habitats. The first bird in a habitat costs no eggs, later ones cost one or two.",
      section=SEC, title=('Jouer un oiseau', 'Play a bird'), refs=['s1#p4', 's1#p6'], hl=['act-play', 'play'],
      beats=[beat("Au-dessus de chaque colonne", "Above each column", hl=['cost-0', 'cost-1', 'cost-2', 'cost-3', 'cost-4']),
             beat("Le premier oiseau", "The first bird", hl=['cost-0', 'line-forest'],
@@ -621,23 +667,23 @@ step('components-card', 'components',
      section=SEC, title=('Une carte Oiseau', 'A bird card'), refs=['s1#p6'], hl=['b-bluebird'],
      beats=[beat("Son nom", "Its name", hl=['b-bluebird:name'], callouts=[CO('b-bluebird:name', "Nom de l'oiseau", 'Bird name', 'right')])])
 step('components-card-play', 'components',
-     "En haut à gauche, son habitat. Tu ne peux le poser que dans la prairie. À côté, son coût en nourriture. Le signe plus veut dire qu'il faut tout payer, une barre oblique veut dire l'un ou l'autre.",
-     "Top left is its habitat. You can only place it in the grassland. Next to it is its food cost. A plus sign means you pay everything, a slash means one or the other.",
+     "En haut à gauche figure son habitat, et cet oiseau ne peut aller que dans la prairie. À côté se trouve son coût en nourriture. Le signe plus veut dire qu'il faut tout payer, une barre oblique veut dire l'un ou l'autre.",
+     "Top left is its habitat, so this bird can only go in the grassland. Next to it is its food cost. A plus sign means paying for everything, a slash means one or the other.",
      section=SEC, title=('Habitat et coût', 'Habitat and cost'), refs=['s1#p6'], hl=['b-bluebird:habitat'],
      callouts=[CO('b-bluebird:habitat', 'Habitat : prairie', 'Habitat: grassland', 'left')],
      beats=[beat("À côté", "Next to it", hl=['b-bluebird:cost'],
                  callouts=[CO('b-bluebird:cost', 'Coût : un invertébré et un fruit', 'Cost: one invertebrate and one fruit', 'right')])])
 step('components-card-points', 'components',
-     "La plume donne les points de l'oiseau à la fin de la partie. Le Merlebleu en rapporte quatre.",
-     "The feather gives the bird's points at the end of the game. The Bluebird scores four.",
+     "La plume indique les points de l'oiseau à la fin de la partie. Le Merlebleu en rapporte quatre.",
+     "The feather shows how many points the bird scores at the end of the game. The Bluebird is worth four.",
      section=SEC, title=('Ses points', 'Its points'), refs=['s1#p5'], hl=['b-bluebird:points'],
      callouts=[CO('b-bluebird:points', 'Points de fin de partie', 'End-game points', 'left')])
 step('components-card-eggs', 'components',
-     "Dessous, le type de nid, utile pour certains objectifs et cartes Bonus. Puis la limite d'œufs, cinq au plus sur cette carte. Chaque œuf rapporte un point et sert à payer tes oiseaux suivants.",
-     "Below is the nest type, which matters for some goals and bonus cards. Then the egg limit, five at most on this card. Each egg scores a point and helps pay for your next birds.",
+     "Dessous se trouve le type de nid, utile pour certains objectifs et cartes Bonus. Puis vient la limite d'œufs, cinq au plus sur cette carte. Chaque œuf rapporte un point et sert à payer les oiseaux suivants.",
+     "Below is the nest type, which matters for some goals and bonus cards. Then the egg limit, five at most on this card. Each egg scores a point and helps pay for later birds.",
      section=SEC, title=('Nid et œufs', 'Nest and eggs'), refs=['s1#p8'], hl=['b-bluebird:nest'],
      callouts=[CO('b-bluebird:nest', 'Nid en cavité', 'Cavity nest', 'left')],
-     beats=[beat("Puis la limite", "Then the egg limit", hl=['b-bluebird:eggs'],
+     beats=[beat("Puis vient la limite", "Then the egg limit", hl=['b-bluebird:eggs'],
                  callouts=[CO('b-bluebird:eggs', 'Cinq œufs au plus', 'Five eggs at most', 'left')])])
 step('components-card-wingspan', 'components',
      "L'envergure, en centimètres, sert à comparer la taille des oiseaux pour certains pouvoirs.",
@@ -646,8 +692,8 @@ step('components-card-wingspan', 'components',
      callouts=[CO('b-bluebird:wingspan', 'Envergure : 36 cm', 'Wingspan: 36 cm', 'right')])
 show('b-bluebird', 5, 80, 2.3); show('b-gnat', 240, 80, 2.3); show('b-kingbird', 475, 80, 2.3)
 step('components-powers', 'components',
-     "Le pouvoir est en bas, et sa couleur dit quand il agit. Blanc, une seule fois, quand tu poses l'oiseau. Marron, chaque fois que tu utilises l'action de son habitat. Rose, pendant le tour d'un adversaire.",
-     "The power is at the bottom, and its color says when it works. White, only once, when you play the bird. Brown, each time you use its habitat's action. Pink, during an opponent's turn.",
+     "Le pouvoir est en bas, et sa couleur indique quand il agit. Blanc, il agit une seule fois, quand l'oiseau est joué. Marron, il agit chaque fois que l'action de son habitat est utilisée. Rose, il agit pendant le tour d'un adversaire.",
+     "The power is at the bottom, and its color shows when it triggers. White powers work only once, when the bird is played. Brown powers work each time its habitat's action is used. Pink powers work during an opponent's turn.",
      section=SEC, title=('Trois sortes de pouvoirs', 'Three kinds of powers'), refs=['s1#p10'],
      hl=['b-bluebird:power', 'b-gnat:power', 'b-kingbird:power'],
      beats=[beat("Blanc", "White", hl=['b-bluebird:power'],
@@ -655,7 +701,7 @@ step('components-powers', 'components',
             beat("Marron", "Brown", hl=['b-gnat:power'],
                  callouts=[CO('b-gnat:power', "Marron : à chaque action de son habitat", "Brown: on each action of its habitat", 'bottom')]),
             beat("Rose", "Pink", hl=['b-kingbird:power'],
-                 callouts=[CO('b-kingbird:power', 'Rose : une fois entre deux de tes tours', 'Pink: once between your turns', 'bottom')])])
+                 callouts=[CO('b-kingbird:power', 'Rose : une fois entre deux tours du joueur', "Pink: once between its owner's turns", 'bottom')])])
 
 # --- Matériel commun
 SEC = 'common'
@@ -672,18 +718,18 @@ step('components-common', 'components',
             beat("Le plateau Objectifs", "The goal board", hl=['goals']),
             beat("Et les cartes Bonus", "And the bonus cards", hl=['bonus-box'])])
 step('components-food', 'components',
-     "Il y a cinq nourritures, l'invertébré, la graine, le poisson, le fruit et le rongeur. Les dés de la mangeoire montrent celles que tu peux prendre. Une face coupée en diagonale est au choix, invertébré ou graine.",
-     "There are five foods, invertebrate, seed, fish, fruit and rodent. The birdfeeder dice show which ones you can take. A face split diagonally is your choice, invertebrate or seed.",
+     "Il y a cinq sortes de nourriture, l'invertébré, la graine, le poisson, le fruit et le rongeur. Les dés de la mangeoire montrent celles que l'on peut prendre. Une face coupée en diagonale laisse le choix, invertébré ou graine.",
+     "There are five food types, invertebrate, seed, fish, fruit and rodent. The birdfeeder dice show which ones a player can take. A face split diagonally offers a choice, invertebrate or seed.",
      section=SEC, title=('La nourriture', 'Food'), refs=['s1#p6', 's1#p7'],
      hl=['sup-worm', 'sup-seed', 'sup-fish', 'sup-fruit', 'sup-rodent'],
      beats=[beat("Les dés de la mangeoire", "The birdfeeder dice", hl=['feeder']),
-            beat("Une face coupée", "A face split", hl=['d5'], callouts=[CO('d5', 'Au choix : 🐛 ou 🌾', 'Your choice: 🐛 or 🌾', 'bottom')])])
+            beat("Une face coupée", "A face split", hl=['d5'], callouts=[CO('d5', 'Au choix : 🐛 ou 🌾', 'Either: 🐛 or 🌾', 'bottom')])])
 step('components-goals', 'components',
-     "Le plateau Objectifs a une tuile par manche. À la fin de chaque manche, on classe les joueurs sur sa tuile. Le premier marque le plus de points, et le barème monte de manche en manche.",
-     "The goal board has one tile per round. At the end of each round, players are ranked on its tile. First place scores the most, and the points grow from round to round.",
+     "Le plateau Objectifs a une tuile par manche. À la fin de chaque manche, on classe les joueurs sur la tuile de cette manche. Le premier marque le plus de points, et le barème monte de manche en manche.",
+     "The goal board has one tile per round. At the end of each round, players are ranked on that round's tile. First place scores the most, and the points grow from round to round.",
      section=SEC, title=('Les objectifs de manche', 'Round goals'), refs=['s1#p11'], hl=['g1', 'g2', 'g3', 'g4'],
      beats=[beat("À la fin de chaque manche", "At the end of each round", hl=['goal-r1'],
-                 callouts=[CO('g1', 'Manche 1 : le plus d’oiseaux en forêt', 'Round 1: most birds in the forest', 'top')]),
+                 callouts=[CO('g1', "Manche 1 : le plus d'oiseaux en forêt", 'Round 1: most birds in the forest', 'top')]),
             beat("Le premier marque", "First place scores", hl=['gp1-1', 'gp4-1'],
                  callouts=[CO('gp4-1', '4 points en manche 1, 7 en manche 4', '4 points in round 1, 7 in round 4', 'bottom')])])
 
@@ -702,10 +748,10 @@ def roll():
     for d in ['d1', 'd2', 'd3', 'd4', 'd5']: put(d, 'feeder'); feeder.append(d)
 step('setup-board', 'setup',
      "On mélange les cartes Oiseau en une pioche, et on en retourne trois sur le plateau Oiseaux. On lance les cinq dés dans la mangeoire. Enfin, chaque manche reçoit une tuile Objectif tirée au hasard.",
-     "Shuffle the bird cards into a deck, and turn three face up on the bird tray. Roll the five dice into the birdfeeder. Finally, each round gets a goal tile drawn at random.",
+     "The bird cards are shuffled into a deck, and three are turned face up on the bird tray. The five dice are rolled into the birdfeeder. Finally, each round gets a goal tile drawn at random.",
      title=('Le matériel commun', 'Shared components'), refs=S1, full=True, hl=['cards-box'],
-     beats=[beat("On mélange", "Shuffle", do=deal_tray, hl=['deck', 'tray']),
-            beat("On lance", "Roll", do=roll, hl=['feeder']),
+     beats=[beat("On mélange", "The bird cards are shuffled", do=deal_tray, hl=['deck', 'tray']),
+            beat("On lance", "The five dice", do=roll, hl=['feeder']),
             beat("Enfin", "Finally", hl=['goals'])])
 def deal():
     for pid, pl, birds, bonus in (('p1', A, ['b-gnat', 'b-bluebird', 'b-pelican', 'b-warbler', 'b-kestrel'], ['bonus-1', 'bonus-2']),
@@ -718,12 +764,12 @@ def deal():
 step('setup-deal', 'setup',
      "Chaque joueur prend un plateau et huit cubes Action. Il reçoit deux cartes Bonus, cinq cartes Oiseau et cinq jetons Nourriture, un de chaque sorte.",
      "Each player takes a mat and eight action cubes. They get two bonus cards, five bird cards and five food tokens, one of each kind.",
-     title=('Ce que chacun reçoit', 'What you get'), refs=S1, hl=['cubes-p1', 'mat-p2'],
+     title=('Ce que chacun reçoit', 'What each player gets'), refs=S1, hl=['cubes-p1', 'mat-p2'],
      beats=[beat("Il reçoit", "They get", do=deal, hl=['bonus-p1', 'hand-p1', 'food-p1', 'mat-p2'],
                  seq=[['bonus-*'], ['@hand-p1', '@hand-p2'], ['f-*']])])
 step('setup-keep-choose', 'setup',
-     "Tu gardes autant d'oiseaux que tu veux, mais chaque oiseau gardé te coûte un de tes cinq jetons Nourriture. Alice garde trois oiseaux et défausse donc trois nourritures. Elle garde l'invertébré et le fruit dont ses oiseaux ont besoin.",
-     "You keep as many birds as you like, but each bird you keep costs one of your five food tokens. Alice keeps three birds, so she gives up three foods. She keeps the invertebrate and the fruit her birds need.",
+     "Chaque joueur garde autant d'oiseaux qu'il veut, mais chaque oiseau gardé lui coûte un de ses cinq jetons Nourriture. Alice garde trois oiseaux et défausse donc trois nourritures. Elle garde l'invertébré et le fruit dont ses oiseaux ont besoin.",
+     "Each player keeps as many birds as they like, but each bird kept costs one of their five food tokens. Alice keeps three birds, so she gives up three foods. She keeps the invertebrate and the fruit her birds need.",
      title=('Garder ses cartes', 'Keeping cards'), refs=S1, hl=['hand-p1', 'food-p1'],
      beats=[beat("Alice garde", "Alice keeps",
                  hl=['b-gnat', 'b-bluebird', 'b-pelican', 'f-worm-1', 'f-fruit-1',
@@ -735,7 +781,7 @@ def keep(pl, birds_out, food_out, bonus_out=None):
     for f in food_out: drop(f); pl.food.remove(f.split('-')[1])
     if bonus_out: discard(bonus_out, 'bonus-discard')
 step('setup-keep', 'setup',
-     "Elle défausse ses deux autres oiseaux et rend trois nourritures à la réserve. Elle garde aussi une carte Bonus sur deux, et défausse l'autre. Bruno fait ses choix de son côté.",
+     "Elle défausse ses deux autres oiseaux et rend trois nourritures à la réserve. Elle garde aussi une de ses deux cartes Bonus, et défausse l'autre. Bruno fait ses choix de son côté.",
      "She discards her other two birds and returns three foods to the supply. She also keeps one of her two bonus cards and discards the other. Bruno makes his own choices.",
      title=('Défausser le reste', 'Discarding the rest'), refs=S1, hl=['hand-p1', 'food-p1', 'discard', 'supply'],
      beats=[beat("Elle défausse", "She discards", do=lambda: keep(A, ['b-warbler', 'b-kestrel'], ['f-seed-1', 'f-fish-1', 'f-rodent-1']),
@@ -761,11 +807,11 @@ step('turn-round', 'turn',
             beat("Avec huit cubes", "With eight cubes", hl=['cubes-p1'],
                  callouts=[CO('cubes-p1', '8 cubes = 8 tours', '8 cubes = 8 turns', 'top')])])
 step('turn-actions', 'turn',
-     "À ton tour, tu poses un seul cube pour faire une seule action. Soit tu joues un oiseau de ta main. Soit tu utilises l'action d'un habitat, pour gagner de la nourriture, pondre des œufs ou piocher des cartes.",
-     "On your turn, you place a single cube to take a single action. Either you play a bird from your hand. Or you use a habitat's action, to gain food, lay eggs or draw cards.",
+     "À son tour, chaque joueur pose un seul cube pour faire une seule action. Soit il joue un oiseau de sa main. Soit il utilise l'action d'un habitat, pour gagner de la nourriture, pondre des œufs ou piocher des cartes.",
+     "On their turn, each player places a single cube to take a single action. They can play a bird from their hand. Or they can use a habitat's action, to gain food, lay eggs or draw cards.",
      section=SEC, title=('Un tour, une action', 'One turn, one action'), refs=['s1#p4'], hl=['cubes-p1'],
-     beats=[beat("Soit tu joues", "Either you play", hl=['act-play', 'play', 'hand-p1']),
-            beat("Soit tu utilises", "Or you use", hl=['act-forest', 'act-grass', 'act-wet'])])
+     beats=[beat("Soit il joue", "They can play", hl=['act-play', 'play', 'hand-p1']),
+            beat("Soit il utilise", "Or they can use", hl=['act-forest', 'act-grass', 'act-wet'])])
 
 # --- Tour 1
 SEC = 'play'
@@ -802,11 +848,11 @@ col, n, _ = A.action('forest'); assert (col, n) == (1, 1)
 def a2_take():
     take_die('d1', 'worm'); put('d1', 'feeder-out'); gain_food(A, 'f-worm-2')
 step('turn-food', 'turn',
-     "Retour sur le plateau d'Alice, pour son deuxième tour avec un nouveau cube. Elle prend de la nourriture. Sa forêt a un oiseau, son cube va donc sur la deuxième case, qui donne un dé. Elle sort le dé invertébré de la mangeoire et prend ce jeton dans la réserve.",
-     "Back to Alice's mat, for her second turn with a new cube. She gains food. Her forest has one bird, so her cube goes on the second space, which gives one die. She takes the invertebrate die out of the feeder and takes that token from the supply.",
+     "Retour sur le plateau d'Alice, pour son deuxième tour avec un nouveau cube. Elle prend de la nourriture. Sa forêt a un oiseau, son cube va donc sur la deuxième case, qui donne un dé. Elle sort de la mangeoire le dé qui montre un invertébré, et prend le jeton Invertébré dans la réserve.",
+     "Back to Alice's mat, for her second turn with a new cube. She gains food. Her forest has one bird, so her cube goes on the second space, which gives one die. She removes the invertebrate die from the feeder and takes a matching token from the supply.",
      section=SEC, title=('Alice prend un dé', 'Alice takes a die'), refs=['s1#p4', 's1#p7'], player='p1', hl=['mat-p1'],
      beats=[beat("Sa forêt a un oiseau", "Her forest has one bird", do=lambda: cube_on('cube-2', 'forest', 1), hl=['line-forest', 's-forest-1']),
-            beat("Elle sort", "She takes the invertebrate", do=a2_take, hl=['d1', 'feeder', 'f-worm-2', 'sup-worm'],
+            beat("Elle sort", "She removes the invertebrate", do=a2_take, hl=['d1', 'feeder', 'f-worm-2', 'sup-worm'],
                  seq=[['d1'], ['f-worm-2']])])
 visited, active = A.brown_right_to_left('forest'); assert visited == ['b-gnat'] and active == ['b-gnat']
 step('turn-food-power', 'turn',
@@ -839,19 +885,19 @@ col, n, _ = A.action('grass'); assert (col, n) == (0, 2)
 def a3_lay():
     A.lay('b-gnat', 2); egg_on('e-1', 'forest', 0, 0); egg_on('e-2', 'forest', 0, 1); put('cube-3', 'act-grass')
 step('turn-eggs', 'turn',
-     "Retour chez Alice, qui pond des œufs. Sa prairie est vide, son cube va donc sur la première case, qui donne deux œufs. Les œufs vont sur n'importe lesquels de ses oiseaux, sans dépasser leur limite. Elle met les deux sur le Gobemoucheron, qui en accepte trois.",
-     "Back to Alice, who lays eggs. Her grassland is empty, so her cube goes on the first space, which gives two eggs. Eggs go on any of her birds, up to each one's limit. She puts both on the Gnatcatcher, which holds three.",
+     "Retour chez Alice, qui pond des œufs. Sa prairie est vide, son cube va donc sur la première case, qui donne deux œufs. Elle peut poser les œufs sur n'importe quel oiseau, sans dépasser sa limite. Elle met les deux sur le Gobemoucheron, qui en accepte trois.",
+     "Back to Alice, who lays eggs. Her grassland is empty, so her cube goes on the first space, which gives two eggs. She can place eggs on any of her birds, up to each bird's limit. She puts both on the Gnatcatcher, which holds three.",
      section=SEC, title=('Alice pond', 'Alice lays eggs'), refs=['s1#p8'], player='p1', hl=['mat-p1'],
      beats=[beat("Sa prairie est vide", "Her grassland is empty", do=lambda: cube_on('cube-3', 'grass', 0), hl=['line-grass', 'cube-3']),
-            beat("Les œufs vont", "Eggs go", hl=['b-gnat:eggs', 'sup-egg']),
+            beat("Elle peut poser", "She can place", hl=['b-gnat:eggs', 'sup-egg']),
             beat("Elle met les deux", "She puts both", do=a3_lay, hl=['b-gnat', 'e-1', 'e-2', 'sup-egg'],
                  seq=[['e-*'], ['cube-3']])])
 col, n, _ = B.action('grass'); assert (col, n) == (0, 2)
 def b3_lay():
     B.lay('b-y4', 2); egg_on('eb-1', 'wet', 0, 0, 'p2'); egg_on('eb-2', 'wet', 0, 1, 'p2'); put('cube-b3', 'act-grass-p2')
 step('turn-bruno-3', 'turn',
-     "Passons au plateau de Bruno, qui pond aussi. Sa prairie est vide, il gagne donc deux œufs. Il les pose sur son oiseau de marais, qui ne peut pas en porter plus.",
-     "Over to Bruno's mat, where he lays eggs too. His grassland is empty, so he gets two eggs. He puts them on his wetland bird, which can't hold any more.",
+     "Passons au plateau de Bruno, qui pond aussi. Sa prairie est vide, il gagne donc deux œufs. Il les pose sur son oiseau de marais, qui en porte deux au plus.",
+     "Over to Bruno's mat, where he lays eggs too. His grassland is empty, so he gets two eggs. He puts them on his wetland bird, which holds two at most.",
      section=SEC, title=('Bruno pond', 'Bruno lays eggs'), refs=['s1#p8'], player='p2', hl=['mat-p2'],
      beats=[beat("Sa prairie est vide", "His grassland is empty", do=lambda: cube_on('cube-b3', 'grass', 0, 'p2'), hl=['grass-p2', 'cube-b3']),
             beat("Il les pose", "He puts them", do=b3_lay, hl=['b-y4', 'eb-1', 'eb-2'], seq=[['eb-*'], ['cube-b3']])])
@@ -879,8 +925,8 @@ def b4_draw():
     put('b-d2', 'hand-p2', index=1, faceUp=True); put('b-d6', 'hand-p2', index=2, faceUp=True); B.hand += ['b-d2', 'b-d6']
     put('cube-b4', 'act-wet-p2')
 step('turn-bruno-4', 'turn',
-     "Passons au plateau de Bruno, qui pioche à son tour. Son marais a un oiseau, sa case donne une carte et propose un échange. Bruno défausse un œuf pour une carte de plus. Il prend les deux cartes sur la pioche.",
-     "Over to Bruno's mat, where he draws too. His wetland has one bird, so its space gives one card and offers a trade. Bruno discards an egg for one more card. He takes both cards from the top of the deck.",
+     "Passons au plateau de Bruno, qui pioche à son tour. Son marais a un oiseau, la case suivante donne donc une carte et propose un échange. Bruno défausse un œuf pour une carte de plus. Il prend les deux cartes sur la pioche.",
+     "Over to Bruno's mat, where he draws too. His wetland has one bird, so the next space gives one card and offers a trade. Bruno discards an egg for one more card. He takes both cards from the top of the deck.",
      section=SEC, title=('Bruno fait un échange', 'Bruno makes a trade'), refs=['s1#p9'], player='p2', hl=['mat-p2'],
      beats=[beat("Son marais a un oiseau", "His wetland has one bird", do=lambda: cube_on('cube-b4', 'wet', 1, 'p2'),
                  hl=['wet-p2', 'cube-b4', 'p2-x-wet-1']),
@@ -891,7 +937,7 @@ step('turn-bruno-4', 'turn',
 SEC = 'egg-cost'
 step('turn-egg-cost-choose', 'turn',
      "Retour chez Alice. Elle joue le Tyran tritri dans sa forêt, sur la deuxième case. Il coûte un invertébré ou un fruit, au choix. Et la deuxième colonne coûte un œuf, pris sur n'importe lequel de ses oiseaux.",
-     "Back to Alice. She plays the Eastern Kingbird in her forest, on the second space. It costs an invertebrate or a fruit, her choice. And the second column costs one egg, taken from any of her birds.",
+     "Let's go back to Alice's mat. She plays the Eastern Kingbird in her forest, on the second space. It costs an invertebrate or a fruit, her choice. And the second column costs one egg, taken from any of her birds.",
      section=SEC, title=('Un oiseau en deuxième colonne', 'A bird in the second column'), refs=['s1#p6'], player='p1', hl=['mat-p1'],
      beats=[beat("Elle joue", "She plays", hl=['b-kingbird', 's-forest-1'], arrows=[AR('b-kingbird', 's-forest-1')]),
             beat("Il coûte", "It costs", hl=['b-kingbird:cost', 'f-worm-3', 'f-fruit-1']),
@@ -919,8 +965,8 @@ step('turn-bruno-5', 'turn',
                  hl=['b-bruno', 'forest-p2'], seq=[['cube-b5'], ['f-seed-b1'], ['b-bruno', 'p2-s-*']])])
 assert 'forest' in stat('b-bruno', 'habs') and stat('b-kingbird', 'power') == 'pink'
 step('turn-pink', 'turn',
-     "Retour chez Alice. Pendant le tour de Bruno, le pouvoir rose de son Tyran s'est déclenché, car un oiseau de forêt a été joué. Alice gagne un invertébré de la réserve. Ce pouvoir ne sert qu'une fois entre deux de ses tours.",
-     "Back to Alice. During Bruno's turn, her Kingbird's pink power triggered, because a forest bird was played. Alice gains an invertebrate from the supply. This power works only once between two of her turns.",
+     "Retour chez Alice. Pendant le tour de Bruno, le pouvoir rose du Tyran d'Alice s'est déclenché, car un oiseau de forêt a été joué. Alice gagne un invertébré de la réserve. Ce pouvoir ne sert qu'une fois entre deux de ses tours.",
+     "Let's go back to Alice's mat. During Bruno's turn, her Kingbird's pink power triggered, because a forest bird was played. Alice gains an invertebrate from the supply. This power works only once between two of her turns.",
      section=SEC, title=('Alice réagit', 'Alice reacts'), refs=['s1#p10'], player='p1', hl=['mat-p1'],
      beats=[beat("Pendant le tour", "During Bruno's turn", hl=['b-kingbird:power', 'b-bruno'], arrows=[AR('b-bruno', 'b-kingbird')]),
             beat("Alice gagne", "Alice gains", do=lambda: gain_food(A, 'f-worm-4'), hl=['b-kingbird:power', 'f-worm-4', 'sup-worm']),
@@ -931,7 +977,7 @@ step('turn-pink', 'turn',
 SEC = 'white'
 step('turn-white-choose', 'turn',
      "Alice joue ensuite le Merlebleu azuré dans sa prairie vide, donc sans œuf à payer. Il coûte un invertébré et un fruit, et elle a les deux.",
-     "Next, Alice plays the Mountain Bluebird in her empty grassland, so no eggs to pay. It costs an invertebrate and a fruit, and she has both.",
+     "Next, Alice plays the Mountain Bluebird in her empty grassland, so there are no eggs to pay. It costs an invertebrate and a fruit, and she has both.",
      section=SEC, title=('Alice choisit', 'Alice chooses'), refs=['s1#p6'], hl=['b-bluebird', 's-grass-0'],
      arrows=[AR('b-bluebird', 's-grass-0')],
      beats=[beat("Il coûte", "It costs", hl=['b-bluebird:cost', 'f-worm-2', 'f-fruit-1'])])
@@ -941,7 +987,7 @@ assert grass_in_hand == [], grass_in_hand
 step('turn-white', 'turn',
      "Alice pose son cube et paie ses deux nourritures. Puis elle pose le Merlebleu dans sa prairie. Son pouvoir blanc n'agit qu'à ce moment. Il lui permettrait de jouer un second oiseau de prairie, mais elle n'en a pas en main.",
      "Alice places her cube and pays her two foods. Then she places the Bluebird in her grassland. Its white power works only now. It would let her play a second grassland bird, but she has none in hand.",
-     section=SEC, title=('Pouvoir de pose', 'When played power'), refs=['s1#p10'], hl=['cubes-p1'],
+     section=SEC, title=('Pouvoir de pose', 'When-played power'), refs=['s1#p10'], hl=['cubes-p1'],
      beats=[beat("Alice pose", "Alice places", do=lambda: (cube_play('cube-6', 0), spend(A, 'f-worm-2', 'f-fruit-1')),
                  hl=['cube-6', 'food-p1'], seq=[['cube-6'], ['f-*']]),
             beat("Puis elle pose", "Then she places", do=lambda: bird_in_row('b-bluebird', 'grass', 0), hl=['b-bluebird']),
@@ -956,15 +1002,15 @@ assert stat('b-bruno', 'power') != 'brown'
 def b6_take():
     take_die('d4', 'fruit'); put('d4', 'feeder-out'); gain_food(B, 'f-fruit-b2'); put('cube-b6', 'act-forest-p2')
 step('special-bruno-6', 'special',
-     "Passons au plateau de Bruno, qui prend de la nourriture. Sa forêt a un oiseau, sa case donne donc un dé. Il prend le fruit, et il ne reste que deux graines dans la mangeoire.",
-     "Over to Bruno's mat, where he gains food. His forest has one bird, so its space gives one die. He takes the fruit, leaving only two seeds in the feeder.",
+     "Passons au plateau de Bruno, qui prend de la nourriture. Sa forêt a un oiseau, la case suivante donne donc un dé. Il prend le fruit, et il ne reste que deux graines dans la mangeoire.",
+     "Over to Bruno's mat, where he gains food. His forest has one bird, so the next space gives one die. He takes the fruit, leaving only two seeds in the feeder.",
      section=SEC, title=('Bruno prend le fruit', 'Bruno takes the fruit'), refs=['s1#p7'], player='p2', hl=['mat-p2'],
      beats=[beat("Sa forêt a un oiseau", "His forest has one bird", do=lambda: cube_on('cube-b6', 'forest', 1, 'p2'), hl=['forest-p2', 'cube-b6']),
             beat("Il prend le fruit", "He takes the fruit", do=b6_take, hl=['feeder', 'f-fruit-b2'], seq=[['d4'], ['f-fruit-b2'], ['cube-b6']])])
 assert feeder == ['d2', 'd3'] and all_same_face()
 step('special-feeder-same', 'special',
-     "Retour chez Alice, qui veut prendre de la nourriture. Tous les dés de la mangeoire montrent la même face, la graine. Dans ce cas, même s'il ne reste qu'un seul dé, tu peux relancer les cinq dés avant de te servir, si tu le veux.",
-     "Back to Alice, who wants to gain food. All the dice in the feeder show the same face, seed. In that case, even if only one die is left, you may reroll all five dice before taking any, if you want.",
+     "Retour chez Alice, qui veut prendre de la nourriture. Tous les dés de la mangeoire montrent la même face, la graine. Dans ce cas, même s'il ne reste qu'un seul dé, le joueur peut relancer les cinq dés avant de se servir, s'il le veut.",
+     "Back to Alice, who wants to gain food. All the dice in the feeder show the same face, seed. In that case, even if only one die is left, the player may reroll all five dice before taking any, if they wish.",
      section=SEC, title=('Tous les dés pareils', 'All dice the same'), refs=['s1#p7'], player='p1', hl=['mat-p1'],
      beats=[beat("Tous les dés", "All the dice", hl=['feeder', 'd2', 'd3']),
             beat("Dans ce cas", "In that case", hl=['feeder', 'feeder-out'])])
@@ -976,8 +1022,8 @@ def reroll():
         idx = state[d]['index']; drop(d); put('r' + d[1:], 'feeder', index=idx)
     feeder = ['r1', 'r2', 'r3', 'r4', 'r5']
 step('special-feeder-reroll', 'special',
-     "Alice choisit de relancer, et remet les cinq dés dans la mangeoire. Puis elle les relance. Une mangeoire vide, elle, se relance toujours, sans choix.",
-     "Alice chooses to reroll, and puts all five dice back in the feeder. Then she rolls them. An empty feeder, though, is always rerolled, no choice.",
+     "Alice choisit de relancer, et remet les cinq dés dans la mangeoire. Puis elle les relance. Une mangeoire vide, elle, est toujours relancée, sans choix.",
+     "Alice chooses to reroll, and puts all five dice back in the feeder. Then she rolls them. An empty feeder, though, is always rerolled, with no choice.",
      section=SEC, title=('Relancer', 'Rerolling'), refs=['s1#p7'], hl=['feeder', 'feeder-out'],
      beats=[beat("Alice choisit", "Alice chooses", do=back_in, hl=['feeder']),
             beat("Puis elle les relance", "Then she rolls", do=reroll, hl=['feeder']),
@@ -989,7 +1035,7 @@ def a7_take():
 step('special-feeder-take', 'special',
      "Sa forêt a deux oiseaux, son cube va donc sur la première case libre, la troisième, qui donne deux dés. Elle prend un poisson et une graine.",
      "Her forest has two birds, so her cube goes on the first empty space, the third one, which gives two dice. She takes a fish and a seed.",
-     section=SEC, title=('Deux dés', 'Two dice'), refs=['s1#p7'], hl=['line-forest'],
+     section=SEC, title=('Deux dés', 'Two dice'), refs=['s1#p7'], hl=['line-forest', 'cube-7'],
      beats=[beat("Sa forêt a deux", "Her forest has two", do=lambda: cube_on('cube-7', 'forest', 2), hl=['line-forest', 'cube-7']),
             beat("Elle prend", "She takes", do=a7_take, hl=['feeder', 'f-fish-2', 'f-seed-2'], seq=[['r1', 'r2'], ['f-*']])])
 SEC = 'hop'
@@ -1008,7 +1054,7 @@ step('special-hop-brown', 'special',
             beat("Son pouvoir marron", "Its brown power", do=lambda: gain_food(A, 'f-worm-5'), hl=['b-gnat:power', 'f-worm-5', 'sup-worm'])])
 step('special-hop-end', 'special',
      "Le cube finit tout à gauche, sur l'action de la forêt.",
-     "The cube ends all the way to the left, on the forest action.",
+     "The cube ends up all the way on the left, on the forest action.",
      section=SEC, title=("Sur l'action", 'On the action'), refs=['s1#p4'], hl=['cube-7'],
      beats=[beat("Le cube finit", "The cube ends", do=lambda: put('cube-7', 'act-forest'), hl=['cube-7', 'act-forest'])])
 col, n, trade = B.action('wet'); assert (col, n) == (1, 1)
@@ -1016,24 +1062,24 @@ assert stat('b-y4', 'power') == 'pink'
 def b7_draw():
     put('b-d7', 'hand-p2', index=3, faceUp=True); B.hand.append('b-d7')
 step('special-bruno-7', 'special',
-     "Passons au plateau de Bruno, qui pioche au marais. Sa case donne une carte, il la prend sur la pioche. Son cube revient ensuite sur son oiseau de marais. Ce pouvoir est rose, il ne s'active pas pendant son propre tour.",
-     "Over to Bruno's mat, where he draws in his wetland. His space gives one card, which he takes from the deck. His cube then moves back onto his wetland bird. That power is pink, so it does not trigger on his own turn.",
-     section=SEC, title=('Un pouvoir rose à son tour', 'A pink power on your turn'), refs=['s1#p9', 's1#p10'], player='p2', hl=['mat-p2'],
-     beats=[beat("Sa case donne", "His space gives", do=lambda: (cube_on('cube-b7', 'wet', 1, 'p2'), b7_draw()),
+     "Passons au plateau de Bruno, qui pioche au marais. La case suivante donne une carte, qu'il prend sur la pioche. Son cube revient ensuite sur son oiseau de marais. Le pouvoir de cet oiseau est rose, il ne s'active donc pas pendant son propre tour.",
+     "Over to Bruno's mat, where he draws cards with his wetland. The next space gives one card, which he takes from the deck. His cube then moves back onto his wetland bird. That bird's power is pink, so it does not trigger on his own turn.",
+     section=SEC, title=('Un pouvoir rose au tour de Bruno', "A pink power on Bruno's turn"), refs=['s1#p9', 's1#p10'], player='p2', hl=['mat-p2'],
+     beats=[beat("La case suivante donne", "The next space gives", do=lambda: (cube_on('cube-b7', 'wet', 1, 'p2'), b7_draw()),
                  hl=['wet-p2', 'deck', 'hand-p2'], seq=[['cube-b7'], ['b-d7']]),
             beat("Son cube revient", "His cube then", do=lambda: cube_on('cube-b7', 'wet', 0, 'p2'), hl=['cube-b7', 'b-y4']),
-            beat("Ce pouvoir est rose", "That power is pink", do=lambda: put('cube-b7', 'act-wet-p2'),
+            beat("Le pouvoir de cet oiseau", "That bird's power", do=lambda: put('cube-b7', 'act-wet-p2'),
                  hl=[{'target': 'b-y4:power', 'style': 'danger'}, 'act-wet-p2'])])
 
 SEC = 'two-for-one'
 assert A.food.count('fish') == 1 and A.cubes == 1
 step('special-two-for-one-choose', 'special',
-     "Retour chez Alice, pour son dernier cube. Elle veut le Pélican d'Amérique, qui coûte deux poissons, mais elle n'en a qu'un. Quand tu joues un oiseau, deux nourritures quelconques peuvent remplacer une nourriture au choix.",
-     "Back to Alice, for her last cube. She wants the American White Pelican, which costs two fish, but she has only one. When you play a bird, any two foods can stand in for one food of your choice.",
+     "Retour chez Alice, pour son dernier cube. Elle veut le Pélican d'Amérique, qui coûte deux poissons, mais elle n'en a qu'un. Quand on joue un oiseau, deux nourritures quelconques peuvent remplacer une nourriture au choix.",
+     "Back to Alice, for her last cube. She wants the American White Pelican, which costs two fish, but she has only one. When playing a bird, any two foods can stand in for any one food.",
      section=SEC, title=('Il manque un poisson', 'One fish short'), refs=['s1#p6'], player='p1', hl=['mat-p1'],
      beats=[beat("Elle veut", "She wants", hl=['b-pelican:cost', 'f-fish-2'], arrows=[AR('b-pelican', 's-wet-0')]),
-            beat("Quand tu joues", "When you play", hl=['f-seed-2', 'f-worm-4'],
-                 callouts=[CO('food-p1', '2 nourritures = 1 au choix', '2 foods = 1 of your choice', 'top')])])
+            beat("Quand on joue", "When playing", hl=['f-seed-2', 'f-worm-4'],
+                 callouts=[CO('food-p1', '2 nourritures = 1 au choix', '2 foods = any 1', 'top')])])
 col = A.play('b-pelican', 'wet', ['fish', 'seed', 'worm']); assert col == 0 and A.cubes == 0
 step('special-two-for-one', 'special',
      "Alice pose son dernier cube au-dessus de la première colonne. Elle paie son seul poisson, et pour le second poisson qui lui manque, elle donne deux autres nourritures, une graine et un invertébré. Enfin, elle pose le Pélican dans son marais.",
@@ -1052,8 +1098,8 @@ show('b-kestrel', 60, 80, 2.4, index=2); show('b-pelican', 360, 80, 2.4, index=3
 put('tk-1', 'showcase', x=392, y=128, scale=2.4, rotate=9, index=0, faceUp=False)
 put('tk-2', 'showcase', x=332, y=122, scale=2.4, rotate=-8, index=1, faceUp=False)
 step('special-effects', 'special',
-     "Certains pouvoirs marron laissent une trace sur la carte. La Crécerelle, défaussée au début, est un prédateur, reconnaissable à sa tête de mort. Elle chasse et stocke sa proie sur sa carte. Le Pélican, lui, glisse des cartes sous lui.",
-     "Some brown powers leave something on the card. The Kestrel, discarded at the start, is a predator, marked with a skull. It hunts and caches its prey on its card. The Pelican tucks cards under itself.",
+     "Certains pouvoirs marron laissent une trace sur la carte. La Crécerelle, défaussée au début, est un prédateur, reconnaissable à sa tête de mort. Elle chasse et stocke sa proie sur sa carte. Le Pélican, lui, glisse des cartes sous sa carte.",
+     "Some brown powers leave something on the card. The Kestrel, discarded at the start, is a predator, marked with a skull. It hunts and caches its prey on its card. The Pelican tucks cards under its card.",
      section=SEC, title=("Effets d'activation", 'Activation effects'), refs=['s1#p9', 's1#p10'], hl=['b-kestrel', 'b-pelican'],
      beats=[beat("La Crécerelle", "The Kestrel", hl=['b-kestrel:effect'],
                  callouts=[CO('b-kestrel:effect', '💀 Prédateur : stocke sa proie', '💀 Predator: caches its prey', 'bottom')]),
@@ -1067,9 +1113,9 @@ def put_back():
     for k, v in saved.items(): state[k] = copy.deepcopy(v)
 step('special-effects-points', 'special',
      "Voici une proie stockée et deux cartes glissées. En fin de partie, chacune rapporte un point. Une nourriture stockée ne peut plus être dépensée.",
-     "Here is a cached prey and two tucked cards. At the end of the game, each one scores a point. Cached food can no longer be spent.",
+     "Here are one cached prey and two tucked cards. At the end of the game, each one scores a point. Cached food can no longer be spent.",
      section=SEC, title=('Stocker et glisser', 'Cache and tuck'), refs=['s1#p5', 's1#p10'], hl=['b-kestrel'],
-     beats=[beat("Voici une proie", "Here is a cached", do=cache_tuck, hl=['f-rodent-2', 'tk-1', 'tk-2', 'b-pelican'],
+     beats=[beat("Voici une proie", "Here are one cached", do=cache_tuck, hl=['f-rodent-2', 'tk-1', 'tk-2', 'b-pelican'],
                  ),
             beat("En fin de partie", "At the end of the game", hl=['f-rodent-2', 'tk-1', 'tk-2', 'b-pelican'],
                  callouts=[CO('f-rodent-2', 'Nourriture stockée : 1 point', 'Cached food: 1 point', 'top'),
@@ -1091,8 +1137,8 @@ step('end-bruno-8', 'end',
 assert A.cubes == 0 and B.cubes == 0
 forest = (len(A.rows['forest']), len(B.rows['forest'])); assert forest == (2, 1)
 step('end-round-goal', 'end',
-     "Retour chez Alice. On classe les joueurs sur l'objectif de la manche, le plus d'oiseaux en forêt. Alice en a deux, Bruno un seul. Chacun reprend un cube et le pose sur sa place, Alice première, Bruno deuxième.",
-     "Back to Alice. Players are ranked on the round's goal, most birds in the forest. Alice has two, Bruno only one. Each takes back a cube and puts it on their place, Alice first, Bruno second.",
+     "Retour chez Alice. On classe les joueurs sur l'objectif de la manche, le plus d'oiseaux en forêt. Alice en a deux, Bruno un seul. Chacun reprend un cube et le pose sur la case de son rang, Alice première, Bruno deuxième.",
+     "Let's go back to Alice's mat. Players are ranked on the round's goal, most birds in the forest. Alice has two, Bruno only one. Each takes back a cube and places it on their ranking space, Alice first, Bruno second.",
      section=SEC, title=("L'objectif de la manche", "The round's goal"), refs=['s1#p5', 's1#p11'], player='p1', hl=['mat-p1'],
      beats=[beat("On classe", "Players are ranked", hl=['g1', 'goal-r1']),
             beat("Alice en a deux", "Alice has two", hl=['forest', 'forest-p2']),
@@ -1113,9 +1159,9 @@ def cubes_back():
     for k in range(1, 8): put(f'cube-{k}', 'cubes-p1')
     for k in range(1, 8): put(f'cube-b{k}', 'cubes-p2')
 step('end-round-cubes', 'end',
-     "Chacun reprend ses autres cubes. Le cube posé sur l'objectif y reste, il n'en reste donc que sept pour la manche deux. Puis six à la manche trois, et cinq à la dernière.",
+     "Chacun reprend ses autres cubes. Le cube posé sur l'objectif ne revient pas, chacun n'a donc plus que sept cubes pour la manche deux. Puis six à la manche trois, et cinq à la dernière.",
      "Everyone takes back their other cubes. The cube on the goal stays there, so only seven are left for round two. Then six in round three, and five in the last round.",
-     section=SEC, title=('Les cubes reviennent', 'Cubes come back'), refs=['s1#p5', 's1#p11'], hl=['mat-p1'],
+     section=SEC, title=('Les cubes reviennent', 'Cubes come back'), refs=['s1#p5', 's1#p11'], hl=['cubes-p1', 'mat-p2'],
      beats=[beat("Chacun reprend", "Everyone takes back", do=cubes_back, hl=['cubes-p1', 'mat-p2']),
             beat("Le cube posé", "The cube on the goal", hl=['cubes-p1', 'cube-8'],
                  callouts=[CO('cubes-p1', 'Manche 2 : 7 cubes', 'Round 2: 7 cubes', 'top')]),
@@ -1153,11 +1199,11 @@ step('end-bruno-final', 'end',
      beats=[beat("Il a huit oiseaux", "He has eight birds", hl=['forest-p2', 'grass-p2', 'wet-p2', 'tuck-mark-b'])])
 assert sum(len(v) for v in FINAL_B.values()) == 8
 step('end-goal-tie', 'end',
-     "Retour au plateau d'Alice. À la manche trois, Alice et Bruno sont à égalité en tête. On additionne les points de la première et de la deuxième place, six plus trois, et on les partage. Neuf divisé par deux, arrondi à l'inférieur, ça fait quatre points chacun.",
-     "Back to Alice's mat. In round three, Alice and Bruno tie for first. Add the points for first and second place, six plus three, and split them. Nine divided by two, rounded down, gives four points each.",
+     "Retour au plateau d'Alice. À la manche trois, Alice et Bruno sont à égalité en tête. On additionne les points de la première et de la deuxième place, six plus trois, et on les partage. Neuf divisé par deux, arrondi à l'inférieur, donne quatre points chacun.",
+     "Back to Alice's mat. In round three, Alice and Bruno tie for first. The points for first and second place are added, six plus three, and split between them. Nine divided by two, rounded down, gives four points each.",
      section=SEC, title=('Égalité sur un objectif', 'A tie on a goal'), refs=['s1#p11'], player='p1', hl=['mat-p1'],
      beats=[beat("À la manche trois", "In round three", hl=['goal-r3', 'cube-6', 'cube-b6']),
-            beat("On additionne", "Add the points", hl=['gp3-1', 'gp3-2']),
+            beat("On additionne", "The points for first", hl=['gp3-1', 'gp3-2']),
             beat("Neuf divisé", "Nine divided", hl=['goal-r3'],
                  callouts=[CO('g3', 'Égalité : (6 + 3) ÷ 2 = 4 points chacun', 'Tie: (6 + 3) ÷ 2 = 4 points each', 'top')])])
 
@@ -1197,26 +1243,26 @@ ta, tb = VALUES['total']
 assert ta > tb
 put('pad', 'sheet', x=6, y=4, index=0)
 step('end-score-birds', 'end',
-     f"On compte les points sur le carnet de score, ligne par ligne. D'abord les plumes de tous ses oiseaux. Alice en a {fr_num(ba)}, Bruno {fr_num(bb)}.",
-     f"Points are counted on the score pad, line by line. First, the feathers on all your birds. Alice has {en_num(ba)}, Bruno {en_num(bb)}.",
+     f"On compte les points sur le carnet de score, ligne par ligne. D'abord, les points de plume des oiseaux de chaque joueur. Alice en a {fr_num(ba)}, Bruno {fr_num(bb)}.",
+     f"Points are counted on the score pad, line by line. First, the feather points on each player's birds. Alice has {en_num(ba)}, Bruno {en_num(bb)}.",
      section=SEC, title=('Les oiseaux', 'Birds'), refs=['s1#p5'], hl=['pad'],
-     beats=[beat("D'abord les plumes", "First, the feathers", hl=['pad:birds', 'forest', 'grass', 'wet']),
+     beats=[beat("D'abord, les points", "First, the feather", hl=['pad:birds', 'forest', 'grass', 'wet']),
             beat("Alice en a", "Alice has", do=fill('birds'), hl=['pad:birds', 'sv-birds-p1', 'sv-birds-p2'])])
 step('end-score-goals', 'end',
-     f"Puis les cartes Bonus. Chacune a sa propre condition, par exemple compter tes oiseaux de grande envergure, ou ceux qui ont une couleur dans leur nom. Alice marque {fr_num(BONUS_PTS['p1'])} points, Bruno {fr_num(BONUS_PTS['p2'])}. Viennent ensuite les objectifs de manche, lus sur le plateau Objectifs. Alice en marque {fr_num(ga)}, Bruno {fr_num(gb)}.",
-     f"Then the bonus cards. Each has its own condition, for example counting your birds with a large wingspan, or those with a color in their name. Alice scores {en_num(BONUS_PTS['p1'])} points, Bruno {en_num(BONUS_PTS['p2'])}. Next come the round goals, read from the goal board. Alice scores {en_num(ga)}, Bruno {en_num(gb)}.",
+     f"Puis les cartes Bonus. Chacune a sa propre condition, par exemple les oiseaux de grande envergure, ou ceux qui ont une couleur dans leur nom. Alice marque {fr_num(BONUS_PTS['p1'])} points, Bruno {fr_num(BONUS_PTS['p2'])}. Viennent ensuite les objectifs de manche, lus sur le plateau Objectifs. Alice en marque {fr_num(ga)}, Bruno {fr_num(gb)}.",
+     f"Then the bonus cards. Each has its own condition, for example birds with a large wingspan, or those with a color in their name. Alice scores {en_num(BONUS_PTS['p1'])} points, Bruno {en_num(BONUS_PTS['p2'])}. Next come the round goals, read from the goal board. Alice scores {en_num(ga)}, Bruno {en_num(gb)}.",
      section=SEC, title=('Bonus et objectifs', 'Bonus and goals'), refs=['s1#p5'], hl=['pad:bonus', 'bonus-1'],
      beats=[beat("Chacune a sa propre", "Each has its own", hl=['bonus-1'],
                  callouts=[CO('bonus-1', 'Condition secrète, ex. grande envergure', 'Secret condition, e.g. large wingspan', 'right')]),
             beat("Alice marque", "Alice scores " + en_num(BONUS_PTS['p1']), do=fill('bonus'), end=False, hl=['pad:bonus', 'sv-bonus-p1', 'sv-bonus-p2']),
             beat("Viennent ensuite", "Next come", hl=['pad:goals', 'goals']),
-            beat("Alice en marque", "Alice scores " + en_num(ga), do=fill('goals'), end=False, hl=['pad:goals', 'sv-goals-p1', 'sv-goals-p2', 'goals'])])
+            beat("Alice en marque", "Alice scores " + en_num(ga), do=fill('goals'), end=False, hl=['pad:goals', 'sv-goals-p1', 'sv-goals-p2'])])
 EGG_IDS = [f'e-{k}' for k in range(1, eggs_tot['p1'] + 1)]
 fill('eggs')()   # la voix commence par les œufs : leur score est dans l'état de l'étape
 step('end-score-tokens', 'end',
-     "Enfin, un point par œuf sur ses oiseaux. Un point par nourriture stockée. Et un point par carte glissée sous un oiseau.",
-     "Finally, one point per egg on your birds. One point per cached food. And one point per card tucked under a bird.",
-     section=SEC, title=('Œufs, stocks, cartes glissées', 'Eggs, cache, tucked cards'), refs=['s1#p5'], hl=['pad:eggs', 'sv-eggs-p1', 'sv-eggs-p2', *EGG_IDS],
+     "Enfin, un point par œuf sur les oiseaux. Un point par nourriture stockée. Et un point par carte glissée sous un oiseau.",
+     "Finally, one point per egg on each player's birds. One point per cached food. And one point per card tucked under a bird.",
+     section=SEC, title=('Œufs, nourriture stockée, cartes glissées', 'Eggs, cached food, tucked cards'), refs=['s1#p5'], hl=['pad:eggs', 'sv-eggs-p1', 'sv-eggs-p2', *EGG_IDS],
      beats=[beat("Un point par nourriture", "One point per cached", do=fill('cached'), end=False, hl=['pad:cached', 'sv-cached-p1', 'sv-cached-p2', 'f-rodent-2']),
             beat("Et un point", "And one point", do=fill('tucked'), end=False, hl=['pad:tucked', 'sv-tucked-p1', 'sv-tucked-p2', 'tuck-mark'])])
 step('end-score-total', 'end',
@@ -1232,8 +1278,8 @@ sc = {
     'schemaVersion': '0.1',
     'game': {
         'slug': 'wingspan', 'title': T('Wingspan', 'Wingspan'),
-        'tagline': T("Attire les plus beaux oiseaux sur ton plateau et marque le plus de points en quatre manches.",
-                     'Attract the finest birds to your mat and score the most points in four rounds.'),
+        'tagline': T("Chaque joueur attire les plus beaux oiseaux sur son plateau pour marquer le plus de points en quatre manches.",
+                     'Each player attracts the finest birds to their mat to score the most points over four rounds.'),
         'languages': ['fr', 'en'], 'players': [1, 5], 'durationMin': 70, 'age': 10, 'year': 2019,
         'publisher': 'Stonemaier Games (VF : Matagot)', 'designers': ['Elizabeth Hargrave'],
         'sources': [
@@ -1261,7 +1307,7 @@ sc = {
             {'id': 'cards', 'title': T('Piocher des cartes', 'Draw cards')},
             {'id': 'egg-cost', 'title': T('Le coût en œufs', 'Egg cost')},
             {'id': 'pink', 'title': T('Pouvoirs roses', 'Pink powers')},
-            {'id': 'white', 'title': T('Pouvoir de pose', 'When played powers')}]},
+            {'id': 'white', 'title': T('Pouvoir de pose', 'When-played powers')}]},
         {'id': 'special', 'title': T('Cas particuliers', 'Special cases'), 'sections': [
             {'id': 'feeder', 'title': T('La mangeoire', 'The birdfeeder')},
             {'id': 'hop', 'title': T('Oiseau par oiseau', 'Bird by bird')},

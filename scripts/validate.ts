@@ -425,19 +425,26 @@ function check(file: string): Report {
   /** Ce que montre un état : cibles des mises en valeur, flèches et bulles (identifiant de base). */
   const shownIds = (v: Step) => new Set([...(v.highlight ?? []).map((h) => h.target), ...(v.arrows ?? []).flatMap((a) => [a.from, a.to]),
     ...(v.callouts ?? []).map((c) => c.target)].map((id) => parseTarget(id)[0].split('@')[0]));
-  const withGroups = (zid?: string) => (zid ? [zid, zones.get(zid)?.group].filter((x): x is string => !!x) : []);
+  /** Une zone et tous ses groupes parents (un groupe peut être dans un groupe). */
+  const withGroups = (zid?: string): string[] => {
+    const out: string[] = [];
+    for (let z = zid; z && !out.includes(z); z = zones.get(z)?.group) out.push(z);
+    return out;
+  };
 
   // Déplacement : la pièce, son origine ou sa destination doit être mise en valeur, sinon l'œil ne sait pas où regarder.
   for (const c of changes) {
     // Entrée d'une étape qui repose tout le plateau (« state », ou plus de 4 pièces qui changent de zone) :
     // changement de scène, pas un geste à suivre.
-    if (c.k === 0 && (c.st.state || changedIds(c).filter((id) => c.from.placements[id]?.zone !== c.to.placements[id]?.zone).length > 4)) continue;
+    const zoneMoves = changedIds(c).filter((id) => c.from.placements[id]?.zone !== c.to.placements[id]?.zone).length;
+    if ((c.k === 0 && (c.st.state || zoneMoves > 4)) || zoneMoves > 12) continue;
     // Allumé au temps précédent (annonce du geste au début de la phrase) ou à ce temps-ci.
     const seen = new Set([...shownIds(c.view), ...(c.k > 0 && c.prevView ? shownIds(c.prevView) : [])]);
     const lost = changedIds(c).filter((id) => {
       const a = c.from.placements[id], b = c.to.placements[id];
       if (!a || !b || a.zone === b.zone) return false;
       if (sc.components.find((x) => x.id === id)?.source) return false; // aller-retour avec la réserve : la source suffit
+      if (zones.get(a.zone)?.hidden || zones.get(b.zone)?.hidden) return false; // retour d'une présentation (zone cachée)
       return ![id, ...withGroups(a.zone), ...withGroups(b.zone)].some((x) => seen.has(x));
     });
     if (lost.length) warn(`${c.where} : ${lost.slice(0, 4).join(', ')}${lost.length > 4 ? '…' : ''} change de zone sans que la pièce, son origine ou sa destination soit mise en valeur`);
@@ -452,6 +459,7 @@ function check(file: string): Report {
     if (b.end && b.delta) {
       const before = shownIds(c.prevView);
       const movers = Object.keys(b.delta).filter((id) => c.from.placements[id] && c.to.placements[id] && c.from.placements[id].zone !== c.to.placements[id].zone);
+      if (movers.length > 12) continue; // plateau réarrangé (changement de scène) : pas un geste à suivre
       const blind = movers.filter((id) => ![id, ...withGroups(c.from.placements[id].zone), ...withGroups(c.to.placements[id].zone)].some((x) => before.has(x)));
       if (blind.length) warn(`${c.where} : ${blind.slice(0, 3).join(', ')}${blind.length > 3 ? '…' : ''} bouge en fin de phrase sans être allumé avant (ni son origine, ni sa destination) : ajoute un temps au début de la phrase qui les allume`);
     }
