@@ -311,6 +311,10 @@ function check(file: string): Report {
         if (!compIds.has(cid)) err(`${bw} : composant « ${cid} » inconnu`);
         if (p && !zoneIds.has(p.zone)) err(`${bw} : zone « ${p.zone} » inconnue (pour ${cid})`);
       }
+      for (const zid of Object.keys(b.zoneText ?? {})) {
+        if (zones.get(zid)?.kind !== 'info') err(`${bw} : zoneText vers « ${zid} », qui n'est pas une zone info`);
+        texts(`${bw}.zoneText.${zid}`, b.zoneText![zid]);
+      }
       for (const t of b.camera ?? []) if (!targetIds.has(t)) err(`${bw} : camera cible inconnue « ${t} »`);
       for (const h of b.highlight ?? []) if (!targetIds.has(h.target)) err(`${bw} : highlight cible inconnue « ${h.target} »`);
       for (const a of b.arrows ?? []) {

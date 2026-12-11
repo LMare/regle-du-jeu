@@ -272,6 +272,8 @@ export interface Beat {
   /** true : le temps se joue à la FIN de la phrase `at` (l'action tombe quand la phrase qui la dit se termine). */
   end?: boolean;
   delta?: Record<string, Placement | null>;
+  /** Encarts info mis à jour à ce temps (le score change quand la voix l'annonce) ; persiste ensuite. */
+  zoneText?: Record<string, Text>;
   sequence?: string[][];
   camera?: string[];
   highlight?: Highlight[];
@@ -431,6 +433,7 @@ export function resolveSteps(sc: Scenario): ResolvedStep[] {
           if (p === null) delete placements[id];
           else placements[id] = p;
         }
+        if (b.zoneText) zoneText = { ...zoneText, ...b.zoneText };
         subs.push({ placements, zoneText, views, motion });
       }
       out.push({ ...subs[subs.length - 1], beats: subs });

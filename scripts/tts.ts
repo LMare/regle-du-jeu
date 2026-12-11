@@ -292,7 +292,7 @@ const PROVIDERS: Record<string, () => TtsProvider> = { piper, openai, gemini };
 
 /** by : fournisseur qui a produit le fichier ; text : empreinte du texte seul (sans la voix), pour savoir si un
  *  audio d'un autre fournisseur est encore à jour. */
-type Manifest = Record<string, Record<string, { file: string; hash: string; by?: string; text?: string; marks?: number[]; pause?: number }>>;
+type Manifest = Record<string, Record<string, { file: string; hash: string; by?: string; text?: string; marks?: number[]; pause?: number; cues?: string }>>;
 
 // ---- Étapes à temps (beats) : un morceau par temps, recollés en un seul mp3, sans blanc audible.
 // Indépendant du fournisseur : on coupe les silences au bord des morceaux, puis on remet entre deux morceaux
@@ -544,6 +544,51 @@ async function generateWhole(provider: TtsProvider, sc: Scenario, slug: string, 
   console.log(report.join('\n'));
 }
 
+/** --recaler : temps (beats) ajoutés ou déplacés sans toucher à l'audio. Whisper retrouve le début de chaque
+ *  phrase dans le mp3 existant de l'étape et le manifest reçoit les nouveaux repères. Aucun appel externe, aucun
+ *  mp3 réécrit. Une étape sans fichier, ou dont le texte a changé depuis, est laissée de côté (à régénérer). */
+async function realign(provider: TtsProvider, sc: Scenario, slug: string, langs: string[], args: string[]) {
+  const dir = join(ROOT, 'games', slug);
+  const manifestPath = join(dir, 'audio', 'manifest.json');
+  if (!existsSync(manifestPath)) throw new Error('pas d’audio à recaler');
+  const manifest: Manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  for (const lang of langs) {
+    const jobs: { id: string; text: string; offsets: number[]; hash: string; textHash: string }[] = [];
+    const skipped: string[] = [];
+    for (const [i, step] of sc.steps.entries()) {
+      const e = manifest[lang]?.[step.id];
+      if (!e || !step.narration[lang]) continue;
+      const p = stepPlan(provider, sc, i, lang);
+      if (!p.offsets.length) { if (e.marks) { delete e.marks; } continue; }
+      if (!existsSync(join(dir, 'audio', e.file)) || (e.text && e.text !== p.textHash)) { skipped.push(step.id); continue; }
+      // Déjà recalée pour ces mêmes temps : rien à refaire (sauf --force).
+      if (!args.includes('--force') && e.cues === p.offsets.join(',') && e.marks?.length === p.offsets.length) continue;
+      jobs.push({ id: step.id, text: p.text, offsets: p.offsets, hash: p.hash, textHash: p.textHash });
+    }
+    if (!jobs.length) { console.log(`${lang} : temps déjà à jour${skipped.length ? `, ${skipped.length} laissée(s) de côté : ${skipped.join(', ')}` : ''}`); continue; }
+    console.log(`${lang} : repérage des temps dans ${jobs.length} étape(s) (Whisper)…`);
+    const r = await run('python3', [join(ROOT, 'scripts/align.py')], { input: JSON.stringify(jobs.map((j) => {
+      const e = manifest[lang][j.id];
+      return { audio: join(dir, 'audio', e.file), lang, text: j.text,
+        anchors: j.offsets.map((o) => ({ char: o, end: o >= j.text.length })) };
+    })) });
+    const res = JSON.parse(r.stdout) as { anchors: { speech: number; sure: boolean; word: string }[] }[];
+    const doubts: string[] = [];
+    jobs.forEach((j, k) => {
+      const e = manifest[lang][j.id];
+      e.marks = res[k].anchors.map((a) => Math.round(a.speech * 1000) / 1000);
+      e.cues = j.offsets.join(',');
+      // Audio Piper : l'empreinte suit le nouveau découpage, pour qu'une prochaine génération ne refasse pas l'étape.
+      if (!e.by?.startsWith('gemini')) { e.hash = j.hash; e.text = j.textHash; e.by ??= provider.id; }
+      const unsure = res[k].anchors.filter((a) => !a.sure).map((a) => `« ${a.word || 'fin'} »`);
+      if (unsure.length) doubts.push(`  ${j.id} : repère incertain ${unsure.join(', ')}`);
+    });
+    writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+    console.log(`${lang} : ${jobs.length} étape(s) recalée(s), ${doubts.length} à vérifier${skipped.length ? `, ${skipped.length} laissée(s) de côté (fichier absent ou texte modifié : ${skipped.join(', ')})` : ''}`);
+    if (doubts.length) console.log(doubts.join('\n'));
+  }
+}
+
 async function generate(provider: TtsProvider, args: string[]) {
   // Échantillon : --sample <lang> "<texte>" → .cache/tts-samples/<voix>.mp3
   if (args.includes('--sample')) {
@@ -564,6 +609,7 @@ async function generate(provider: TtsProvider, args: string[]) {
 
   const dir = join(ROOT, 'games', slug);
   const sc: Scenario = JSON.parse(readFileSync(join(dir, 'scenario.json'), 'utf8'));
+  if (args.includes('--recaler')) return realign(provider, sc, slug, langOpt ? [langOpt] : sc.game.languages, args);
   if (args.includes('--whole') || (provider.id.startsWith('gemini') && !args.includes('--par-etape'))) {
     const audioOpt = args.includes('--audio') ? resolve(args[args.indexOf('--audio') + 1]) : undefined;
     return generateWhole(provider, sc, slug, langOpt ? [langOpt] : sc.game.languages, audioOpt);

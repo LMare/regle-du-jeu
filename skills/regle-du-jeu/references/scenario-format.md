@@ -298,7 +298,7 @@ Quand la narration décrit **plusieurs gestes l'un après l'autre**, montre chaq
 ]
 ```
 
-- L'état de l'étape (`state` / `delta`) est le **temps 0**, montré dès le début de la lecture. Chaque temps ajoute son `delta`, et peut avoir sa `sequence`, sa `camera` et ses mises en valeur (qui remplacent alors celles du temps précédent ; un temps sans `delta` ne fait que déplacer la mise en valeur).
+- L'état de l'étape (`state` / `delta`) est le **temps 0**, montré dès le début de la lecture. Chaque temps ajoute son `delta` et son `zoneText` (le score change quand la voix annonce les points, pas au début de l'étape), et peut avoir sa `sequence`, sa `camera` et ses mises en valeur (qui remplacent alors celles du temps précédent ; un temps sans `delta` ne fait que déplacer la mise en valeur).
 - `at` est le **début exact d'une phrase** de la narration, dans chaque langue. Le validateur le vérifie. Une phrase par geste : c'est ce qui permet de couper sans blanc.
 - **`"end": true` pour un geste** : le temps se joue à la **fin** de la phrase `at` (la phrase annonce le geste, le geste conclut la phrase). C'est le réglage normal pour tout ce qui bouge, y compris sur la première phrase de l'étape. Sans `end`, le temps se joue au début de la phrase : réservé au déplacement d'une mise en valeur (« La maison de commerce contient déjà un maïs » → on entoure la maison). Deux temps ne peuvent pas tomber au même instant (fin d'une phrase = début de la suivante) : fusionne-les.
 - L'état de l'étape (temps 0) ne contient que ce qui doit être vu **avant** la voix : le rôle pris, l'état de départ. Le reste bouge dans des temps, pour qu'on voie le plateau avant le geste (navires encore vides, maison encore pleine).

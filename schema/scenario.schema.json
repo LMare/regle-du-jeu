@@ -379,6 +379,7 @@
                 "at": { "$ref": "#/$defs/text", "description": "Début exact d'une phrase de la narration, dans chaque langue. Le temps se joue au début de cette phrase (pas la première), ou à sa fin avec \"end\"." },
                 "end": { "type": "boolean", "description": "Le temps se joue quand la phrase \"at\" se termine : c'est le bon réglage pour une action (la phrase annonce le geste, le geste arrive à la fin). Sans \"end\" : au début de la phrase (bien pour déplacer une mise en valeur)." },
                 "delta": { "$ref": "#/properties/steps/items/properties/delta" },
+                "zoneText": { "$ref": "#/properties/steps/items/properties/zoneText", "description": "Encarts info mis à jour à ce temps (ex. le score, quand la voix annonce les points) ; persiste aux temps et étapes suivants." },
                 "sequence": { "$ref": "#/properties/steps/items/properties/sequence" },
                 "camera": { "$ref": "#/properties/steps/items/properties/camera" },
                 "highlight": { "$ref": "#/properties/steps/items/properties/highlight" },

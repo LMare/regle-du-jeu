@@ -85,9 +85,14 @@ def silences(audio):
     return [(a, b) for a, b in out if b - a >= 0.06]
 
 
+MODEL = {}
+
+
 def transcribe(audio, lang, prompt):
     from faster_whisper import WhisperModel
-    model = WhisperModel(os.environ.get('WHISPER_MODEL', 'small'), device='cpu', compute_type='int8')
+    if 'model' not in MODEL:                         # chargé une fois pour toutes les requêtes
+        MODEL['model'] = WhisperModel(os.environ.get('WHISPER_MODEL', 'small'), device='cpu', compute_type='int8')
+    model = MODEL['model']
     segs, info = model.transcribe(audio, language=lang, word_timestamps=True, beam_size=5,
                                   condition_on_previous_text=False)
     heard = []
@@ -100,6 +105,14 @@ def transcribe(audio, lang, prompt):
 
 def main():
     req = json.load(sys.stdin)
+    # Une liste de requêtes (un fichier par étape, npm run tts -- --recaler) : une réponse par requête.
+    if isinstance(req, list):
+        json.dump([align(r) for r in req], sys.stdout, ensure_ascii=False)
+    else:
+        json.dump(align(req), sys.stdout, ensure_ascii=False)
+
+
+def align(req):
     text, lang = req['text'], req['lang']
     expected = words_of(text, lang)
     heard, duration = transcribe(req['audio'], lang, text)
@@ -184,8 +197,7 @@ def main():
                       'heard': ' '.join(got),
                       'voice': [loud[0] / 100, (loud[-1] + 1) / 100] if loud else [t0, min(t1, duration)]})
 
-    json.dump({'duration': duration, 'anchors': out, 'steps': steps, 'words': [[w, round(a, 2), round(b, 2)] for w, a, b in heard]},
-              sys.stdout, ensure_ascii=False)
+    return {'duration': duration, 'anchors': out, 'steps': steps, 'words': [[w, round(a, 2), round(b, 2)] for w, a, b in heard]}
 
 
 if __name__ == '__main__':
