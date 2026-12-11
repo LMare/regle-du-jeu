@@ -1,0 +1,20 @@
+{
+  "_doc": "Voix Gemini (npm run tts -- <slug> --gemini). La voix est créée à partir de sa description sur le projet Google de la clé GEMINI_API_KEY au premier usage, puis réutilisée (.cache/gemini-voices.json). Changer la description crée une nouvelle voix ; changer le style régénère l'audio de la langue.",
+  "model": "gemini-3.8-flash-lite-tts",
+  "fr": {
+    "voice": {
+      "gender": "female",
+      "language_code": "fr-FR",
+      "description": "Animatrice de soirées jeux d'une trentaine d'années, voix chaleureuse, souriante et expressive, intonation vivante, diction très claire, accent français de France, rythme dynamique."
+    },
+    "style": "Vivant et expressif, rythme dynamique, comme un ami passionné qui raconte une partie : énergie sur l'action jouée, léger suspense, puis intonation marquée sur sa conséquence."
+  },
+  "en": {
+    "voice": {
+      "gender": "female",
+      "language_code": "en-US",
+      "description": "Board game night host in her thirties, warm, smiling and expressive voice, lively intonation, very clear diction, neutral American accent, upbeat pace."
+    },
+    "style": "Lively and expressive, upbeat pace, like an enthusiastic friend narrating a game: energy on the move being played, a touch of suspense, then a clear emphasis on its consequence."
+  }
+}

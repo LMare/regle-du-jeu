@@ -16,11 +16,11 @@ Vite + TypeScript, sans framework. Le lecteur charge `games/<slug>/scenario.json
 | `player/src/render/svg.ts` | `svgEl` (création d'éléments SVG). | Rarement |
 | `player/src/main.ts` | Accueil (liste des jeux), lecteur, langue, liens `?game=&lang=#step=`, `&snap=1` (sans animation, pour les captures), `window.__rdj` (piloté par `snapshot.ts`). | Navigation, nouveau paramètre d'URL |
 | `player/src/ui/` | `stepper.ts` (menu des chapitres, progression), `narration.ts` (texte, sources), `i18n.ts` (textes de l'interface). | UI hors plateau |
-| `player/src/audio.ts` | `Narrator` : mp3 du manifest, sinon Web Speech si une voix de la langue existe ; `pause()`/`resume()` gardent la position, `rate` s’applique en direct au mp3. Le texte dit vient de `spokenText` (`scenario.ts`) : titre du chapitre en tête de sa première étape, puis la narration ; `scripts/tts.ts` l'utilise aussi. | Lecture audio |
+| `player/src/audio.ts` | `Narrator` : mp3 du manifest, sinon Web Speech si une voix de la langue existe ; `pause()`/`resume()` gardent la position, `rate` s’applique en direct au mp3 ; `preload()` charge le mp3 de l’étape suivante pendant la lecture ; `pauseAfter()` donne la pause d’origine entre deux étapes (manifest `pause`, audio lu d’un seul tenant), sinon `startLoop` (`main.ts`) attend 700 ms. Le texte dit vient de `spokenText` (`scenario.ts`) : titre du chapitre en tête de sa première étape, puis la narration ; `scripts/tts.ts` l'utilise aussi. | Lecture audio |
 | `player/src/style.css` | Styles de la page et du plateau. | Apparence |
 | `scripts/validate.ts` | Schéma (ajv), puis sémantique : ids, textes dans toutes les langues, zones dans le plateau, chevauchements, cibles existantes, chapitres contigus, débordements, raccords `cells`/`match`, règles `hex`. Importe la géométrie de `scenario.ts`. | Toute capacité qui peut être mal utilisée |
 | `scripts/snapshot.ts` | Playwright : une capture PNG par étape (`--lang`, `--mobile`, `--steps`), erreurs de console. | Rarement |
-| `scripts/tts.ts` | Audio incrémental (Piper par défaut). | Hors périmètre du moteur |
+| `scripts/tts.ts` | Audio incrémental (Piper par défaut) ; `--gemini` : jeu lu d’un seul tenant puis recoupé par étape (`scripts/align.py`, Whisper : `marks`, `pause`). | Hors périmètre du moteur |
 | `vite.config.ts` | Sert `games/` en dev, génère `games/index.json`, copie `games/` dans `dist/` (sans `.md` ni `.snapshots`). | Rarement |
 
 ## Repères

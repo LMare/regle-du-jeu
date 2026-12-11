@@ -1,9 +1,11 @@
 // Narration : fichier audio pré-généré (games/<slug>/audio/manifest.json) sinon Web Speech API.
 // Muet : on attend un temps de lecture estimé, pour que la lecture auto reste utilisable.
 
-/** manifest.json : { "fr": { "<stepId>": { "file": "fr/<stepId>.mp3", "hash": "…", "marks": [2.4] } }, "en": … }
- *  marks : début (en secondes) de chaque temps de l'étape, après le temps 0. */
-export type AudioManifest = Record<string, Record<string, { file: string; hash?: string; marks?: number[] }>>;
+/** manifest.json : { "fr": { "<stepId>": { "file": "fr/<stepId>.mp3", "hash": "…", "marks": [2.4], "pause": 0.3 } }, "en": … }
+ *  marks : début (en secondes) de chaque temps de l'étape, après le temps 0.
+ *  pause : silence (s) avant l'étape suivante, quand l'audio vient d'un enregistrement d'un seul tenant recoupé
+ *  par étape (la pause que faisait la voix à cet endroit). */
+export type AudioManifest = Record<string, Record<string, { file: string; hash?: string; marks?: number[]; pause?: number }>>;
 
 /** Temps d'une étape : position (caractères) du début de chaque temps, et rappel quand la voix y arrive (k = 1, 2…). */
 export interface BeatCues { offsets: number[]; onBeat: (k: number) => void }
@@ -19,6 +21,8 @@ export class Narrator {
   private _rate = 1;
   private token = 0;
   private audio: HTMLAudioElement | null = null;
+  /** Fichiers de l'étape suivante, chargés pendant la lecture de l'étape en cours (url → élément prêt). */
+  private preloaded = new Map<string, HTMLAudioElement>();
   private utter: SpeechSynthesisUtterance | null = null; // référence gardée (bug Chrome : onend perdu si GC)
   private utters: SpeechSynthesisUtterance[] = [];
   private beatTimer: number | undefined;
@@ -101,6 +105,27 @@ export class Narrator {
     else if (this.waitFire) this.armWait();
   }
 
+  /** Pause (ms, à la vitesse de lecture) après une étape lue depuis son fichier, si l'enregistrement la donne. */
+  pauseAfter(stepId: string, lang: string): number | undefined {
+    const p = this.muted ? undefined : this.manifest?.[lang]?.[stepId]?.pause;
+    return p === undefined ? undefined : (p * 1000) / this.rate;
+  }
+
+  /** Charge à l'avance le fichier d'une étape : l'enchaînement n'attend plus le réseau ni le décodage. */
+  preload(stepId: string, lang: string) {
+    const entry = this.manifest?.[lang]?.[stepId];
+    if (!entry) return;
+    const url = this.baseUrl + 'audio/' + entry.file;
+    if (this.preloaded.has(url)) return;
+    const a = new Audio();
+    a.preload = 'auto';
+    a.src = url;
+    a.load();
+    this.preloaded.set(url, a);
+    // Quelques fichiers au plus (navigation rapide d'une étape à l'autre).
+    while (this.preloaded.size > 3) this.preloaded.delete(this.preloaded.keys().next().value!);
+  }
+
   async speak(stepId: string, text: string, lang: string, cues?: BeatCues): Promise<SpeakResult> {
     this.stop();
     const my = this.token;
@@ -135,7 +160,8 @@ export class Narrator {
 
   private playFile(url: string, my: number, offsets: number[] = [], len = 1, marks?: number[], fire?: (k: number) => void): Promise<SpeakResult | 'error'> {
     return new Promise((resolve) => {
-      const a = new Audio(url);
+      const a = this.preloaded.get(url) ?? new Audio(url);
+      this.preloaded.delete(url);                       // un élément ne sert qu'une fois (rejouer = recharger, en cache)
       this.audio = a;
       a.playbackRate = this.rate;
       if (offsets.length && fire) {

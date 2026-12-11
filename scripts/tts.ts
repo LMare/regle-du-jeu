@@ -3,6 +3,9 @@
 //
 //   RDJ_IMAGE=tts bin/rdj npm run tts -- <slug> [--lang fr] [--force]          (Piper, local, défaut)
 //   TTS_PROVIDER=openai OPENAI_API_KEY=… bin/rdj npm run tts -- <slug>
+//   bin/rdj npm run tts -- <slug> --gemini [--lang fr]     (GEMINI_API_KEY dans l'environnement ; voix et ton :
+//                                                          scripts/voix-gemini.json ; un seul audio par langue)
+//   … npm run tts -- <slug> --whole [--lang fr] [--audio bloc.wav]    (un seul audio pour tout le jeu, recoupé par étape)
 //   RDJ_IMAGE=tts bin/rdj npm run tts -- --sample fr "Texte à essayer"      (→ .cache/tts-samples/)
 //
 // Vitesse : Piper tourne dans des processus Python persistants (scripts/piper-server.py) qui gardent les voix
@@ -11,6 +14,8 @@
 //
 // Voix : TTS_VOICE_FR / TTS_VOICE_EN. Pour Piper : nom de voix, avec « #<n° de locuteur> »
 // pour les voix multi-locuteurs (ex. fr_FR-upmc-medium#1). Vitesse : TTS_SPEED (défaut 1).
+//
+// Gemini : voix et ton dans scripts/voix-gemini.json (TTS_SPEED ignoré : le rythme se demande dans le style).
 //
 // TTS_PROVIDER=none : pas d'audio pré-généré, le lecteur utilise la voix du navigateur.
 //
@@ -129,6 +134,8 @@ function piper(): TtsProvider {
   };
 }
 
+class VoiceMissing extends Error {}
+
 /** Un fournisseur TTS : texte → audio (wav ou mp3). */
 interface TtsProvider {
   id: string;
@@ -166,9 +173,126 @@ function openai(): TtsProvider {
   };
 }
 
-const PROVIDERS: Record<string, () => TtsProvider> = { piper, openai };
+/** Gemini API (POST /v1beta/interactions). Le texte est lu mot pour mot ; voix et ton : scripts/voix-gemini.json.
+ *  La voix décrite y est créée (POST /v1beta/voices) sur le projet de la clé au premier usage, et son identifiant
+ *  gardé dans .cache/gemini-voices.json (par empreinte de clé : un autre compte a ses propres voix).
+ *  TTS_VOICE_FR / TTS_VOICE_EN : voix toute faite (Charon, Sulafat…) ou identifiant voice_… à la place. */
+function gemini(): TtsProvider {
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) throw new Error('GEMINI_API_KEY manquant');
+  type LangConf = { voice: { gender?: string; language_code: string; description: string }; style: string };
+  const conf = JSON.parse(readFileSync(join(ROOT, 'scripts/voix-gemini.json'), 'utf8')) as { model: string } & Record<string, LangConf>;
+  const model = process.env.TTS_MODEL ?? conf.model;
+  const lc = (lang: string): LangConf => conf[lang] ?? conf.en;
+  const style = (lang: string) => process.env[`TTS_STYLE_${lang.toUpperCase()}`] ?? lc(lang).style;
+  const fixed = (lang: string) => process.env[`TTS_VOICE_${lang.toUpperCase()}`];
+  const sha = (x: string) => createHash('sha1').update(x).digest('hex').slice(0, 8);
+  // Clé de cache d'une voix décrite : compte (empreinte de la clé) + description.
+  const cacheFile = join(ROOT, '.cache', 'gemini-voices.json');
+  const voiceKey = (lang: string) => `${createHash('sha256').update(key).digest('hex').slice(0, 12)}|${sha(JSON.stringify(lc(lang).voice))}`;
+  const readCache = (): Record<string, string> => (existsSync(cacheFile) ? JSON.parse(readFileSync(cacheFile, 'utf8')) : {});
+  const created = new Map<string, Promise<string>>();
+  const designed = (lang: string, fresh = false): Promise<string> => {
+    const k = voiceKey(lang);
+    if (fresh) created.delete(k);
+    if (!created.has(k)) created.set(k, (async () => {
+      const known = readCache()[k];
+      if (known && !fresh) return known;
+      const v = lc(lang).voice;
+      console.log(`  Gemini : création de la voix ${lang} (« ${v.description.slice(0, 60)}… »)`);
+      const res = await fetch('https://generativelanguage.googleapis.com/v1beta/voices', {
+        method: 'POST',
+        headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ store: true, voice: { type: 'prompted', display_name: `Regle du jeu ${lang}`,
+          ...(v.gender ? { gender: v.gender } : {}), language_code: v.language_code, prompted: { input: v.description } } }),
+      });
+      if (!res.ok) throw new Error(`Gemini, création de voix ${res.status} : ${await res.text()}`);
+      const id = ((await res.json()) as { id: string }).id;
+      mkdirSync(dirname(cacheFile), { recursive: true });
+      writeFileSync(cacheFile, JSON.stringify({ ...readCache(), [k]: id }, null, 2) + '\n');
+      console.log(`  → ${id}`);
+      return id;
+    })());
+    return created.get(k)!;
+  };
+  const voiceOf = async (lang: string, fresh = false) => fixed(lang) ?? designed(lang, fresh);
+  const parallel = Math.max(1, Number(process.env.TTS_WORKERS ?? 2));
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-type Manifest = Record<string, Record<string, { file: string; hash: string; marks?: number[] }>>;
+  async function call(text: string, lang: string, voice: string): Promise<Uint8Array> {
+    const body = JSON.stringify({
+      model,
+      input: [{ type: 'user_input', content: [{ type: 'text', text, annotations: [{ type: 'speech_metadata', style: style(lang) }] }] }],
+      response_format: { type: 'audio', mime_type: 'audio/wav' },
+      generation_config: { speech_config: [{ voice }] },
+    });
+    // Quota à la minute dépassé, panne passagère ou réponse sans audio : on attend et on recommence.
+    const tries = 6;
+    for (let i = 1; ; i++) {
+      let error: string, retryAfter = 0;
+      try {
+        const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
+          method: 'POST',
+          headers: { 'x-goog-api-key': key!, 'Content-Type': 'application/json' },
+          body,
+          signal: AbortSignal.timeout(Math.max(120_000, text.length * 150)),   // jeu entier d'un bloc : plusieurs minutes
+        });
+        if (res.ok) {
+          const json = await res.json() as { steps?: { type: string; content?: { type: string; data?: string }[] }[] };
+          const data = (json.steps ?? []).filter((s) => s.type === 'model_output').flatMap((s) => s.content ?? [])
+            .filter((c) => c.type === 'audio' && c.data).at(-1)?.data;
+          if (data) return new Uint8Array(Buffer.from(data, 'base64'));
+          error = 'réponse sans audio';
+        } else {
+          error = `${res.status} : ${await res.text()}`;
+          // Voix créée sur un autre projet, ou effacée : on la recrée (voir synthesize).
+          if ((res.status === 404 || res.status === 400 || res.status === 403) && /voice/i.test(error) && voice.startsWith('voice_') && !fixed(lang))
+            throw new VoiceMissing(error);
+          if (res.status !== 429 && res.status < 500) i = tries;   // clé, voix ou requête refusée : inutile d'insister
+          retryAfter = Number(res.headers.get('retry-after')) || 0;
+        }
+      } catch (e) {
+        if (e instanceof VoiceMissing) throw e;
+        error = e instanceof Error ? e.message : String(e);
+      }
+      if (i >= tries) throw new Error(`Gemini TTS ${error}`);
+      const secs = Math.min(60, Math.max(retryAfter, 2 ** i));
+      console.log(`  Gemini : ${error.slice(0, 120).replace(/\s+/g, ' ')}… nouvel essai dans ${secs} s`);
+      await wait(secs * 1000);
+    }
+  }
+
+  // Les temps d'une étape partent tous ensemble : on limite ici le nombre d'appels simultanés.
+  let active = 0;
+  const queue: (() => void)[] = [];
+  return {
+    id: `gemini:${model}`,
+    parallel,
+    // Ce qui définit le son (pas l'identifiant, propre à chaque compte) : voix ou sa description, et le style.
+    voiceFor: (lang) => `${fixed(lang) ?? `voix-${sha(JSON.stringify(lc(lang).voice)).slice(0, 6)}`}-${lang}-${sha(style(lang)).slice(0, 6)}`,
+    async synthesize(text, lang) {
+      if (active >= parallel) await new Promise<void>((r) => queue.push(r)); else active++;
+      try {
+        try {
+          return { bytes: await call(text, lang, await voiceOf(lang)), ext: 'wav' };
+        } catch (e) {
+          if (!(e instanceof VoiceMissing)) throw e;
+          console.log('  Gemini : voix inconnue de ce compte, nouvelle création');
+          return { bytes: await call(text, lang, await voiceOf(lang, true)), ext: 'wav' };
+        }
+      } finally {
+        const next = queue.shift();
+        if (next) next(); else active--;
+      }
+    },
+  };
+}
+
+const PROVIDERS: Record<string, () => TtsProvider> = { piper, openai, gemini };
+
+/** by : fournisseur qui a produit le fichier ; text : empreinte du texte seul (sans la voix), pour savoir si un
+ *  audio d'un autre fournisseur est encore à jour. */
+type Manifest = Record<string, Record<string, { file: string; hash: string; by?: string; text?: string; marks?: number[]; pause?: number }>>;
 
 // ---- Étapes à temps (beats) : un morceau par temps, recollés en un seul mp3, sans blanc audible.
 // Indépendant du fournisseur : on coupe les silences au bord des morceaux, puis on remet entre deux morceaux
@@ -274,7 +398,12 @@ async function synthesizeBeats(provider: TtsProvider, chunks: string[], lang: st
 
 async function main() {
   const args = process.argv.slice(2);
-  const providerId = process.env.TTS_PROVIDER ?? 'piper';
+  // --gemini : texte validé, voix Gemini (scripts/voix-gemini.json), un seul audio par langue (--whole) sauf --sample.
+  // Payant : seulement si demandé en toutes lettres, jamais par une variable d'environnement oubliée.
+  if (process.env.TTS_PROVIDER === 'gemini' && !args.includes('--gemini')) {
+    throw new Error('TTS_PROVIDER=gemini ignoré : Gemini (payant) se demande avec --gemini. Retirer la variable (unset TTS_PROVIDER) pour Piper.');
+  }
+  const providerId = args.includes('--gemini') ? 'gemini' : (process.env.TTS_PROVIDER ?? 'piper');
   if (providerId === 'none') {
     console.log('TTS_PROVIDER=none : pas d’audio pré-généré, le lecteur utilisera la voix du navigateur.');
     return;
@@ -306,10 +435,119 @@ async function pool<T>(items: T[], n: number, fn: (x: T) => Promise<void>) {
   }));
 }
 
+/** Ce que dit la voix pour une étape : titre du chapitre en tête de sa première étape, puis la narration ;
+ *  offsets = début de chaque temps dans ce texte ; chunks = morceaux à synthétiser séparément (étape à temps) ;
+ *  hash = empreinte de l'audio attendu (texte, découpage, voix). */
+function stepPlan(provider: TtsProvider, sc: Scenario, i: number, lang: string) {
+  const { text, shift } = spokenText(sc, i, lang);
+  // Temps : la narration est coupée au début de chaque temps (début de phrase).
+  const offsets = (beatOffsets(sc.steps[i], lang) ?? []).map((o) => o + shift);
+  const cuts = [0, ...offsets, text.length];
+  const chunks = offsets.length ? cuts.slice(0, -1).map((c, j) => text.slice(c, cuts[j + 1]).trim()) : [];
+  const key = chunks.length ? `${chunks.join('␞')}|beats` : text;
+  const hash = createHash('sha1').update(`${provider.id}|${provider.voiceFor(lang)}|${key}`).digest('hex').slice(0, 12);
+  const textHash = createHash('sha1').update(text).digest('hex').slice(0, 12);
+  return { text, offsets, chunks, hash, textHash };
+}
+
+/** Un seul audio pour tout le jeu (par langue), puis recoupé en un mp3 par étape avec ses temps.
+ *  L'audio brut est gardé dans .cache/tts-whole/ : relancer ne rappelle pas le fournisseur si le texte n'a pas
+ *  changé. --audio <wav> : recouper un audio fourni (essais). Les empreintes du manifest sont celles du mode
+ *  par étape : une retouche de texte ne régénère ensuite que l'étape touchée. */
+async function generateWhole(provider: TtsProvider, sc: Scenario, slug: string, langs: string[], audioOpt?: string) {
+  const dir = join(ROOT, 'games', slug);
+  const manifestPath = join(dir, 'audio', 'manifest.json');
+  const manifest: Manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {};
+  const report: string[] = [];
+  for (const lang of langs) {
+    // Texte complet : étapes séparées par un saut de paragraphe (la voix y marque une vraie pause).
+    const SEP = process.env.TTS_STEP_BREAK ?? '\n\n';
+    const steps: { id: string; start: number; end: number; offsets: number[]; hash: string; textHash: string; first: string }[] = [];
+    let full = '';
+    for (const [i, step] of sc.steps.entries()) {
+      if (!step.narration[lang]) continue;
+      const p = stepPlan(provider, sc, i, lang);
+      if (full) full += SEP;
+      steps.push({ id: step.id, start: full.length, end: full.length + p.text.length, offsets: p.offsets, hash: p.hash, textHash: p.textHash,
+        first: p.text.split(/\s+/).slice(0, 5).join(' ') });
+      full += p.text;
+    }
+    // Repères : début de chaque étape, puis début (ou fin de la voix) de chaque temps.
+    const anchors: { char: number; end: boolean }[] = [];
+    const stepAnchor: number[] = [], beatAnchors: number[][] = [];
+    for (const s of steps) {
+      stepAnchor.push(anchors.push({ char: s.start, end: false }) - 1);
+      beatAnchors.push(s.offsets.map((o) => anchors.push({ char: s.start + o, end: s.start + o >= s.end }) - 1));
+    }
+
+    let audio = audioOpt;
+    if (!audio) {
+      const key = createHash('sha1').update(`${provider.id}|${provider.voiceFor(lang)}|${full}`).digest('hex').slice(0, 12);
+      audio = join(ROOT, '.cache', 'tts-whole', `${slug}-${lang}-${key}.wav`);
+      if (existsSync(audio)) console.log(`${lang} : audio déjà généré pour ce texte (${audio.replace(ROOT + '/', '')})`);
+      else {
+        console.log(`${lang} : un seul appel pour ${steps.length} étapes (${full.length} caractères)…`);
+        const t0 = Date.now();
+        const a = await provider.synthesize(full, lang);
+        mkdirSync(dirname(audio), { recursive: true });
+        if (a.ext === 'wav') writeFileSync(audio, a.bytes);
+        else { writeFileSync(`${audio}.${a.ext}`, a.bytes); await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', `${audio}.${a.ext}`, audio]); rmSync(`${audio}.${a.ext}`); }
+        console.log(`  reçu en ${((Date.now() - t0) / 1000).toFixed(0)} s → ${audio.replace(ROOT + '/', '')}`);
+      }
+    }
+
+    console.log(`${lang} : repérage des mots (Whisper)…`);
+    const r = await run('python3', [join(ROOT, 'scripts/align.py')], { input: JSON.stringify({
+      audio, lang, text: full, anchors, steps: steps.map((s, k) => ({ start: s.start, end: s.end, anchor: stepAnchor[k] })) }) });
+    writeFileSync(audio.replace(/\.wav$/, '') + '.align.json', r.stdout);   // détail du repérage, pour enquêter
+    const al = JSON.parse(r.stdout) as { duration: number; anchors: { speech: number; cut: number; sure: boolean; word: string }[];
+      steps: { similarity: number; heard: string; voice: [number, number] }[] };
+
+    mkdirSync(join(dir, 'audio', lang), { recursive: true });
+    const entries: Manifest[string] = {};
+    const doubts: string[] = [];
+    const bounds: [number, number][] = [];
+    await pool(steps.map((s, k) => ({ s, k })), 4, async ({ s, k }) => {
+      // Au plus près de la voix, avec les marges d'une étape synthétisée seule (le lecteur ajoute son propre temps
+      // entre deux étapes) ; jamais au-delà des coupes voisines ; court fondu pour ne pas trancher un souffle.
+      const [v0, v1] = al.steps[k].voice;
+      const from = Math.max(k === 0 ? 0 : al.anchors[stepAnchor[k]].cut, v0 - 0.2);
+      const to = Math.min(k === steps.length - 1 ? al.duration : al.anchors[stepAnchor[k + 1]].cut, v1 + 0.25);
+      bounds[k] = [from, to];
+      const file = `${lang}/${s.id}.mp3`;
+      await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', audio!, '-ss', String(from), '-to', String(to),
+        '-af', 'afade=t=in:d=0.02,areverse,afade=t=in:d=0.04,areverse',
+        '-ac', '1', '-codec:a', 'libmp3lame', '-b:a', '64k', join(dir, 'audio', file)]);
+      const marks = beatAnchors[k].map((a) => Math.round((al.anchors[a].speech - from) * 1000) / 1000);
+      entries[s.id] = { file, hash: s.hash, by: provider.id, text: s.textHash, ...(marks.length ? { marks } : {}) };
+      const unsure = [stepAnchor[k], ...beatAnchors[k]].filter((a) => !al.anchors[a].sure).map((a) => `« ${al.anchors[a].word} »`);
+      const sim = al.steps[k].similarity;
+      if (sim < 0.8 || unsure.length) doubts.push(`  ${s.id} : ${sim < 0.8 ? `texte reconnu à ${Math.round(sim * 100)} % (entendu : « ${al.steps[k].heard.slice(0, 90)}… ») ` : ''}${unsure.length ? `repère incertain ${unsure.join(', ')}` : ''}`);
+    });
+    // Pause d'origine entre deux étapes, retirée des fichiers : le lecteur la respecte à l'enchaînement.
+    steps.forEach((s, k) => { if (k + 1 < steps.length) entries[s.id].pause = Math.round(Math.max(0, bounds[k + 1][0] - bounds[k][1]) * 1000) / 1000; });
+    // Ordre des étapes, et étapes disparues supprimées.
+    for (const [id, e] of Object.entries(manifest[lang] ?? {})) if (!(id in entries)) rmSync(join(dir, 'audio', e.file), { force: true });
+    manifest[lang] = Object.fromEntries(steps.map((s) => [s.id, entries[s.id]]));
+    writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+
+    report.push(`${lang} : ${steps.length} étapes recoupées dans ${Math.round(al.duration)} s d'audio, ${doubts.length} à vérifier`, ...doubts);
+    // Étalonnage : quelques repères à écouter (les temps d'abord, puis des débuts d'étapes répartis).
+    const picks = [...steps.flatMap((s, k) => beatAnchors[k].map((a, j) => ({ s, k, a, mark: entries[s.id].marks![j] })))
+      .filter((p) => al.anchors[p.a].word).slice(0, 2),
+      ...[1, 2, 3].map((q) => Math.floor((q * steps.length) / 4)).map((k) => ({ s: steps[k], k, a: stepAnchor[k], mark: 0 }))];
+    report.push(`  À écouter pour vérifier le calage (chaque extrait doit commencer pile sur les mots indiqués) :`);
+    for (const p of picks) {
+      report.push(`    ffplay -v error -nodisp -autoexit ${p.mark ? `-ss ${p.mark} ` : ''}games/${slug}/audio/${lang}/${p.s.id}.mp3   # « ${p.mark ? al.anchors[p.a].word : p.s.first}… »`);
+    }
+  }
+  console.log(report.join('\n'));
+}
+
 async function generate(provider: TtsProvider, args: string[]) {
   // Échantillon : --sample <lang> "<texte>" → .cache/tts-samples/<voix>.mp3
-  if (args[0] === '--sample') {
-    const [, lang, text] = args;
+  if (args.includes('--sample')) {
+    const [lang, text] = args.slice(args.indexOf('--sample') + 1);
     if (!lang || !text) { console.error('Usage : npm run tts -- --sample <lang> "<texte>"'); process.exit(1); }
     const out = join(ROOT, '.cache/tts-samples');
     mkdirSync(out, { recursive: true });
@@ -319,13 +557,17 @@ async function generate(provider: TtsProvider, args: string[]) {
     return;
   }
 
-  const slug = args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--lang');
+  const slug = args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--lang' && args[i - 1] !== '--audio');
   const langOpt = args.includes('--lang') ? args[args.indexOf('--lang') + 1] : undefined;
   const force = args.includes('--force');
-  if (!slug) { console.error('Usage : npm run tts -- <slug> [--lang fr] [--force]'); process.exit(1); }
+  if (!slug) { console.error('Usage : npm run tts -- <slug> [--lang fr] [--force] [--whole [--audio bloc.wav]]'); process.exit(1); }
 
   const dir = join(ROOT, 'games', slug);
   const sc: Scenario = JSON.parse(readFileSync(join(dir, 'scenario.json'), 'utf8'));
+  if (args.includes('--whole') || (provider.id.startsWith('gemini') && !args.includes('--par-etape'))) {
+    const audioOpt = args.includes('--audio') ? resolve(args[args.indexOf('--audio') + 1]) : undefined;
+    return generateWhole(provider, sc, slug, langOpt ? [langOpt] : sc.game.languages, audioOpt);
+  }
   const manifestPath = join(dir, 'audio', 'manifest.json');
   const manifest: Manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {};
   const langs = langOpt ? [langOpt] : sc.game.languages;
@@ -333,7 +575,11 @@ async function generate(provider: TtsProvider, args: string[]) {
   let kept = 0;
 
   // Toutes les étapes à (re)générer, toutes langues confondues : elles tournent en parallèle.
-  type Job = { lang: string; id: string; text: string; chunks: string[]; hash: string; file: string };
+  type Job = { lang: string; id: string; text: string; chunks: string[]; hash: string; textHash: string; file: string };
+  // Audio Gemini (texte validé, payant) : un brouillon Piper ne l'écrase pas, sauf --remplacer. Les étapes dont le
+  // texte a changé depuis sont signalées.
+  const keepGemini = !provider.id.startsWith('gemini') && !args.includes('--remplacer');
+  const stale: string[] = [];
   const jobs: Job[] = [];
   const next: Manifest = {};
   for (const lang of langs) {
@@ -342,18 +588,16 @@ async function generate(provider: TtsProvider, args: string[]) {
     next[lang] = {};
     for (const [i, step] of sc.steps.entries()) {
       if (!step.narration[lang]) continue;
-      // Ce que dit la voix : titre du chapitre en tête de sa première étape, puis la narration.
-      const { text, shift } = spokenText(sc, i, lang);
-      // Temps : la narration est coupée au début de chaque temps (début de phrase).
-      const offsets = (beatOffsets(step, lang) ?? []).map((o) => o + shift);
-      const cuts = [0, ...offsets, text.length];
-      const chunks = offsets.length ? cuts.slice(0, -1).map((c, j) => text.slice(c, cuts[j + 1]).trim()) : [];
-      const key = chunks.length ? `${chunks.join('␞')}|beats` : text;
-      const hash = createHash('sha1').update(`${provider.id}|${provider.voiceFor(lang)}|${key}`).digest('hex').slice(0, 12);
+      const { text, chunks, hash, textHash } = stepPlan(provider, sc, i, lang);
       const file = `${lang}/${step.id}.mp3`;
       next[lang][step.id] = current[step.id];                 // ordre des étapes ; remplacé si régénéré
+      if (keepGemini && current[step.id]?.by?.startsWith('gemini') && existsSync(join(dir, 'audio', file))) {
+        kept++;
+        if (current[step.id].text !== textHash) stale.push(`${lang} ${step.id}`);
+        continue;
+      }
       if (!force && current[step.id]?.hash === hash && existsSync(join(dir, 'audio', file))) { kept++; continue; }
-      jobs.push({ lang, id: step.id, text, chunks, hash, file });
+      jobs.push({ lang, id: step.id, text, chunks, hash, textHash, file });
     }
   }
 
@@ -369,10 +613,10 @@ async function generate(provider: TtsProvider, args: string[]) {
     if (j.chunks.length) {
       const { bytes, marks } = await synthesizeBeats(provider, j.chunks, j.lang, await sentencePause(provider, j.lang));
       writeFileSync(path, bytes);
-      next[j.lang][j.id] = { file: j.file, hash: j.hash, marks };
+      next[j.lang][j.id] = { file: j.file, hash: j.hash, by: provider.id, text: j.textHash, marks };
     } else {
       await writeMp3(await provider.synthesize(j.text, j.lang), path);
-      next[j.lang][j.id] = { file: j.file, hash: j.hash };
+      next[j.lang][j.id] = { file: j.file, hash: j.hash, by: provider.id, text: j.textHash };
     }
     console.log(`  [${++done}/${jobs.length}] ${j.lang} ${j.id}`);
     save();                                                   // un arrêt en cours de route garde ce qui est fait
@@ -387,6 +631,8 @@ async function generate(provider: TtsProvider, args: string[]) {
   save();
   const secs = ((Date.now() - started) / 1000).toFixed(1);
   console.log(`Audio : ${jobs.length} généré(s), ${kept} inchangé(s) en ${secs} s → games/${slug}/audio/`);
+  if (stale.length) console.log(`⚠ Audio Gemini gardé mais texte modifié depuis (${stale.length}) : ${stale.join(', ')}.\n` +
+    `  Refaire la voix Gemini (sur demande, payant) : npm run tts -- ${slug} --gemini ; tout repasser en Piper : --remplacer.`);
 }
 
 main().catch((e) => { console.error(e instanceof Error ? e.message : e); process.exit(1); });

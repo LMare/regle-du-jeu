@@ -121,6 +121,16 @@ RDJ_IMAGE=tts bin/rdj npm run tts -- <slug>
 
 Génère un mp3 par étape et par langue avec **Piper** (local, gratuit ; voix `fr_FR-siwis-medium` et `en_US-lessac-medium`, téléchargées au premier usage). Le script est incrémental : seules les narrations modifiées sont régénérées. **Relance-le après chaque modification de narration.** Écoute 2 ou 3 fichiers si tu peux, et vérifie surtout que les nombres et les noms propres sont bien prononcés. Sinon, reformule la narration (par exemple « sept » au lieu de « 7 » si besoin) et régénère. Un fournisseur cloud (`TTS_PROVIDER=openai`) existe pour plus tard : ne l'utilise que si l'utilisateur le demande.
 
+**Voix Gemini (seulement sur demande de l'utilisateur, payant)** : Piper sert aux brouillons ; une fois le texte validé, l'utilisateur peut demander la voix Gemini :
+
+```
+bin/rdj npm run tts -- <slug> --gemini [--lang fr]
+```
+
+Il faut la clé `GEMINI_API_KEY` dans l'environnement (c'est l'utilisateur qui l'exporte ; ne la lis ni ne l'affiche jamais). Voix et ton : `scripts/voix-gemini.json` (la voix est créée sur le compte de la clé au premier usage). Le jeu entier est lu **d'un seul tenant** (un appel par langue, 11 min d'audio au plus), puis recoupé par étape avec Whisper (`scripts/align.py`) : repères des temps et pause d'origine entre étapes dans le manifest. L'audio brut reste dans `.cache/tts-whole/` : relancer ne rappelle Gemini que si le texte a changé. Le bilan liste les étapes douteuses (souvent Whisper qui entend mal, pas la voix) et 5 commandes `ffplay` : **demande à l'utilisateur d'écouter ces points** pour vérifier le calage.
+
+Après une retouche de narration, `npm run tts` (Piper) **n'écrase pas** l'audio Gemini : il signale les étapes dont le texte a changé. Demande alors à l'utilisateur s'il faut refaire la voix Gemini (`--gemini`, un nouvel appel pour toute la langue) ou repasser le jeu en Piper (`--remplacer`).
+
 ## 7. Compte rendu
 
 Termine par : chemin du dossier, nombre de chapitres/étapes, sources utilisées, visuels (verdict de licence ; avec `--art`, images posées et manquantes), points incertains restants, avertissements non résolus (avec la raison), remarques du relecteur naïf laissées de côté (avec la raison), extensions du moteur faites ou souhaitées, commande pour lancer le lecteur.

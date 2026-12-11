@@ -29,11 +29,12 @@ bin/rdj npm run build                      # dist/ statique (games/ copié)
 python3 games/<slug>/gen.py                # réécrit scenario.json (jeux avec générateur : puerto-rico, wingspan, catan, la-guerre-des-moutons, pepper-carrot…, les-aventuriers-du-rail, colt-express)
 RDJ_IMAGE=tts bin/rdj npm run tts -- <slug>  # audio Piper (image docker/tts.Dockerfile, voix dans .cache/piper-voices)
 RDJ_IMAGE=tts bin/rdj npm run tts -- --sample fr "Texte"   # comparer des voix (TTS_VOICE_FR=…)
+bin/rdj npm run tts -- <slug> --gemini [--lang fr]   # texte validé : voix Gemini (scripts/voix-gemini.json, créée au 1er usage sur le compte de GEMINI_API_KEY), un seul audio par langue recoupé par étape (Whisper, scripts/align.py)
 RDJ_IMAGE=video bin/rdj npm run video -- <slug> [--lang fr|en|all] [--portrait] [--from id --to id]  # videos/<slug>-<lang>.mp4 + .txt (chapitres YouTube)
 python3 scripts/art-tools.py <pdf|contact|corners|rectify|circle|trim|grid|slots|webp> …   # visuels officiels (-h pour l'aide)
 ```
 
-Audio : Piper par défaut (siwis FR, lessac EN, choisies par l'utilisateur), OpenAI disponible via `TTS_PROVIDER=openai` pour une future version publique. Le lecteur ne retombe sur Web Speech que si le navigateur a une voix de la bonne langue. Piper tourne dans des processus Python persistants (`scripts/piper-server.py`, voix chargées une fois) et les étapes sont synthétisées en parallèle : `TTS_WORKERS` (défaut 2) processus, `PIPER_THREADS` threads ONNX chacun (défaut cœurs / processus).
+Audio : Piper par défaut (siwis FR, lessac EN, choisies par l'utilisateur), OpenAI (`TTS_PROVIDER=openai`) et Gemini (`--gemini`, clé `GEMINI_API_KEY`, voix et ton dans `scripts/voix-gemini.json` ; Piper pour les brouillons, Gemini une fois le texte validé) disponibles, payants : seulement si l'utilisateur le demande. Le lecteur ne retombe sur Web Speech que si le navigateur a une voix de la bonne langue. Piper tourne dans des processus Python persistants (`scripts/piper-server.py`, voix chargées une fois) et les étapes sont synthétisées en parallèle : `TTS_WORKERS` (défaut 2) processus, `PIPER_THREADS` threads ONNX chacun (défaut cœurs / processus).
 
 `playwright` est épinglé dans `package.json` : sa version doit correspondre à l'image Docker `mcr.microsoft.com/playwright:v<version>-noble`.
 

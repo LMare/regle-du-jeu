@@ -248,6 +248,8 @@ async function player(slug: string) {
     clearTimeout(beatTimer);
     const { text, shift } = spokenText(sc, index, lang, fb);
     const offsets = beatOffsets(s, lang, fb)?.map((o) => o + shift);
+    // L'étape suivante se charge pendant celle-ci : pas d'attente du réseau à l'enchaînement.
+    if (index < last) narrator.preload(sc.steps[index + 1].id, lang);
     if (!offsets?.length) return narrator.speak(s.id, text, lang);
     // La voix rejoue les temps depuis le début de l'étape.
     if (beat !== 0) playBeat(0);
@@ -270,7 +272,10 @@ async function player(slug: string) {
         const lastBeat = s.beats?.[s.beats.length - 1];
         const tail = lastBeat?.end && beatOffsets(s, lang, sc.game.languages[0])?.at(-1) === t(s.narration, lang, sc.game.languages[0]).length
           ? MOVE_MS + 100 + BEAT_MS * ((lastBeat.sequence?.length ?? 1) - 1) : 0;
-        await new Promise((res) => setTimeout(res, 700 + tail));
+        // Pause d'origine de l'enregistrement (voix lue d'un seul tenant), sinon une respiration fixe ;
+        // dans les deux cas, l'animation de fin a le temps de se finir.
+        const pause = narrator.pauseAfter(s.id, lang);
+        await new Promise((res) => setTimeout(res, pause === undefined ? 700 + tail : Math.max(pause, tail)));
         if (my !== loopId || !playing) return;
         show(index + 1);
         stepDone = false;

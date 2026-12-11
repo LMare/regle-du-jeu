@@ -7,10 +7,16 @@
 #   RDJ_PORT=5173 bin/rdj npm run dev
 #   RDJ_IMAGE=playwright bin/rdj npm run snapshot -- 6-qui-prend
 #   RDJ_IMAGE=video bin/rdj npm run video -- 6-qui-prend
+#   bin/rdj npm run tts -- 6-qui-prend [--gemini]           (image audio choisie d'office)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
+
+# L'audio (Piper, Whisper, ffmpeg) a besoin de son image : choisie d'office pour `npm run tts`.
+if [[ -z "${RDJ_IMAGE:-}" && "$*" =~ (^|[[:space:]])run[[:space:]]+(-s[[:space:]]+)?tts($|[[:space:]]) ]]; then
+  RDJ_IMAGE=tts
+fi
 
 if [[ -z "${RDJ_FORCE_DOCKER:-}" && -z "${RDJ_IMAGE:-}" ]] && command -v node >/dev/null 2>&1; then
   exec "$@"
@@ -19,7 +25,8 @@ fi
 IMAGE="node:22-bookworm-slim"
 if [[ "${RDJ_IMAGE:-}" == "tts" ]]; then
   # Node + Piper + ffmpeg (docker/tts.Dockerfile), construite au premier usage.
-  IMAGE="rdj-tts"
+  # Le tag suit le contenu du Dockerfile : le modifier reconstruit l'image.
+  IMAGE="rdj-tts:$(sha1sum "$ROOT/docker/tts.Dockerfile" | cut -c1-12)"
   docker image inspect "$IMAGE" >/dev/null 2>&1 || docker build -q -t "$IMAGE" -f "$ROOT/docker/tts.Dockerfile" "$ROOT/docker" >&2
 elif [[ "${RDJ_IMAGE:-}" == "playwright" || "${RDJ_IMAGE:-}" == "video" ]]; then
   # Doit correspondre à la version du paquet npm "playwright" (package.json).
@@ -38,7 +45,7 @@ ARGS=(--rm -v "$ROOT:/work" -w /work
       -e npm_config_cache=/work/.cache/npm)
 [[ -t 0 && -t 1 ]] && ARGS+=(-it)
 [[ -n "${RDJ_PORT:-}" ]] && ARGS+=(-p "${RDJ_PORT}:${RDJ_PORT}" -e "PORT=${RDJ_PORT}")
-for v in OPENAI_API_KEY TTS_PROVIDER TTS_MODEL TTS_VOICE_FR TTS_VOICE_EN TTS_SPEED TTS_WORKERS PIPER_THREADS TTS_JOIN_GAP; do
+for v in OPENAI_API_KEY GEMINI_API_KEY TTS_STYLE_FR TTS_STYLE_EN TTS_PROVIDER TTS_MODEL TTS_VOICE_FR TTS_VOICE_EN TTS_SPEED TTS_WORKERS PIPER_THREADS TTS_JOIN_GAP; do
   [[ -n "${!v:-}" ]] && ARGS+=(-e "$v")
 done
 # SELinux (Fedora) : relabel du volume.

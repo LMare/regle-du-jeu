@@ -13,7 +13,7 @@ Arguments reçus : `$ARGUMENTS`
 ## 1. Préparer
 
 1. `games/<slug>/scenario.json` doit valider : `bin/rdj npm run validate -- games/<slug>`.
-2. L'audio doit être à jour dans chaque langue demandée : `RDJ_IMAGE=tts bin/rdj npm run tts -- <slug>` (incrémental, ne refait que ce qui a changé). Le script refuse de démarrer s'il manque un mp3.
+2. L'audio doit être à jour dans chaque langue demandée : `RDJ_IMAGE=tts bin/rdj npm run tts -- <slug>` (incrémental, ne refait que ce qui a changé). Le script refuse de démarrer s'il manque un mp3. Si l'audio est en voix Gemini, `tts` le garde et signale les étapes dont le texte a changé : ne lance pas `--gemini` (payant) de toi-même, demande à l'utilisateur.
 
 ## 2. Enregistrer
 
