@@ -519,7 +519,7 @@ async function generateWhole(provider: TtsProvider, sc: Scenario, slug: string, 
         '-af', 'afade=t=in:d=0.02,areverse,afade=t=in:d=0.04,areverse',
         '-ac', '1', '-codec:a', 'libmp3lame', '-b:a', '64k', join(dir, 'audio', file)]);
       const marks = beatAnchors[k].map((a) => Math.round((al.anchors[a].speech - from) * 1000) / 1000);
-      entries[s.id] = { file, hash: s.hash, by: provider.id, text: s.textHash, ...(marks.length ? { marks } : {}) };
+      entries[s.id] = { file, hash: s.hash, by: provider.id, text: s.textHash, ...(marks.length ? { marks, cues: s.offsets.join(',') } : {}) };
       const unsure = [stepAnchor[k], ...beatAnchors[k]].filter((a) => !al.anchors[a].sure).map((a) => `« ${al.anchors[a].word} »`);
       const sim = al.steps[k].similarity;
       if (sim < 0.8 || unsure.length) doubts.push(`  ${s.id} : ${sim < 0.8 ? `texte reconnu à ${Math.round(sim * 100)} % (entendu : « ${al.steps[k].heard.slice(0, 90)}… ») ` : ''}${unsure.length ? `repère incertain ${unsure.join(', ')}` : ''}`);
