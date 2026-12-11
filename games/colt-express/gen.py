@@ -378,8 +378,8 @@ START = G.state()
 # ================================================================ chapitre goal
 TRAIN = ['car-0', 'car-1', 'car-2', 'car-3']
 step('goal-loot', 'goal',
-     "Chaque joueur incarne un bandit qui attaque un train du Far West. Celui qui finit la partie avec le butin le plus riche gagne.",
-     "Each player is a bandit robbing a train in the Wild West. Whoever ends the game with the richest loot wins.",
+     "Chaque joueur incarne un bandit qui attaque un train du Far West. Le bandit le plus riche à la fin de la partie gagne.",
+     "Each player is a bandit robbing a train in the Wild West. The richest bandit at the end of the game wins.",
      title=T('Le hold-up', 'The hold-up'), state=START, hl=TRAIN)
 step('goal-gunslinger', 'goal',
      "Les bandits se tirent aussi dessus. Celui qui a tiré le plus de balles devient l'As de la gâchette, et gagne mille dollars de plus.",
