@@ -2,117 +2,197 @@
   "fr": {
     "goal-intro": {
       "file": "fr/goal-intro.mp3",
-      "hash": "2360704b3bd9"
+      "hash": "5ae557c0429e",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "631cc0153155",
+      "pause": 0.15
     },
     "goal-heads": {
       "file": "fr/goal-heads.mp3",
-      "hash": "78b36fc269b6"
+      "hash": "9744102560ce",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "6f22d636cfcc",
+      "pause": 0.39
     },
     "components-cards": {
       "file": "fr/components-cards.mp3",
-      "hash": "068e5f9ae9a2"
+      "hash": "9eec51ae67aa",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "a242da90081f",
+      "pause": 0.11
     },
     "components-heads": {
       "file": "fr/components-heads.mp3",
-      "hash": "8532f21f9b8a"
+      "hash": "aec9b83fbe81",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "8a85ee13bc4b",
+      "pause": 0.27
     },
     "setup-shuffle": {
       "file": "fr/setup-shuffle.mp3",
-      "hash": "82b348a55da9"
+      "hash": "90c7985ef098",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "fac384153ad0",
+      "pause": 0.31
     },
     "setup-deal": {
       "file": "fr/setup-deal.mp3",
-      "hash": "a332ef6e3d85"
+      "hash": "596be951a353",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "80c8713a24f2",
+      "pause": 0.41
     },
     "setup-rows": {
       "file": "fr/setup-rows.mp3",
-      "hash": "ffe3ddf440a6"
+      "hash": "83e6604a39be",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "42d4bdda3f69",
+      "pause": 0.13
     },
     "setup-max": {
       "file": "fr/setup-max.mp3",
-      "hash": "3af845dffa1a"
+      "hash": "92499d421617",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "ce7b7b0b977d",
+      "pause": 0.28
     },
     "turn-choose": {
       "file": "fr/turn-choose.mp3",
-      "hash": "4988196a67d2"
+      "hash": "cc7ef05b5f73",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "05b5b26f14e3",
+      "pause": 0.37
     },
     "turn-reveal": {
       "file": "fr/turn-reveal.mp3",
-      "hash": "0b5b482ceba9"
+      "hash": "f2ad49622c0d",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "0d36f5e71ad6",
+      "pause": 0.33
     },
     "turn-order": {
       "file": "fr/turn-order.mp3",
-      "hash": "dece4d492c1d"
+      "hash": "99e261fdf828",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "2809a8047562",
+      "pause": 0.23
     },
     "turn-rule1": {
       "file": "fr/turn-rule1.mp3",
-      "hash": "5b94e38bdb00"
+      "hash": "d93d0c07fcdf",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "a95cb735a476",
+      "pause": 0.3
     },
     "turn-33": {
       "file": "fr/turn-33.mp3",
-      "hash": "4752359783b9"
+      "hash": "bf1bfaba7e72",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "c0d3ef3584bd",
+      "pause": 0.48
     },
     "turn-rule2": {
       "file": "fr/turn-rule2.mp3",
-      "hash": "a0f277e7d545"
+      "hash": "714113aa0f24",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "73c7cf422baf",
+      "pause": 0.115
     },
     "turn-rule2-place": {
       "file": "fr/turn-rule2-place.mp3",
-      "hash": "77bd7e07d42d"
+      "hash": "22c4fd7e8b3a",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "a9ca7e3ef099",
+      "pause": 0.55
     },
     "turn-next": {
       "file": "fr/turn-next.mp3",
-      "hash": "2ae00c03c09d"
+      "hash": "3eb6f5384599",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "6c6347fbd7e1",
+      "pause": 0.52
     },
     "special-r3-reveal": {
       "file": "fr/special-r3-reveal.mp3",
-      "hash": "62058d8a4625",
+      "hash": "1f8f02a7a5c2",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "97ce73369a98",
       "marks": [
-        7.843
-      ]
+        5.75
+      ],
+      "pause": 0
     },
     "special-r3-take": {
       "file": "fr/special-r3-take.mp3",
-      "hash": "9666bf7c3270"
+      "hash": "121ea40e1645",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "951f0c209b06",
+      "pause": 0.52
     },
     "special-r3-score": {
       "file": "fr/special-r3-score.mp3",
-      "hash": "8618c77439ec"
+      "hash": "b418d6ee0ab4",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "50af522c936c",
+      "pause": 0.61
     },
     "special-r4-reveal": {
       "file": "fr/special-r4-reveal.mp3",
-      "hash": "bbb1e376da5a",
+      "hash": "359b182b81db",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "afa4e09f3423",
       "marks": [
-        2.834
-      ]
+        2.21
+      ],
+      "pause": 0.38
     },
     "special-r4-choose": {
       "file": "fr/special-r4-choose.mp3",
-      "hash": "b6ce14efc3cd"
+      "hash": "ad1b48f1a9fc",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "fbf139ce4cd2",
+      "pause": 0.36
     },
     "special-r4-take": {
       "file": "fr/special-r4-take.mp3",
-      "hash": "cc3c37bdb791"
+      "hash": "19d0de227316",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "d6264a9664b8",
+      "pause": 0.64
     },
     "special-r4-rest": {
       "file": "fr/special-r4-rest.mp3",
-      "hash": "d3b04261ca95"
+      "hash": "e4c70944e89d",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "a8cc295cecb5",
+      "pause": 0.4
     },
     "special-pile": {
       "file": "fr/special-pile.mp3",
-      "hash": "24cc5cd6d65f"
+      "hash": "7637401adaf6",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "b38a1ca03df6",
+      "pause": 1.12
     },
     "end-round": {
       "file": "fr/end-round.mp3",
-      "hash": "5f91001259e4"
+      "hash": "c322ad0d38db",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "094b83107030",
+      "pause": 0.4
     },
     "end-new-round": {
       "file": "fr/end-new-round.mp3",
-      "hash": "fb53669a6639"
+      "hash": "b3b642558685",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "37a36f67901c",
+      "pause": 0.37
     },
     "end-game": {
       "file": "fr/end-game.mp3",
-      "hash": "ae4a20b0b1a2"
+      "hash": "2e60de5ea39c",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "cc58e477cbdf"
     }
   },
   "en": {
