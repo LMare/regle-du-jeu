@@ -169,17 +169,30 @@ def align(req):
         # Whisper situe un mot à quelques dixièmes près (jusqu'à près d'une seconde) ; un repère est toujours un
         # début de phrase, précédé d'une pause : celle où Whisper le place s'il tombe dans un blanc, sinon la plus
         # longue entre le mot d'avant et le mot d'après.
+        # Mot non reconnu (sure faux) : l'instant t n'est qu'une estimation, et le blanc qui le contient peut être
+        # une respiration au milieu de la phrase (« Voici | le Changement… » : la coupe tombait après « Voici »).
+        # On prend alors la pause la plus longue de la fenêtre ; si elle domine nettement les autres (deux fois
+        # plus longue, au moins 0,3 s), c'est sans ambiguïté le blanc entre les deux phrases : repère résolu.
+        # Whisper peut aussi fusionner plusieurs mots en un seul, très long (« choisit » de 3,9 s couvrant « choisit le
+        # Bijou… Personnage. Voici ») : ses voisins ne bornent plus rien. On cherche alors depuis le dernier repère sûr.
         lo = time_of(i - 1)[0] + 0.05 if i > 0 else 0.0
         hi = time_of(i + 1)[0] if i + 1 < len(expected) else duration
-        cands = [(a, b) for a, b in sil if a <= t <= b and b - a >= 0.12] \
-            or [(a, b) for a, b in sil if b > lo and a < hi and b - a >= 0.12]
+        if not sure:
+            lo = min(lo, next((o['speech'] + 0.05 for o in reversed(out) if o['sure']), 0.0))
+        window = [(a, b) for a, b in sil if b > lo and a < hi and b - a >= 0.12]
+        span = lambda s: min(s[1], hi) - max(s[0], lo)
+        cands = ([(a, b) for a, b in sil if a <= t <= b and b - a >= 0.12] if sure else []) or window
+        snapped = False
         if cands:
-            a, b = max(cands, key=lambda s: min(s[1], hi) - max(s[0], lo))
+            a, b = max(cands, key=span)
             speech, cut = b, (a + b) / 2
+            if not sure:
+                others = sorted((span(s) for s in window if s != (a, b)), reverse=True)
+                snapped = bool(span((a, b)) >= 0.3 and (not others or span((a, b)) >= 2 * others[0]))
         else:
             speech, cut = t, max(0.0, t - 0.05)
-        out.append({'speech': round(speech, 3), 'cut': round(cut, 3), 'sure': sure,
-                    'word': text[expected[i][1]:expected[i][2]]})
+        out.append({'speech': round(speech, 3), 'cut': round(cut, 3), 'sure': sure or snapped,
+                    'word': text[expected[i][1]:expected[i][2]], **({'snapped': True} if snapped else {})})
 
     # Contrôle : ce qui est entendu entre les coupes d'une étape correspond-il à son texte ?
     steps = []
@@ -196,6 +209,16 @@ def align(req):
         steps.append({'similarity': round(difflib.SequenceMatcher(None, exp, got, autojunk=False).ratio(), 3),
                       'heard': ' '.join(got),
                       'voice': [loud[0] / 100, (loud[-1] + 1) / 100] if loud else [t0, min(t1, duration)]})
+
+    # Repère de fin d'étape (end, toujours à la fin du texte d'une étape) : la fin réelle de la voix, mesurée à
+    # l'énergie entre les coupes, plutôt que la fin du dernier mot selon Whisper (qui l'étire souvent sur le blanc,
+    # ou l'attribue au premier mot de l'étape suivante quand celui-ci n'est pas reconnu).
+    for an, o in zip(req['anchors'], out):
+        if an['end']:
+            k = next((k for k, s in enumerate(st) if s['start'] < an['char'] <= s['end']), None)
+            if k is not None:
+                v = steps[k]['voice'][1]
+                o.update(speech=round(v, 3), cut=round(v, 3), sure=bool(steps[k]['similarity'] >= 0.8))
 
     return {'duration': duration, 'anchors': out, 'steps': steps, 'words': [[w, round(a, 2), round(b, 2)] for w, a, b in heard]}
 

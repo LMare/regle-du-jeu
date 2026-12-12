@@ -500,12 +500,12 @@ async function generateWhole(provider: TtsProvider, sc: Scenario, slug: string, 
     const r = await run('python3', [join(ROOT, 'scripts/align.py')], { input: JSON.stringify({
       audio, lang, text: full, anchors, steps: steps.map((s, k) => ({ start: s.start, end: s.end, anchor: stepAnchor[k] })) }) });
     writeFileSync(audio.replace(/\.wav$/, '') + '.align.json', r.stdout);   // détail du repérage, pour enquêter
-    const al = JSON.parse(r.stdout) as { duration: number; anchors: { speech: number; cut: number; sure: boolean; word: string }[];
+    const al = JSON.parse(r.stdout) as { duration: number; anchors: { speech: number; cut: number; sure: boolean; word: string; snapped?: boolean }[];
       steps: { similarity: number; heard: string; voice: [number, number] }[] };
 
     mkdirSync(join(dir, 'audio', lang), { recursive: true });
     const entries: Manifest[string] = {};
-    const doubts: string[] = [];
+    const doubts: { k: number; line: string; start: boolean; beats: { mark: number; end: boolean; char: number }[]; text: boolean }[] = [];
     const bounds: [number, number][] = [];
     await pool(steps.map((s, k) => ({ s, k })), 4, async ({ s, k }) => {
       // Au plus près de la voix, avec les marges d'une étape synthétisée seule (le lecteur ajoute son propre temps
@@ -520,9 +520,13 @@ async function generateWhole(provider: TtsProvider, sc: Scenario, slug: string, 
         '-ac', '1', '-codec:a', 'libmp3lame', '-b:a', '64k', join(dir, 'audio', file)]);
       const marks = beatAnchors[k].map((a) => Math.round((al.anchors[a].speech - from) * 1000) / 1000);
       entries[s.id] = { file, hash: s.hash, by: provider.id, text: s.textHash, ...(marks.length ? { marks, cues: s.offsets.join(',') } : {}) };
-      const unsure = [stepAnchor[k], ...beatAnchors[k]].filter((a) => !al.anchors[a].sure).map((a) => `« ${al.anchors[a].word} »`);
+      // Le début de la toute première étape n'est pas une coupe (le fichier commence au début de l'audio).
+      const unsure = [...(k ? [stepAnchor[k]] : []), ...beatAnchors[k]].filter((a) => !al.anchors[a].sure).map((a) => `« ${al.anchors[a].word || 'fin de la voix'} »`);
       const sim = al.steps[k].similarity;
-      if (sim < 0.8 || unsure.length) doubts.push(`  ${s.id} : ${sim < 0.8 ? `texte reconnu à ${Math.round(sim * 100)} % (entendu : « ${al.steps[k].heard.slice(0, 90)}… ») ` : ''}${unsure.length ? `repère incertain ${unsure.join(', ')}` : ''}`);
+      if (sim < 0.8 || unsure.length) doubts.push({ k, start: k > 0 && !al.anchors[stepAnchor[k]].sure, text: sim < 0.8,
+        beats: beatAnchors[k].map((a, j) => ({ a, mark: marks[j] })).filter((b) => !al.anchors[b.a].sure)
+          .map((b) => ({ mark: b.mark, end: anchors[b.a].end, char: anchors[b.a].char })),
+        line: `  ${s.id} : ${sim < 0.8 ? `texte reconnu à ${Math.round(sim * 100)} % (entendu : « ${al.steps[k].heard.slice(0, 90)}… ») ` : ''}${unsure.length ? `repère incertain ${unsure.join(', ')}` : ''}` });
     });
     // Pause d'origine entre deux étapes, retirée des fichiers : le lecteur la respecte à l'enchaînement.
     steps.forEach((s, k) => { if (k + 1 < steps.length) entries[s.id].pause = Math.round(Math.max(0, bounds[k + 1][0] - bounds[k][1]) * 1000) / 1000; });
@@ -531,8 +535,40 @@ async function generateWhole(provider: TtsProvider, sc: Scenario, slug: string, 
     manifest[lang] = Object.fromEntries(steps.map((s) => [s.id, entries[s.id]]));
     writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
 
-    report.push(`${lang} : ${steps.length} étapes recoupées dans ${Math.round(al.duration)} s d'audio, ${doubts.length} à vérifier`, ...doubts);
-    // Étalonnage : quelques repères à écouter (les temps d'abord, puis des débuts d'étapes répartis).
+    report.push(`${lang} : ${steps.length} étapes recoupées dans ${Math.round(al.duration)} s d'audio, ${doubts.length} à vérifier`);
+    const resolved = al.anchors.filter((a) => a.snapped).length;
+    if (resolved) report.push(`  (${resolved} repère(s) non reconnu(s) par Whisper, recalé(s) sans ambiguïté sur la pause entre deux phrases)`);
+    // Chaque alerte avec de quoi l'écouter : la transition (fin de l'étape d'avant puis début de celle-ci), le temps
+    // incertain dans son contexte, ou toute l'étape si son texte n'est pas reconnu.
+    const play = `ffplay -v error -nodisp -autoexit`;
+    const mp3 = (k: number) => `games/${slug}/audio/${lang}/${steps[k].id}.mp3`;
+    const sec = (x: number) => Math.max(0, Math.round(x * 100) / 100);
+    // Chaque extrait est annoncé dans le terminal (printf) avec le texte attendu, pour savoir quoi écouter et où
+    // passe la séparation entre deux fichiers.
+    const shq = (x: string) => `'${x.replace(/'/g, `'\\''`)}'`;
+    const say = (label: string, text: string) => `printf '%s\\n' ${shq(`▶ ${label} — attendu : « ${text} »`)}`;
+    const words = (a: number, b: number) => full.slice(a, b).trim().split(/\s+/);
+    const head = (c: number, end: number, n = 8) => { const w = words(c, end); return w.slice(0, n).join(' ') + (w.length > n ? '…' : ''); };
+    const tail = (k: number, n = 8) => { const w = words(steps[k].start, steps[k].end); return (w.length > n ? '…' : '') + w.slice(-n).join(' '); };
+    for (const d of doubts.sort((x, y) => x.k - y.k)) {
+      report.push(d.line);
+      const cmds: string[] = [];
+      const s = steps[d.k];
+      if (d.start) {
+        const prevLen = bounds[d.k - 1][1] - bounds[d.k - 1][0];
+        cmds.push(`${say(`fin de ${steps[d.k - 1].id}`, tail(d.k - 1))}; ${play} -ss ${sec(prevLen - 3)} ${mp3(d.k - 1)}; `
+          + `${say(`début de ${s.id}`, head(s.start, s.end))}; ${play} -t 4 ${mp3(d.k)}`);
+      }
+      for (const b of d.beats) {
+        cmds.push(b.end
+          ? `${say(`fin de la voix de ${s.id} (repère à ${b.mark} s, la voix s'arrête juste avant la fin de l'extrait)`, tail(d.k))}; ${play} -ss ${sec(b.mark - 2.5)} ${mp3(d.k)}`
+          : `${say(`temps de ${s.id} à ${b.mark} s (doit tomber 1,5 s après le début de l'extrait)`, head(b.char, s.end))}; ${play} -ss ${sec(b.mark - 1.5)} -t 4 ${mp3(d.k)}`);
+      }
+      if (d.text) cmds.push(`${say(`toute l'étape ${s.id} (mot sauté, répété ou en trop ?)`, full.slice(s.start, s.end))}; ${play} ${mp3(d.k)}`);
+      report.push(...cmds.map((c) => `    ${c}`));
+    }
+    if (doubts.length) continue;
+    // Rien à signaler : quelques repères à écouter pour l'étalonnage (les temps d'abord, puis des débuts d'étapes répartis).
     const picks = [...steps.flatMap((s, k) => beatAnchors[k].map((a, j) => ({ s, k, a, mark: entries[s.id].marks![j] })))
       .filter((p) => al.anchors[p.a].word).slice(0, 2),
       ...[1, 2, 3].map((q) => Math.floor((q * steps.length) / 4)).map((k) => ({ s: steps[k], k, a: stepAnchor[k], mark: 0 }))];
