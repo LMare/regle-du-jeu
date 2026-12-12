@@ -2,314 +2,475 @@
   "fr": {
     "goal-contest": {
       "file": "fr/goal-contest.mp3",
-      "hash": "131a902c71bb"
+      "hash": "5ed31e49900d",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "5a009579fc9d",
+      "pause": 0.05
     },
     "goal-win": {
       "file": "fr/goal-win.mp3",
-      "hash": "7ed694e9fb2a"
+      "hash": "e8f47584ccdc",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "0e4adaec2d37",
+      "pause": 0.2
     },
     "comp-mainboard": {
       "file": "fr/comp-mainboard.mp3",
-      "hash": "c63894972518"
+      "hash": "f162a6d99f79",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "dab157a8d046",
+      "pause": 0.37
     },
     "comp-ingredients": {
       "file": "fr/comp-ingredients.mp3",
-      "hash": "aad563980837",
+      "hash": "d5fe6787c9f3",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "b2bc23293ecb",
       "marks": [
-        2.767,
-        7.314
-      ]
+        2.66,
+        6.58
+      ],
+      "cues": "46,128",
+      "pause": 0.6
     },
     "comp-connectors": {
       "file": "fr/comp-connectors.mp3",
-      "hash": "65410c8c9d6e",
+      "hash": "a26d3e5a0e34",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "fb4d8252c47f",
       "marks": [
-        4.188,
-        8.59
-      ]
+        3.96,
+        7.41
+      ],
+      "cues": "78,138",
+      "pause": 0.37
     },
     "comp-link": {
       "file": "fr/comp-link.mp3",
-      "hash": "534383eaec92",
+      "hash": "6540777df007",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "ae4a4992dd7a",
       "marks": [
-        5.389,
-        8.564
-      ]
+        4.69,
+        7.16
+      ],
+      "cues": "98,139",
+      "pause": 0.28
     },
     "comp-orders": {
       "file": "fr/comp-orders.mp3",
-      "hash": "79c5a1470a37",
+      "hash": "02542b9f48cc",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "6655399381b8",
       "marks": [
-        2.206,
-        7.317,
-        11.187
-      ]
+        2.06,
+        6.08,
+        9.94
+      ],
+      "cues": "25,108,175",
+      "pause": 0.48
     },
     "comp-queue": {
       "file": "fr/comp-queue.mp3",
-      "hash": "5c077becb0b0",
+      "hash": "37e4d6390dc8",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "922f035a986a",
       "marks": [
-        4.352,
-        6.719
-      ]
+        3.65,
+        5.62
+      ],
+      "cues": "68,114",
+      "pause": 0.35
     },
     "comp-mats": {
       "file": "fr/comp-mats.mp3",
-      "hash": "47166a7e1132",
+      "hash": "424c768ec538",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "d16257dec479",
       "marks": [
-        8.535
-      ]
+        7.22
+      ],
+      "cues": "132",
+      "pause": 0.31
     },
     "setup-level": {
       "file": "fr/setup-level.mp3",
-      "hash": "2a0d9e537a28"
+      "hash": "4aba8c87a394",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "00cacff7e522",
+      "pause": 0.56
     },
     "setup-orders": {
       "file": "fr/setup-orders.mp3",
-      "hash": "01eebfe29135",
+      "hash": "8782ff67d3ef",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "5a5267125e73",
       "marks": [
-        2.664,
-        7.053
-      ]
+        2.25,
+        5.68
+      ],
+      "cues": "37,113",
+      "pause": 0.46
     },
     "setup-neighbor": {
       "file": "fr/setup-neighbor.mp3",
-      "hash": "42c790186739",
+      "hash": "e132eaad3322",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "e45f61164068",
       "marks": [
-        2.826,
-        10.759,
-        13.27
-      ]
+        2.47,
+        9.39,
+        10.94
+      ],
+      "cues": "40,177,220",
+      "pause": 0.65
     },
     "setup-recipes": {
       "file": "fr/setup-recipes.mp3",
-      "hash": "65007c5b9581",
+      "hash": "66dd633208c6",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "93e5716e1ff5",
       "marks": [
-        6.766
-      ]
+        5.48
+      ],
+      "cues": "118",
+      "pause": 0.6
     },
     "setup-reveal": {
       "file": "fr/setup-reveal.mp3",
-      "hash": "9e2ebc447555",
+      "hash": "426c920d28d1",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "183c246e7bc5",
       "marks": [
-        7.488,
-        10.71
-      ]
+        7.05,
+        9.64
+      ],
+      "cues": "123,182",
+      "pause": 0.28
     },
     "turn-phases": {
       "file": "fr/turn-phases.mp3",
-      "hash": "dec2d05c1858",
+      "hash": "3d9078de9d30",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "f97ab299e929",
       "marks": [
-        7.249,
-        9.945
-      ]
+        6.05,
+        7.84
+      ],
+      "cues": "101,136",
+      "pause": 0.32
     },
     "t1-order": {
       "file": "fr/t1-order.mp3",
-      "hash": "999a121db457",
+      "hash": "8a8574823b9f",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "194968e6307b",
       "marks": [
-        7.321
-      ]
+        6.24
+      ],
+      "cues": "115",
+      "pause": 0.31
     },
     "t1-alice": {
       "file": "fr/t1-alice.mp3",
-      "hash": "d35f8422184d",
+      "hash": "8c111977096c",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "dab29689187b",
       "marks": [
-        5.326,
-        11.442
-      ]
+        4.59,
+        10.27
+      ],
+      "cues": "90,227",
+      "pause": 0.35
     },
     "t1-bruno": {
       "file": "fr/t1-bruno.mp3",
-      "hash": "e9b78207238d",
+      "hash": "9aa6e570b28c",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "cd8a24afbe57",
       "marks": [
-        3.966,
-        8.829
-      ]
+        3.08,
+        7.05
+      ],
+      "cues": "62,167",
+      "pause": 0.49
     },
     "t1-verif": {
       "file": "fr/t1-verif.mp3",
-      "hash": "b26760b6c250",
+      "hash": "e2e474f7cf04",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "0bb42fb0f85d",
       "marks": [
-        5.617
-      ]
+        4.66
+      ],
+      "cues": "79",
+      "pause": 0.84
     },
     "t1-maint": {
       "file": "fr/t1-maint.mp3",
-      "hash": "80338710ce3e",
+      "hash": "2ee35e328f4c",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "4c4a3479c939",
       "marks": [
-        1.534,
-        4.027,
-        7.299,
-        10.762
-      ]
+        1.03,
+        2.99,
+        5.74,
+        8.11
+      ],
+      "cues": "13,48,108,172",
+      "pause": 0.54
     },
     "t2-alice": {
       "file": "fr/t2-alice.mp3",
-      "hash": "a75261c31ada",
+      "hash": "ed2ad8e28889",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "4762380f7a14",
       "marks": [
-        3.421,
-        8.34
-      ]
+        2.87,
+        6.92
+      ],
+      "cues": "41,116",
+      "pause": 0.42
     },
     "t2-bruno": {
       "file": "fr/t2-bruno.mp3",
-      "hash": "940053293a47",
+      "hash": "d2a359c8d33f",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "39818c7a2a31",
       "marks": [
-        3.918
-      ]
+        3.11
+      ],
+      "cues": "61",
+      "pause": 0.5
     },
     "t2-verif": {
       "file": "fr/t2-verif.mp3",
-      "hash": "998d2b7be020",
+      "hash": "628cab258abb",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "5e6dbe53ab97",
       "marks": [
-        1.814,
-        11.549,
-        13.558
-      ]
+        1.42,
+        9.37,
+        10.81
+      ],
+      "cues": "14,157,191",
+      "pause": 0.65
     },
     "t2-path": {
       "file": "fr/t2-path.mp3",
-      "hash": "b416c28b9794"
+      "hash": "a639c3cfe6d5",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "83b97c2d68db",
+      "pause": 0.67
     },
     "t2-maint": {
       "file": "fr/t2-maint.mp3",
-      "hash": "80338710ce3e",
+      "hash": "2ee35e328f4c",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "4c4a3479c939",
       "marks": [
-        1.568,
-        4.036,
-        7.327,
-        10.762
-      ]
+        1.04,
+        2.92,
+        5.56,
+        8.05
+      ],
+      "cues": "13,48,108,172",
+      "pause": 0.44
     },
     "t3-alice": {
       "file": "fr/t3-alice.mp3",
-      "hash": "0e91833ed06a",
+      "hash": "b8d545cafe8c",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "f52fd66d27de",
       "marks": [
-        3.032,
-        6.402,
-        11.128
-      ]
+        2.44,
+        5.3,
+        9.21
+      ],
+      "cues": "41,101,184",
+      "pause": 0.17
     },
     "t3-bruno": {
       "file": "fr/t3-bruno.mp3",
-      "hash": "86d07b9d7851"
+      "hash": "c674906d83b6",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "5d4bd0e92ae4",
+      "pause": 0.7
     },
     "t3-verif": {
       "file": "fr/t3-verif.mp3",
-      "hash": "deaeb7598179",
+      "hash": "f2eee862de90",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "05020c6a5e81",
       "marks": [
-        1.826,
-        10.759,
-        12.722
-      ]
+        1.21,
+        8.75,
+        9.95
+      ],
+      "cues": "14,147,179",
+      "pause": 0.56
     },
     "t3-maint": {
       "file": "fr/t3-maint.mp3",
-      "hash": "cbaad26fadde",
+      "hash": "51dbfb8a4673",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "b4066c81e64d",
       "marks": [
-        1.532,
-        3.917,
-        7.229,
-        11.074
-      ]
+        1.09,
+        2.6,
+        4.95,
+        7.68
+      ],
+      "cues": "13,48,108,173",
+      "pause": 0.68
     },
     "special-false": {
       "file": "fr/special-false.mp3",
-      "hash": "83a9795146e5",
+      "hash": "59178d89978a",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "f30115082933",
       "marks": [
-        6.394,
-        11.607
-      ]
+        5.64,
+        9.9
+      ],
+      "cues": "105,181",
+      "pause": 0.46
     },
     "special-kept": {
       "file": "fr/special-kept.mp3",
-      "hash": "056799f15e59"
+      "hash": "a9808b91fc6f",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "be0376f0e9eb",
+      "pause": 0.66
     },
     "special-empty": {
       "file": "fr/special-empty.mp3",
-      "hash": "1a5baffe51d9",
+      "hash": "268c40b4d54e",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "54da5dd6bd0b",
       "marks": [
-        3.724,
-        8.124
-      ]
+        2.8,
+        5.95
+      ],
+      "cues": "61,143",
+      "pause": 0.06
     },
     "special-reshuffle": {
       "file": "fr/special-reshuffle.mp3",
-      "hash": "a6275453a25f",
+      "hash": "28ba7e94a723",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "3b1e1f2f42b8",
       "marks": [
-        4.685,
-        7.784
-      ]
+        3.78,
+        5.98
+      ],
+      "cues": "78,132",
+      "pause": 0.58
     },
     "special-level2": {
       "file": "fr/special-level2.mp3",
-      "hash": "43da8caed222",
+      "hash": "10421bdde5f3",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "66f8a7b9afc4",
       "marks": [
-        3.211,
-        6.901
-      ]
+        2.95,
+        6.07
+      ],
+      "cues": "40,103",
+      "pause": 0.25
     },
     "special-level3": {
       "file": "fr/special-level3.mp3",
-      "hash": "a72dee4f8446"
+      "hash": "4247c88ea7f1",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "95a4b72dc777",
+      "pause": 0.58
     },
     "special-personal": {
       "file": "fr/special-personal.mp3",
-      "hash": "6e18b35ca216",
+      "hash": "01c24f9aac2c",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "5c8c483f7006",
       "marks": [
-        6.876
-      ]
+        5.71
+      ],
+      "cues": "100",
+      "pause": 0.52
     },
     "special-personal-play": {
       "file": "fr/special-personal-play.mp3",
-      "hash": "519b0aaefd87",
+      "hash": "a33079f760b7",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "0515ef78088c",
       "marks": [
-        6.295,
-        10.889,
-        13.584,
-        16.353
-      ]
+        4.73,
+        8.08,
+        10.18,
+        12.06
+      ],
+      "cues": "85,162,210,252",
+      "pause": 0.06
     },
     "special-personal-check": {
       "file": "fr/special-personal-check.mp3",
-      "hash": "f00558687842",
+      "hash": "a056fe3ec4c4",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "c82fa1eac3c7",
       "marks": [
-        3.701,
-        6.545,
-        10.031
-      ]
+        3.16,
+        5.12,
+        7.87
+      ],
+      "cues": "62,92,160",
+      "pause": 0.59
     },
     "end-later": {
       "file": "fr/end-later.mp3",
-      "hash": "e3ca70ea4c0b",
+      "hash": "12d5a4381f18",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "d965183bd491",
       "marks": [
-        10.195
-      ]
+        6.47
+      ],
+      "cues": "138",
+      "pause": 0.24
     },
     "end-win": {
       "file": "fr/end-win.mp3",
-      "hash": "dd623a14ed3d",
+      "hash": "103740d1e360",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "cc785c6fbf02",
       "marks": [
-        4.483,
-        10.096,
-        13.531
-      ]
+        3.75,
+        8.33,
+        11.17
+      ],
+      "cues": "78,169,233",
+      "pause": 0.36
     },
     "end-tie": {
       "file": "fr/end-tie.mp3",
-      "hash": "32a3a167d4e4",
+      "hash": "2333ce5d8aa2",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "ed7cbc394710",
       "marks": [
-        7.321
-      ]
+        5.82
+      ],
+      "cues": "127",
+      "pause": 0.57
     },
     "end-handicap": {
       "file": "fr/end-handicap.mp3",
-      "hash": "d683e8db1220"
+      "hash": "e0c2d20740ce",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "43eb08294986",
+      "pause": 0.33
     },
     "end-solo": {
       "file": "fr/end-solo.mp3",
-      "hash": "4b8a285aedcc"
+      "hash": "b5f7b96b80ff",
+      "by": "gemini:gemini-3.8-flash-lite-tts",
+      "text": "4db9d4f511e1"
     }
   },
   "en": {

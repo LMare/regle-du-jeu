@@ -329,10 +329,10 @@
       "marks": [
         1.9,
         5.5,
-        9.5
+        8.19
       ],
       "cues": "33,94,149",
-      "pause": 0
+      "pause": 0.31
     },
     "action-3": {
       "file": "fr/action-3.mp3",
@@ -340,8 +340,8 @@
       "by": "gemini:gemini-3.8-flash-lite-tts",
       "text": "564f6f8b26a1",
       "marks": [
-        1.68,
-        4.35
+        2.66,
+        5.33
       ],
       "cues": "38,106",
       "pause": 0.56
